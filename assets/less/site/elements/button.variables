@@ -5,3 +5,7 @@
 @searchButtonColorHover: fade(@mbdbDark, 75%);
 @searchButtonColorFocus: @mbdbDark;
 @searchButtonColorDown: @mbdbDark;
+
+/* Positive buttons (Comment, Accept, Publish, ...) in MBDB's dark blue like the
+   primary ones, instead of green; hover and focus shades derive from it */
+@positiveColor: @mbdbDark;
