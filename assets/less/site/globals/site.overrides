@@ -456,6 +456,12 @@ body {
   color: @mbdbDark;
 }
 
+/* The active tab of the page header menus (dashboard, communities): navy underline,
+   invenio-app-rdm makes it @secondaryColor (yellow) */
+.ui.secondary.pointing.menu.page-subheader .item.active {
+  border-color: @mbdbDark;
+}
+
 /* Form field labels: navy, like the old deposit form's labels */
 .ui.form .field > label {
   color: @mbdbDark;
@@ -544,6 +550,19 @@ body {
 @media all and (min-width: 1440px) {
   .mbdb-header {
     max-width: 1440px;
+  }
+}
+// Page content lines up with the header's content (its max-width minus the 3rem
+// padding on each side) instead of Semantic's 1127px. Not the deposit forms, and
+// not the narrow text containers.
+@media all and (min-width: 1280px) {
+  .ui.container:not(.fluid):not(.text):not(#deposit-form *) {
+    width: calc(1280px - 6rem);
+  }
+}
+@media all and (min-width: 1440px) {
+  .ui.container:not(.fluid):not(.text):not(#deposit-form *) {
+    width: calc(1440px - 6rem);
   }
 }
 @media all and (max-width: @largestTabletScreen) {
@@ -887,6 +906,19 @@ body {
 }
 
 /* My MBDB (user dashboard) */
+// Tabs everywhere (dashboard, request and record pages) as the dashboard's:
+// dark blue text, the active one underlined in yellow
+.ui.secondary.pointing.menu {
+  .item,
+  .active.item,
+  .active.item:hover {
+    color: @mbdbDark;
+  }
+  .active.item,
+  .active.item:hover {
+    border-color: @mbdbYellow;
+  }
+}
 #dashboard-user-header-container {
   background: @mbdbSectionBackground;
 
@@ -894,11 +926,9 @@ body {
     border-bottom: none;
 
     .item {
-      color: @mbdbDark;
       font-size: 1.125rem;
     }
     .active.item {
-      border-color: @mbdbYellow;
       font-weight: 500;
     }
   }
