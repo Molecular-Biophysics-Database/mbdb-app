@@ -16,10 +16,6 @@ nrp ui components create <component-type> <component-name>
 // The old mbdb-app-rdm-12 record view's field-name colour
 // (mbdbv-name-value-item-name): accent blue, bold.
 @mbdbLabelColor: #62a9d9;
-// A dark-orange "warning" colour for review mode's "Not filled: …" lines
-// (design ReviewMode.md rule 4): the reviewer sees a field is missing without
-// the alarm of the red "Missing" row.
-@mbdbWarningColor: #c05621;
 // the link blue (Semantic's own), for links and link-looking buttons (§2b rule 7)
 @mbdbLinkColor: #4183c4;
 // An open row and its expanded content (plan 4R Y12 / TableArrayField-review
@@ -53,9 +49,10 @@ nrp ui components create <component-type> <component-name>
   color: @mbdbMutedColor;
 }
 // review mode's "Not filled: …" line and the empty depth-0 "not filled" value:
-// a warning colour, not the dimmed one, so the reviewer notices them.
+// these are optional fields, so greyed out, not a warning, so the reviewer is
+// not alarmed (required ones keep the red "Missing" label)
 .mbdb-not-filled-text {
-  color: @mbdbWarningColor;
+  color: @mbdbMutedColor;
 }
 .ui.table tr.mbdb-details > td {
   background: #f9fafb;
@@ -665,4 +662,17 @@ button.mbdb-link.mbdb-error-text {
 }
 .mbdb-advanced-row .ui.dropdown.mbdb-advanced-field {
   flex: 1 1 14rem;
+}
+
+// HelpIcon: the small "?" after a field label in popup help mode
+.mbdb-help-icon {
+  all: unset;
+  cursor: help;
+  font-size: 0.75em;
+  vertical-align: super;
+  line-height: 0;
+  margin-left: 0.15em;
+  &:focus-visible {
+    outline: 2px solid currentColor;
+  }
 }

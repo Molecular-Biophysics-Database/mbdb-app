@@ -7,6 +7,8 @@ export {
   DEFAULT_HELP_MODE,
   HelpModeProvider,
   useHelpMode,
+  useHelpModeToggle,
+  HelpModeToggle,
   HelpLabel,
   HelpIcon,
 } from "./HelpMode";
