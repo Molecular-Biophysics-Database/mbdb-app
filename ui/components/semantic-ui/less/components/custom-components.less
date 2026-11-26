@@ -510,18 +510,45 @@ button.mbdb-link.mbdb-error-text {
 .mbdb-record-subsection > .mbdb-record-subsection {
   margin-left: 1rem;
 }
+// a line between the subsections of a list (results, measurements)
+.mbdb-record-separated > .mbdb-record-subsection + .mbdb-record-subsection {
+  padding-top: 1.5rem;
+  border-top: 1px solid #023850;
+}
+// the entities of a result follow its rows at the rows' spacing
+.mbdb-record-separated .mbdb-record-subsection > .mbdb-record-subsection {
+  margin: 0.5rem 0 0 1rem;
+}
+.mbdb-record-separated .mbdb-record-subsection > .mbdb-record-subsection > h3 {
+  margin-bottom: 0.5rem;
+}
+// the record page's Record view / Detailed record view tabs: MBDB's dark blue
+// instead of the theme's yellow underline
+.ui.menu.secondary.pointing.rdm-tab-menu .item.active {
+  border-color: #023850;
+}
 .ui.basic.segment.mbdb-record-tab {
   margin: 0;
   padding: 0;
 }
-// nested fields take the full width, deep levels would not fit beside the labels
+// a nested object below a top-level field: a dark title over its indented
+// fields, a gap before the next one, as in mbdb-app-rdm-12
 .mbdb-name-value-list > .mbdb-detailed-title,
 .mbdb-name-value-list > .mbdb-detailed-nested {
   grid-column: 1 / -1;
 }
+.mbdb-name-value-list > .mbdb-detailed-title {
+  color: #023850;
+}
 .mbdb-name-value-list > .mbdb-detailed-nested {
   margin-left: 1rem;
   overflow-wrap: anywhere;
+}
+.mbdb-name-value-list > .mbdb-detailed-nested:not(:last-child) {
+  margin-bottom: 1rem;
+}
+.mbdb-name-value-list > dd > .mbdb-name-value-list {
+  margin: 0;
 }
 .mbdb-record-sequence {
   display: block;

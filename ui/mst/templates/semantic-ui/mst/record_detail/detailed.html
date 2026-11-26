@@ -1,7 +1,9 @@
 {% macro items(title, values) %}
+<div class="mbdb-record-separated">
 {% for item in values or [] %}
 <SubSection title={{ title ~ " " ~ loop.index }}><DetailedFields data={{ item }} /></SubSection>
 {% endfor %}
+</div>
 {% endmacro %}
 <Section title="Entities of interest">{{ items("Entity of interest", gp.entities_of_interest) }}</Section>
 <Section title="Chemical environments">{{ items("Chemical environment", gp.chemical_environments) }}</Section>

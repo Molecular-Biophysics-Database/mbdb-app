@@ -27,7 +27,7 @@
 </Section>
 <Section title="Results"><Results results={{ gp.results or [] }} /></Section>
 <Section title="Chemical environments (buffers)"><ChemicalEnvironments environments={{ gp.chemical_environments or [] }} /></Section>
-<Section title="Measurements">{% include "mst/record_detail/measurements.html" %}</Section>
+<Section title="Measurements"><div class="mbdb-record-separated">{% include "mst/record_detail/measurements.html" %}</div></Section>
 <Section title="Instrument">
   {% set instrument = gp.instrument or {} %}
   <dl class="mbdb-name-value-list">
