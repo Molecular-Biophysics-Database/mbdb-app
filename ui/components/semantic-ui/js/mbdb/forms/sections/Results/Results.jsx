@@ -100,6 +100,7 @@ export const ResultsSectionComponent = ({ formConfig }) => {
         <ModalArrayField
           fieldPath={RESULTS_PATH}
           withIds
+          navTitle="Results"
           itemLabel={(v) => `${v?.type ?? "Result"}: ${v?.name || "new"}`}
           newItemOptions={RESULT_TYPE_ORDER.map((type) => ({
             label: type,

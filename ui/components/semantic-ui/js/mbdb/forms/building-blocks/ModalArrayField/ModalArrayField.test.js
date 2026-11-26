@@ -224,10 +224,10 @@ describe("ModalArrayField", () => {
     expect(
       modal().querySelector(".mbdb-modal-nav-title").textContent
     ).toBe("Entities of interest");
-    expect(current()).toBe("entity: A");
+    expect(current()).toBe("A");
     await typeIn(input(), "A2");
-    await click(modalButton("entity: B"));
-    expect(current()).toBe("entity: B");
+    await click(modalButton("B"));
+    expect(current()).toBe("B");
     expect(input().value).toBe("B");
     await typeIn(input(), "B2");
     await click(modalButton("Cancel"));

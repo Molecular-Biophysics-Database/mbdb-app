@@ -145,6 +145,7 @@ const dataAnalysisSectionComponent = (withTimeWindow) => {
       <ModalArrayField
         key={reviewMode ? "review" : "edit"}
         fieldPath={DATA_ANALYSIS_PATH}
+        navTitle="Data analysis"
         itemLabel={(v) => v?.data_fitting?.model || "Data analysis"}
         newItemOptions={[{ label: "data analysis", value: {} }]}
         columns={[
