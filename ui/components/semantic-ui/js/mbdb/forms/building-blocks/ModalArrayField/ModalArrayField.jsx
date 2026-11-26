@@ -18,6 +18,7 @@ import {
   useOwnErrorMessages,
 } from "@js/mbdb/forms/building-blocks/errors";
 import { ErrorMessages } from "@js/mbdb/forms/building-blocks/ErrorMessages";
+import { valueUnitText } from "@js/mbdb/forms/building-blocks/DetailView/values";
 import { useModelFieldData } from "@js/mbdb/forms/building-blocks/fieldData";
 import { useArrayRows } from "@js/mbdb/forms/building-blocks/useArrayRows";
 import { SummaryItem } from "@js/mbdb/forms/building-blocks/SummaryItem";
@@ -46,6 +47,7 @@ export const ModalArrayField = ({
   detailGroups,
   detailProps,
   navTitle,
+  navType = true,
 }) => {
   const { values } = useFormikContext();
   // review mode: no Add button or menu (and so the modal is never opened)
@@ -216,7 +218,13 @@ export const ModalArrayField = ({
             navTitle && items.length > 1
               ? {
                   title: navTitle,
-                  items: items.map(itemLabel),
+                  items: items.map((item) => (
+                    <NavItem
+                      item={item}
+                      label={itemLabel(item)}
+                      withType={navType}
+                    />
+                  )),
                   active: session.key,
                   onSelect: (index) => openEdit(index),
                 }
@@ -278,4 +286,28 @@ ModalArrayField.propTypes = {
   // lists all items on the left of the modal, under this title, to switch
   // between them
   navTitle: PropTypes.string,
+  // whether a nav item shows the item's `type` above its name
+  navType: PropTypes.bool,
+};
+
+// one item of the modal's left list: type (small), name (bold), molecular
+// weight as value + unit (small); empty lines are left out
+const NavItem = ({ item, label, withType }) => {
+  const weight = valueUnitText(item?.molecular_weight);
+  return (
+    <>
+      {withType && item?.type && (
+        <span className="mbdb-modal-nav-small">{item.type}</span>
+      )}
+      <span className="mbdb-modal-nav-name">{item?.name || label}</span>
+      {weight && <span className="mbdb-modal-nav-small">{weight}</span>}
+    </>
+  );
+};
+
+NavItem.propTypes = {
+  item: PropTypes.object,
+  // the name line when the item has no `name` (its itemLabel)
+  label: PropTypes.node,
+  withType: PropTypes.bool,
 };

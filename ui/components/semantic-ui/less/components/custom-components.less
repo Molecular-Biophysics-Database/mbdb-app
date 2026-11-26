@@ -293,11 +293,20 @@ button.mbdb-link.mbdb-error-text {
 // scroll box clips anything that leaves it, an open dropdown menu included
 // (up to ~16rem tall on desktop). The minimum height leaves room for that menu
 // under the fields of a short modal (a funding reference: Funder + Award); the
-// maximum is higher than Semantic's calc(80vh - 10em), so a long modal shows
-// more before it scrolls. Selector beats Semantic's `.ui.modal .scrolling.content`.
+// maximum fills the viewport (below the header and actions), so a long modal
+// shows as much as fits before it scrolls; each nested level is inset by 4rem
+// (EditModal sets --mbdb-modal-depth). Selector beats Semantic's
+// `.ui.modal .scrolling.content`.
 .ui.modal.mbdb-edit-modal > .scrolling.content {
   min-height: 24rem;
-  max-height: calc(90vh - 10em);
+  max-height: calc(100vh - 14rem - var(--mbdb-modal-depth, 0) * 4rem);
+}
+// As wide as the page from 1200px (below it Semantic's 88–95% already is), a
+// nested level 4rem narrower. `.modals` outranks Semantic's `.ui.large.modal`.
+@media (min-width: 1200px) {
+  .modals .ui.modal.mbdb-edit-modal {
+    width: calc(100vw - 4rem - var(--mbdb-modal-depth, 0) * 4rem);
+  }
 }
 
 // The list of sibling items on the left of an edit modal (EditModal `nav`),
@@ -339,6 +348,15 @@ button.mbdb-link.mbdb-error-text {
   &[aria-current] {
     background: @mbdbModalNavActive;
     color: #fff;
+  }
+  > span {
+    display: block;
+  }
+  > .mbdb-modal-nav-small {
+    font-size: 0.857em;
+    opacity: 0.8;
+  }
+  > .mbdb-modal-nav-name {
     font-weight: 700;
   }
 }
@@ -352,12 +370,8 @@ button.mbdb-link.mbdb-error-text {
     position: sticky;
     top: 0;
     align-self: start;
-    max-height: calc(90vh - 14rem);
+    max-height: calc(100vh - 17rem - var(--mbdb-modal-depth, 0) * 4rem);
     margin-bottom: 0;
-  }
-  // room for the list in a nested modal, still narrower than its large parent
-  .ui.modal.mbdb-edit-modal.with-nav:not(.large) {
-    width: 1000px;
   }
 }
 

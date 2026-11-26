@@ -93,6 +93,8 @@ export const EditModal = ({
       <Modal
         className={`mbdb-edit-modal${nav ? " with-nav" : ""}`}
         size={modalSize}
+        // the CSS insets each nested level, so its parent stays visible
+        style={{ "--mbdb-modal-depth": trail.length }}
         open={open}
         onClose={onCancel}
         closeOnDimmerClick={false}

@@ -16,6 +16,8 @@ export const Components = ({ fieldPath }) => (
     // the model: required, minItems 1, in every use
     minItems={1}
     navTitle="Components"
+    // the left list shows name and weight only
+    navType={false}
     itemLabel={(v) => v?.name || `New ${v?.type ?? ""} component`}
     columns={COMPONENT_COLUMNS}
     newItemOptions={COMPONENT_TYPES.map((type) => ({
