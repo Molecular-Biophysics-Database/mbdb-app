@@ -1,0 +1,7 @@
+/* The search bar's magnifier button: MBDB's dark blue instead of the orange
+   of invenio_theme and invenio_app_rdm (element variables load after the
+   globals, so this cannot live in globals/site.variables) */
+@searchButtonColor: @mbdbDark;
+@searchButtonColorHover: fade(@mbdbDark, 75%);
+@searchButtonColorFocus: @mbdbDark;
+@searchButtonColorDown: @mbdbDark;
