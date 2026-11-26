@@ -1,14 +1,22 @@
 {# def results #}
 
+{# a line between the results, as in mbdb-app-rdm-12 #}
+<div class="mbdb-record-separated">
 {% for result in results %}
 <SubSection title={{ "Result " ~ loop.index }}>
   <dl class="mbdb-name-value-list">
     <Field label="Name" v={{ (result.name or "") | truncate(100) }} />
     <Field label="Value"><ValueUnit v={{ result }} />{% set e = result.value_error %}{% if e %} (+{{ e.upper }} -{{ e.lower }}){{ " %" if e.is_relative }}{% endif %}</Field>
     <Field label="Result type" v={{ result.type }} />
-    {% for involved in result.entities_involved or [] %}
-    <Field label={{ "Entity " ~ loop.index }}>{{ (involved.entity or {}).name }}{% if involved.copy_number is defined %} ({{ _("copy number") }} {{ involved.copy_number }}){% endif %}</Field>
-    {% endfor %}
   </dl>
+  {% for involved in result.entities_involved or [] %}
+  <SubSection title={{ "Entity " ~ loop.index }}>
+    <dl class="mbdb-name-value-list">
+      <Field label="Name" v={{ (involved.entity or {}).name }} />
+      <Field label={{ _("copy number") }} v={{ involved.copy_number }} />
+    </dl>
+  </SubSection>
+  {% endfor %}
 </SubSection>
 {% endfor %}
+</div>

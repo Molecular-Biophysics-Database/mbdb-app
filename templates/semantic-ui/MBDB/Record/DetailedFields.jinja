@@ -1,8 +1,12 @@
-{# def data, skip=() #}
+{# def data, skip=(), depth=0 #}
 
 {# every filled field of a metadata object, recursively; the API returns fields in the model order, only the leading ones are moved #}
-{% set leading = ["name", "entity", "type", "copy_number", "concentration"] %}
-{% set labels = {"ph": "pH", "ir_mst_laser_power": "IR MST laser power", "excitation_led_color": "Excitation LED color", "excitation_led_power": "Excitation LED power", "entities_involved": "Entity involved", "basic_information": "PubChem title"} %}
+{% set leading = ["name", "entity", "type", "copy_number", "concentration", "assessed"] %}
+{# a polymer's fields in the order of mbdb-app-rdm-12's record page #}
+{% if data.type == "Polymer" %}
+{% set leading = leading + ["polymer_type", "expression_source_type", "sequence", "variant", "source_organism", "expression_organism", "external_databases", "additional_specifications", "molecular_weight", "modifications", "quality_controls"] %}
+{% endif %}
+{% set labels = {"ph": "pH", "ir_mst_laser_power": "IR MST laser power", "excitation_led_color": "Excitation LED color", "excitation_led_power": "Excitation LED power", "entities_involved": "Entity involved", "expression_source_type": "Expression source", "basic_information": "PubChem title"} %}
 {% set hidden = ["id", "schema_version"] + (["unit"] if "value" in data else []) + (skip | list) %}
 <dl class="mbdb-name-value-list">
   {% for key in (leading | select("in", data) | list) + (data | reject("in", leading) | list) if key not in hidden and data[key] not in ([], {}) %}
@@ -21,18 +25,24 @@
     <Field label={{ label }}><ValueUnit v={{ v }} /></Field>
     {% elif not (v | reject("in", ["id", "name"]) | list) %}
     <Field label={{ label }} v={{ v.name }} />
+    {% elif depth == 0 %}
+    {# a top-level object sits beside its label, deeper ones under a title, as in mbdb-app-rdm-12 #}
+    <Field label={{ label }}><DetailedFields data={{ v }} depth={{ 1 }} /></Field>
     {% else %}
-    <dt class="ui field-label mbdb-detailed-title">{{ label }}</dt>
-    <dd class="mbdb-detailed-nested"><DetailedFields data={{ v }} /></dd>
+    <dt class="mbdb-detailed-title">{{ label }}</dt>
+    <dd class="mbdb-detailed-nested"><DetailedFields data={{ v }} depth={{ depth + 1 }} /></dd>
     {% endif %}
   {% elif v is sequence and v is not string %}
     {% if v[0] is mapping and "name" in v[0] and not (v[0] | reject("in", ["id", "name"]) | list) %}
     <Field label={{ label }}>{% for item in v %}<div>{{ item.name }}</div>{% endfor %}</Field>
     {% elif v[0] is mapping %}
+      {% set titled %}
       {% for item in v %}
-      <dt class="ui field-label mbdb-detailed-title">{{ label.removesuffix("s") }} {{ loop.index }}</dt>
-      <dd class="mbdb-detailed-nested"><DetailedFields data={{ item }} /></dd>
+      <dt class="mbdb-detailed-title">{{ label.removesuffix("s") }} {{ loop.index }}</dt>
+      <dd class="mbdb-detailed-nested"><DetailedFields data={{ item }} depth={{ depth + 1 }} /></dd>
       {% endfor %}
+      {% endset %}
+      {% if depth == 0 %}<Field label={{ label }}><dl class="mbdb-name-value-list">{{ titled }}</dl></Field>{% else %}{{ titled }}{% endif %}
     {% else %}
     <Field label={{ label }}>{% for item in v %}<div>{{ item }}</div>{% endfor %}</Field>
     {% endif %}
@@ -41,7 +51,7 @@
   {% elif key == "value" %}
   <Field label={{ label }}><ValueUnit v={{ data }} /></Field>
   {% elif key == "sequence" and v %}
-  <Field label={{ label }}><span class="mbdb-record-sequence">{% for chunk in v | batch(10) %}{{ chunk | join }} {% endfor %}</span></Field>
+  <Field label={{ label }}>{% for line in v | batch(50) %}<div>{% for chunk in line | batch(10) %}{{ chunk | join }} {% endfor %}</div>{% endfor %}</Field>
   {% elif key == "copy_number" and v is number %}
   <Field label={{ label }} v={{ v | int if v == v | int else v }} />
   {% else %}
