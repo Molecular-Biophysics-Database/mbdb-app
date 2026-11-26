@@ -1,6 +1,6 @@
 import React from "react";
 import PropTypes from "prop-types";
-import { Icon, Popup } from "semantic-ui-react";
+import { Button, Popup } from "semantic-ui-react";
 
 // Global switch between Invenio-style help under the field ("invenio") and
 // a "?" popup next to the label ("popup"). A React context — not a module
@@ -9,13 +9,21 @@ import { Icon, Popup } from "semantic-ui-react";
 export const HELP_MODES = ["invenio", "popup"];
 export const DEFAULT_HELP_MODE = "invenio";
 
-const HelpModeContext = React.createContext(DEFAULT_HELP_MODE);
+const HelpModeContext = React.createContext({
+  mode: DEFAULT_HELP_MODE,
+  toggle: () => {},
+});
 
-export const HelpModeProvider = ({ mode, children }) => (
+// onToggle (optional) is what the HelpModeToggle button calls; the state
+// itself lives in the caller, as with ReviewModeProvider.
+export const HelpModeProvider = ({ mode, onToggle, children }) => (
   // An unknown mode (e.g. a bad config value) falls back to the default
   // instead of throwing — a misconfiguration must not blank the page.
   <HelpModeContext.Provider
-    value={HELP_MODES.includes(mode) ? mode : DEFAULT_HELP_MODE}
+    value={{
+      mode: HELP_MODES.includes(mode) ? mode : DEFAULT_HELP_MODE,
+      toggle: onToggle ?? (() => {}),
+    }}
   >
     {children}
   </HelpModeContext.Provider>
@@ -23,12 +31,31 @@ export const HelpModeProvider = ({ mode, children }) => (
 
 HelpModeProvider.propTypes = {
   mode: PropTypes.oneOf(HELP_MODES),
+  onToggle: PropTypes.func,
   children: PropTypes.node,
 };
 
 // DEFAULT_HELP_MODE when there is no provider (tests, stories that forget
 // it): React.useContext returns the value the context was created with.
-export const useHelpMode = () => React.useContext(HelpModeContext);
+export const useHelpMode = () => React.useContext(HelpModeContext).mode;
+
+// The provider's onToggle; a no-op outside a provider.
+export const useHelpModeToggle = () => React.useContext(HelpModeContext).toggle;
+
+// The form-wide switch between help text under the fields and "?" icons.
+export const HelpModeToggle = () => {
+  const mode = useHelpMode();
+  const toggle = useHelpModeToggle();
+  return (
+    <Button
+      type="button"
+      toggle
+      active={mode === "invenio"}
+      content={mode === "invenio" ? "Hide help text" : "Show help text"}
+      onClick={toggle}
+    />
+  );
+};
 
 export const HelpIcon = ({ help, label }) => {
   if (!help) return null;
@@ -40,16 +67,16 @@ export const HelpIcon = ({ help, label }) => {
       size="small"
       wide
       trigger={
-        <Icon
-          name="question circle outline"
-          link
-          tabIndex={0}
-          role="button"
+        <button
+          type="button"
+          className="mbdb-help-icon"
           aria-label={typeof label === "string" ? `Help: ${label}` : "Help"}
           // the icon usually sits inside <label htmlFor=…>, and a click on
           // a label moves focus to the input, closing the popup at once
           onClick={(e) => e.preventDefault()}
-        />
+        >
+          ?
+        </button>
       }
     />
   );

@@ -15,8 +15,8 @@ import {
 } from "@js/invenio_rdm_records";
 import {
   Button,
-  DEFAULT_HELP_MODE,
   HelpModeProvider,
+  HelpModeToggle,
   ReviewModeProvider,
   useReviewMode,
   useReviewModeToggle,
@@ -94,6 +94,7 @@ const FormActions = () => {
       <SaveButton primary icon={null} labelPosition={null} content="Save" />
       <PreviewButton primary icon={null} labelPosition={null} />
       <ReviewToggle />
+      <HelpModeToggle />
       <PublishButton
         record={rest.record}
         primary
@@ -132,8 +133,24 @@ const ReviewModeRoot = ({ children }) => {
 
 ReviewModeRoot.propTypes = { children: PropTypes.node };
 
+// Help as "?" icons by default; HelpModeToggle switches every field to the
+// help text under it and back.
+const HelpModeRoot = ({ children }) => {
+  const [mode, setMode] = useState("popup");
+  return (
+    <HelpModeProvider
+      mode={mode}
+      onToggle={() => setMode((m) => (m === "popup" ? "invenio" : "popup"))}
+    >
+      {children}
+    </HelpModeProvider>
+  );
+};
+
+HelpModeRoot.propTypes = { children: PropTypes.node };
+
 ReactDOM.render(
-  <HelpModeProvider mode={DEFAULT_HELP_MODE}>
+  <HelpModeRoot>
     <ReviewModeRoot>
       <DepositFormApp
         config={config}
@@ -145,6 +162,6 @@ ReactDOM.render(
         useWizardForm
       />
     </ReviewModeRoot>
-  </HelpModeProvider>,
+  </HelpModeRoot>,
   rootEl
 );
