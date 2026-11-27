@@ -1,5 +1,6 @@
 {#- The request's title is the deposition's, so the heading is the type's name (request_name)
-    and the title is below it. The block is upstream's otherwise. -#}
+    and the title is below it. The block is upstream's otherwise; its header macro
+    is our copy (macros/review_header.html), whose View record opens a draft's preview. -#}
 {% extends "invenio_requests/community-submission/index.html" %}
 
 {%- block request_header %}
@@ -10,12 +11,13 @@
   {% else %}
     {% set back_button_url = "" %}
   {% endif %}
-  {% from "invenio_requests/macros/request_header.html" import inclusion_request_header %}
+  {% from "invenio_requests/macros/review_header.html" import inclusion_request_header %}
   {% from "invenio_requests/macros/record_title.html" import record_title %}
   {{ inclusion_request_header(
       request=dict(invenio_request, title=request_name),
       record=record,
       accepted=request_is_accepted,
+      is_draft=is_draft,
       back_button_url=back_button_url,
       back_button_text=_("Back to requests")
     ) }}
