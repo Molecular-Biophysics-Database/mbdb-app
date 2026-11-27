@@ -1,7 +1,8 @@
 """Metadata of uploaded files.
 
-As in mbdb-app-rdm-12: unlike models/files.yaml, processing steps are optional
-and the option values are capitalized.
+As in mbdb-app-rdm-12, the option values are capitalized (unlike
+models/files.yaml). The deposit form learns which fields are required from
+MstFileMetadataSchema through FileMetadataFormComponent.
 """
 
 from __future__ import annotations
@@ -10,6 +11,7 @@ import marshmallow as ma
 from invenio_i18n import gettext as _
 from invenio_records_resources.services.files.schema import FileSchema
 from invenio_records_resources.services.records.components import ServiceComponent
+from oarepo_ui.resources.components import UIResourceComponent
 from marshmallow import fields as ma_fields
 from marshmallow.validate import Length, OneOf
 
@@ -43,14 +45,27 @@ class MstFileMetadataSchema(ma.Schema):
     creation_date = ma_fields.String(required=True)
     description = ma_fields.String()
     recommended_software = ma_fields.String()
-    processing_steps = ma_fields.List(ma_fields.Nested(ProcessingStepSchema), validate=Length(min=1))
-    # written by Invenio's image processor, sent back by the form unchanged
+    processing_steps = ma_fields.List(ma_fields.Nested(ProcessingStepSchema), required=True, validate=Length(min=1))
+    # written by Invenio's image and zip processors, sent back by the form unchanged
     width = ma_fields.Integer()
     height = ma_fields.Integer()
+    zip_toc_position = ma_fields.Integer()
 
     @ma.validates("creation_date")
     def _validate_creation_date(self, value, **kwargs):
         ma_fields.Date(format="%Y-%m-%d").deserialize(value)
+
+
+def required_file_fields():
+    """The required fields of a file's metadata, for the deposit form."""
+    return [name for name, field in MstFileMetadataSchema().fields.items() if field.required]
+
+
+class FileMetadataFormComponent(UIResourceComponent):
+    """Tell the deposit form which file details are required (stars, completeness)."""
+
+    def form_config(self, *, form_config, **kwargs):
+        form_config["file_required_fields"] = required_file_fields()
 
 
 class MstFileSchema(FileSchema):
@@ -63,7 +78,10 @@ class MstFileServiceConfigMixin:
 
 
 def file_metadata_error(record):
-    """Return an error message when a file of the record has incomplete metadata, None otherwise."""
+    """Return an error message when the record has files turned off or a file with incomplete metadata, None otherwise."""
+    # MBDB records always carry their data files: no metadata-only records
+    if not record.files.enabled:
+        return _("A record must have files, metadata-only records are not allowed.")
     schema = MstFileMetadataSchema()
     keys = sorted(key for key, file in record.files.items() if schema.validate(file.metadata or {}))
     if not keys:
