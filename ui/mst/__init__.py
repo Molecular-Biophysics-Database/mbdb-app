@@ -24,6 +24,7 @@ from oarepo_ui.overrides.components import UIComponentImportMode
 from oarepo_ui.proxies import current_oarepo_ui
 
 from common.requests.waiting import waiting_requests_count
+from models.mst.files import FileMetadataFormComponent
 
 
 class MstUIResourceConfig(RecordsUIResourceConfig):
@@ -45,6 +46,7 @@ class MstUIResourceConfig(RecordsUIResourceConfig):
         PermissionsComponent,
         FilesComponent,
         FilesQuotaAndTransferComponent,
+        FileMetadataFormComponent,
     ]
 
 
