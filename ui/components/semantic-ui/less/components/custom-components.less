@@ -550,6 +550,18 @@ button.mbdb-link.mbdb-error-text {
 .mbdb-name-value-list > dd > .mbdb-name-value-list {
   margin: 0;
 }
+// the record page's files, as in mbdb-app-rdm-12: description and download
+// button indented under the file's context
+.ui.button.mbdb-files-download-all {
+  margin: 0 0 1rem 1rem;
+}
+.mbdb-record-subsection > .mbdb-file-description {
+  margin: 0 0 0.5rem 1rem;
+}
+.mbdb-record-subsection > .mbdb-file-description + .ui.button,
+.mbdb-record-subsection > h3 + .ui.button {
+  margin-left: 1rem;
+}
 .mbdb-record-sequence {
   display: block;
   max-width: 54.5ch;

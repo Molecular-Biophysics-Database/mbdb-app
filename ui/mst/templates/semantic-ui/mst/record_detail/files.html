@@ -1,15 +1,19 @@
-{%- from "invenio_app_rdm/records/macros/files.html" import file_list_box, preview_file_box with context %}
+{# the files as in mbdb-app-rdm-12: a download button per file under its context and description #}
 {%- set completed = files | order_entries | selectattr("status", "equalto", "completed") | list if files else [] %}
 <Section title={{ ("File (%d)" if completed | length == 1 else "Files (%d)") | format(completed | length) }}>
   {% if completed %}
-  {% if completed | has_previewable_files %}
-  {{ preview_file_box(completed | select_preview_file(default_preview=record_ui["files"]["default_preview"]), record_ui["id"], is_preview, record, include_deleted) }}
+  {% set archive_max = config.RECORDS_RESOURCES_ARCHIVE_DOWNLOAD_MAX_SIZE %}
+  {% if config.RDM_ARCHIVE_DOWNLOAD_ENABLED and record.links.archive and (not archive_max or completed | map(attribute="size", default=0) | sum <= archive_max) %}
+  <a role="button" class="ui button mbdb-files-download-all" href="{{ record.links.archive }}">{{ _("Download All Files") }}</a>
   {% endif %}
-  {{ file_list_box(completed, record_ui["id"], is_preview, include_deleted, record, permissions) }}
-  <dl class="mbdb-name-value-list">
-    {% for file in completed if file.metadata %}
-    <Field label={{ file.metadata.context }}>{{ file.key }}{{ ": " ~ file.metadata.description if file.metadata.description }}</Field>
+  <div class="mbdb-record-separated">
+    {% for file in completed %}
+    {% set url = url_for("invenio_app_rdm_records.record_file_download", pid_value=record_ui["id"], filename=file.key, download=1, preview=1 if is_preview else None) %}
+    <SubSection title={{ (file.metadata or {}).context or file.key }}>
+      {% if (file.metadata or {}).description %}<p class="mbdb-file-description">{{ file.metadata.description }}</p>{% endif %}
+      <a role="button" class="ui button" href="{{ url }}">{{ _("Download") }} {{ file.key }}</a>
+    </SubSection>
     {% endfor %}
-  </dl>
+  </div>
   {% endif %}
 </Section>
