@@ -1,0 +1,23 @@
+{#
+  RDM's search page; a signed-in user searches /api/user/records instead of
+  /api/records: published records plus the drafts their workflow lets them
+  read (own drafts; all of them for editors and administrators, the method's
+  for reviewers), as the all-records search of rdm-12 did.
+#}
+{%- set title = _("Search results") %}
+{%- extends config.BASE_TEMPLATE %}
+
+{%- block javascript %}
+    {{ super() }}
+    {{ webpack['invenio-app-rdm-search.js'] }}
+{%- endblock %}
+
+{%- block page_body %}
+{%- set search_config = search_app_rdm_config(app_id="InvenioAppRdm.Search") %}
+{%- if current_user.is_authenticated %}
+  {%- set _ = search_config.searchApi.axios.update({"url": "/api/user/records"}) %}
+{%- endif %}
+<div class="ui container">
+  <div data-invenio-search-config='{{ search_config | tojson }}'></div>
+</div>
+{%- endblock page_body %}
