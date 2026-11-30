@@ -13,7 +13,7 @@
   <IField d={{ d.id }} label={{ _("Record ID") }} />
   <IField d={{ info.date_available }} label={{ _("Publication date") }}>{{ ui_value(info.date_available, "l10n_long") }}</IField>
   {% if value(gp.depositors) %}<IBaseField label={{ ui_label(gp.depositors) }}><Depositors depositors={{ gp.depositors }} /></IBaseField>{% endif %}
-  {% if value(gp.associated_publication) %}<IBaseField label={{ ui_label(gp.associated_publication) }}>{{ value(gp.associated_publication).type }}, {{ value(gp.associated_publication).title }}</IBaseField>{% endif %}
+  {% if value(gp.associated_publication) %}<IBaseField label={{ ui_label(gp.associated_publication) }}><Publication pub={{ value(gp.associated_publication) }} /></IBaseField>{% endif %}
   {% if value(info.license) %}<IBaseField label={{ ui_label(info.license) }}><License license={{ info.license }} /></IBaseField>{% endif %}
   {% if value(gp.funding_references) %}<IBaseField label={{ ui_label(gp.funding_references) }}><Funding funding_refs={{ gp.funding_references }} /></IBaseField>{% endif %}
   <IField d={{ gp.method }} />
