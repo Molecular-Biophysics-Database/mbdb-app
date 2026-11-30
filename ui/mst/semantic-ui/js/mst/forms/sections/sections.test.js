@@ -74,7 +74,11 @@ const buttons = (label) =>
 
 describe.each([
   [ChemicalEnvironmentsSection, "potassium phosphate buffer pH 7.5", "pH"],
-  [MeasurementsSection, "RNA polymerase sigma factor SigA 26000 nM", "Position"],
+  [
+    MeasurementsSection,
+    "RNA polymerase sigma factor SigA 26000 nM",
+    "Position",
+  ],
   [ResultsSection, "1.5 nM", "Entity"],
   [DataAnalysisSection, "Kd of sigA", "Model"],
 ])("%#", (section, rowText, modalText) => {

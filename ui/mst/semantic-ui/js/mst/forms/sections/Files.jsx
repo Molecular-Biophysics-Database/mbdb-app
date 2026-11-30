@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { Formik, useFormikContext } from "formik";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useQuery } from "@tanstack/react-query";
 import {
   FormConfigProvider,
@@ -9,17 +9,20 @@ import {
   useFormConfig,
 } from "@js/oarepo_ui/forms";
 import { httpApplicationJson } from "@js/oarepo_ui/util";
-import { UppyUploader } from "@js/invenio_rdm_records";
+import {
+  deleteFile,
+  importParentFiles,
+} from "@js/invenio_rdm_records/src/deposit/state/actions";
 import { humanReadableBytes } from "react-invenio-forms";
 import {
   Button,
-  Dimmer,
-  Grid,
-  Header,
+  Form,
+  Icon,
   Label,
-  Loader,
   Message,
-  Segment,
+  Progress,
+  ReviewModeProvider,
+  Table,
   useReviewMode,
 } from "mbdb-semantic-ui-react";
 import {
@@ -27,13 +30,11 @@ import {
   FieldRow,
   ModalArrayField,
   SelectField,
+  SummaryItem,
   TextField,
 } from "@js/mbdb/forms";
-import {
-  FILE_CONTENT_TYPES,
-  FILE_CONTEXTS,
-  FILE_ORIGINS,
-} from "./constants";
+import { EditModal } from "@js/mbdb/forms/building-blocks/EditModal";
+import { FILE_CONTENT_TYPES, FILE_CONTEXTS, FILE_ORIGINS } from "./constants";
 import {
   PROCESSING_COLUMNS,
   PROCESSING_GROUPS,
@@ -45,7 +46,8 @@ import {
   toFormikErrors,
   toPayload,
 } from "./fileMetadata";
-import { isUploaded, isUploading, newFile } from "./newFile";
+import { pendingUploads } from "./newFile";
+import { startUpload } from "./uploader";
 
 const FILE_GROUPS = [
   {
@@ -104,148 +106,265 @@ const FileMetadataForm = () => (
   </>
 );
 
-// The latest metadata of each file by file_id. Cards unmount with the tab, so
-// unfinished input and what was already saved have to outlive them.
-const edited = new Map();
+// A file's details in a modal; saved to the file's own endpoint on Done.
+// the required file details, from the server's file schema
+const useRequiredFields = () =>
+  useFormConfig().config.file_required_fields ?? [];
 
-const SAVE_DELAY = 800;
+const EditFileModal = ({ file, onClose, onSaved }) => {
+  const required = useRequiredFields();
+  const [problem, setProblem] = useState(null);
+  const [saving, setSaving] = useState(false);
+  return (
+    <Formik
+      initialValues={{ metadata: file.metadata ?? {} }}
+      onSubmit={() => {}}
+    >
+      {({ values, setErrors }) => {
+        const save = async () => {
+          if (saving) return;
+          if (!isComplete(values.metadata, required)) {
+            setProblem("Fill in the required details (marked with *).");
+            return;
+          }
+          setSaving(true);
+          try {
+            await httpApplicationJson.put(file.links.self, {
+              metadata: toPayload(values.metadata),
+            });
+            onSaved();
+            onClose();
+          } catch (error) {
+            setErrors(toFormikErrors(error.response?.data?.errors));
+            setProblem("The file details could not be saved.");
+            setSaving(false);
+          }
+        };
+        return (
+          <EditModal
+            open
+            header={`Edit ${file.key}`}
+            onCancel={onClose}
+            onDone={save}
+            doneLabel={saving ? "Saving…" : "Save"}
+          >
+            <FileMetadataForm />
+            {problem && (
+              <Message negative visible>
+                {problem}
+              </Message>
+            )}
+          </EditModal>
+        );
+      }}
+    </Formik>
+  );
+};
+EditFileModal.propTypes = {
+  file: PropTypes.object.isRequired,
+  onClose: PropTypes.func.isRequired,
+  onSaved: PropTypes.func.isRequired,
+};
 
-// Files have their own endpoint, so a card saves itself instead of being saved
-// with the record: a moment after the last change, or when it unmounts.
-const FileAutoSave = ({ file }) => {
-  const { values, setErrors } = useFormikContext();
-  const [status, setStatus] = useState(null);
-  const mounted = useRef(true);
-  const saveRef = useRef();
-  const metadata = values.metadata ?? {};
-  const payload = JSON.stringify(toPayload(metadata));
-  const entry = edited.get(file.file_id);
-  const unsaved = payload !== entry.saved;
-  const complete = isComplete(metadata);
+// A new file and its details in a modal; the upload starts on Upload and its
+// progress shows in the files table.
+const AddFileModal = ({ draft, takenNames, onClose, onFailed }) => {
+  const dispatch = useDispatch();
+  const { config } = useFormConfig();
+  const required = useRequiredFields();
+  const [file, setFile] = useState(null);
+  const [problem, setProblem] = useState(null);
+  return (
+    <Formik initialValues={{ metadata: {} }} onSubmit={() => {}}>
+      {({ values }) => {
+        const upload = () => {
+          if (!file) {
+            setProblem("Choose a file.");
+            return;
+          }
+          const name = file.name.normalize();
+          if (takenNames.has(name)) {
+            setProblem(`There already is a file named ${file.name}.`);
+            return;
+          }
+          if (!isComplete(values.metadata, required)) {
+            setProblem("Fill in the required details (marked with *).");
+            return;
+          }
+          pendingUploads.set(name, {
+            metadata: values.metadata,
+            size: file.size,
+          });
+          // Invenio's uploader: in parts when the file is big
+          startUpload({ dispatch, config, draft, file }).then(
+            (uploaded) => uploaded || onFailed(file.name)
+          );
+          onClose();
+        };
+        return (
+          <EditModal
+            open
+            header="Add a file"
+            onCancel={onClose}
+            onDone={upload}
+            doneLabel="Upload"
+          >
+            <Form.Field required>
+              <label htmlFor="mbdb-new-file">File</label>
+              <input
+                id="mbdb-new-file"
+                type="file"
+                onChange={(e) => {
+                  setFile(e.target.files?.[0] ?? null);
+                  setProblem(null);
+                }}
+              />
+            </Form.Field>
+            <FileMetadataForm />
+            {problem && (
+              <Message negative visible>
+                {problem}
+              </Message>
+            )}
+          </EditModal>
+        );
+      }}
+    </Formik>
+  );
+};
+AddFileModal.propTypes = {
+  draft: PropTypes.object.isRequired,
+  takenNames: PropTypes.instanceOf(Set).isRequired,
+  onClose: PropTypes.func.isRequired,
+  onFailed: PropTypes.func.isRequired,
+};
 
-  useEffect(() => {
-    entry.metadata = metadata;
-  });
-
-  saveRef.current = () => {
-    // compared with the last request, which may still be on its way
-    if (!complete || payload === (entry.requested ?? entry.saved)) return;
-    entry.requested = payload;
-    if (mounted.current) setStatus("saving");
-    // one request at a time, so an older one can not overwrite a newer one
-    entry.queue = entry.queue.then(async () => {
-      try {
-        await httpApplicationJson.put(file.links.self, {
-          metadata: JSON.parse(payload),
-        });
-        entry.saved = payload;
-        if (mounted.current && entry.requested === payload) setStatus("saved");
-      } catch (error) {
-        // a later change or Try again may send the same values again
-        if (entry.requested === payload) entry.requested = undefined;
-        if (!mounted.current) return;
-        setErrors(toFormikErrors(error.response?.data?.errors));
-        setStatus("failed");
-      }
-    });
-  };
-
-  useEffect(() => {
-    const timer = setTimeout(() => saveRef.current(), SAVE_DELAY);
-    return () => clearTimeout(timer);
-  }, [payload]);
-
-  useEffect(() => {
-    // a request of the previous mount may still be on its way
-    entry.queue.then(() => {
-      if (!mounted.current) return;
-      setStatus((previous) => previous ?? "saved");
-      saveRef.current();
-    });
-    return () => {
-      mounted.current = false;
-      saveRef.current();
-    };
-  }, []);
-
-  if (!complete)
+// How far a file's upload is, as in mbdb-app-rdm-12: a progress bar with the
+// share and the bytes sent, then "finishing" while the server commits it.
+const UploadProgress = ({ entry }) => {
+  const { config } = useFormConfig();
+  const size = (bytes) => humanReadableBytes(bytes, config.decimal_size_display);
+  if (entry.status === "error")
     return (
-      <Label basic color="red">
-        Fill in the required details to save them
+      <Label basic color="red" size="mini">
+        Upload failed
       </Label>
     );
-  if (status === "failed" && unsaved)
+  if (entry.status === "finished") return "Loading…";
+  const total = pendingUploads.get(entry.name.normalize())?.size;
+  // a pending file the page did not start (an earlier visit) never finishes
+  if (!total) return "Upload not finished";
+  const percent = entry.progressPercentage ?? 0;
+  return (
+    <>
+      <Progress
+        percent={percent}
+        size="tiny"
+        color="blue"
+        className="mbdb-upload-progress"
+      />
+      {`${percent} % · ${size((total * percent) / 100)} of ${size(total)}`}
+      {percent >= 100 && " · finishing…"}
+    </>
+  );
+};
+UploadProgress.propTypes = { entry: PropTypes.object.isRequired };
+
+// One row per file: uploaded ones with their details, the others with the
+// state of their upload.
+const FileRow = ({ entry, file, readOnly, onEdit }) => {
+  const dispatch = useDispatch();
+  const required = useRequiredFields();
+  const { config } = useFormConfig();
+  const remove = readOnly ? undefined : () => dispatch(deleteFile(entry));
+  const sending =
+    entry.status === "uploading" ||
+    (entry.status === "pending" &&
+      pendingUploads.has(entry.name.normalize()));
+  if (entry.status !== "finished" || !file) {
     return (
-      <Message negative visible>
-        The file details could not be saved.{" "}
-        <Button type="button" size="small" onClick={() => saveRef.current()}>
-          Try again
-        </Button>
-      </Message>
+      <Table.Row>
+        <Table.Cell />
+        <Table.Cell>{entry.name}</Table.Cell>
+        <Table.Cell colSpan={3}>
+          <UploadProgress entry={entry} />
+        </Table.Cell>
+        <Table.Cell collapsing textAlign="right">
+          {remove && !sending && (
+            <Button
+              basic
+              icon
+              size="mini"
+              type="button"
+              aria-label={`Remove ${entry.name}`}
+              onClick={remove}
+            >
+              <Icon name="close" />
+            </Button>
+          )}
+        </Table.Cell>
+      </Table.Row>
     );
-  return (
-    <span className="mbdb-muted-text" aria-live="polite">
-      {unsaved ? "Saving…" : "Saved"}
-    </span>
-  );
-};
-FileAutoSave.propTypes = { file: PropTypes.object.isRequired };
-
-const FileCard = ({ file, readOnly }) => {
-  if (!edited.has(file.file_id)) {
-    const metadata = file.metadata ?? {};
-    edited.set(file.file_id, {
-      metadata,
-      saved: JSON.stringify(toPayload(metadata)),
-      queue: Promise.resolve(),
-    });
   }
-  const { metadata } = edited.get(file.file_id);
-  const [initialValues] = useState({ metadata });
   return (
-    <Segment>
-      <Header as="h3">{file.key}</Header>
-      <Formik initialValues={initialValues} onSubmit={() => {}}>
-        {readOnly ? (
-          <>
-            {!isComplete(metadata) && (
-              <Label basic color="red">
-                Required details missing
-              </Label>
-            )}
-            <DetailView
-              fieldPath="metadata"
-              groups={FILE_GROUPS}
-              exclude={["width", "height"]}
-            />
-          </>
-        ) : (
-          <>
-            <FileMetadataForm />
-            <FileAutoSave file={file} />
-          </>
-        )}
-      </Formik>
-    </Segment>
+    // a Formik of its own: SummaryItem and DetailView read the values from it
+    <Formik
+      initialValues={{ metadata: file.metadata ?? {} }}
+      enableReinitialize
+      onSubmit={() => {}}
+    >
+      <SummaryItem
+        fieldPath="metadata"
+        itemName={file.key}
+        cells={[
+          () => (
+            <>
+              {file.key}{" "}
+              <Label basic color="green" size="mini">
+                <Icon name="check" />
+                Uploaded
+              </Label>{" "}
+              {!isComplete(file.metadata, required) && (
+                <Label basic color="red" size="mini">
+                  Details missing
+                </Label>
+              )}
+            </>
+          ),
+          (m) => m?.context,
+          (m) => m?.description,
+          () => humanReadableBytes(entry.size, config.decimal_size_display),
+        ]}
+        onEdit={() => onEdit(file)}
+        onRemove={remove}
+        detail={
+          <DetailView
+            fieldPath="metadata"
+            groups={FILE_GROUPS}
+            exclude={["width", "height", "zip_toc_position"]}
+          />
+        }
+      />
+    </Formik>
   );
 };
-FileCard.propTypes = {
-  file: PropTypes.object.isRequired,
+FileRow.propTypes = {
+  entry: PropTypes.object.isRequired,
+  file: PropTypes.object,
   readOnly: PropTypes.bool.isRequired,
+  onEdit: PropTypes.func.isRequired,
 };
 
-const FileCards = ({ locked }) => {
-  const review = useReviewMode();
+// The details of the uploaded files, refetched when a file is uploaded,
+// deleted or imported (names repeat when a file is uploaded again, checksums
+// tell them apart).
+const useFileDetails = (entries) => {
   const filesUrl = useSelector((state) => state.deposit.record?.links?.files);
-  // names repeat when a file is deleted and uploaded again, file ids do not
-  const uploaded = useSelector((state) =>
-    Object.values(state.files.entries ?? {})
-      .filter((f) => f.status === "finished")
-      .map((f) => `${f.name}\n${f.checksum}`)
-      .sort()
-      .join("\n\n")
-  );
-  // refetched when a file is uploaded, deleted or imported
+  const uploaded = Object.values(entries)
+    .filter((f) => f.status === "finished")
+    .map((f) => `${f.name}\n${f.checksum}`)
+    .sort()
+    .join("\n\n");
   const { data, isError, refetch } = useQuery(
     ["file-metadata", filesUrl, uploaded],
     async () => (await httpApplicationJson.get(filesUrl)).data.entries ?? [],
@@ -255,8 +374,16 @@ const FileCards = ({ locked }) => {
       refetchOnWindowFocus: false,
     }
   );
+  const byName = new Map(
+    (data ?? []).filter((f) => f.file_id).map((f) => [f.key.normalize(), f])
+  );
+  return { byName, isError, refetch };
+};
 
-  if (!uploaded) return review ? <p>No files uploaded</p> : null;
+const FilesTable = ({ entries, readOnly }) => {
+  const { byName, isError, refetch } = useFileDetails(entries);
+  const [editing, setEditing] = useState(null);
+  const rows = Object.values(entries);
   if (isError)
     return (
       <Message negative visible>
@@ -266,128 +393,44 @@ const FileCards = ({ locked }) => {
         </Button>
       </Message>
     );
-
-  const names = new Set(uploaded.split("\n\n").map((f) => f.split("\n")[0]));
-  return (data ?? [])
-    .filter((f) => f.file_id && names.has(f.key.normalize()))
-    .map((file) => (
-      <FileCard
-        // the mode is in the key: it switches between two different contents
-        key={`${file.file_id}-${review}`}
-        file={file}
-        readOnly={review || locked}
-      />
-    ));
-};
-FileCards.propTypes = { locked: PropTypes.bool.isRequired };
-
-const NewFileSync = ({ onChange }) => {
-  const { values } = useFormikContext();
-  useEffect(() => {
-    newFile.metadata = values.metadata ?? {};
-    onChange(isComplete(newFile.metadata));
-  }, [values, onChange]);
-  return null;
-};
-NewFileSync.propTypes = { onChange: PropTypes.func.isRequired };
-
-// One file at a time: its details first, they unlock the uploader for a single
-// file and are sent together with it.
-const NewFile = ({ record }) => {
-  const formConfig = useFormConfig();
-  const { config, permissions, filesLocked, fileModification } = formConfig;
-  const { values } = useFormikContext();
-  const entries = useSelector((state) => state.files.entries);
-  const [complete, setComplete] = useState(() => isComplete(newFile.metadata));
-  const [formKey, setFormKey] = useState(0);
-  const uploading = isUploading(entries);
-  const uploaded = isUploaded(entries);
-  const locked = Boolean(record?.is_published && filesLocked);
-  const count = Object.keys(entries ?? {}).length;
-  const open = complete || uploading;
-
-  useEffect(() => {
-    if (!uploaded) return;
-    newFile.metadata = {};
-    newFile.name = undefined;
-    setComplete(false);
-    setFormKey((key) => key + 1);
-  }, [uploaded]);
-
   return (
     <>
-      {values.files?.enabled && !locked && (
-        <Dimmer.Dimmable as={Segment} dimmed={uploading}>
-          <Dimmer active={uploading} inverted>
-            <Loader>Uploading the file</Loader>
-          </Dimmer>
-          <Header as="h3">Add a raw measurement file</Header>
-          <p>
-            Fill in the required details, then choose the file below. Files are
-            added one at a time.
-          </p>
-          <Formik
-            key={formKey}
-            initialValues={{ metadata: newFile.metadata }}
-            onSubmit={() => {}}
-          >
-            <FileDetailsProvider>
-              <FileMetadataForm />
-              <NewFileSync onChange={setComplete} />
-            </FileDetailsProvider>
-          </Formik>
-          {!open && (
-            <Label basic color="red">
-              Fill in the required details to choose a file
-            </Label>
-          )}
-        </Dimmer.Dimmable>
+      <Table compact>
+        <Table.Header>
+          <Table.Row>
+            <Table.HeaderCell />
+            <Table.HeaderCell>File</Table.HeaderCell>
+            <Table.HeaderCell>Context</Table.HeaderCell>
+            <Table.HeaderCell>Description</Table.HeaderCell>
+            <Table.HeaderCell>Size</Table.HeaderCell>
+            <Table.HeaderCell />
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
+          {rows.map((entry) => (
+            <FileRow
+              key={entry.name}
+              entry={entry}
+              file={byName.get(entry.name.normalize())}
+              readOnly={readOnly}
+              onEdit={setEditing}
+            />
+          ))}
+        </Table.Body>
+      </Table>
+      {editing && (
+        <EditFileModal
+          file={editing}
+          onClose={() => setEditing(null)}
+          onSaved={() => refetch()}
+        />
       )}
-      <UppyUploader
-        // remounted when it locks, so a file chosen earlier is not uploaded
-        // with incomplete details
-        key={open ? "open" : "locked"}
-        isDraftRecord={!record?.is_published}
-        config={config}
-        quota={{
-          ...config.quota,
-          // the uploader is disabled when the limit is reached
-          maxFiles:
-            complete && !uploading
-              ? Math.min(config.quota.maxFiles, count + 1)
-              : count,
-        }}
-        decimalSizeDisplay={config.decimal_size_display}
-        allowEmptyFiles={config.allowEmptyFiles}
-        showMetadataOnlyToggle={permissions?.can_manage_files}
-        filesLocked={filesLocked}
-        fileModification={fileModification}
-        fileManagerSelectionType="files"
-      />
     </>
   );
 };
-NewFile.propTypes = { record: PropTypes.object };
-
-// Replaces the uploader's own counter, which would show the one-file limit.
-export const FilesQuota = ({ filesList, filesSize, filesEnabled }) => {
-  const { config } = useFormConfig();
-  if (!filesEnabled) return null;
-  const size = (bytes) => humanReadableBytes(bytes, config.decimal_size_display);
-  return (
-    <Grid.Column mobile={16} tablet={12} computer={12} className="storage-col">
-      <Header size="tiny" className="mr-10">
-        Storage available
-      </Header>
-      <Label>{`${filesList.length} out of ${config.quota.maxFiles} files`}</Label>
-      <Label>{`${size(filesSize)} out of ${size(config.quota.maxStorage)}`}</Label>
-    </Grid.Column>
-  );
-};
-FilesQuota.propTypes = {
-  filesList: PropTypes.array.isRequired,
-  filesSize: PropTypes.number.isRequired,
-  filesEnabled: PropTypes.bool.isRequired,
+FilesTable.propTypes = {
+  entries: PropTypes.object.isRequired,
+  readOnly: PropTypes.bool.isRequired,
 };
 
 const FileDetailsProvider = ({ children }) => {
@@ -397,7 +440,13 @@ const FileDetailsProvider = ({ children }) => {
     <FormConfigProvider
       value={{
         ...formConfig,
-        config: { ...config, ui_model: fileUiModel(config.ui_model) },
+        config: {
+          ...config,
+          ui_model: fileUiModel(
+            config.ui_model,
+            config.file_required_fields ?? []
+          ),
+        },
       }}
     >
       {children}
@@ -409,16 +458,105 @@ FileDetailsProvider.propTypes = { children: PropTypes.node };
 const FilesSectionComponent = ({ record }) => {
   const review = useReviewMode();
   const { filesLocked, config } = useFormConfig();
+  const { values: draft } = useFormikContext();
+  const dispatch = useDispatch();
+  const entries = useSelector((state) => state.files.entries) ?? {};
+  const importing = useSelector((state) => state.files.isFileImportInProgress);
+  const hasParentRecord = useSelector(
+    (state) => state.deposit.record?.versions?.index > 1
+  );
+  const [adding, setAdding] = useState(false);
+  // names of the files whose upload failed (the plugin removed them)
+  const [failed, setFailed] = useState([]);
+  const locked = Boolean(record?.is_published && filesLocked);
+  const readOnly = review || locked;
+  const count = Object.keys(entries).length;
+  const maxFiles = config.quota?.maxFiles;
+  const uploading = Object.values(entries).filter(
+    (f) => f.status === "uploading" || f.status === "pending"
+  ).length;
+
+  // leaving the page would stop the uploads
+  useEffect(() => {
+    if (!uploading) return undefined;
+    const warn = (e) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [uploading]);
+
   return (
     <>
       <p>
         Information about the file(s) containing the raw data. Maximum number of
-        uploaded files is {config.quota?.maxFiles}.
+        uploaded files is {maxFiles}.
       </p>
-      {!review && <NewFile record={record} />}
-      <FileDetailsProvider>
-        <FileCards locked={Boolean(record?.is_published && filesLocked)} />
-      </FileDetailsProvider>
+      {uploading > 0 && (
+        <Message info visible>
+          {`Uploading ${uploading} ${uploading === 1 ? "file" : "files"}. `}
+          Please do not close this page until the upload finishes.
+        </Message>
+      )}
+      {failed.length > 0 && (
+        <Message negative visible onDismiss={() => setFailed([])}>
+          {`The upload of ${failed.join(", ")} failed. Please add ${
+            failed.length === 1 ? "it" : "them"
+          } again.`}
+        </Message>
+      )}
+      {locked && !review && (
+        <Message info visible>
+          The files of a published record cannot be changed.
+        </Message>
+      )}
+      {count === 0 ? (
+        <p className="mbdb-muted-text">No files uploaded</p>
+      ) : (
+        <FileDetailsProvider>
+          {/* review mode hides Edit and Remove, a locked record shows the same */}
+          <ReviewModeProvider review={readOnly}>
+            <FilesTable entries={entries} readOnly={readOnly} />
+          </ReviewModeProvider>
+        </FileDetailsProvider>
+      )}
+      {!readOnly && (
+        <>
+          <Button
+            type="button"
+            icon
+            labelPosition="left"
+            size="small"
+            disabled={count >= maxFiles}
+            onClick={() => setAdding(true)}
+          >
+            <Icon name="add" />
+            Add file
+          </Button>
+          {!record?.is_published && hasParentRecord && count === 0 && (
+            <Button
+              type="button"
+              size="small"
+              loading={importing}
+              onClick={() => dispatch(importParentFiles())}
+            >
+              Import files from the previous version
+            </Button>
+          )}
+          <span className="mbdb-muted-text">{`${count} of ${maxFiles} files`}</span>
+        </>
+      )}
+      {adding && (
+        <FileDetailsProvider>
+          <AddFileModal
+            draft={draft}
+            takenNames={new Set(Object.keys(entries).map((n) => n.normalize()))}
+            onClose={() => setAdding(false)}
+            onFailed={(name) => setFailed((names) => [...names, name])}
+          />
+        </FileDetailsProvider>
+      )}
     </>
   );
 };
@@ -429,9 +567,7 @@ export const FilesSection = {
   label: "Raw measurement files",
   component: FilesSectionComponent,
   includesPaths: ["files.enabled"],
-  // a metadata-only record needs no files
-  sectionCompletion: ({ formikValues, reduxState }) =>
-    formikValues.files?.enabled === false
-      ? 1
-      : computeFilesSectionCompletion({ reduxState }),
+  // no metadata-only records: complete only with files
+  sectionCompletion: ({ reduxState }) =>
+    computeFilesSectionCompletion({ reduxState }),
 };

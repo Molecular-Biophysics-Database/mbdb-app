@@ -8,7 +8,11 @@ import {
 import React, { useState } from "react";
 import PropTypes from "prop-types";
 import ReactDOM from "react-dom";
-import { DeleteButton, PreviewButton, SaveButton } from "@js/invenio_rdm_records";
+import {
+  DeleteButton,
+  PreviewButton,
+  SaveButton,
+} from "@js/invenio_rdm_records";
 import {
   Button,
   DEFAULT_HELP_MODE,
@@ -28,7 +32,7 @@ import {
   withMethodTitle,
 } from "@js/mbdb/forms";
 import { DataAnalysisSection } from "./sections/DataAnalysis";
-import { FilesQuota, FilesSection } from "./sections/Files";
+import { FilesSection } from "./sections/Files";
 import { MstFileApiClient } from "./sections/newFile";
 import { InstrumentSection } from "./sections/Instrument";
 import { MeasurementsSection } from "./sections/Measurements";
@@ -105,7 +109,6 @@ const FormActions = () => {
 };
 
 const componentOverrides = {
-  "ReactInvenioDeposit.FileUploaderToolbar.FileList.container": FilesQuota,
   [`${config.overridableIdPrefix}.WizardForm.container`]: () => (
     <>
       <FormActions />

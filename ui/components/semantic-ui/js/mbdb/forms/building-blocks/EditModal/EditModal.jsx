@@ -32,6 +32,7 @@ export const EditModal = ({
   size,
   scrollToError = false,
   nav,
+  doneLabel,
 }) => {
   // the element with focus before the modal opened; focused back on close
   const triggerRef = useRef(null);
@@ -144,7 +145,7 @@ export const EditModal = ({
           <Button type="button" primary onClick={onDone}>
             {/* cue 2 (B2): name the destination at depth 2, plain "Done" at
                 depth 1 (there is nothing to return to) */}
-            {parentNoun ? `Done, back to ${parentNoun}` : "Done"}
+            {doneLabel ?? (parentNoun ? `Done, back to ${parentNoun}` : "Done")}
           </Button>
         </Modal.Actions>
       </Modal>
@@ -166,6 +167,8 @@ EditModal.propTypes = {
   children: PropTypes.node.isRequired,
   size: PropTypes.oneOf(["small", "large", "fullscreen"]),
   scrollToError: PropTypes.bool,
+  // the Done button's text, when the action is more than closing (Upload)
+  doneLabel: PropTypes.string,
   // the sibling items, listed on the left to switch between them
   nav: PropTypes.shape({
     title: PropTypes.string.isRequired,
