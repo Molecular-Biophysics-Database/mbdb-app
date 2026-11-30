@@ -1,4 +1,9 @@
-import { fileUiModel, isComplete, toFormikErrors, toPayload } from "./fileMetadata";
+import {
+  fileUiModel,
+  isComplete,
+  toFormikErrors,
+  toPayload,
+} from "./fileMetadata";
 
 it("needs every required field", () => {
   const metadata = {
@@ -8,11 +13,23 @@ it("needs every required field", () => {
     content_type: "Text",
     processing_steps: [{ name: "export", description: "to xlsx" }],
   };
-  expect(isComplete(metadata)).toBe(true);
-  expect(isComplete({ ...metadata, context: undefined })).toBe(false);
-  expect(isComplete({ ...metadata, processing_steps: undefined })).toBe(true);
-  expect(isComplete({ ...metadata, processing_steps: [{}] })).toBe(false);
-  expect(isComplete(undefined)).toBe(false);
+  const required = [
+    "creation_date",
+    "originates_from",
+    "context",
+    "content_type",
+    "processing_steps",
+  ];
+  expect(isComplete(metadata, required)).toBe(true);
+  expect(isComplete({ ...metadata, context: undefined }, required)).toBe(false);
+  expect(isComplete({ ...metadata, processing_steps: [] }, required)).toBe(
+    false
+  );
+  expect(isComplete({ ...metadata, processing_steps: [{}] }, required)).toBe(
+    false
+  );
+  expect(isComplete({ context: "a" }, ["context"])).toBe(true);
+  expect(isComplete(undefined, required)).toBe(false);
 });
 
 it("leaves out an empty list of steps", () => {
@@ -36,21 +53,28 @@ it("nests server errors", () => {
 
 it("takes processing step labels from data analysis", () => {
   const steps = { label: "Data processing", child: { children: { name: {} } } };
-  const model = fileUiModel({
-    children: {
-      metadata: {
-        children: {
-          method_specific_parameters: {
-            children: {
-              data_analysis: { child: { children: { data_processing: steps } } },
+  const model = fileUiModel(
+    {
+      children: {
+        metadata: {
+          children: {
+            method_specific_parameters: {
+              children: {
+                data_analysis: {
+                  child: { children: { data_processing: steps } },
+                },
+              },
             },
           },
         },
       },
     },
-  });
+    ["processing_steps"]
+  );
   expect(model.children.metadata.children.processing_steps).toMatchObject({
     label: "Processing steps",
+    required: true,
     child: steps.child,
   });
+  expect(model.children.metadata.children.description.required).toBe(false);
 });

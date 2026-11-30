@@ -1,29 +1,21 @@
 import { RDMDepositFileApiClient } from "@js/invenio_rdm_records/src/deposit/api/DepositApiClient";
-import { isComplete, toPayload } from "./fileMetadata";
+import { toPayload } from "./fileMetadata";
 
-// The details of the file to be uploaded next and the name of the file being
-// uploaded with them. Outside of React: the API client reads it and it
-// survives switching tabs.
-export const newFile = { metadata: {}, name: undefined };
+// The files added in the modal, by file name: { metadata, size }. Outside of
+// React: the API client reads the details when the upload of a file starts,
+// the files table the size to show how much has been sent.
+export const pendingUploads = new Map();
 
-export const isUploading = (entries) =>
-  ["pending", "uploading"].includes(entries?.[newFile.name]?.status);
-
-export const isUploaded = (entries) =>
-  entries?.[newFile.name]?.status === "finished";
-
-// Sends the details together with the file; the server refuses a file
-// without them.
+// Sends the details together with the file.
 export class MstFileApiClient extends RDMDepositFileApiClient {
   initializeFileUpload(url, filename, transferOptions = {}) {
-    if (!isComplete(newFile.metadata))
-      throw new Error("Fill in the required details of the file first.");
+    // the add modal checked the details; the server refuses incomplete ones
+    const metadata = pendingUploads.get(filename.normalize())?.metadata ?? {};
     const {
       fileSize = 0,
       type = this.defaultTransferType,
       ...opts
     } = transferOptions;
-    newFile.name = filename.normalize();
     return this.axiosWithConfig.post(
       url,
       [
@@ -31,7 +23,7 @@ export class MstFileApiClient extends RDMDepositFileApiClient {
           key: filename,
           size: fileSize,
           transfer: { type, ...opts },
-          metadata: toPayload(newFile.metadata),
+          metadata: toPayload(metadata),
         },
       ],
       {}
