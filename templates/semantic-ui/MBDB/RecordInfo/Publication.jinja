@@ -1,0 +1,16 @@
+{# def pub #}
+
+{# pub is the API value: {type, pid, title?, journal | publisher | degree_type} #}
+{% set pid = (pub.pid or "") | trim %}
+{% set low = pid | lower %}
+{# a DOI may be stored bare (10.x/y), as doi:10.x/y or as a doi.org url #}
+{% if low.startswith("10.") %}{% set doi = pid %}
+{% elif low.startswith("doi:") %}{% set doi = pid[4:] | trim %}
+{% elif "doi.org/10." in low %}{% set doi = pid[low.index("doi.org/") + 8:] %}
+{% else %}{% set doi = "" %}{% endif %}
+{{ pub.type }}{% if pub.title %}: {{ pub.title.rstrip('.') }}{% endif %}{# no ".," after a title ending in a dot #}
+{%- set venue = pub.journal or pub.publisher or pub.degree_type %}{% if venue %}, {{ venue }}{% endif %}
+{%- if doi %} <a class="mbdb-pid-icon" href="https://doi.org/{{ doi }}" target="_blank" rel="noopener noreferrer" title="https://doi.org/{{ doi }}"><img src="/static/images/doi-badge.svg" alt="DOI {{ doi }}"></a>
+{#- a bare number is a PubMed id (PMID) #}
+{%- elif pid.isdigit() %}, <a href="https://pubmed.ncbi.nlm.nih.gov/{{ pid }}/">PMID {{ pid }}</a>
+{%- elif pid %}, {{ pid }}{% endif %}
