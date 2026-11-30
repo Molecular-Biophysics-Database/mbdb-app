@@ -1,6 +1,7 @@
 """Two-step publication: a reviewer accepts the draft, then its owner publishes it."""
 
 from .publish_approved import PublishApprovedDraftRequestType
+from .return_to_draft import ReturnToDraftRequestType
 from .review import (
     ReviewAcceptNotificationBuilder,
     ReviewChangedMetadataRequestType,
@@ -16,6 +17,7 @@ REQUEST_TYPES = [
     ReviewNewVersionRequestType(),
     ReviewChangedMetadataRequestType(),
     PublishApprovedDraftRequestType(),
+    ReturnToDraftRequestType(),
 ]
 
 NOTIFICATION_BUILDERS = {

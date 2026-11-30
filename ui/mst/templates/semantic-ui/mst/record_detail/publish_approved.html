@@ -1,9 +1,11 @@
-{# shown to whoever may publish a draft accepted by a reviewer #}
-{%- for request_type in (record.data.get("expanded") or {}).get("request_types") or []
-      if request_type.type_id == "publish_approved_draft" and is_draft -%}
-<form id="publish-approved" class="ui segment form"
-      data-create-url="{{ request_type.links.actions.create }}"
-      data-record-url="{{ model.ui_url(view_name='record_detail', pid_value=record_ui['id']) }}">
+{# shown to whoever may publish a draft accepted by a reviewer, or return it to draft #}
+{%- set request_types = ((record.data.get("expanded") or {}).get("request_types") or []) if is_draft else [] -%}
+{%- set publish = request_types | selectattr("type_id", "equalto", "publish_approved_draft") | first -%}
+{%- set return_to_draft = request_types | selectattr("type_id", "equalto", "return_approved_draft") | first -%}
+{%- if publish %}
+<form class="ui segment form mbdb-request-form"
+      data-create-url="{{ publish.links.actions.create }}"
+      data-next-url="{{ model.ui_url(view_name='record_detail', pid_value=record_ui['id']) }}">
   <h2 class="ui header">{{ _("Your record has been accepted") }}</h2>
   <p>{{ _("Publishing can not be undone.") }}</p>
   <div class="field">
@@ -22,8 +24,17 @@
       </label>
     </div>
   </div>
-  <div id="publish-approved-error" class="ui negative message" role="alert" hidden>{{ _("Publishing failed, please try again.") }}</div>
+  <div class="ui negative message" role="alert" hidden>{{ _("Publishing failed, please try again.") }}</div>
   <button type="submit" class="ui positive button">{{ _("Publish") }}</button>
 </form>
-{{ webpack['publish_approved.js'] }}
-{%- endfor %}
+{%- endif %}
+{%- if return_to_draft %}
+<form class="ui segment form mbdb-request-form"
+      data-create-url="{{ return_to_draft.links.actions.create }}"
+      data-next-url="{{ record_ui['links']['edit_html'] }}">
+  <p>{{ _("To change the record, return it to draft. It then has to be submitted for review again.") }}</p>
+  <div class="ui negative message" role="alert" hidden>{{ _("Returning the record to draft failed, please try again.") }}</div>
+  <button type="submit" class="ui button">{{ _("Return to draft") }}</button>
+</form>
+{%- endif %}
+{%- if publish or return_to_draft %}{{ webpack['publish_approved.js'] }}{% endif %}

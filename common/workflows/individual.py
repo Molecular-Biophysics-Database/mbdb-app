@@ -7,8 +7,8 @@ editor           == reads all drafts and can edit them
 administrator    == reads all drafts and can delete them
 
 Record states: draft -> submitted -> approved -> published, or revision_requested when
-declined. The owner publishes the approved draft. Submitted and approved drafts are
-locked, nobody can edit them.
+declined. The owner publishes the approved draft, or returns it to draft to edit it and
+submit it for review again. Submitted and approved drafts are locked, nobody can edit them.
 """
 
 from invenio_i18n import lazy_gettext as _
@@ -92,6 +92,11 @@ class IndividualWorkflowRequests(WorkflowRequestPolicy):
         requesters=[IfInState("approved", [RecordOwners()])],
         recipients=[AutoApprove()],
         transitions=WorkflowTransitions(accepted="published"),
+    )
+    return_approved_draft = WorkflowRequest(
+        requesters=[IfInState("approved", [RecordOwners()])],
+        recipients=[AutoApprove()],
+        transitions=WorkflowTransitions(accepted="draft"),
     )
 
 
