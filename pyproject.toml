@@ -39,6 +39,7 @@ openaire = "common.openaire:create_blueprint"
 [project.entry-points."invenio_base.finalize_app"]
 ui_mst = "ui.mst:finalize_app"
 ui_bli = "ui.bli:finalize_app"
+test_users = "common.workflows.roles:finalize_app"
 
 [tool.uv.build-backend]
 module-root = ""
