@@ -4,9 +4,17 @@
 <RecordHeader
   d={{ d }}
   export_url={{ model.ui_url(view_name="record_export", pid_value=record_ui["id"], export_format="json", preview=1 if is_preview else 0) }}
-  edit_url={{ record_ui["links"]["edit_html"] if permissions.can_update_draft else None }}
+  {#- no editing of published records until versions are worked out #}
+  edit_url={{ record_ui["links"]["edit_html"] if permissions.can_update_draft and is_draft else None }}
   request_url={{ active_request["links"]["self_html"] if active_request else None }}
 />
+{% if draft_incomplete %}
+<div class="ui warning message" role="status">
+  <div class="header">{{ _("This record is incomplete") }}</div>
+  <p>{{ _("Some required information is missing or not valid. Finish the record before submitting it for review.") }}
+  {%- if permissions.can_update_draft %} <a href="{{ record_ui["links"]["edit_html"] }}">{{ _("Continue editing") }}</a>{% endif %}</p>
+</div>
+{% endif %}
 {% include "mst/record_detail/publish_approved.html" %}
 <RecordInformation d={{ d }} />
 
