@@ -55,7 +55,8 @@ export const PROCESSING_GROUPS = [
   },
 ];
 
-const DataAnalysisForm = ({ fieldPath }) => {
+// withTimeWindow: MST's F cold/hot time window, which BLI does not have
+const DataAnalysisForm = ({ fieldPath, withTimeWindow }) => {
   const timeWindow = `${fieldPath}.f_cold_and_hot`;
   const fitting = `${fieldPath}.data_fitting`;
   return (
@@ -71,15 +72,20 @@ const DataAnalysisForm = ({ fieldPath }) => {
         targetPath={RESULTS_PATH}
         multiple
       />
-      <ToggleFieldGroup fieldPath={timeWindow}>
-        <SelectField fieldPath={`${timeWindow}.time_unit`} options={TIME_UNITS} />
-        <FieldRow widths="equal">
-          <NumberField fieldPath={`${timeWindow}.f_cold_start`} min={-100} />
-          <NumberField fieldPath={`${timeWindow}.f_cold_end`} min={-100} />
-          <NumberField fieldPath={`${timeWindow}.f_hot_start`} min={0} />
-          <NumberField fieldPath={`${timeWindow}.f_hot_end`} min={0} />
-        </FieldRow>
-      </ToggleFieldGroup>
+      {withTimeWindow && (
+        <ToggleFieldGroup fieldPath={timeWindow}>
+          <SelectField
+            fieldPath={`${timeWindow}.time_unit`}
+            options={TIME_UNITS}
+          />
+          <FieldRow widths="equal">
+            <NumberField fieldPath={`${timeWindow}.f_cold_start`} min={-100} />
+            <NumberField fieldPath={`${timeWindow}.f_cold_end`} min={-100} />
+            <NumberField fieldPath={`${timeWindow}.f_hot_start`} min={0} />
+            <NumberField fieldPath={`${timeWindow}.f_hot_end`} min={0} />
+          </FieldRow>
+        </ToggleFieldGroup>
+      )}
       <ToggleFieldGroup fieldPath={fitting}>
         <FieldRow widths="equal">
           <TextField fieldPath={`${fitting}.model`} />
@@ -107,11 +113,16 @@ const DataAnalysisForm = ({ fieldPath }) => {
     </>
   );
 };
-DataAnalysisForm.propTypes = { fieldPath: PropTypes.string.isRequired };
+DataAnalysisForm.propTypes = {
+  fieldPath: PropTypes.string.isRequired,
+  withTimeWindow: PropTypes.bool.isRequired,
+};
 
-export const DATA_ANALYSIS_GROUPS = [
+const dataAnalysisGroups = (withTimeWindow) => [
   { title: "Links", fields: ["measurements", "results"] },
-  { title: "F cold and hot", fields: ["f_cold_and_hot"] },
+  ...(withTimeWindow
+    ? [{ title: "F cold and hot", fields: ["f_cold_and_hot"] }]
+    : []),
   { title: "Data fitting", fields: ["data_fitting"] },
   {
     title: "Data processing",
@@ -127,34 +138,47 @@ export const DATA_ANALYSIS_GROUPS = [
 
 const count = (items) => items?.length ?? 0;
 
-const DataAnalysisSectionComponent = () => {
-  const reviewMode = useReviewMode();
-  return (
-    <ModalArrayField
-      key={reviewMode ? "review" : "edit"}
-      fieldPath={DATA_ANALYSIS_PATH}
-      itemLabel={(v) => v?.data_fitting?.model || "Data analysis"}
-      newItemOptions={[{ label: "data analysis", value: {} }]}
-      columns={[
-        { label: "Measurements", value: (v) => count(v?.measurements) },
-        {
-          label: "Results",
-          value: (v) => (
-            <ReferenceNames value={v?.results} targetPath={RESULTS_PATH} />
-          ),
-        },
-        { label: "Model", value: (v) => v?.data_fitting?.model ?? "" },
-      ]}
-      detailGroups={DATA_ANALYSIS_GROUPS}
-      crumbNoun="data analysis"
-      renderForm={(itemPath) => <DataAnalysisForm fieldPath={itemPath} />}
-    />
-  );
+const dataAnalysisSectionComponent = (withTimeWindow) => {
+  const DataAnalysisSectionComponent = () => {
+    const reviewMode = useReviewMode();
+    return (
+      <ModalArrayField
+        key={reviewMode ? "review" : "edit"}
+        fieldPath={DATA_ANALYSIS_PATH}
+        itemLabel={(v) => v?.data_fitting?.model || "Data analysis"}
+        newItemOptions={[{ label: "data analysis", value: {} }]}
+        columns={[
+          { label: "Measurements", value: (v) => count(v?.measurements) },
+          {
+            label: "Results",
+            value: (v) => (
+              <ReferenceNames value={v?.results} targetPath={RESULTS_PATH} />
+            ),
+          },
+          { label: "Model", value: (v) => v?.data_fitting?.model ?? "" },
+        ]}
+        detailGroups={dataAnalysisGroups(withTimeWindow)}
+        crumbNoun="data analysis"
+        renderForm={(itemPath) => (
+          <DataAnalysisForm
+            fieldPath={itemPath}
+            withTimeWindow={withTimeWindow}
+          />
+        )}
+      />
+    );
+  };
+  return DataAnalysisSectionComponent;
 };
 
-export const DataAnalysisSection = {
+// the data analysis tab of a method; BLI reuses it without the time window
+export const dataAnalysisSection = ({ withTimeWindow }) => ({
   key: "data-analysis",
   label: "Data analysis",
-  component: DataAnalysisSectionComponent,
+  component: dataAnalysisSectionComponent(withTimeWindow),
   includesPaths: [DATA_ANALYSIS_PATH],
-};
+});
+
+export const DataAnalysisSection = dataAnalysisSection({
+  withTimeWindow: true,
+});

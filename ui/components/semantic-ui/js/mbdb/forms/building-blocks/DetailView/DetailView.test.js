@@ -835,6 +835,24 @@ describe("DetailView review mode", () => {
     expect(container.querySelector(".mbdb-not-filled-text")).not.toBeNull();
   });
 
+  it("an excluded field's one-field group gets no not-filled row", () => {
+    // a constituent's Concentration group: concentration is a column of its row
+    mount(
+      <ReviewModeProvider review>
+        <DetailView
+          fieldPath="o"
+          groups={[
+            { title: "Concentration", fields: ["concentration"] },
+            ...GROUPS,
+          ]}
+          exclude={["concentration"]}
+        />
+      </ReviewModeProvider>,
+      { initialValues: { o: { name: "X" } } }
+    );
+    expect(text().toLowerCase()).not.toContain("undefined");
+  });
+
   it("has no Edit link and a plain (non-button) error note", () => {
     mount(
       <ReviewModeProvider review>

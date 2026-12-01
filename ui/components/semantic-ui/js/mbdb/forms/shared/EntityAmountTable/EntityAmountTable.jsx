@@ -26,11 +26,15 @@ const entityColumn = (fieldPath) => ({
 });
 
 // Rows of an entity of interest and its concentration (a sample's targets and
-// ligands).
-export const EntityConcentrationTable = ({ fieldPath, addButtonLabel }) => (
+// ligands, a BLI sample's analytes). minItems={0} where the list is optional.
+export const EntityConcentrationTable = ({
+  fieldPath,
+  addButtonLabel,
+  minItems = 1,
+}) => (
   <TableArrayField
     fieldPath={fieldPath}
-    minItems={1}
+    minItems={minItems}
     addButtonLabel={addButtonLabel}
     columns={[
       entityColumn(fieldPath),
@@ -55,6 +59,7 @@ export const EntityConcentrationTable = ({ fieldPath, addButtonLabel }) => (
 EntityConcentrationTable.propTypes = {
   fieldPath: PropTypes.string.isRequired,
   addButtonLabel: PropTypes.string.isRequired,
+  minItems: PropTypes.number,
 };
 
 // Rows of an entity of interest and how many copies of it are involved.

@@ -1,0 +1,23 @@
+{% macro items(title, values) %}
+<div class="mbdb-record-separated">
+{% for item in values or [] %}
+<SubSection title={{ title ~ " " ~ loop.index }}><DetailedFields data={{ item }} /></SubSection>
+{% endfor %}
+</div>
+{% endmacro %}
+<Section title="Entities of interest">{{ items("Entity of interest", gp.entities_of_interest) }}</Section>
+<Section title="Chemical environments">{{ items("Chemical environment", gp.chemical_environments) }}</Section>
+<Section title="Instrument">
+  {% set instrument = gp.instrument or {} %}
+  <dl class="mbdb-name-value-list">
+    <Field label="Name" v={{ (instrument.title or {}).en }} />
+    <Field label="Manufacturer" v={{ (instrument.props or {}).manufacturer }} />
+  </dl>
+  <SubSection title="Experimental setup"><DetailedFields data={{ msp }} skip={{ ["plates", "sensors", "measurement_protocol", "measurements", "data_analysis"] }} /></SubSection>
+</Section>
+<Section title="Plates">{{ items("Plate", msp.plates) }}</Section>
+<Section title="Sensors">{{ items("Sensor", msp.sensors) }}</Section>
+<Section title="Measurement protocol steps">{{ items("Measurement protocol step", msp.measurement_protocol) }}</Section>
+<Section title="Measurements">{{ items("Measurement", msp.measurements) }}</Section>
+<Section title="Results">{{ items("Result", gp.results) }}</Section>
+<Section title="Data analysis">{{ items("Data analysis", msp.data_analysis) }}</Section>

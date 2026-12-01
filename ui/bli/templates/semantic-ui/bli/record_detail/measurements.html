@@ -1,0 +1,21 @@
+{% macro amounts(items) %}{% for item in items or [] %}<div>{{ (item.entity or {}).name }} <ValueUnit v={{ item.concentration }} /></div>{% endfor %}{% endmacro %}
+<SubSection title="Experimental setup">
+  <dl class="mbdb-name-value-list">
+    <Field label="Experiment type" v={{ msp.experiment_type }} />
+    <Field label="Measurement protocol">{% for step in msp.measurement_protocol or [] %}<div>{{ step.name }} ({{ step.type }}) <ValueUnit v={{ step.time_length }} /></div>{% endfor %}</Field>
+  </dl>
+</SubSection>
+{% for measurement in msp.measurements or [] %}
+{% set sample = measurement.sample or {} %}
+<SubSection title={{ "Measurement " ~ loop.index }}>
+  <dl class="mbdb-name-value-list">
+    <Field label="Name" v={{ measurement.name }} />
+    <Field label="Sensor" v={{ (measurement.sensor or {}).name }} />
+    <Field label="Protocol step" v={{ (measurement.measurement_protocol_step or {}).name }} />
+    <Field label="Analytes">{{ amounts(sample.analytes) }}</Field>
+    <Field label="Chemical environment" v={{ (sample.chemical_environment or {}).name }} />
+    <Field label="Plate" v={{ (sample.plate or {}).name }} />
+    <Field label="Well position" v={{ sample.well_position }} />
+  </dl>
+</SubSection>
+{% endfor %}

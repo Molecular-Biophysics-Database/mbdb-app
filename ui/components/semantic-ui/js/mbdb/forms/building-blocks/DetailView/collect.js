@@ -180,7 +180,9 @@ export const groupSections = (
     let notFilled = [];
     if (reviewMode) {
       if (one && title === undefined) {
-        if (finalRows.length === 0)
+        // its only field is excluded (shown as a column of the item's row):
+        // nothing to list
+        if (finalRows.length === 0 && fieldNames.length > 0)
           finalRows = [
             {
               kind: "field",
