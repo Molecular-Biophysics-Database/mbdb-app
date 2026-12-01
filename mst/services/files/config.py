@@ -1,3 +1,4 @@
+from common.services.files.content import FileContentComponent
 from invenio_records_resources.services import FileLink, LinksTemplate, RecordLink
 from oarepo_runtime.services.components import (
     CustomFieldsComponent,
@@ -40,7 +41,7 @@ class MstFileServiceConfig(MstFileServiceConfigWithProcessors):
 
     @property
     def components(self):
-        return process_service_configs(self, CustomFieldsComponent)
+        return process_service_configs(self, CustomFieldsComponent, FileContentComponent)
 
     model = "mst"
 
@@ -104,7 +105,7 @@ class MstFileDraftServiceConfig(MstFileServiceConfigWithProcessors):
 
     @property
     def components(self):
-        return process_service_configs(self, CustomFieldsComponent)
+        return process_service_configs(self, CustomFieldsComponent, FileContentComponent)
 
     model = "mst"
 
