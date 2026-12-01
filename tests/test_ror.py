@@ -3,6 +3,7 @@
 import pytest
 import requests
 from flask import Flask
+from flask_login import LoginManager, UserMixin
 
 from common import ror
 
@@ -58,11 +59,32 @@ def ror_api(monkeypatch):
     return answer
 
 
+CUSTOM = {"id": "87935ca9-c364-48d2-b623-5308ec7324b9", "title_l10n": "Custom Institute", "props": {}}
+
+
 @pytest.fixture
-def client():
+def custom_items(monkeypatch):
+    """The custom vocabulary items the suggest endpoint finds; collects the searches."""
+    found, calls = [], []
+
+    def search(vocabulary, query):
+        calls.append((vocabulary, query))
+        return found
+
+    monkeypatch.setattr(ror, "search_custom", search)
+    return found, calls
+
+
+@pytest.fixture
+def client(custom_items):
     app = Flask(__name__)
+    login_manager = LoginManager(app)
+    app.config["LOGGED_IN"] = False
+    login_manager.request_loader(lambda _request: UserMixin() if app.config["LOGGED_IN"] else None)
     app.register_blueprint(ror.create_blueprint(app))
-    return app.test_client()
+    client = app.test_client()
+    client.app = app
+    return client
 
 
 def test_search(ror_api):
@@ -150,3 +172,78 @@ def test_suggest_endpoint_has_no_hits_when_ror_is_down(ror_api, client):
 def test_read_endpoint(ror_api, client, status, expected):
     ror_api(organization(), status=status)
     assert client.get(f"/ror/affiliations/{ROR_ID}").status_code == expected
+
+
+@pytest.mark.parametrize("vocabulary", ["affiliations", "funders"])
+def test_suggest_endpoint_offers_custom_items_first(ror_api, client, custom_items, vocabulary):
+    found, calls = custom_items
+    found.append(CUSTOM)
+    ror_api({"items": [organization()]})
+    assert client.get(f"/ror/{vocabulary}?q=st").json == {"hits": {"hits": [CUSTOM, SUGGESTION]}}
+    assert calls == [(vocabulary, "st")]
+
+
+def test_suggest_endpoint_has_custom_items_when_ror_is_down(ror_api, client, custom_items):
+    custom_items[0].append(CUSTOM)
+    ror_api(status=500)
+    assert client.get("/ror/affiliations?q=st").json == {"hits": {"hits": [CUSTOM]}}
+
+
+def test_create_needs_login(client):
+    assert client.post("/ror/affiliations", json={"name": "X"}).status_code == 401
+
+
+@pytest.mark.parametrize("name", ["", "   ", None, "x" * 251])
+def test_create_needs_a_name(client, name):
+    client.app.config["LOGGED_IN"] = True
+    assert client.post("/ror/funders", json={"name": name}).status_code == 400
+
+
+def test_create_endpoint(client, monkeypatch):
+    client.app.config["LOGGED_IN"] = True
+    calls = []
+    monkeypatch.setattr(ror, "create_custom", lambda *args: calls.append(args) or CUSTOM)
+    response = client.post("/ror/funders", json={"name": "  Custom \n Institute "})
+    assert (response.status_code, response.json) == (201, CUSTOM)
+    assert calls == [("funders", "Custom Institute")]
+
+
+class FakeService:
+    def __init__(self):
+        self.created = []
+
+    def create(self, identity, data):
+        self.created.append(data)
+        return type("Item", (), {"to_dict": lambda _self: {**data, "identifiers": []}})()
+
+
+@pytest.fixture
+def service(monkeypatch):
+    fake = FakeService()
+    monkeypatch.setattr(ror, "_vocabulary_service", lambda vocabulary: fake)
+    return fake
+
+
+def test_create_custom_reuses_an_item_of_the_same_name(custom_items, service):
+    custom_items[0].append(CUSTOM)
+    assert ror.create_custom("affiliations", "custom INSTITUTE") == CUSTOM
+    assert service.created == []
+
+
+def test_create_custom_creates_an_item(custom_items, service):
+    custom_items[0].append(CUSTOM)  # a similar name is not the same one
+    item = ror.create_custom("affiliations", "Custom Institute Brno")
+    [data] = service.created
+    assert data == {"id": data["id"], "name": "Custom Institute Brno", "title": {"en": "Custom Institute Brno"}}
+    assert item == {"id": data["id"], "title_l10n": "Custom Institute Brno", "props": {}}
+
+
+def test_custom_items_are_the_ones_without_a_ror_id(monkeypatch):
+    hits = [
+        {"id": "01pv73b02", "name": "GACR", "identifiers": [{"identifier": "01pv73b02", "scheme": "ror"}]},
+        {"id": "u-1", "name": "Own", "identifiers": []},
+        {"id": "u-2", "name": "Own 2"},
+    ]
+    result = type("Result", (), {"hits": hits})()
+    monkeypatch.setattr(ror, "_vocabulary_service", lambda v: type("S", (), {"search": lambda *a, **k: result})())
+    assert [h["id"] for h in ror.search_custom("funders", "own")] == ["u-1", "u-2"]

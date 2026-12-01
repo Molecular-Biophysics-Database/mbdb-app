@@ -96,7 +96,8 @@ AwardField.propTypes = {
 };
 
 // The form of one funding reference. Funders are searched in ROR (the proxy
-// returns any organization); picking an award also sets its funder.
+// returns any organization) and the funders added by users ("Add new
+// funder:"); picking an award also sets its funder.
 const FundingReferenceForm = ({ itemPath }) => {
   const { setFieldValue } = useFormikContext();
   // Remounts the funder picker when the award sets its value: the dropdown
@@ -116,10 +117,12 @@ const FundingReferenceForm = ({ itemPath }) => {
         key={funderKey}
         fieldPath={`${itemPath}.funder`}
         vocabularyName="funders"
-        suggestionAPIUrl="/api/ror/affiliations"
+        suggestionAPIUrl="/api/ror/funders"
         searchQueryParamName="q"
         search={keepAllOptions}
         describe={describeAffiliation}
+        addNewUrl="/api/ror/funders"
+        additionLabel="Add new funder: "
       />
       <AwardField fieldPath={`${itemPath}.award`} onPicked={onAwardPicked} />
     </>

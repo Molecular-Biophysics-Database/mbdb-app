@@ -1,5 +1,6 @@
 import React from "react";
 import PropTypes from "prop-types";
+import axios from "axios";
 import { FieldDataContext } from "@js/oarepo_ui/forms";
 import { VocabularyField } from "@js/oarepo_vocabularies/form/components/VocabularyField";
 import { HelpLabel } from "mbdb-semantic-ui-react";
@@ -30,6 +31,13 @@ const serializeAddedValue = (value) => ({
   mbdbAddition: true,
 });
 
+// Invenio's API checks the CSRF token of cookie-authenticated writes.
+const http = axios.create({
+  withCredentials: true,
+  xsrfCookieName: "csrftoken",
+  xsrfHeaderName: "X-CSRFToken",
+});
+
 export const MbdbVocabularyField = ({
   fieldPath,
   vocabularyName,
@@ -40,12 +48,18 @@ export const MbdbVocabularyField = ({
   required,
   onAddition,
   onPicked,
+  addNewUrl,
   ...restProps
 }) => {
   const f = useFieldBinding(fieldPath, { label, help, required });
   // Covers <fieldPath> ("Missing data…") and <fieldPath>.id ("Invalid
   // vocabulary item"); RIF's own error lookup misses nested { id } errors.
-  const { messages } = f;
+  const { messages: fieldMessages } = f;
+  const [addError, setAddError] = React.useState(undefined);
+  const messages = addError ? [...fieldMessages, addError] : fieldMessages;
+  // Bumped after an added item is written: the dropdown still holds the
+  // typed text as its value, so it remounts on the stored { id }.
+  const [added, setAdded] = React.useState(0);
 
   const value = f.value;
   // A stored { id } without a title needs its display title: from the
@@ -80,11 +94,34 @@ export const MbdbVocabularyField = ({
       return;
     }
     if (suggestion.mbdbAddition) {
+      if (addNewUrl) {
+        // "Add new …": the server stores the typed name as a new vocabulary
+        // item (or returns the existing one of that name) and the field
+        // references it like any pick.
+        setAddError(undefined);
+        http
+          .post(addNewUrl, { name: changeData.value })
+          .then(({ data: item }) => {
+            rememberItem(vocabularyName, item.id, {
+              title: itemLabel(vocabularyName, item),
+            });
+            selfWrittenIdRef.current = item.id;
+            formikProps.form.setFieldValue(fieldPath, { id: item.id });
+            setAdded((n) => n + 1);
+          })
+          .catch((error) =>
+            setAddError(
+              error?.response?.data?.message ?? "The item could not be added."
+            )
+          );
+        return;
+      }
       // The "Enter manually" option: the caller decides what to store.
       // Writing { id: typedText } here would send a fake reference.
       onAddition?.(changeData.value);
       return;
     }
+    setAddError(undefined);
     // The serialized suggestion spreads the whole vocabulary item, so the
     // title and custom_fields are at hand without a second GET.
     rememberItem(vocabularyName, suggestion.id, {
@@ -150,8 +187,11 @@ export const MbdbVocabularyField = ({
             title === undefined &&
             selfWrittenIdRef.current !== value.id
               ? `id:${value.id}`
-              : "titled"
+              : `titled:${added}`
           }
+          {...(addNewUrl
+            ? { allowAdditions: true, additionPosition: "bottom" }
+            : {})}
           {...restProps}
           fieldPath={fieldPath}
           vocabularyName={vocabularyName}
@@ -196,6 +236,9 @@ MbdbVocabularyField.propTypes = {
   // called with the picked suggestion after a real term is selected (a
   // caller-side reaction such as prefilling a name; not for additions)
   onPicked: PropTypes.func,
+  // POST endpoint that stores a typed name as a new vocabulary item and
+  // returns it ({ id, title_l10n }); turns on the "Add new" option
+  addNewUrl: PropTypes.string,
   label: PropTypes.node,
   help: PropTypes.node,
   required: PropTypes.bool,
