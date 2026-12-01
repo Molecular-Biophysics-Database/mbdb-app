@@ -1,0 +1,40 @@
+{% extends config.BASE_TEMPLATE %}
+
+{%- block css %}
+  {{ super() }}
+  {% include model_name ~ "/record_detail/css.html" ignore missing %}
+{%- endblock css %}
+
+{% block head_meta %}
+  {{ super() }}
+  {% include model_name ~ "/record_detail/head_meta.html" ignore missing %}
+{% endblock head_meta %}
+
+{%- block page_body %}
+{%- include "oarepo_ui/record_detail/banners.html" -%}
+<div class="ui container rel-mt-2 rel-mb-2">
+  <article class="main-record-content">
+    {%- block record_body -%}
+      {%- include model_name ~ "/record_detail/main.html" -%}
+    {%- endblock record_body -%}
+  </article>
+</div>
+{%- endblock page_body %}
+
+{%- block javascript %}
+  {% if use_theme_basic_template|default(true) %}
+    {{ super() }}
+  {% else %}
+    {% include config.THEME_JAVASCRIPT_TEMPLATE %}
+  {% endif %}
+  {%- block record_jsonld %}
+    {% set jsonld_serialization = record_ui | transform_record('SchemaorgJSONLDSerializer', throws=False) %}
+    {%- if jsonld_serialization %}
+      <script type='application/ld+json'>{{ jsonld_serialization | tojson }}</script>
+    {%- endif %}
+  {%- endblock record_jsonld %}
+
+  {{ webpack['invenio-app-rdm-landing-page-theme.js'] }}
+  {{ webpack['invenio-app-rdm-landing-page.js'] }}
+  {{ webpack['previewer_theme.js'] }}
+{%- endblock javascript %}

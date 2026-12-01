@@ -11,6 +11,7 @@ from oarepo_model.datatypes.registry import from_yaml
 _TYPES = {
     **from_yaml("../../models/general_parameters-definitions-rdm.yaml", __file__),
     **from_yaml("../../models/mst/mst-definitions.yaml", __file__),
+    **from_yaml("../../models/bli/bli-definitions.yaml", __file__),
 }
 _GP = "metadata.general_parameters"
 _INFO = f"{_GP}.record_information"
@@ -61,4 +62,7 @@ FIELDS = [
     _field("MST", "Excitation LED power", f"{_MSP}.excitation_led_power", "number"),
     _field("MST", "IR MST laser power", f"{_MSP}.ir_mst_laser_power", "number"),
     _field("MST", "Temperature", f"{_MSP}.temperature.value", "number"),
+    _field("BLI", "Experiment type", f"{_MSP}.experiment_type", "enum", _enum("BLI_specific_parameters", "experiment_type")),
+    _field("BLI", "Protocol step type", f"{_MSP}.measurement_protocol.type", "enum", _enum("BLI_protocol_step", "type")),
+    _field("BLI", "Plate wells", f"{_MSP}.plates.wells", "enum", _enum("Plate", "wells")),
 ]
