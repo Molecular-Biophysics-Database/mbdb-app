@@ -24,7 +24,7 @@ import axios from "axios";
 // created in the vocabulary only when the record is saved.
 const FALLBACK_URLS = {
   affiliations: (id) => `/api/ror/affiliations/${encodeURIComponent(id)}`,
-  funders: (id) => `/api/ror/affiliations/${encodeURIComponent(id)}`,
+  funders: (id) => `/api/ror/funders/${encodeURIComponent(id)}`,
   awards: (id) => `/api/openaire/awards/${encodeURIComponent(id)}`,
 };
 

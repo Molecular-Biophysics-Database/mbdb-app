@@ -12,7 +12,9 @@ import { describeAffiliation } from "@js/mbdb/forms/shared/VocabularyFields/desc
 // The suggestions come from the live ROR API (mbdb-app-rdm-12 parity): the
 // /api/ror/affiliations proxy replaces the local vocabulary search — the
 // local dump holds only a fraction of the registry. A picked organization
-// missing from the dump is created in the vocabulary on save.
+// missing from the dump is created in the vocabulary on save. One that is
+// not in ROR is added from the picker ("Add new affiliation:") and stored
+// in the vocabulary at once; the suggestions offer it from then on.
 export const Affiliations = ({ fieldPath }) => (
   <ModalArrayField
     fieldPath={fieldPath}
@@ -34,6 +36,8 @@ export const Affiliations = ({ fieldPath }) => (
         suggestionAPIUrl="/api/ror/affiliations"
         searchQueryParamName="q"
         describe={describeAffiliation}
+        addNewUrl="/api/ror/affiliations"
+        additionLabel="Add new affiliation: "
       />
     )}
   />

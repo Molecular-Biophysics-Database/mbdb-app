@@ -13,14 +13,21 @@ the records, and the network stays server-side.
 An affiliation picked this way is created in the local vocabulary when the
 record is saved (``common.vocabularies.AutoCreateAffiliationsMixin``), so the
 pid relation resolves and later reads show its title.
+
+An organization that is not in ROR is added by the user ("Add new ...") and
+stored right away as a custom item of the affiliations or funders vocabulary:
+a uuid id and no ror identifier (the shape rdm-12's made-up affiliations are
+imported in). The suggest endpoints offer these custom items before the ROR hits.
 """
 
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Any
 
 import requests
 from flask import Blueprint, current_app, jsonify, request
+from flask_login import current_user
 
 if TYPE_CHECKING:
     from flask import Flask
@@ -33,6 +40,9 @@ ROR_NOT_FOUND = 404
 # and its converter): name and title from the ROR display name, city/country
 # into location_name/country_name, the ROR id as a ror-scheme identifier.
 ROR_IDENTIFIER_SCHEME = "ror"
+
+CUSTOM_HITS = 10
+NAME_MAX_LENGTH = 250
 
 
 class RORError(Exception):
@@ -125,33 +135,83 @@ def get_ror(ror_id: str) -> dict[str, Any]:
     return payload
 
 
+def _vocabulary_service(vocabulary: str) -> Any:
+    return getattr(current_app.extensions["invenio-vocabularies"], f"{vocabulary}_service")
+
+
+def _is_custom(item: dict[str, Any]) -> bool:
+    return not any(i.get("scheme") == ROR_IDENTIFIER_SCHEME for i in item.get("identifiers") or [])
+
+
+def _custom_suggestion(item: dict[str, Any]) -> dict[str, Any]:
+    return {"id": item["id"], "title_l10n": item["name"], "props": {}}
+
+
+def search_custom(vocabulary: str, query: str) -> list[dict[str, Any]]:
+    """Search the custom (not from ROR) items of a vocabulary, as suggestions."""
+    from invenio_access.permissions import system_identity
+
+    result = _vocabulary_service(vocabulary).search(
+        system_identity, params={"suggest": query, "size": CUSTOM_HITS}
+    )
+    return [_custom_suggestion(item) for item in result.hits if _is_custom(item)]
+
+
+def create_custom(vocabulary: str, name: str) -> dict[str, Any]:
+    """Create a custom item of a vocabulary, or return the custom item of the same name."""
+    from invenio_access.permissions import system_identity
+
+    for hit in search_custom(vocabulary, name):
+        if hit["title_l10n"].casefold() == name.casefold():
+            return hit
+    item = _vocabulary_service(vocabulary).create(
+        system_identity, {"id": str(uuid.uuid4()), "name": name, "title": {"en": name}}
+    )
+    return _custom_suggestion(item.to_dict())
+
+
 def create_blueprint(
     app: Flask,  # noqa: ARG001 -- part of the entry-point signature, the route needs no app state
 ) -> Blueprint:
-    """Create the /api/ror/affiliations suggest endpoint (RemoteSelectField shape).
+    """Create the /api/ror/affiliations and /api/ror/funders endpoints (RemoteSelectField shape).
 
     Registered under ``invenio_base.api_blueprints``: the WSGI dispatcher serves
     that app under ``/api``, so the rule itself carries only ``/ror/affiliations``.
     """
     blueprint = Blueprint("mbdb_ror", __name__)
 
-    @blueprint.get("/ror/affiliations")
-    def suggest_affiliations() -> Any:
-        """Search ROR by the dropdown's ?q= and return invenio-style hits."""
+    @blueprint.get("/ror/<any(affiliations, funders):vocabulary>")
+    def suggest(vocabulary: str) -> Any:
+        """Search the custom items and ROR by the dropdown's ?q=, return invenio-style hits."""
         query = (request.args.get("q") or "").strip()
         if not query:
             return jsonify({"hits": {"hits": []}})
         try:
+            custom = search_custom(vocabulary, query)
+        except Exception:  # noqa: BLE001 -- a broken index must not hide the ROR hits
+            current_app.logger.exception("Custom %s suggest failed", vocabulary)
+            custom = []
+        try:
             hits = search_ror(query)
         except RORError:
             # A down ROR must not break the form: the dropdown shows no
-            # results, the error stays in the server log.
+            # ROR results, the error stays in the server log.
             current_app.logger.exception("ROR affiliation suggest failed")
-            return jsonify({"hits": {"hits": []}})
-        return jsonify({"hits": {"hits": hits}})
+            hits = []
+        return jsonify({"hits": {"hits": custom + hits}})
 
-    @blueprint.get("/ror/affiliations/<ror_id>")
-    def read_affiliation(ror_id: str) -> Any:
+    @blueprint.post("/ror/<any(affiliations, funders):vocabulary>")
+    def create(vocabulary: str) -> Any:
+        """Add an organization that is not in ROR to the vocabulary; returns it as a suggestion."""
+        if not current_user.is_authenticated:
+            return jsonify({"message": "Log in to add an organization."}), 401
+        name = " ".join(str((request.get_json(silent=True) or {}).get("name") or "").split())
+        if not name or len(name) > NAME_MAX_LENGTH:
+            return jsonify({"message": f"The name must have 1 to {NAME_MAX_LENGTH} characters."}), 400
+        return jsonify(create_custom(vocabulary, name)), 201
+
+    @blueprint.get("/ror/<any(affiliations, funders):vocabulary>/<ror_id>")
+    def read_affiliation(vocabulary: str, ror_id: str) -> Any:  # noqa: ARG001 -- one ROR for both
         """Return one ROR organization (title_l10n, props) by its bare id.
 
         The form's title lookup falls back here when an affiliation id is not
