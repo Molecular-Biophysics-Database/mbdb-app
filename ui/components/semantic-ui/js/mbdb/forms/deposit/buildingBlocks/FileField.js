@@ -58,6 +58,13 @@ function FileField({
             <span className="rounded-normal font-JostMedium bg-dark text-white p-3 text-16px">
               {file?.key}
             </span>
+            {file?.status === "completed" ? (
+              <span className="ml-2 text-green-700 font-JostMedium">✓ Uploaded</span>
+            ) : file?.file_id ? (
+              <span className="ml-2 text-accent font-JostMedium">Upload incomplete</span>
+            ) : (
+              <span className="ml-2 text-dark">Not uploaded yet, it will upload when you save</span>
+            )}
             <button
               type="button"
               className="ml-2 p-3 bg-accent font-JostMedium text-white rounded-normal"
