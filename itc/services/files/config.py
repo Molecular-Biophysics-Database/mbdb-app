@@ -1,3 +1,4 @@
+from common.services.files.content import FileContentComponent
 from invenio_records_resources.services import (
     FileLink,
     FileServiceConfig,
@@ -43,7 +44,7 @@ class ItcFileServiceConfig(PermissionsPresetsConfigMixin, FileServiceConfig):
 
     @property
     def components(self):
-        return process_service_configs(self, CustomFieldsComponent)
+        return process_service_configs(self, CustomFieldsComponent, FileContentComponent)
 
     model = "itc"
 
@@ -107,7 +108,7 @@ class ItcFileDraftServiceConfig(PermissionsPresetsConfigMixin, FileServiceConfig
 
     @property
     def components(self):
-        return process_service_configs(self, CustomFieldsComponent)
+        return process_service_configs(self, CustomFieldsComponent, FileContentComponent)
 
     model = "itc"
 
