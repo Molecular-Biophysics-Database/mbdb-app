@@ -151,3 +151,44 @@ if ! err=$(invenio access allow administration-moderation role administrator 2>&
 else
   echo -e "${GREEN}Granted administration-moderation to role 'administrator'.${NC}"
 fi
+
+# RustFS (unlike MinIO) sends no CORS headers by default, so the browser cannot PUT
+# multipart upload parts straight to S3 and large-file uploads hang at 0%.
+echo -e "${CYAN}--- Allowing browser uploads to the local S3 bucket (CORS) ---${NC}"
+cat > /tmp/mbdb_s3_cors.py <<'PY'
+import boto3
+from botocore.config import Config
+from flask import current_app as app
+from invenio_files_rest.models import Location
+
+c = app.config
+bucket = Location.get_default().uri.replace("s3://", "").split("/")[0]
+s3 = boto3.client(
+    "s3",
+    endpoint_url=c["S3_ENDPOINT_URL"],
+    aws_access_key_id=c["S3_ACCESS_KEY_ID"],
+    aws_secret_access_key=c["S3_SECRET_ACCESS_KEY"],
+    region_name=c.get("S3_REGION_NAME") or "us-east-1",
+    config=Config(signature_version="s3v4"),
+)
+s3.put_bucket_cors(
+    Bucket=bucket,
+    CORSConfiguration={"CORSRules": [{
+        "AllowedOrigins": ["https://127.0.0.1:5000", "https://localhost:5000"],
+        "AllowedMethods": ["GET", "PUT", "POST", "HEAD"],
+        "AllowedHeaders": ["*"],
+        "ExposeHeaders": ["ETag"],
+        "MaxAgeSeconds": 3600,
+    }]},
+)
+PY
+out=$(invenio shell --no-term-title /tmp/mbdb_s3_cors.py 2>&1) && rc=0 || rc=$?
+if [ "$rc" -eq 0 ] && ! grep -q "Traceback" <<<"$out"; then
+  echo -e "${GREEN}CORS set on the local S3 bucket.${NC}"
+else
+  err=$(grep -A3 -E "Error|Traceback" <<<"$out" | tail -5)
+  echo -e "${RED}FATAL ERROR setting S3 bucket CORS:${NC}" >&2
+  echo -e "${RED}$err${NC}" >&2
+  exit 1
+fi
+rm -f /tmp/mbdb_s3_cors.py
