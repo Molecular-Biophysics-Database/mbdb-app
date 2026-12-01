@@ -15,7 +15,9 @@ import UseDefault from "@mbdb_deposit/buildingBlocks/UseDefault";
 // and you can also call submitFiles function right after that will save the files
 
 function remapFileErrors(errors, index) {
-  return errors.map((error) => ({
+  return errors.map((error) => typeof error === "string"
+    ? { field: `files.${index}.key`, messages: [error] }
+    : ({
     ...error,
     field: error.field?.startsWith("0.")
       ? error.field.replace(/^0\./, `${index}.`)
@@ -143,11 +145,23 @@ async function SubmitFile(file, recordMetadata, setIsPending, onProgress) {
 
   const fileObject = data.entries.find((f) => f.key === file.key);
 
+  try {
+    return await uploadAndCommit(fileObject, browserFile, fileName, useMultipart, onProgress, setIsPending);
+  } catch (e) {
+    await discardPendingFile(fileObject);
+    setIsPending(false);
+    return { code: 500, errors: [`Upload of file "${fileName}" failed: ${e.message}`] };
+  }
+}
+
+async function uploadAndCommit(fileObject, browserFile, fileName, useMultipart, onProgress, setIsPending) {
+  let resp;
   // Upload the file content
   if (useMultipart) {
     const partLinks = fileObject.links?.parts;
 
     if (!partLinks || !partLinks.length) {
+      await discardPendingFile(fileObject);
       setIsPending(false);
       return {
         code: 500,
@@ -301,7 +315,13 @@ const RawMeasurementFilesTab = forwardRef(
       const serverFilesState = await fetch(recordMetadata?.links?.files).then(
         (response) => response.json()
       );
-      const uploadedFilesKeys = serverFilesState?.entries.map(
+      // Drop entries left half-uploaded (e.g. the page was closed mid-upload); they break the files-archive download.
+      const serverEntries = serverFilesState?.entries || [];
+      for (const entry of serverEntries.filter((f) => f.status !== "completed")) {
+        await discardPendingFile(entry);
+      }
+      serverFilesState.entries = serverEntries.filter((f) => f.status === "completed");
+      const uploadedFilesKeys = serverFilesState.entries.map(
         (file) => file.key
       );
       const toUploadCount = filesList.filter(
@@ -316,6 +336,14 @@ const RawMeasurementFilesTab = forwardRef(
       for (const [index, file] of filesList.entries()) {
         // If file has no key it cannot be uploaded so pass
         if (!file?.key) {
+          continue;
+        }
+        if (!uploadedFilesKeys.includes(file.key) && !file.fileContent) {
+          // half-uploaded entry that was just dropped, and there is no local content to re-send
+          allErrors.push(...remapFileErrors(
+            [`File "${file.key}" was not uploaded completely and was removed. Please choose it again.`],
+            index
+          ));
           continue;
         }
         if (!uploadedFilesKeys.includes(file.key)) {
