@@ -2650,7 +2650,6 @@ dependencies = [
     { name = "python-dotenv" },
     { name = "semver" },
     { name = "setuptools" },
-    { name = "wkhtmltopdf" },
 ]
 
 [package.optional-dependencies]
@@ -2684,7 +2683,6 @@ requires-dist = [
     { name = "python-dotenv" },
     { name = "semver" },
     { name = "setuptools", specifier = "<82.0.0" },
-    { name = "wkhtmltopdf" },
 ]
 provides-extras = ["tests"]
 
@@ -3199,12 +3197,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/cb/2a/55b3f3a4ec326cd07
 wheels = [
     { url = "https://files.pythonhosted.org/packages/db/eb/d5583a11486211f3ebd4b385545ae787f32363d453c19fffd81106c9c138/whitenoise-6.12.0-py3-none-any.whl", hash = "sha256:fc5e8c572e33ebf24795b47b6a7da8da3c00cff2349f5b04c02f28d0cc5a3cc2", size = 20302, upload-time = "2026-02-27T00:05:40.086Z" },
 ]
-
-[[package]]
-name = "wkhtmltopdf"
-version = "0.2"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/72/33/60a1f2d8a784376ce4e56599ec26997dcee21fcc6340179fc7fac94d4aa4/wkhtmltopdf-0.2.tar.gz", hash = "sha256:530fffb5d1faf4f4cd5248c14fd1b4b7fe311541d0660dc2c2272c32b3c72211", size = 9725, upload-time = "2011-07-21T13:05:56.771Z" }
 
 [[package]]
 name = "wrapt"
