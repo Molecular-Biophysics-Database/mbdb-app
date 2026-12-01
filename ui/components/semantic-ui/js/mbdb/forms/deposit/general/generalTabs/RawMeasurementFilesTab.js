@@ -27,19 +27,37 @@ const MULTIPART_LIMIT = 20 * 1024 * 1024;
 const PART_SIZE = 10 * 1024 * 1024;
 const PART_UPLOAD_CONCURRENCY = 4;
 
-async function uploadPart(partLink, browserFile, fileName) {
+function formatBytes(bytes) {
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+  if (bytes < 1024 * 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+  return `${(bytes / 1024 / 1024 / 1024).toFixed(2)} GB`;
+}
+
+// fetch() has no upload progress events, so content PUTs go through XHR.
+function putWithProgress(url, body, onProgress) {
+  return new Promise((resolve) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("PUT", url);
+    xhr.setRequestHeader("Content-Type", "application/octet-stream");
+    xhr.upload.onprogress = (e) => onProgress(e.loaded);
+    xhr.onload = () =>
+      resolve({
+        ok: xhr.status >= 200 && xhr.status < 300,
+        status: xhr.status,
+        statusText: xhr.statusText,
+      });
+    xhr.onerror = () => resolve({ ok: false, status: 0, statusText: "Network error" });
+    xhr.send(body);
+  });
+}
+
+async function uploadPart(partLink, browserFile, fileName, onProgress) {
   const partNumber = partLink.part;
   const start = (partNumber - 1) * PART_SIZE;
   const end = Math.min(start + PART_SIZE, browserFile.size);
   const blobPart = browserFile.slice(start, end);
 
-  const partResp = await fetch(partLink.url, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/octet-stream",
-    },
-    body: blobPart,
-  });
+  const partResp = await putWithProgress(partLink.url, blobPart, onProgress);
 
   if (!partResp.ok) {
     const error = new Error(
@@ -52,15 +70,20 @@ async function uploadPart(partLink, browserFile, fileName) {
 
 // Uploads parts of a single file concurrently (bounded pool), instead of one at a time,
 // since sequential PUTs left most of the upload time waiting on round-trips rather than transferring data.
-async function uploadPartsConcurrently(partLinks, browserFile, fileName) {
+async function uploadPartsConcurrently(partLinks, browserFile, fileName, onProgress) {
   const queue = [...partLinks];
   let firstError = null;
+  const loadedPerPart = {};
+  const reportPart = (part) => (loaded) => {
+    loadedPerPart[part] = loaded;
+    onProgress(Object.values(loadedPerPart).reduce((a, b) => a + b, 0));
+  };
 
   async function worker() {
     while (queue.length && !firstError) {
       const partLink = queue.shift();
       try {
-        await uploadPart(partLink, browserFile, fileName);
+        await uploadPart(partLink, browserFile, fileName, reportPart(partLink.part));
       } catch (error) {
         if (!firstError) firstError = error;
       }
@@ -73,7 +96,7 @@ async function uploadPartsConcurrently(partLinks, browserFile, fileName) {
   return firstError;
 }
 
-async function SubmitFile(file, recordMetadata, setIsPending) {
+async function SubmitFile(file, recordMetadata, setIsPending, onProgress) {
   if (!file) return { code: 400, errors: ["No file selected."] };
   setIsPending(true);
 
@@ -137,7 +160,8 @@ async function SubmitFile(file, recordMetadata, setIsPending) {
     const partError = await uploadPartsConcurrently(
       partLinks,
       browserFile,
-      fileName
+      fileName,
+      onProgress
     );
 
     if (partError) {
@@ -149,13 +173,7 @@ async function SubmitFile(file, recordMetadata, setIsPending) {
       };
     }
   } else {
-    resp = await fetch(fileObject.links.content, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/octet-stream",
-      },
-      body: browserFile,
-    });
+    resp = await putWithProgress(fileObject.links.content, browserFile, onProgress);
 
     if (!resp.ok) {
       await discardPendingFile(fileObject);
@@ -241,10 +259,18 @@ async function replaceMetadata(file) {
   return res;
 }
 
+function percent({ loaded, total }) {
+  return total ? Math.floor((loaded / total) * 100) : 100;
+}
+
 const RawMeasurementFilesTab = forwardRef(
   ({ name, save, recordMetadata, setFileUploadErrors }, ref) => {
     const { values, setFieldValue } = useFormikContext();
     const [isPending, setIsPending] = useState(false);
+    // { fileName, current, count, loaded, total } while a file's content is being sent
+    const [progress, setProgress] = useState(null);
+    // summary shown after a save that uploaded files: { uploaded, failed }
+    const [uploadSummary, setUploadSummary] = useState(null);
 
     UseDefault(name, [{ key: "" }]);
     const files = getIn(values, name);
@@ -265,6 +291,7 @@ const RawMeasurementFilesTab = forwardRef(
     const submitFiles = async () => {
       setFileUploadErrors([]);
       setIsPending(false);
+      setUploadSummary(null);
 
       const filesList = files;
       const filesStatus = [];
@@ -277,6 +304,13 @@ const RawMeasurementFilesTab = forwardRef(
       const uploadedFilesKeys = serverFilesState?.entries.map(
         (file) => file.key
       );
+      const toUploadCount = filesList.filter(
+        (f) => f?.key && f.fileContent && !uploadedFilesKeys.includes(f.key)
+      ).length;
+      let current = 0;
+      let uploaded = 0;
+      let failed = 0;
+
       // forEach was introduced before async await, so async await does not work very well
       // with it. Using for of instead
       for (const [index, file] of filesList.entries()) {
@@ -286,15 +320,27 @@ const RawMeasurementFilesTab = forwardRef(
         }
         if (!uploadedFilesKeys.includes(file.key)) {
           // if file with such key does not exist on the server upload it and its metadata
-          const response = await SubmitFile(file, recordMetadata, setIsPending);
+          current += 1;
+          const total = file.fileContent?.size || 0;
+          const base = { fileName: file.key, current, count: toUploadCount, total };
+          setProgress({ ...base, loaded: 0 });
+          const response = await SubmitFile(
+            file,
+            recordMetadata,
+            setIsPending,
+            (loaded) => setProgress({ ...base, loaded: Math.min(loaded, total) })
+          );
+          setProgress(null);
 
           if (response?.errors?.length) {
+            failed += 1;
             allErrors.push(...remapFileErrors(response.errors, index));
             filesStatus.push(file);
             continue;
           }
 
           if (response?.data) {
+            uploaded += 1;
             filesStatus.push(response.data);
           }
         } else if (
@@ -316,6 +362,7 @@ const RawMeasurementFilesTab = forwardRef(
   
       setFileUploadErrors(allErrors);
       setFieldValue("files", filesStatus);
+      if (uploaded || failed) setUploadSummary({ uploaded, failed });
     };
     //console.log(ref);
     useImperativeHandle(ref, () => ({
@@ -353,7 +400,48 @@ const RawMeasurementFilesTab = forwardRef(
         {isPending && (
           <div className="fixed inset-0 flex flex-col items-center justify-center bg-zinc-900 bg-opacity-50 z-[200]">
             <Spinner />
-            <h2 className="text-primary mt-4">Saving metadata and files..</h2>
+            {progress ? (
+              <div className="mt-4 w-[28rem] max-w-[90vw] text-center text-white">
+                <h2 className="text-white">
+                  Uploading file {progress.current} of {progress.count}
+                </h2>
+                <div className="truncate mb-2">{progress.fileName}</div>
+                <div
+                  className="h-3 w-full rounded-full bg-white/30 overflow-hidden"
+                  role="progressbar"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={percent(progress)}
+                >
+                  <div
+                    className="h-full bg-secondary transition-all"
+                    style={{ width: `${percent(progress)}%` }}
+                  />
+                </div>
+                <div className="mt-2">
+                  {percent(progress)}% · {formatBytes(progress.loaded)} of{" "}
+                  {formatBytes(progress.total)}
+                  {progress.loaded >= progress.total && " · finishing…"}
+                </div>
+                <div className="mt-2 text-sm">Please do not close this page.</div>
+              </div>
+            ) : (
+              <h2 className="text-primary mt-4">Saving metadata and files..</h2>
+            )}
+          </div>
+        )}
+
+        {uploadSummary && (
+          <div
+            role="status"
+            className={`mb-3 w-fit p-3 rounded-normal text-white ${
+              uploadSummary.failed ? "bg-accent" : "bg-green-700"
+            }`}
+          >
+            {uploadSummary.uploaded > 0 &&
+              `✓ ${uploadSummary.uploaded} file(s) uploaded completely. `}
+            {uploadSummary.failed > 0 &&
+              `${uploadSummary.failed} file(s) failed to upload, see the errors and save again.`}
           </div>
         )}
 
