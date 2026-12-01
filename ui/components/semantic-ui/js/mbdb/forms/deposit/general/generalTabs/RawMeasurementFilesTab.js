@@ -141,6 +141,7 @@ async function SubmitFile(file, recordMetadata, setIsPending) {
     );
 
     if (partError) {
+      await discardPendingFile(fileObject);
       setIsPending(false);
       return {
         code: partError.status || 500,
@@ -157,6 +158,7 @@ async function SubmitFile(file, recordMetadata, setIsPending) {
     });
 
     if (!resp.ok) {
+      await discardPendingFile(fileObject);
       setIsPending(false);
       return {
         code: resp.status,
@@ -173,6 +175,8 @@ async function SubmitFile(file, recordMetadata, setIsPending) {
   });
 
   if (!resp.ok) {
+    await discardPendingFile(fileObject);
+    setIsPending(false);
     return {
       code: resp.status,
       errors: [
@@ -195,6 +199,15 @@ async function SubmitFile(file, recordMetadata, setIsPending) {
     code: resp.status,
     data: res,
   };
+}
+
+// An uncommitted entry points at a missing S3 object and breaks the files-archive download.
+async function discardPendingFile(fileObject) {
+  try {
+    await deleteFile(fileObject);
+  } catch (e) {
+    console.error(`Failed to clean up pending file "${fileObject.key}":`, e);
+  }
 }
 
 async function deleteFile(file) {
