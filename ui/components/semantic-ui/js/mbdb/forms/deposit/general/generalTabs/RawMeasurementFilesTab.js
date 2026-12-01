@@ -26,8 +26,18 @@ function remapFileErrors(errors, index) {
 }
 
 const MULTIPART_LIMIT = 20 * 1024 * 1024;
-const PART_SIZE = 10 * 1024 * 1024;
-const PART_UPLOAD_CONCURRENCY = 4;
+const MIN_PART_SIZE = 10 * 1024 * 1024;
+// S3 allows at most 10 000 parts per upload; stay under it so files over ~100 GB still work.
+const MAX_PARTS = 9000;
+// browsers open at most 6 connections per host over HTTP/1.1
+const PART_UPLOAD_CONCURRENCY = 6;
+const PART_RETRIES = 3;
+
+function partSizeFor(size) {
+  return Math.max(MIN_PART_SIZE, Math.ceil(size / MAX_PARTS));
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function formatBytes(bytes) {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
@@ -53,13 +63,21 @@ function putWithProgress(url, body, onProgress) {
   });
 }
 
-async function uploadPart(partLink, browserFile, fileName, onProgress) {
+async function uploadPart(partLink, browserFile, fileName, partSize, onProgress) {
   const partNumber = partLink.part;
-  const start = (partNumber - 1) * PART_SIZE;
-  const end = Math.min(start + PART_SIZE, browserFile.size);
+  const start = (partNumber - 1) * partSize;
+  const end = Math.min(start + partSize, browserFile.size);
   const blobPart = browserFile.slice(start, end);
 
-  const partResp = await putWithProgress(partLink.url, blobPart, onProgress);
+  // one flaky request should not throw away a multi-GB upload: retry network errors, 5xx, 408 and 429
+  let partResp;
+  for (let attempt = 1; attempt <= PART_RETRIES; attempt++) {
+    onProgress(0);
+    partResp = await putWithProgress(partLink.url, blobPart, onProgress);
+    const retryable = partResp.status === 0 || partResp.status >= 500 || [408, 429].includes(partResp.status);
+    if (partResp.ok || !retryable || attempt === PART_RETRIES) break;
+    await sleep(1000 * 2 ** attempt);
+  }
 
   if (!partResp.ok) {
     const error = new Error(
@@ -72,7 +90,7 @@ async function uploadPart(partLink, browserFile, fileName, onProgress) {
 
 // Uploads parts of a single file concurrently (bounded pool), instead of one at a time,
 // since sequential PUTs left most of the upload time waiting on round-trips rather than transferring data.
-async function uploadPartsConcurrently(partLinks, browserFile, fileName, onProgress) {
+async function uploadPartsConcurrently(partLinks, browserFile, fileName, partSize, onProgress) {
   const queue = [...partLinks];
   let firstError = null;
   const loadedPerPart = {};
@@ -85,7 +103,7 @@ async function uploadPartsConcurrently(partLinks, browserFile, fileName, onProgr
     while (queue.length && !firstError) {
       const partLink = queue.shift();
       try {
-        await uploadPart(partLink, browserFile, fileName, reportPart(partLink.part));
+        await uploadPart(partLink, browserFile, fileName, partSize, reportPart(partLink.part));
       } catch (error) {
         if (!firstError) firstError = error;
       }
@@ -106,7 +124,8 @@ async function SubmitFile(file, recordMetadata, setIsPending, onProgress) {
 
   const browserFile = file.fileContent;
   const useMultipart = browserFile.size > MULTIPART_LIMIT;
-  const parts = Math.ceil(browserFile.size / PART_SIZE);
+  const partSize = partSizeFor(browserFile.size);
+  const parts = Math.ceil(browserFile.size / partSize);
 
   const payload = {
     key: file.key,
@@ -118,7 +137,7 @@ async function SubmitFile(file, recordMetadata, setIsPending, onProgress) {
     payload.transfer = {
       type: "M",
       parts: parts,
-      part_size: PART_SIZE,
+      part_size: partSize,
     };
   }
 
@@ -146,7 +165,7 @@ async function SubmitFile(file, recordMetadata, setIsPending, onProgress) {
   const fileObject = data.entries.find((f) => f.key === file.key);
 
   try {
-    return await uploadAndCommit(fileObject, browserFile, fileName, useMultipart, onProgress, setIsPending);
+    return await uploadAndCommit(fileObject, browserFile, fileName, useMultipart, partSize, onProgress, setIsPending);
   } catch (e) {
     await discardPendingFile(fileObject);
     setIsPending(false);
@@ -154,7 +173,7 @@ async function SubmitFile(file, recordMetadata, setIsPending, onProgress) {
   }
 }
 
-async function uploadAndCommit(fileObject, browserFile, fileName, useMultipart, onProgress, setIsPending) {
+async function uploadAndCommit(fileObject, browserFile, fileName, useMultipart, partSize, onProgress, setIsPending) {
   let resp;
   // Upload the file content
   if (useMultipart) {
@@ -175,6 +194,7 @@ async function uploadAndCommit(fileObject, browserFile, fileName, useMultipart, 
       partLinks,
       browserFile,
       fileName,
+      partSize,
       onProgress
     );
 
@@ -288,6 +308,16 @@ const RawMeasurementFilesTab = forwardRef(
 
     UseDefault(name, [{ key: "" }]);
     const files = getIn(values, name);
+
+    useEffect(() => {
+      if (!progress) return;
+      const warn = (e) => {
+        e.preventDefault();
+        e.returnValue = "";
+      };
+      window.addEventListener("beforeunload", warn);
+      return () => window.removeEventListener("beforeunload", warn);
+    }, [!!progress]);
 
     useEffect(() => {
       if (isPending) {
