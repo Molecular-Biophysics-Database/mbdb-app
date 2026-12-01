@@ -11,7 +11,9 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # shortcut: pinned because Ubuntu 26.04 (ubuntu-latest) dropped the wkhtmltopdf package;
+    # move off once wkhtmltopdf is installed another way (upstream .deb) or PDF export is replaced
+    runs-on: ubuntu-24.04
     env:
       INVENIO_SQLALCHEMY_DATABASE_URI: postgresql+psycopg2://postgres:postgres@localhost:5432/mbdb
       INVENIO_OPENSEARCH_PORT: "9200"
