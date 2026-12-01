@@ -8,11 +8,7 @@ import {
 import React, { useState } from "react";
 import PropTypes from "prop-types";
 import ReactDOM from "react-dom";
-import {
-  DeleteButton,
-  PreviewButton,
-  SaveButton,
-} from "@js/invenio_rdm_records";
+import { DeleteButton, SaveButton } from "@js/invenio_rdm_records";
 import {
   Button,
   DEFAULT_HELP_MODE,
@@ -25,6 +21,7 @@ import {
   ChemicalEnvironmentsSection,
   EntitiesOfInterestSection,
   MbdbDepositRecordSerializer,
+  PreviewButton,
   RecordInformationSection,
   ResultsSection,
   entityHasField,
