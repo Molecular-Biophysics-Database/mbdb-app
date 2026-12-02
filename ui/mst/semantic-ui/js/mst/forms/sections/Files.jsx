@@ -395,7 +395,15 @@ const FileRow = ({ entry, file, readOnly, onEdit }) => {
         cells={[
           () => (
             <>
-              {file.key}{" "}
+              {/* a download link, also in the read-only review form */}
+              {file.links?.content ? (
+                <a href={file.links.content} download={file.key}>
+                  <Icon name="download" />
+                  {file.key}
+                </a>
+              ) : (
+                file.key
+              )}{" "}
               <Label basic color="green" size="mini">
                 <Icon name="check" />
                 Uploaded

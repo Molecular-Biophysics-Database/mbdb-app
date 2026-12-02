@@ -24,7 +24,7 @@ from oarepo_ui.overrides.components import UIComponentImportMode
 from oarepo_ui.proxies import current_oarepo_ui
 
 from common.requests.waiting import waiting_requests_count
-from common.ui import DraftIncompleteComponent, PlainUiModelMixin
+from common.ui import DraftIncompleteComponent, PlainUiModelMixin, ReviewFormMixin, ReviewOnlyFormComponent
 from models.mst.files import FileMetadataFormComponent
 
 
@@ -49,6 +49,7 @@ class BliUIResourceConfig(RecordsUIResourceConfig):
         FilesQuotaAndTransferComponent,
         FileMetadataFormComponent,
         DraftIncompleteComponent,
+        ReviewOnlyFormComponent,
     ]
 
 
@@ -67,7 +68,7 @@ class BliUIResourceConfig(RecordsUIResourceConfig):
     }
 
 
-class BliUIResource(PlainUiModelMixin, RecordsUIResource):
+class BliUIResource(PlainUiModelMixin, ReviewFormMixin, RecordsUIResource):
     @login_required
     @no_cache_response
     @pass_query_args("create")
