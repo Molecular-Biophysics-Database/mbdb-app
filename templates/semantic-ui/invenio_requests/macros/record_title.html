@@ -1,7 +1,13 @@
 {% macro record_title(request, record, is_draft, request_name) %}
   {%- if record %}
   {%- set info = record.data.metadata.get("general_parameters", {}).get("record_information", {}) %}
+  {#- the method is the model the record's $schema names (local://mst-v1.0.0.json) -#}
+  {%- set method = (record.data.get("$schema") or "").split("//")[-1].split("-")[0] %}
+  {%- set method_names = {"mst": _("Microscale thermophoresis"), "bli": _("Bio-layer interferometry")} %}
   <p>
+    {%- if method %}
+    <span class="ui small label" title="{{ method_names.get(method, '') }}">{{ method|upper }}</span>
+    {%- endif %}
     <a class="mbdb-request-record" href="{{ url_for('invenio_app_rdm_records.record_detail', pid_value=record.id) }}{{ '?preview=1' if is_draft }}"
        target="_blank" rel="noopener noreferrer" title="{{ _('Opens in new tab') }}">
       {{- (info.title or "")|trim or _("Untitled record") }} ({{ record.id }})</a>
