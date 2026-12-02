@@ -24,7 +24,7 @@ from oarepo_ui.overrides.components import UIComponentImportMode
 from oarepo_ui.proxies import current_oarepo_ui
 
 from common.requests.waiting import waiting_requests_count
-from common.ui import DraftIncompleteComponent
+from common.ui import DraftIncompleteComponent, PlainUiModelMixin
 from models.mst.files import FileMetadataFormComponent
 
 
@@ -67,7 +67,7 @@ class MstUIResourceConfig(RecordsUIResourceConfig):
     }
 
 
-class MstUIResource(RecordsUIResource):
+class MstUIResource(PlainUiModelMixin, RecordsUIResource):
     @login_required
     @no_cache_response
     @pass_query_args("create")

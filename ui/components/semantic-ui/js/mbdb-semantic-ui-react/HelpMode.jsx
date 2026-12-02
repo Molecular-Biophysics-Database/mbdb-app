@@ -42,16 +42,24 @@ export const useHelpMode = () => React.useContext(HelpModeContext).mode;
 // The provider's onToggle; a no-op outside a provider.
 export const useHelpModeToggle = () => React.useContext(HelpModeContext).toggle;
 
-// The form-wide switch between help text under the fields and "?" icons.
+// The form-wide switch between help text under the fields and "?" icons: a
+// small icon button, its action in the tooltip and accessible name.
 export const HelpModeToggle = () => {
   const mode = useHelpMode();
   const toggle = useHelpModeToggle();
+  const text = mode === "invenio" ? "Hide help text" : "Show help text";
   return (
     <Button
       type="button"
-      toggle
+      basic
+      circular
+      size="small"
+      icon="question"
+      className="mbdb-help-toggle"
       active={mode === "invenio"}
-      content={mode === "invenio" ? "Hide help text" : "Show help text"}
+      aria-pressed={mode === "invenio"}
+      aria-label={text}
+      title={text}
       onClick={toggle}
     />
   );

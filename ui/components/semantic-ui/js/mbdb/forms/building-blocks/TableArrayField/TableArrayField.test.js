@@ -448,8 +448,8 @@ describe("TableArrayField", () => {
 
   it("takes column labels from the model when not passed (F7)", () => {
     setFakeUiModel({
-      "steps.name": { label: "Step name from model" },
-      "steps.description": { label: "Step description from model" },
+      "steps.0.name": { label: "Step name from model" },
+      "steps.0.description": { label: "Step description from model" },
     });
     mount(
       <>
@@ -469,8 +469,8 @@ describe("TableArrayField", () => {
 
   it("popup mode: no helptext under the table; columns with model help show a header icon", () => {
     setFakeUiModel({
-      "steps.name": { helpText: "The name of the step" },
-      "steps.description": { helpText: "What is done in this step" },
+      "steps.0.name": { helpText: "The name of the step" },
+      "steps.0.description": { helpText: "What is done in this step" },
     });
     mount(
       <HelpModeProvider mode="popup">

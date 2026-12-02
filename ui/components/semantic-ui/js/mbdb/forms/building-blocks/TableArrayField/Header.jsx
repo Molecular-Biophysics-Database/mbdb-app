@@ -3,11 +3,12 @@ import PropTypes from "prop-types";
 import { HelpIcon, Table } from "mbdb-semantic-ui-react";
 import { useModelFieldData } from "@js/mbdb/forms/building-blocks/fieldData";
 
-// One column title; the label and required flag default to the model entry
-// of `<fieldPath>.<column.field>` (explicit column props win, design/API).
+// One column title; the label, help and required flag default to the model
+// entry of the item field `<fieldPath>.0.<column.field>` (an array's fields sit
+// under its item node; explicit column props win, design/API).
 // A component per column, so the hook is not called in a loop.
 export const ColumnTitle = ({ fieldPath, column }) => {
-  const data = useModelFieldData(`${fieldPath}.${column.field}`, {
+  const data = useModelFieldData(`${fieldPath}.0.${column.field}`, {
     label: column.label,
     required: column.required,
   });
