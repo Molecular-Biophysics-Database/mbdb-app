@@ -154,7 +154,7 @@ fi
 
 # RustFS (unlike MinIO) sends no CORS headers by default, so the browser cannot PUT
 # multipart upload parts straight to S3 and large-file uploads hang at 0%.
-echo -e "${CYAN}--- Allowing browser uploads to the local S3 bucket (CORS) ---${NC}"
+echo -e "${CYAN}--- Allowing browser uploads to the local S3 bucket (CORS, multipart clean-up) ---${NC}"
 cat > /tmp/mbdb_s3_cors.py <<'PY'
 import boto3
 from botocore.config import Config
@@ -181,13 +181,24 @@ s3.put_bucket_cors(
         "MaxAgeSeconds": 3600,
     }]},
 )
+# S3 keeps parts of an abandoned multipart upload (and bills for them) until it is aborted.
+# 7 days = S3_UPLOAD_URL_EXPIRATION, after which the upload could not be resumed anyway.
+s3.put_bucket_lifecycle_configuration(
+    Bucket=bucket,
+    LifecycleConfiguration={"Rules": [{
+        "ID": "abort-incomplete-multipart-uploads",
+        "Status": "Enabled",
+        "Filter": {"Prefix": ""},
+        "AbortIncompleteMultipartUpload": {"DaysAfterInitiation": 7},
+    }]},
+)
 PY
 out=$(invenio shell --no-term-title /tmp/mbdb_s3_cors.py 2>&1) && rc=0 || rc=$?
 if [ "$rc" -eq 0 ] && ! grep -q "Traceback" <<<"$out"; then
-  echo -e "${GREEN}CORS set on the local S3 bucket.${NC}"
+  echo -e "${GREEN}CORS and multipart clean-up rule set on the local S3 bucket.${NC}"
 else
   err=$(grep -A3 -E "Error|Traceback" <<<"$out" | tail -5)
-  echo -e "${RED}FATAL ERROR setting S3 bucket CORS:${NC}" >&2
+  echo -e "${RED}FATAL ERROR setting S3 bucket CORS or lifecycle:${NC}" >&2
   echo -e "${RED}$err${NC}" >&2
   exit 1
 fi
