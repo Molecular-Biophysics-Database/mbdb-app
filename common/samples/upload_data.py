@@ -87,6 +87,11 @@ def _ror(ror_id):
     return [{"identifier": ror_id, "scheme": "ror"}] if idutils.is_ror(ror_id) else []
 
 
+def _organization(item):
+    # the vocabulary pages list items by title, as common.ror.get_ror writes it
+    return {"id": item["id"], "name": item["name"], "title": {"en": item["name"]}, "identifiers": _ror(item["id"])}
+
+
 def referenced_dedicated_items(data, parent_key=None):
     """Yield (service id, item) for affiliations, funders and awards referenced by the record.
 
@@ -95,10 +100,10 @@ def referenced_dedicated_items(data, parent_key=None):
     """
     if isinstance(data, dict):
         if parent_key == "affiliations" and "id" in data and "name" in data:
-            yield "affiliations", {"id": data["id"], "name": data["name"], "identifiers": _ror(data["id"])}
+            yield "affiliations", _organization(data)
         if "funder" in data and "id" in data["funder"]:
             funder = data["funder"]
-            yield "funders", {"id": funder["id"], "name": funder["name"], "identifiers": _ror(funder["id"])}
+            yield "funders", _organization(funder)
             award = data.get("award")
             if award and "id" in award:
                 yield "awards", {
