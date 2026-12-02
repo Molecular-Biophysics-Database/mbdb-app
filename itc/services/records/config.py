@@ -31,6 +31,8 @@ from oarepo_runtime.services.records import pagination_links_html
 from oarepo_vocabularies.authorities.components import AuthorityComponent
 from oarepo_workflows.services.components.workflow import WorkflowComponent
 
+from common.services.records.components import CloseOpenRequestsOnDraftDeleteComponent
+
 from itc.records.api import ItcDraft, ItcRecord
 from itc.services.records.permissions import ItcPermissionPolicy
 from itc.services.records.results import ItcRecordItem, ItcRecordList
@@ -77,6 +79,7 @@ class ItcServiceConfig(
             CustomFieldsComponent,
             AutorequestComponent,
             WorkflowComponent,
+            CloseOpenRequestsOnDraftDeleteComponent,
         )
 
     model = "itc"

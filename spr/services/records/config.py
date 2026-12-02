@@ -31,6 +31,8 @@ from oarepo_runtime.services.records import pagination_links_html
 from oarepo_vocabularies.authorities.components import AuthorityComponent
 from oarepo_workflows.services.components.workflow import WorkflowComponent
 
+from common.services.records.components import CloseOpenRequestsOnDraftDeleteComponent
+
 from spr.records.api import SprDraft, SprRecord
 from spr.services.records.permissions import SprPermissionPolicy
 from spr.services.records.results import SprRecordItem, SprRecordList
@@ -77,6 +79,7 @@ class SprServiceConfig(
             CustomFieldsComponent,
             AutorequestComponent,
             WorkflowComponent,
+            CloseOpenRequestsOnDraftDeleteComponent,
         )
 
     model = "spr"
