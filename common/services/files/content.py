@@ -9,6 +9,8 @@ from invenio_records_resources.services.files.transfer.providers.multipart impor
     MultipartStorageExt,
 )
 
+from common.services.files.transfer import is_no_such_upload
+
 
 class FileContentComponent(BaseFileContentComponent):
     """Lets a pending (not committed) multipart upload be deleted.
@@ -25,6 +27,11 @@ class FileContentComponent(BaseFileContentComponent):
             storage = MultipartStorageExt(
                 current_files_rest.storage_factory(fileinstance=deleted_file.file)
             )
-            storage.multipart_abort_upload(**transfer["multipart_metadata"])
+            try:
+                storage.multipart_abort_upload(**transfer["multipart_metadata"])
+            except Exception as e:
+                # a bucket lifecycle rule may have aborted it already; the entry must still go
+                if not is_no_such_upload(e):
+                    raise
             return
         super().delete_file(identity, id_, file_key, record, deleted_file)

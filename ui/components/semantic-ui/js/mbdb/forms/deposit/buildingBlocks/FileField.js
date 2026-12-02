@@ -2,6 +2,7 @@ import React from "react";
 import Tooltip from "@material-ui/core/Tooltip";
 import { Typography } from "@material-ui/core";
 import { useFormikContext, useField } from "formik";
+import { useConfirmationModal, ConfirmationModal } from "@js/oarepo_ui";
 
 function FileField({
   name,
@@ -17,6 +18,7 @@ function FileField({
     fieldName !== undefined ? `${name}.${fieldName}` : `${name}`;
   const [meta] = useField(nameCustomField);
   const { values, setFieldValue } = useFormikContext();
+  const { isOpen: isModalOpen, close: closeModal, open: openModal } = useConfirmationModal();
   //console.log(index);
   //const handleOnClick = () => {
   //  console.log(values.id, "I doesnt exist");
@@ -54,25 +56,78 @@ function FileField({
     <div className="flex">
       <div>
         {file?.key ? (
-          <div className="flex items-center">
-            <span className="rounded-normal font-JostMedium bg-dark text-white p-3 text-16px">
-              {file?.key}
-            </span>
-            {file?.status === "completed" ? (
-              <span className="ml-2 text-green-700 font-JostMedium">✓ Uploaded</span>
-            ) : file?.file_id ? (
-              <span className="ml-2 text-accent font-JostMedium">Upload incomplete</span>
-            ) : (
-              <span className="ml-2 text-dark">Not uploaded yet, it will upload when you save</span>
-            )}
-            <button
-              type="button"
-              className="ml-2 p-3 bg-accent font-JostMedium text-white rounded-normal"
-              onClick={handleClear}
-            >
-              Remove file
-            </button>
-          </div>
+          <>
+            <div className="flex items-center">
+              <span className="rounded-normal font-JostMedium bg-dark text-white p-3 text-16px">
+                {file?.key}
+              </span>
+              <ConfirmationModal
+                header="Remove file?"
+                content={`Do you really want to remove "${file.key}"?${
+                  file.file_id ? " The uploaded file will be deleted from the draft." : ""
+                }`}
+                isOpen={isModalOpen}
+                close={closeModal}
+                trigger={
+                  <button
+                    type="button"
+                    className="ml-2 p-3 bg-accent font-JostMedium text-white rounded-normal"
+                    onClick={openModal}
+                  >
+                    Remove file
+                  </button>
+                }
+                actions={
+                  <div className="flex justify-between">
+                    <button
+                      type="button"
+                      onClick={closeModal}
+                      className="flex justify-center w-[120px] py-3 text-20px bg-dark rounded-normal text-white hover:bg-secondary hover:text-dark transition-all"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        closeModal();
+                        handleClear();
+                      }}
+                      className="flex justify-center w-[120px] py-3 text-20px bg-accent rounded-normal text-white transition-all"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                }
+              />
+            </div>
+            <div className="mt-2">
+              {file?.status === "completed" ? (
+                <span className="text-green-700 font-JostMedium">✓ Uploaded</span>
+              ) : file?.file_id && file?.fileContent ? (
+                <span className="text-dark">File selected, the upload will resume when you save</span>
+              ) : file?.file_id ? (
+                <div className="flex items-center">
+                  <span className="text-accent font-JostMedium">
+                    Upload incomplete. Choose the same file again to resume it when you save.
+                  </span>
+                  <label
+                    htmlFor={`${name}.file-resume`}
+                    className="ml-2 rounded-normal font-JostMedium bg-dark text-white p-2 cursor-pointer"
+                  >
+                    Choose file again
+                  </label>
+                  <input
+                    id={`${name}.file-resume`}
+                    type="file"
+                    className="hidden"
+                    onChange={handleChange}
+                  />
+                </div>
+              ) : (
+                <span className="text-dark">Not uploaded yet, it will upload when you save</span>
+              )}
+            </div>
+          </>
         ) : (
           <div className="flex">
             <label
