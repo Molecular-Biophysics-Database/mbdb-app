@@ -589,7 +589,36 @@ button.mbdb-link.mbdb-error-text {
 
 // The buttons above the deposit form
 .mbdb-form-actions {
-  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.25em;
+  margin-bottom: 0.5rem;
+  > .ui.button {
+    margin: 0;
+  }
+  // two groups (the owner's form): editing on the left, Delete and the
+  // publish request on the right; nothing in them grows to fill the row
+  > .mbdb-form-actions-start,
+  > .mbdb-form-actions-end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.25em;
+    > * {
+      flex: none;
+    }
+    .ui.button {
+      margin: 0;
+    }
+    // an icon before the text (Preview, Submit publish request): a small gap
+    .ui.icon.button > .icon {
+      margin-right: 0.5em !important;
+    }
+  }
+  > .mbdb-form-actions-end {
+    margin-left: auto;
+  }
 }
 
 // "You are depositing MST data", on top of every form section
