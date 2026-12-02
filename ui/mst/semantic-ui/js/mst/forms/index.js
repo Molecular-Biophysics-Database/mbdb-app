@@ -87,22 +87,31 @@ const sections = [
 const FormActions = () => {
   const { permissions } = useFormConfig();
   return (
-    <div className="mbdb-form-actions">
-      <SaveButton primary icon={null} labelPosition={null} content="Save" />
-      <PreviewButton primary icon={null} labelPosition={null} />
-      <ReviewToggle />
-      <HelpModeToggle />
-      <PublishButton
-        record={rest.record}
-        primary
-        positive={false}
-        icon={null}
-        labelPosition={null}
-      />
-      {permissions?.can_delete_draft && (
-        <DeleteButton icon={null} labelPosition={null} />
-      )}
-    </div>
+    <>
+      <div className="mbdb-form-actions">
+        <div className="mbdb-form-actions-start">
+          <SaveButton primary icon={null} labelPosition={null} content="Save" />
+          <PreviewButton primary icon="eye" labelPosition={null} />
+          <ReviewToggle />
+        </div>
+        {/* the steps that end the deposit, apart on the right */}
+        <div className="mbdb-form-actions-end">
+          {permissions?.can_delete_draft && (
+            <DeleteButton icon={null} labelPosition={null} />
+          )}
+          <PublishButton
+            record={rest.record}
+            primary
+            positive={false}
+            icon="paper plane"
+            labelPosition={null}
+          />
+        </div>
+      </div>
+      <div className="mbdb-form-help-toggle">
+        <HelpModeToggle />
+      </div>
+    </>
   );
 };
 
