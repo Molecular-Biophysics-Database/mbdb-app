@@ -1,0 +1,22 @@
+{#
+  Cover pages (login, sign-up, password reset) inside the normal page with the
+  site header and footer, as in mbdb-app-rdm-12, instead of Invenio's dark
+  full-screen cover.
+#}
+{%- extends config.BASE_TEMPLATE %}
+
+{#- body_inner as in invenio_app_rdm/page.html, with page_body in a container #}
+{%- block body_inner %}
+  {%- block page_header %}{{ super() }}{%- endblock page_header %}
+
+  <main id="main">
+    <div class="invenio-page-body">
+      <div class="ui container rel-mt-2 rel-mb-2">
+        {%- block page_body %}
+        {%- endblock page_body %}
+      </div>
+    </div>
+  </main>
+
+  {%- block page_footer %}{{ super() }}{%- endblock page_footer %}
+{%- endblock body_inner %}
