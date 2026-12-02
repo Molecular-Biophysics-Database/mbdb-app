@@ -31,7 +31,7 @@ const MIN_PART_SIZE = 10 * 1024 * 1024;
 const MAX_PARTS = 9000;
 // browsers open at most 6 connections per host over HTTP/1.1
 const PART_UPLOAD_CONCURRENCY = 6;
-const PART_RETRIES = 3;
+const PUT_RETRIES = 3;
 
 function partSizeFor(size) {
   return Math.max(MIN_PART_SIZE, Math.ceil(size / MAX_PARTS));
@@ -63,21 +63,56 @@ function putWithProgress(url, body, onProgress) {
   });
 }
 
-async function uploadPart(partLink, browserFile, fileName, partSize, onProgress) {
-  const partNumber = partLink.part;
-  const start = (partNumber - 1) * partSize;
-  const end = Math.min(start + partSize, browserFile.size);
-  const blobPart = browserFile.slice(start, end);
-
-  // one flaky request should not throw away a multi-GB upload: retry network errors, 5xx, 408 and 429
-  let partResp;
-  for (let attempt = 1; attempt <= PART_RETRIES; attempt++) {
+// one flaky request should not throw away an upload: retry network errors, 5xx, 408 and 429
+async function putWithRetry(url, body, onProgress) {
+  for (let attempt = 1; ; attempt++) {
     onProgress(0);
-    partResp = await putWithProgress(partLink.url, blobPart, onProgress);
-    const retryable = partResp.status === 0 || partResp.status >= 500 || [408, 429].includes(partResp.status);
-    if (partResp.ok || !retryable || attempt === PART_RETRIES) break;
+    const resp = await putWithProgress(url, body, onProgress);
+    const retryable = resp.status === 0 || resp.status >= 500 || [408, 429].includes(resp.status);
+    if (resp.ok || !retryable || attempt === PUT_RETRIES) return resp;
     await sleep(1000 * 2 ** attempt);
   }
+}
+
+// Which local file a pending multipart upload belongs to, so a later save (even after a reload)
+// resumes it only with the very same file. Kept in localStorage, keyed by the file entry URL.
+const resumeKey = (entry) => `mbdb-upload:${entry.links?.self}`;
+const fingerprint = (browserFile) => `${browserFile.size}:${browserFile.lastModified}`;
+
+function rememberUpload(entry, browserFile) {
+  try {
+    localStorage.setItem(resumeKey(entry), fingerprint(browserFile));
+  } catch (e) {} // storage unavailable (private mode): the upload just cannot be resumed
+}
+
+function forgetUpload(entry) {
+  try {
+    localStorage.removeItem(resumeKey(entry));
+  } catch (e) {}
+}
+
+function canResume(entry, browserFile) {
+  let saved = null;
+  try {
+    saved = localStorage.getItem(resumeKey(entry));
+  } catch (e) {}
+  return (
+    entry.transfer?.type === "M" &&
+    entry.links?.parts?.length > 0 &&
+    entry.size === browserFile.size &&
+    saved === fingerprint(browserFile)
+  );
+}
+
+function partRange(partNumber, partSize, fileSize) {
+  const start = (partNumber - 1) * partSize;
+  return [start, Math.min(start + partSize, fileSize)];
+}
+
+async function uploadPart(partLink, browserFile, fileName, partSize, onProgress) {
+  const partNumber = partLink.part;
+  const [start, end] = partRange(partNumber, partSize, browserFile.size);
+  const partResp = await putWithRetry(partLink.url, browserFile.slice(start, end), onProgress);
 
   if (!partResp.ok) {
     const error = new Error(
@@ -91,9 +126,14 @@ async function uploadPart(partLink, browserFile, fileName, partSize, onProgress)
 // Uploads parts of a single file concurrently (bounded pool), instead of one at a time,
 // since sequential PUTs left most of the upload time waiting on round-trips rather than transferring data.
 async function uploadPartsConcurrently(partLinks, browserFile, fileName, partSize, onProgress) {
-  const queue = [...partLinks];
+  // parts S3 already has (from an interrupted earlier attempt) are skipped but count as sent
+  const queue = partLinks.filter((p) => !p.uploaded);
   let firstError = null;
   const loadedPerPart = {};
+  for (const p of partLinks.filter((p) => p.uploaded)) {
+    const [start, end] = partRange(p.part, partSize, browserFile.size);
+    loadedPerPart[p.part] = end - start;
+  }
   const reportPart = (part) => (loaded) => {
     loadedPerPart[part] = loaded;
     onProgress(Object.values(loadedPerPart).reduce((a, b) => a + b, 0));
@@ -110,13 +150,14 @@ async function uploadPartsConcurrently(partLinks, browserFile, fileName, partSiz
     }
   }
 
-  const workerCount = Math.min(PART_UPLOAD_CONCURRENCY, partLinks.length);
+  const workerCount = Math.min(PART_UPLOAD_CONCURRENCY, queue.length);
   await Promise.all(Array.from({ length: workerCount }, worker));
 
   return firstError;
 }
 
-async function SubmitFile(file, recordMetadata, setIsPending, onProgress) {
+// pendingEntry: an interrupted multipart upload of this same file to resume instead of starting over
+async function SubmitFile(file, recordMetadata, setIsPending, onProgress, pendingEntry) {
   if (!file) return { code: 400, errors: ["No file selected."] };
   setIsPending(true);
 
@@ -141,31 +182,46 @@ async function SubmitFile(file, recordMetadata, setIsPending, onProgress) {
     };
   }
 
-// Submit the file name
-  let resp = await fetch(recordMetadata?.links?.files, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify([payload]),
-  });
+  let fileObject = pendingEntry;
+  if (!fileObject) {
+    // Submit the file name
+    let resp = await fetch(recordMetadata?.links?.files, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify([payload]),
+    });
 
-  const data = await resp.json().catch(() => null);
+    const data = await resp.json().catch(() => null);
 
-  if (!resp.ok) {
-    setIsPending(false);
-    return {
-      code: resp.status,
-      message: data?.message || `Failed to submit file "${file.name}"`,
-      errors: data?.errors || [],
-      raw: data,
-    };
+    if (!resp.ok) {
+      setIsPending(false);
+      return {
+        code: resp.status,
+        message: data?.message || `Failed to submit file "${file.name}"`,
+        errors: data?.errors || [],
+        raw: data,
+      };
+    }
+
+    fileObject = data.entries.find((f) => f.key === file.key);
+    if (useMultipart) rememberUpload(fileObject, browserFile);
   }
 
-  const fileObject = data.entries.find((f) => f.key === file.key);
-
   try {
-    return await uploadAndCommit(fileObject, browserFile, fileName, useMultipart, partSize, onProgress, setIsPending);
+    if (pendingEntry && !_isEqual(file.metadata || {}, pendingEntry.metadata || {})) {
+      await replaceMetadata({ ...file, links: pendingEntry.links });
+    }
+    return await uploadAndCommit(
+      fileObject,
+      browserFile,
+      fileName,
+      useMultipart,
+      fileObject.transfer?.part_size || partSize,
+      onProgress,
+      setIsPending
+    );
   } catch (e) {
     await discardPendingFile(fileObject);
     setIsPending(false);
@@ -199,15 +255,15 @@ async function uploadAndCommit(fileObject, browserFile, fileName, useMultipart, 
     );
 
     if (partError) {
-      await discardPendingFile(fileObject);
+      // keep the pending upload: the parts already sent stay in S3 and the next save resumes from them
       setIsPending(false);
       return {
         code: partError.status || 500,
-        errors: [partError.message],
+        errors: [`${partError.message}. Save again to resume the upload.`],
       };
     }
   } else {
-    resp = await putWithProgress(fileObject.links.content, browserFile, onProgress);
+    resp = await putWithRetry(fileObject.links.content, browserFile, onProgress);
 
     if (!resp.ok) {
       await discardPendingFile(fileObject);
@@ -238,6 +294,7 @@ async function uploadAndCommit(fileObject, browserFile, fileName, useMultipart, 
   }
 
   const res = await resp.json();
+  forgetUpload(fileObject);
 
   setIsPending(false);
 
@@ -255,6 +312,7 @@ async function uploadAndCommit(fileObject, browserFile, fileName, useMultipart, 
 
 // An uncommitted entry points at a missing S3 object and breaks the files-archive download.
 async function discardPendingFile(fileObject) {
+  forgetUpload(fileObject);
   try {
     await deleteFile(fileObject);
   } catch (e) {
@@ -345,10 +403,17 @@ const RawMeasurementFilesTab = forwardRef(
       const serverFilesState = await fetch(recordMetadata?.links?.files).then(
         (response) => response.json()
       );
-      // Drop entries left half-uploaded (e.g. the page was closed mid-upload); they break the files-archive download.
+      // Entries left half-uploaded (e.g. the page was closed mid-upload) break the files-archive download:
+      // resume those the same local file was chosen for again, drop the rest.
       const serverEntries = serverFilesState?.entries || [];
+      const resumable = {};
       for (const entry of serverEntries.filter((f) => f.status !== "completed")) {
-        await discardPendingFile(entry);
+        const local = filesList.find((f) => f?.key === entry.key && f.fileContent);
+        if (local && canResume(entry, local.fileContent)) {
+          resumable[entry.key] = entry;
+        } else {
+          await discardPendingFile(entry);
+        }
       }
       serverFilesState.entries = serverEntries.filter((f) => f.status === "completed");
       const uploadedFilesKeys = serverFilesState.entries.map(
@@ -386,7 +451,8 @@ const RawMeasurementFilesTab = forwardRef(
             file,
             recordMetadata,
             setIsPending,
-            (loaded) => setProgress({ ...base, loaded: Math.min(loaded, total) })
+            (loaded) => setProgress({ ...base, loaded: Math.min(loaded, total) }),
+            resumable[file.key]
           );
           setProgress(null);
 
