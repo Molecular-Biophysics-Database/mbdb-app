@@ -74,10 +74,10 @@ Cell.propTypes = {
 };
 
 // One editable data cell: resolves the column label from the model (the same
-// resolution the ColumnTitle uses — the LIST path, so input aria-labels match
+// resolution the ColumnTitle uses — the item path, so input aria-labels match
 // the header) and the cell's own errors via useFieldErrors.
 export const DataCell = ({ fieldPath, itemPath, column, row, onChange }) => {
-  const data = useModelFieldData(`${fieldPath}.${column.field}`, {
+  const data = useModelFieldData(`${fieldPath}.0.${column.field}`, {
     label: column.label,
     required: column.required,
   });

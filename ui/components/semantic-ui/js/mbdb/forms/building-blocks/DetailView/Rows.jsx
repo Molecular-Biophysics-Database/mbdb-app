@@ -103,7 +103,7 @@ export const Section = ({ fieldPath, section, onEdit }) => (
     {section.missing.map((name) => (
       <Table.Row key={`miss-${name}`}>
         <Table.Cell width={4}>
-          <DetailLabel path={`${fieldPath}.${name}`} fallback={name} />
+          <DetailLabel path={`${fieldPath}.${name}`} fallback={name} withHelp />
         </Table.Cell>
         <Table.Cell>
           <Label color="red" size="small">
@@ -151,7 +151,7 @@ const FieldRow = ({ row, onEdit }) => {
           row.groupGap && "mbdb-detail-group-gap"
         )}
       >
-        <DetailLabel path={row.path} fallback={row.name} />
+        <DetailLabel path={row.path} fallback={row.name} withHelp />
       </Table.Cell>
       <Table.Cell>
         {row.notFilled ? (
@@ -320,12 +320,25 @@ const MiniTable = ({ basePath, items, itemColumns, itemGroups }) => {
       <Table.Header>
         <Table.Row>
           {showColumn && <Table.HeaderCell />}
-          {keys.map((key) => (
+          {keys.map((key, i) => (
             <Table.HeaderCell key={key}>
               {itemColumns ? (
-                key
+                itemColumns[i].field ? (
+                  <DetailLabel
+                    path={`${basePath}.0.${itemColumns[i].field}`}
+                    fallback={key}
+                    label={key}
+                    withHelp
+                  />
+                ) : (
+                  key
+                )
               ) : (
-                <DetailLabel path={`${basePath}.0.${key}`} fallback={key} />
+                <DetailLabel
+                  path={`${basePath}.0.${key}`}
+                  fallback={key}
+                  withHelp
+                />
               )}
             </Table.HeaderCell>
           ))}

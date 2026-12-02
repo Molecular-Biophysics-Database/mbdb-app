@@ -81,7 +81,7 @@ nrp ui components create <component-type> <component-name>
 // matches a nested table, so `:not(…)` keeps only tables not inside another.
 // `tr.mbdb-row-open:not(.mbdb-details)` is the leading row of the pair.
 .ui.table:not(.ui.table .ui.table) > tbody > tr.mbdb-row-open:not(.mbdb-details) > td {
-  border-top: 3px solid @mbdbOpenRowAccent;
+  border-top: 1px solid @mbdbOpenRowAccent;
 }
 .segment.mbdb-indent {
   padding-left: 2em;
@@ -176,9 +176,40 @@ nrp ui components create <component-type> <component-name>
 // `.mbdb-detail-table`, so it wins. The 25% width comes from `width={4}` on the
 // label cell (four wide), set in Rows.jsx.
 .ui.definition.table.mbdb-detail-table tr td:first-child:not(.ignored) {
-  font-weight: 700;
-  color: @mbdbLabelColor;
+  font-weight: 500;
+  color: @mbdbTableMutedColor;
   background: none;
+}
+// read-only details: no vertical rule between a label and its value (Semantic's
+// definition table draws one), hairline rows only
+.ui.definition.table.mbdb-detail-table > tbody > tr > td:nth-child(2) {
+  border-left: none;
+}
+// a mini table inside the details (targets, ligands, components…): Semantic's
+// definition table styles the first header cell of ANY table inside it (pale,
+// thin, white edge); give it back the look of its siblings, and drop the box
+.ui.definition.table .ui.table:not(.definition) {
+  border-color: @mbdbTableLine;
+  box-shadow: none;
+  > thead > tr > th,
+  > thead > tr > th:first-child {
+    background: #f7f9fb;
+    color: @mbdbTableMutedColor;
+    font-weight: 600;
+    font-size: 0.85em;
+    box-shadow: none;
+    padding-top: 0.45em;
+    padding-bottom: 0.45em;
+  }
+  > tbody > tr > td {
+    border-top-color: @mbdbTableLine;
+  }
+  // nor the definition table's bold, tinted first cell on each row
+  > tbody > tr > td:first-child:not(.ignored) {
+    font-weight: normal;
+    color: inherit;
+    background: none;
+  }
 }
 
 // Every mbdb help text keeps a bit of space above it: Invenio pulls every
@@ -683,6 +714,46 @@ button.mbdb-link.mbdb-error-text {
   > .mbdb-form-actions-end {
     margin-left: auto;
   }
+}
+
+// the help toggle (HelpModeToggle): a small "?" on its own row under the
+// actions, so it does not compete with them
+.mbdb-form-help-toggle {
+  margin-bottom: 1rem;
+  text-align: right;
+}
+
+// Calmer tables (summary tables, their nested mini tables and the read-only
+// details): small muted column titles on a light band, hairline row lines,
+// values aligned to the top of their row.
+@mbdbTableMutedColor: #5b6b7a;
+@mbdbTableLine: rgba(34, 36, 38, 0.07);
+.ui.form .ui.table,
+.ui.modal .ui.table {
+  > thead > tr > th {
+    padding-top: 0.6em;
+    padding-bottom: 0.6em;
+    background: #f7f9fb;
+    color: @mbdbTableMutedColor;
+    font-size: 0.9em;
+    font-weight: 600;
+  }
+  > tbody > tr > td {
+    border-top-color: @mbdbTableLine;
+    vertical-align: top;
+  }
+}
+// a table inside an open row's details: lighter still, no outer box
+.ui.table .ui.table:not(.mbdb-detail-table) {
+  border-color: @mbdbTableLine;
+  > thead > tr > th {
+    background: transparent;
+    font-size: 0.85em;
+  }
+}
+.ui.table.mbdb-detail-table > tbody > tr > td {
+  padding-top: 0.45em;
+  padding-bottom: 0.45em;
 }
 
 // "You are depositing MST data", on top of every form section
