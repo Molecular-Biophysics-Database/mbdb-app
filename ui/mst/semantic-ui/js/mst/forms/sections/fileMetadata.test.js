@@ -13,17 +13,12 @@ it("needs every required field", () => {
     content_type: "Text",
     processing_steps: [{ name: "export", description: "to xlsx" }],
   };
-  const required = [
-    "creation_date",
-    "originates_from",
-    "context",
-    "content_type",
-    "processing_steps",
-  ];
+  const required = ["creation_date", "originates_from", "context", "content_type"];
   expect(isComplete(metadata, required)).toBe(true);
   expect(isComplete({ ...metadata, context: undefined }, required)).toBe(false);
+  // processing steps are optional, but a step given needs name and description
   expect(isComplete({ ...metadata, processing_steps: [] }, required)).toBe(
-    false
+    true
   );
   expect(isComplete({ ...metadata, processing_steps: [{}] }, required)).toBe(
     false

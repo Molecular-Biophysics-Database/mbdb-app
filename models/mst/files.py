@@ -13,7 +13,7 @@ from invenio_records_resources.services.files.schema import FileSchema
 from invenio_records_resources.services.records.components import ServiceComponent
 from oarepo_ui.resources.components import UIResourceComponent
 from marshmallow import fields as ma_fields
-from marshmallow.validate import Length, OneOf
+from marshmallow.validate import OneOf
 
 
 def _not_blank(value):
@@ -45,7 +45,8 @@ class MstFileMetadataSchema(ma.Schema):
     creation_date = ma_fields.String(required=True)
     description = ma_fields.String()
     recommended_software = ma_fields.String()
-    processing_steps = ma_fields.List(ma_fields.Nested(ProcessingStepSchema), required=True, validate=Length(min=1))
+    # optional; each step given needs its name and description
+    processing_steps = ma_fields.List(ma_fields.Nested(ProcessingStepSchema))
     # written by Invenio's image and zip processors, sent back by the form unchanged
     width = ma_fields.Integer()
     height = ma_fields.Integer()
