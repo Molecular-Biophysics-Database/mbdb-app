@@ -1,21 +1,78 @@
 from collections.abc import Mapping
 from functools import cached_property
 
+from flask import g
+from invenio_app_rdm.records_ui.views.decorators import no_cache_response
+from invenio_records_resources.services.errors import PermissionDeniedError
 from marshmallow import ValidationError
+
+from common.workflows.generators import reviewer_role
+from oarepo_runtime import current_runtime
+from oarepo_runtime.typing import record_from_result
 from oarepo_ui.resources.components import UIResourceComponent
+from oarepo_ui.resources.decorators import (
+    pass_draft,
+    pass_draft_files,
+    pass_route_args,
+    response_header_signposting,
+    secret_link_or_login_required,
+)
 
 
 class DraftIncompleteComponent(UIResourceComponent):
     """Tell the record page whether a draft still fails validation, so it can say the record is incomplete."""
 
     def before_ui_detail(self, *, api_record, identity, render_kwargs, **kwargs):
-        render_kwargs["draft_incomplete"] = False
+        # in extra_context: the record page (oarepo-ui's RecordDetail.jinja) passes on only the
+        # arguments it declares, so a render_kwargs key of our own never reaches the template
+        extra_context = render_kwargs["extra_context"]
+        extra_context["draft_incomplete"] = False
         if not render_kwargs.get("is_draft"):
             return
         try:
             self.resource.api_service.validate_draft(identity, api_record.id, ignore_field_permissions=True)
         except ValidationError:
-            render_kwargs["draft_incomplete"] = True
+            extra_context["draft_incomplete"] = True
+
+
+class ReviewFormMixin:
+    """The edit page shows a user who may preview a draft but not edit it (a reviewer, or anyone
+    while the draft is locked under review) the form in review mode, read-only, instead of
+    oarepo-ui's redirect to the preview. Saving stays refused by the service's permissions."""
+
+    @pass_route_args("view")
+    @secret_link_or_login_required()
+    @pass_draft(expand=True)
+    @pass_draft_files
+    @no_cache_response
+    @response_header_signposting
+    def deposit_edit(self, draft, draft_files=None, files_locked=True, **kwargs):
+        record = record_from_result(draft)
+        service = self.api_service
+        if service.check_permission(g.identity, "update_draft", record=record):
+            return self._edit(draft, draft_files, files_locked, **kwargs)
+        if service.check_permission(g.identity, "preview", record=record):
+            return self._edit(draft, draft_files, True, review_only=True, **kwargs)
+        raise PermissionDeniedError
+
+
+class ReviewOnlyFormComponent(UIResourceComponent):
+    """Tell the form it is read-only (ReviewFormMixin): it opens in review mode with no actions.
+    On a draft's page, tell whether the user reviews its method, for the "Review in form" button."""
+
+    def before_ui_edit(self, *, form_config, api_record=None, review_only=False, **kwargs):
+        form_config["review_only"] = review_only
+        # the draft's open request (as the record page finds it), for the form's "View request"
+        requests = ((api_record.to_dict().get("expanded") or {}).get("requests") or []) if api_record else []
+        submitted = next((r for r in requests if r.get("status") == "submitted"), None)
+        form_config["request_url"] = (submitted or {}).get("links", {}).get("self_html")
+
+    def before_ui_detail(self, *, identity, render_kwargs, **kwargs):
+        role = reviewer_role(current_runtime.models[self.resource.config.model_name])
+        # extra_context, as DraftIncompleteComponent explains
+        render_kwargs["extra_context"]["reviews_in_form"] = bool(render_kwargs.get("is_draft")) and any(
+            need.method == "role" and need.value == role for need in identity.provides
+        )
 
 
 def _plain(value):

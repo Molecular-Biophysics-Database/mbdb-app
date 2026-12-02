@@ -1,6 +1,11 @@
 import React from "react";
 import PropTypes from "prop-types";
-import { Form, FieldHelp, HelpLabel } from "mbdb-semantic-ui-react";
+import {
+  Form,
+  FieldHelp,
+  HelpLabel,
+  useReviewMode,
+} from "mbdb-semantic-ui-react";
 import { ErrorMessages } from "@js/mbdb/forms/building-blocks/ErrorMessages";
 
 // The label slot of a field: a real <label htmlFor> holding the HelpLabel
@@ -28,6 +33,25 @@ FieldLabel.propTypes = {
   help: PropTypes.node,
 };
 
+// Review mode (the Review toggle, a reviewer's read-only form): the value
+// stays visible but cannot change. CSS (.mbdb-readonly-field) takes the mouse
+// off the control; these keep the keyboard, paste and drop from editing it.
+// Tab still moves on, and the label's "?" help still opens.
+const stop = (e) => {
+  if (e.target.closest?.("label")) return;
+  e.preventDefault();
+  e.stopPropagation();
+};
+const READ_ONLY_HANDLERS = {
+  onKeyDownCapture: (e) => {
+    if (e.key !== "Tab") stop(e);
+  },
+  onBeforeInputCapture: stop,
+  onPasteCapture: stop,
+  onDropCapture: stop,
+  onCutCapture: stop,
+};
+
 // The outer structure of every single-value field: one root Form.Field
 // holding label, control, errors and help — in this order, defined here
 // and nowhere else. One root element, so the shell works as one column in
@@ -52,24 +76,34 @@ export const FieldShell = ({
   className,
   helpPlacement = "control",
   children,
-}) => (
-  <Form.Field
-    required={required}
-    error={markError ? hasError ?? messages.length > 0 : false}
-    width={width}
-    className={className}
-  >
-    {
-      // a falsy label (", undefined, an empty override) renders no label
-      // slot at all — never an empty <label> element
-      label ? <FieldLabel inputId={inputId} label={label} help={help} /> : null
-    }
-    {helpPlacement === "label" && <FieldHelp help={help} placement="label" />}
-    {children}
-    <ErrorMessages messages={messages} />
-    {helpPlacement === "control" && <FieldHelp help={help} />}
-  </Form.Field>
-);
+}) => {
+  const readOnly = useReviewMode();
+  return (
+    <Form.Field
+      required={required}
+      error={markError ? hasError ?? messages.length > 0 : false}
+      width={width}
+      className={
+        [className, readOnly && "mbdb-readonly-field"]
+          .filter(Boolean)
+          .join(" ") || undefined
+      }
+      {...(readOnly ? READ_ONLY_HANDLERS : {})}
+    >
+      {
+        // a falsy label (", undefined, an empty override) renders no label
+        // slot at all — never an empty <label> element
+        label ? (
+          <FieldLabel inputId={inputId} label={label} help={help} />
+        ) : null
+      }
+      {helpPlacement === "label" && <FieldHelp help={help} placement="label" />}
+      {children}
+      <ErrorMessages messages={messages} />
+      {helpPlacement === "control" && <FieldHelp help={help} />}
+    </Form.Field>
+  );
+};
 
 FieldShell.propTypes = {
   // id of the control, for <label htmlFor>; omit to render <label> without

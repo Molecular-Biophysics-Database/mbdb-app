@@ -24,6 +24,19 @@
     {% endif %}
 
     <div id="request-actions" class="flex align-items-start ml-auto mb-10">
+      {#- MBDB: the reviewer of the record's method (role reviewer_<method>) opens the
+          draft's form read-only, in review mode (common.ui.ReviewFormMixin); the
+          method is the model the record's $schema names -#}
+      {%- set method = ((record.data.get("$schema") if record else "") or "").split("//")[-1].split("-")[0] %}
+      {% if record and is_draft and method and current_user.is_authenticated and current_user.has_role("reviewer_" ~ method) %}
+        <a href="{{ url_for(method ~ '_ui.deposit_edit', pid_value=record.id) }}"
+           class="ui small button"
+           rel="noopener noreferrer" target="_blank"
+           title="{{ _('Opens in new tab') }}"
+        >
+          {{ _("Review in form") }}
+        </a>
+      {% endif %}
       {% if accepted and record %}
         <a href="{{ url_for('invenio_app_rdm_records.record_detail', pid_value=request.topic.record) }}{{ '?preview=1' if is_draft }}"
            class="ui small button"

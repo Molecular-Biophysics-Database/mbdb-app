@@ -11,7 +11,7 @@
   {% else %}
     {% set back_button_url = "" %}
   {% endif %}
-  {% from "invenio_requests/macros/review_header.html" import inclusion_request_header %}
+  {% from "invenio_requests/macros/review_header.html" import inclusion_request_header with context %}
   {% from "invenio_requests/macros/record_title.html" import record_title %}
   {{ inclusion_request_header(
       request=dict(invenio_request, title=request_name),

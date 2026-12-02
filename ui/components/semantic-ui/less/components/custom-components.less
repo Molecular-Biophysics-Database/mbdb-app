@@ -714,13 +714,42 @@ button.mbdb-link.mbdb-error-text {
   > .mbdb-form-actions-end {
     margin-left: auto;
   }
+  // the read-only form's "Read-only review" tag: as tall and as wide-padded
+  // as the buttons beside it
+  > .ui.label {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0 1.5em;
+    font-size: 1rem;
+  }
 }
-
 // the help toggle (HelpModeToggle): a small "?" on its own row under the
 // actions, so it does not compete with them
 .mbdb-form-help-toggle {
   margin-bottom: 1rem;
   text-align: right;
+}
+
+// FieldShell in review mode: the control shows its value but takes no mouse
+// input (the keyboard is stopped in FieldShell); the label and its help stay
+// usable. Inputs lose their edit look: no border, no dropdown arrow.
+.ui.form .field.mbdb-readonly-field > :not(label) {
+  pointer-events: none;
+}
+.ui.form .field.mbdb-readonly-field {
+  input,
+  textarea,
+  .ui.dropdown,
+  .ui.selection.dropdown {
+    border-color: transparent;
+    background: #f7f9fb;
+    box-shadow: none;
+  }
+  .ui.dropdown > .dropdown.icon,
+  .ui.dropdown > .clear.icon {
+    display: none;
+  }
 }
 
 // Calmer tables (summary tables, their nested mini tables and the read-only

@@ -86,6 +86,34 @@ const sections = [
 // Above the form, as in mbdb-app-rdm-12 (dark, without icons).
 const FormActions = () => {
   const { permissions } = useFormConfig();
+  // read-only (ReviewFormMixin): nothing to save, publish or delete, and no
+  // way back to editing
+  if (config.review_only)
+    return (
+      <>
+        <div className="mbdb-form-actions">
+          <span className="ui label">Read-only review</span>
+          {/* back to the record's page (the draft's preview) */}
+          <a
+            className="ui primary button"
+            href={
+              rest.record?.links?.preview_html ??
+              `${window.location.pathname.replace(/\/edit$/, "")}?preview=1`
+            }
+          >
+            View record
+          </a>
+          {config.request_url && (
+            <a className="ui primary button" href={config.request_url}>
+              View request
+            </a>
+          )}
+        </div>
+        <div className="mbdb-form-help-toggle">
+          <HelpModeToggle />
+        </div>
+      </>
+    );
   return (
     <>
       <div className="mbdb-form-actions">
@@ -129,7 +157,8 @@ const componentOverrides = {
 // The review state lives above DepositFormApp (so Formik is never remounted);
 // the section reads it (useReviewMode) and remounts only its own content.
 const ReviewModeRoot = ({ children }) => {
-  const [review, setReview] = useState(false);
+  // a read-only form (a reviewer, ReviewFormMixin) opens and stays in review
+  const [review, setReview] = useState(Boolean(config.review_only));
   return (
     <ReviewModeProvider review={review} onToggle={() => setReview((v) => !v)}>
       {children}

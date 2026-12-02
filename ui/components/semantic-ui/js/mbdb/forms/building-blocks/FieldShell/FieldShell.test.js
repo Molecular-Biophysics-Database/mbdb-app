@@ -1,6 +1,6 @@
 import React from "react";
 
-import { Form } from "mbdb-semantic-ui-react";
+import { Form, ReviewModeProvider } from "mbdb-semantic-ui-react";
 import { FieldShell } from "./FieldShell";
 import {
   renderInForm,
@@ -187,5 +187,33 @@ describe("FieldShell", () => {
       </FieldShell>
     );
     expect(slotOrder()).toEqual(["control", "error"]);
+  });
+});
+
+describe("review mode", () => {
+  const field = (review) => (
+    <ReviewModeProvider review={review}>
+      <FieldShell inputId="t" label="Title">
+        <input id="t" />
+      </FieldShell>
+    </ReviewModeProvider>
+  );
+  const keydown = (key) => {
+    const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+    container.querySelector("input").dispatchEvent(event);
+    return event.defaultPrevented;
+  };
+
+  it("marks the field read-only and stops typing but not Tab", () => {
+    render(field(true));
+    expect(container.querySelector(".field.mbdb-readonly-field")).not.toBeNull();
+    expect(keydown("a")).toBe(true);
+    expect(keydown("Tab")).toBe(false);
+  });
+
+  it("leaves the field editable outside review mode", () => {
+    render(field(false));
+    expect(container.querySelector(".mbdb-readonly-field")).toBeNull();
+    expect(keydown("a")).toBe(false);
   });
 });
