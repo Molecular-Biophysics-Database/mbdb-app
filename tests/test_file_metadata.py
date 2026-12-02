@@ -39,7 +39,12 @@ def test_metadata_only_record_is_refused():
     assert "a.csv" in file_metadata_error(_record(True, **{"a.csv": {}}))
 
 
-def test_processing_steps_are_required():
+def test_processing_steps_are_optional():
     metadata = {key: value for key, value in METADATA.items() if key != "processing_steps"}
-    assert "processing_steps" in MstFileMetadataSchema().validate(metadata)
-    assert "processing_steps" in MstFileMetadataSchema().validate({**METADATA, "processing_steps": []})
+    assert MstFileMetadataSchema().validate(metadata) == {}
+    assert MstFileMetadataSchema().validate({**METADATA, "processing_steps": []}) == {}
+
+
+def test_a_processing_step_needs_name_and_description():
+    errors = MstFileMetadataSchema().validate({**METADATA, "processing_steps": [{"name": "export"}]})
+    assert "description" in errors["processing_steps"][0]
