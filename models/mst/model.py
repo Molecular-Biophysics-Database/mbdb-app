@@ -23,6 +23,7 @@ from oarepo_workflows.model.presets import workflows_preset
 from ..facets import GENERAL_PARAMETERS_FACETS
 from ..text_search import TEXT_SEARCH_CUSTOMIZATIONS, TEXT_SEARCH_TYPES
 from .files import FileMetadataComponent, FileMetadataServiceMixin, MstFileServiceConfigMixin
+from common.internal_relations import FreshInternalRelationsComponent
 from .serializers import DataCiteJSONSerializer
 
 # TODO: Consider letting users add an image/icon for the model,
@@ -59,6 +60,7 @@ mst_model = model(
         PrependMixin("DraftFileServiceConfig", MstFileServiceConfigMixin),
         PrependMixin("RecordService", FileMetadataServiceMixin),
         AddToList("record_service_components", FileMetadataComponent),
+        AddToList("record_service_components", FreshInternalRelationsComponent),
 
         AddToDictionary("RecordFacets", GENERAL_PARAMETERS_FACETS),
         # the user dashboard's side panel shows only these

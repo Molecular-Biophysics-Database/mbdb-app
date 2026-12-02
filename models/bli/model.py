@@ -30,6 +30,7 @@ from ..facets import GENERAL_PARAMETERS_FACETS
 from ..text_search import TEXT_SEARCH_CUSTOMIZATIONS, TEXT_SEARCH_TYPES
 # same file metadata as MST (identical schema in mbdb-app-rdm-12)
 from ..mst.files import FileMetadataComponent, FileMetadataServiceMixin, MstFileServiceConfigMixin
+from common.internal_relations import FreshInternalRelationsComponent
 from .serializers import DataCiteJSONSerializer
 
 # TODO: Consider letting users add an image/icon for the model,
@@ -66,6 +67,7 @@ bli_model = model(
         PrependMixin("DraftFileServiceConfig", MstFileServiceConfigMixin),
         PrependMixin("RecordService", FileMetadataServiceMixin),
         AddToList("record_service_components", FileMetadataComponent),
+        AddToList("record_service_components", FreshInternalRelationsComponent),
 
         AddToDictionary("RecordFacets", GENERAL_PARAMETERS_FACETS),
         # the user dashboard's side panel shows only these
