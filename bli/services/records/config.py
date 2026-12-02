@@ -31,6 +31,8 @@ from oarepo_runtime.services.records import pagination_links_html
 from oarepo_vocabularies.authorities.components import AuthorityComponent
 from oarepo_workflows.services.components.workflow import WorkflowComponent
 
+from common.services.records.components import CloseOpenRequestsOnDraftDeleteComponent
+
 from bli.records.api import BliDraft, BliRecord
 from bli.services.records.permissions import BliPermissionPolicy
 from bli.services.records.results import BliRecordItem, BliRecordList
@@ -77,6 +79,7 @@ class BliServiceConfig(
             CustomFieldsComponent,
             AutorequestComponent,
             WorkflowComponent,
+            CloseOpenRequestsOnDraftDeleteComponent,
         )
 
     model = "bli"

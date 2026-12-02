@@ -31,6 +31,8 @@ from oarepo_runtime.services.records import pagination_links_html
 from oarepo_vocabularies.authorities.components import AuthorityComponent
 from oarepo_workflows.services.components.workflow import WorkflowComponent
 
+from common.services.records.components import CloseOpenRequestsOnDraftDeleteComponent
+
 from mp.records.api import MpDraft, MpRecord
 from mp.services.records.permissions import MpPermissionPolicy
 from mp.services.records.results import MpRecordItem, MpRecordList
@@ -77,6 +79,7 @@ class MpServiceConfig(
             CustomFieldsComponent,
             AutorequestComponent,
             WorkflowComponent,
+            CloseOpenRequestsOnDraftDeleteComponent,
         )
 
     model = "mp"
