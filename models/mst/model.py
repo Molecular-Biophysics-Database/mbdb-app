@@ -13,14 +13,14 @@ from oarepo_model.presets.internal_relations import internal_relations_preset
 from oarepo_model.presets.ui import ui_preset
 from oarepo_model.presets.custom_fields import custom_fields_preset
 from oarepo_model.api import model
-from oarepo_model.customizations import AddMetadataExport, AddToDictionary, AddToList, PrependMixin
+from oarepo_model.customizations import AddMetadataExport, AddToList, PrependMixin
 from oarepo_model.datatypes.registry import from_yaml
 from oarepo_model.presets.records_resources import records_resources_preset
 from oarepo_communities.model.presets import communities_preset
 from oarepo_requests.model.presets.requests import requests_preset
 from oarepo_workflows.model.presets import workflows_preset
 
-from ..facets import GENERAL_PARAMETERS_FACETS
+from ..facets import MST_FACETS, facet_customizations
 from ..text_search import TEXT_SEARCH_CUSTOMIZATIONS, TEXT_SEARCH_TYPES
 from .files import FileMetadataComponent, FileMetadataServiceMixin, MstFileServiceConfigMixin
 from common.internal_relations import FreshInternalRelationsComponent
@@ -62,9 +62,7 @@ mst_model = model(
         AddToList("record_service_components", FileMetadataComponent),
         AddToList("record_service_components", FreshInternalRelationsComponent),
 
-        AddToDictionary("RecordFacets", GENERAL_PARAMETERS_FACETS),
-        # the user dashboard's side panel shows only these
-        AddToDictionary("DraftFacetGroups", {"default": list(GENERAL_PARAMETERS_FACETS)}),
+        *facet_customizations(MST_FACETS),
         *TEXT_SEARCH_CUSTOMIZATIONS,
 
         # export for datacite
