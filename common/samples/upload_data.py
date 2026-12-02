@@ -1,4 +1,4 @@
-"""Upload a sample MST record:
+"""Upload a sample record (MST, BLI, ...; the model is taken from its "$schema"):
 
     invenio shell common/samples/upload_data.py <record.json> [owner email]
 
@@ -12,6 +12,8 @@ weight, ...) and organisms (title, rank).
 
 import json
 import sys
+
+import idutils
 
 from invenio_access.permissions import system_identity
 from invenio_accounts.models import User
@@ -81,7 +83,8 @@ def create_missing_vocabulary_items(data, uow=None):
 
 
 def _ror(ror_id):
-    return [{"identifier": ror_id, "scheme": "ror"}]
+    # rdm-12 also had affiliations made up locally, with a uuid written as "ror:<uuid>"
+    return [{"identifier": ror_id, "scheme": "ror"}] if idutils.is_ror(ror_id) else []
 
 
 def referenced_dedicated_items(data, parent_key=None):
@@ -137,17 +140,18 @@ def upload(path, owner_email=None, uow=None):
     created = create_missing_dedicated_items(data, uow=uow) + create_missing_vocabulary_items(data, uow=uow)
     for vocabulary_type, item_id in created:
         print(f"created {vocabulary_type} vocabulary item {item_id}")
-    mst_service = current_runtime.models["mst"].service
+    # "local://bli-1.0.0.json" -> "bli"
+    service = current_runtime.models[data["$schema"].removeprefix("local://").split("-")[0]].service
     # created by the system (users need a community/workflow to create records),
     # then handed over to the owner so they can edit it in the UI
-    result = mst_service.create(system_identity, data, uow=uow)
+    result = service.create(system_identity, data, uow=uow)
     if owner_email:
         owner = User.query.filter_by(email=owner_email).one()
         draft = record_from_result(result)
         draft.parent.access.owned_by = owner
         draft.parent.commit()
         db.session.commit()
-        mst_service.indexer.index(draft)
+        service.indexer.index(draft)
     return result
 
 

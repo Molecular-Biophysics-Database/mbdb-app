@@ -1,0 +1,2568 @@
+{
+  "$schema": "local://bli-1.0.0.json",
+  "access": {
+    "embargo": {
+      "active": false,
+      "reason": null
+    },
+    "files": "public",
+    "record": "public",
+    "status": "open"
+  },
+  "created": "2026-01-05T12:36:49.318701+00:00",
+  "custom_fields": {},
+  "deletion_status": {
+    "is_deleted": false,
+    "status": "P"
+  },
+  "expanded": {
+    "parent": {
+      "access": {
+        "owned_by": {
+          "active": null,
+          "blocked_at": null,
+          "confirmed_at": null,
+          "email": "",
+          "id": "51",
+          "is_current_user": false,
+          "links": {
+            "avatar": "https://mbdb-data.org/api/users/51/avatar.svg",
+            "records_html": "https://mbdb-data.org/search/records?q=parent.access.owned_by.user:51",
+            "self": "https://mbdb-data.org/api/users/51"
+          },
+          "profile": {
+            "affiliations": "Institute of Biotechnology of the Czech Academy of Sciences",
+            "full_name": "Gustavo Fuertes"
+          },
+          "username": "gustavofuertes",
+          "verified_at": null
+        }
+      }
+    },
+    "request_types": [],
+    "requests": []
+  },
+  "files": {
+    "enabled": true
+  },
+  "id": "xffwr-bf334",
+  "is_draft": false,
+  "is_published": true,
+  "links": {
+    "access": "https://mbdb-data.org/api/records/xffwr-bf334/access",
+    "access_grants": "https://mbdb-data.org/api/records/xffwr-bf334/access/grants",
+    "access_groups": "https://mbdb-data.org/api/records/xffwr-bf334/access/groups",
+    "access_links": "https://mbdb-data.org/api/records/xffwr-bf334/access/links",
+    "access_request": "https://mbdb-data.org/api/records/xffwr-bf334/access/request",
+    "access_users": "https://mbdb-data.org/api/records/xffwr-bf334/access/users",
+    "applicable-requests": "https://mbdb-data.org/api/records/bli/xffwr-bf334/requests/applicable",
+    "archive": "https://mbdb-data.org/api/records/bli/xffwr-bf334/files-archive",
+    "archive_media": "https://mbdb-data.org/api/records/xffwr-bf334/media-files-archive",
+    "communities": {},
+    "communities-suggestions": "https://mbdb-data.org/api/records/xffwr-bf334/communities-suggestions",
+    "doi": "https://doi.org/10.71479/xffwr-bf334",
+    "files": "https://mbdb-data.org/api/records/bli/xffwr-bf334/files",
+    "latest": "https://mbdb-data.org/api/records/bli/xffwr-bf334/versions/latest",
+    "latest_html": "https://mbdb-data.org/bli/xffwr-bf334/latest",
+    "media_files": "https://mbdb-data.org/api/records/xffwr-bf334/media-files",
+    "parent": "https://mbdb-data.org/api/records/mjxnd-cj264",
+    "parent_html": "https://mbdb-data.org/records/mjxnd-cj264",
+    "record": "https://mbdb-data.org/api/records/bli/xffwr-bf334",
+    "requests": "https://mbdb-data.org/api/records/bli/xffwr-bf334/requests",
+    "reserve_doi": "https://mbdb-data.org/api/records/xffwr-bf334/draft/pids/doi",
+    "self": "https://mbdb-data.org/api/records/bli/xffwr-bf334",
+    "self_doi": "https://mbdb-data.org/doi/10.71479/xffwr-bf334",
+    "self_html": "https://mbdb-data.org/bli/xffwr-bf334",
+    "self_iiif_manifest": "https://mbdb-data.org/api/iiif/record:xffwr-bf334/manifest",
+    "self_iiif_sequence": "https://mbdb-data.org/api/iiif/record:xffwr-bf334/sequence/default",
+    "versions": "https://mbdb-data.org/api/records/bli/xffwr-bf334/versions"
+  },
+  "media_files": {
+    "count": 0,
+    "enabled": false,
+    "entries": {},
+    "order": [],
+    "total_bytes": 0
+  },
+  "metadata": {
+    "general_parameters": {
+      "associated_publication": {
+        "journal": "Biosensors and Bioelectronics",
+        "pid": "41014988",
+        "title": "Front-illuminated surface plasmon resonance biosensor for the study of light-responsive proteins and their interactions",
+        "type": "Article"
+      },
+      "chemical_environments": [
+        {
+          "constituents": [
+            {
+              "basic_information": {
+                "@v": "fcccf715-7755-4d04-8ab6-b08ab0e69fdf::1",
+                "additional_identifiers": [
+                  "cid:78165"
+                ],
+                "chemical_formula": "C6H13NO4S",
+                "id": "inchikey:SXGZJKUKBWWHRA-UHFFFAOYSA-N",
+                "molecular_weight": {
+                  "unit": "g/mol",
+                  "value": 195.24
+                },
+                "title": {
+                  "en": "4-Morpholineethanesulfonic acid (MES acid)"
+                }
+              },
+              "concentration": {
+                "unit": "mM",
+                "value": 50.0
+              },
+              "name": "2-(N-morpholino)ethanesulfonic acid",
+              "type": "Chemical"
+            },
+            {
+              "basic_information": {
+                "@v": "73da2ba6-ea73-4f16-b924-ca5cd659d440::1",
+                "additional_identifiers": [
+                  "cid:5234"
+                ],
+                "chemical_formula": "ClNa",
+                "id": "inchikey:FAPWRFPIFSIZLT-UHFFFAOYSA-M",
+                "molecular_weight": {
+                  "unit": "g/mol",
+                  "value": 58.44
+                },
+                "title": {
+                  "en": "Sodium Chloride"
+                }
+              },
+              "concentration": {
+                "unit": "mM",
+                "value": 100.0
+              },
+              "name": "Sodium chloride",
+              "type": "Chemical"
+            },
+            {
+              "concentration": {
+                "unit": "\u00b5g/mL",
+                "value": 250.0
+              },
+              "expression_source_type": "Natively",
+              "molecular_weight": {
+                "unit": "kDa",
+                "value": 66.0
+              },
+              "name": "Bovine Serum Albumin (BSA)",
+              "polymer_type": "polypeptide(L)",
+              "type": "Polymer"
+            }
+          ],
+          "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+          "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL",
+          "ph": 7.4,
+          "solvent": [
+            {
+              "basic_information": {
+                "@v": "7dc20ce5-6d90-4593-9849-08a15fd8d90c::1",
+                "additional_identifiers": [
+                  "cid:962"
+                ],
+                "chemical_formula": "H2O",
+                "id": "inchikey:XLYOFNOQVPJJNP-UHFFFAOYSA-N",
+                "molecular_weight": {
+                  "unit": "g/mol",
+                  "value": 18.02
+                },
+                "title": {
+                  "en": "Water"
+                }
+              },
+              "concentration": {
+                "unit": "M",
+                "value": 55.5
+              },
+              "name": "Water",
+              "type": "Chemical"
+            }
+          ]
+        },
+        {
+          "constituents": [
+            {
+              "basic_information": {
+                "@v": "a3a6ea14-97fc-49c6-8668-8edae35cbd44::1",
+                "additional_identifiers": [
+                  "cid:516951"
+                ],
+                "chemical_formula": "KH2PO4",
+                "id": "inchikey:GNSKLFRGEWLPPA-UHFFFAOYSA-M",
+                "molecular_weight": {
+                  "unit": "g/mol",
+                  "value": 136.086
+                },
+                "title": {
+                  "en": "Potassium dihydrogen phosphate"
+                }
+              },
+              "concentration": {
+                "unit": "mM",
+                "value": 1.4
+              },
+              "name": "KH2PO4",
+              "type": "Chemical"
+            },
+            {
+              "basic_information": {
+                "@v": "34b04904-4cb9-48b8-b965-c1b52c071856::1",
+                "additional_identifiers": [
+                  "cid:24203"
+                ],
+                "chemical_formula": "Na2HPO4",
+                "id": "inchikey:BNIILDVGGAEEIG-UHFFFAOYSA-L",
+                "molecular_weight": {
+                  "unit": "g/mol",
+                  "value": 141.959
+                },
+                "title": {
+                  "en": "Disodium hydrogen phosphate"
+                }
+              },
+              "concentration": {
+                "unit": "mM",
+                "value": 8.0
+              },
+              "name": "Na2HPO4",
+              "type": "Chemical"
+            },
+            {
+              "basic_information": {
+                "@v": "c7ef5b5b-43cc-4047-b044-2e7963a3e5ea::1",
+                "additional_identifiers": [
+                  "cid:4873"
+                ],
+                "chemical_formula": "KCl",
+                "id": "inchikey:WCUXLLCKKVVCTQ-UHFFFAOYSA-M",
+                "molecular_weight": {
+                  "unit": "g/mol",
+                  "value": 74.55
+                },
+                "title": {
+                  "en": "Potassium Chloride"
+                }
+              },
+              "concentration": {
+                "unit": "mM",
+                "value": 2.7
+              },
+              "name": "KCl",
+              "type": "Chemical"
+            },
+            {
+              "basic_information": {
+                "@v": "73da2ba6-ea73-4f16-b924-ca5cd659d440::1",
+                "additional_identifiers": [
+                  "cid:5234"
+                ],
+                "chemical_formula": "ClNa",
+                "id": "inchikey:FAPWRFPIFSIZLT-UHFFFAOYSA-M",
+                "molecular_weight": {
+                  "unit": "g/mol",
+                  "value": 58.44
+                },
+                "title": {
+                  "en": "Sodium Chloride"
+                }
+              },
+              "concentration": {
+                "unit": "mM",
+                "value": 137.0
+              },
+              "name": "NaCl",
+              "type": "Chemical"
+            }
+          ],
+          "id": "1402edf6-d8c7-49ed-a5a9-1c8abbabd05a",
+          "name": "PBS",
+          "ph": 7.4,
+          "solvent": [
+            {
+              "basic_information": {
+                "@v": "7dc20ce5-6d90-4593-9849-08a15fd8d90c::1",
+                "additional_identifiers": [
+                  "cid:962"
+                ],
+                "chemical_formula": "H2O",
+                "id": "inchikey:XLYOFNOQVPJJNP-UHFFFAOYSA-N",
+                "molecular_weight": {
+                  "unit": "g/mol",
+                  "value": 18.02
+                },
+                "title": {
+                  "en": "Water"
+                }
+              },
+              "concentration": {
+                "unit": "M",
+                "value": 55.5
+              },
+              "name": "Water",
+              "type": "Chemical"
+            }
+          ]
+        }
+      ],
+      "depositors": {
+        "contributors": [
+          {
+            "affiliations": [
+              {
+                "@v": "d8b285c3-a25e-4c5f-aa7b-7a4309e28a0a::1",
+                "city": "Prague",
+                "country": "Czechia",
+                "id": "ror:00wzqmx94",
+                "title": {
+                  "en": "Czech Academy of Sciences, Institute of Biotechnology"
+                }
+              }
+            ],
+            "family_name": "Pham",
+            "given_name": "Phuong Ngoc",
+            "identifiers": [
+              "orcid:0000-0002-5447-3343"
+            ]
+          },
+          {
+            "affiliations": [
+              {
+                "@v": "928b1afb-384e-4285-92db-8dfd0079dcbb::1",
+                "city": "Prague",
+                "country": "Czech Republic",
+                "id": "ror:87935ca9-c364-48d2-b623-5308ec7324b9",
+                "title": {
+                  "en": "Czech Academy of Sciences, Institute of Photonics and Electronics"
+                }
+              }
+            ],
+            "family_name": "Finocchiaro",
+            "given_name": "Giusy",
+            "identifiers": [
+              "orcid:0009-0008-8621-9674"
+            ]
+          },
+          {
+            "affiliations": [
+              {
+                "@v": "928b1afb-384e-4285-92db-8dfd0079dcbb::1",
+                "city": "Prague",
+                "country": "Czech Republic",
+                "id": "ror:87935ca9-c364-48d2-b623-5308ec7324b9",
+                "title": {
+                  "en": "Czech Academy of Sciences, Institute of Photonics and Electronics"
+                }
+              }
+            ],
+            "family_name": "Homola",
+            "given_name": "Ji\u0159\u00ed",
+            "identifiers": [
+              "orcid:0000-0001-6258-015X"
+            ]
+          }
+        ],
+        "depositor": {
+          "affiliations": [
+            {
+              "@v": "d8b285c3-a25e-4c5f-aa7b-7a4309e28a0a::1",
+              "city": "Prague",
+              "country": "Czechia",
+              "id": "ror:00wzqmx94",
+              "title": {
+                "en": "Czech Academy of Sciences, Institute of Biotechnology"
+              }
+            }
+          ],
+          "family_name": "Fuertes",
+          "given_name": "Gustavo",
+          "identifiers": [
+            "orcid:0000-0002-8564-8644"
+          ]
+        },
+        "principal_contact": {
+          "affiliations": [
+            {
+              "@v": "d8b285c3-a25e-4c5f-aa7b-7a4309e28a0a::1",
+              "city": "Prague",
+              "country": "Czechia",
+              "id": "ror:00wzqmx94",
+              "title": {
+                "en": "Czech Academy of Sciences, Institute of Biotechnology"
+              }
+            }
+          ],
+          "family_name": "Fuertes",
+          "given_name": "Gustavo",
+          "identifiers": [
+            "orcid:0000-0002-8564-8644"
+          ]
+        }
+      },
+      "entities_of_interest": [
+        {
+          "expression_organism": {
+            "@v": "b0de7c2a-9400-4bb4-816a-7ca8dddf0cc8::1",
+            "id": "taxid:469008",
+            "rank": "STRAIN",
+            "title": {
+              "en": "Escherichia coli BL21(DE3)"
+            }
+          },
+          "expression_source_type": "Recombinantly",
+          "external_databases": [
+            "uniprot:Q2NB98",
+            "pdb:8A5S"
+          ],
+          "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+          "molecular_weight": {
+            "unit": "g/mol",
+            "value": 23157.0
+          },
+          "name": "EL222",
+          "polymer_type": "polypeptide(L)",
+          "quality_controls": {
+            "identity": {
+              "assessed": "Yes",
+              "by_intact_mass": {
+                "deviation_from_expected_mass": {
+                  "unit": "g/mol",
+                  "value": 1.0
+                },
+                "method": "Mass spectrometry"
+              }
+            },
+            "purity": {
+              "assessed": "Yes",
+              "method": "SDS-PAGE",
+              "purity_percentage": ">90 %"
+            }
+          },
+          "sequence": "GADDTRVEVQ PPAQWVLDLI EASPIASVVS DPRLADNPLI AINQAFTDLT\nGYSEEECVGR NCRFLAGSGT EPWLTDKIRQ GVREHKPVLV EILNYKKDGT\nPFRNAVLVAP IYDDDDELLY FLGSQVEVDD DQPNMGMARR ERAAEMLKTL\nSPRQLEVTTL VASGLRNKEV AARLGLSEKT VKMHRGLVME KLNLKTSADL\nVRIAVEAGIA",
+          "source_organism": {
+            "@v": "10cf420e-7736-4282-979d-6eb14e21cb51::1",
+            "id": "taxid:39960",
+            "rank": "SPECIES",
+            "title": {
+              "en": "Erythrobacter litoralis"
+            }
+          },
+          "type": "Polymer",
+          "variant": "Contains residues 17-225 from the parental sequence plus an addtional alanine at the C-terminus"
+        },
+        {
+          "additional_specifications": [
+            "The reverse strand sequence is 5\u2019\u2013CAT GGA CTA AAG GCT ACC TA\u20133\u2019"
+          ],
+          "expression_source_type": "Synthetically",
+          "id": "a295a6fe-2106-4c8c-bbd7-e7713a451d4e",
+          "modifications": {
+            "chemical": [
+              {
+                "position": "5' (forward strand)",
+                "type": "Biotin"
+              }
+            ]
+          },
+          "molecular_weight": {
+            "unit": "g/mol",
+            "value": 16625.0
+          },
+          "name": "dsDNA20",
+          "polymer_type": "polydeoxyribonucleotide",
+          "sequence": "Forward: 5'- TTT TTT TTT TTT TTA GGT AGC CTT TAG TCC ATG -3'\nReverse: 5\u2019- CAT GGA CTA AAG GCT ACC TA -3\u2019",
+          "type": "Polymer"
+        },
+        {
+          "expression_source_type": "Synthetically",
+          "id": "6b10c43b-fb59-460a-b545-01aaa980a53c",
+          "modifications": {
+            "chemical": [
+              {
+                "position": "5'",
+                "type": "Biotin"
+              }
+            ]
+          },
+          "molecular_weight": {
+            "unit": "g/mol",
+            "value": 10515.0
+          },
+          "name": "Consensus b-ssDNA",
+          "polymer_type": "polydeoxyribonucleotide",
+          "sequence": "5'- TTT TTT TTT TTT TTA GGT AGC CTT TAG TCC ATG -3'",
+          "type": "Polymer"
+        },
+        {
+          "expression_source_type": "Synthetically",
+          "id": "45b11561-480b-419f-8fe1-ef39e0512e1b",
+          "molecular_weight": {
+            "unit": "g/mol",
+            "value": 6111.0
+          },
+          "name": "Complementary consensus ssDNA",
+          "polymer_type": "polydeoxyribonucleotide",
+          "sequence": "5\u2019- CAT GGA CTA AAG GCT ACC TA -3",
+          "type": "Polymer"
+        }
+      ],
+      "funding_references": [
+        {
+          "@v": "e0dad937-8d8d-4628-9b39-bcc6aa210d94::1",
+          "funder_name": "Czech Science Foundation (GACR)",
+          "grant_id": "24-11819S",
+          "id": "oa:cac42f3a-6fc5-4d58-8727-615d2084419a",
+          "title": {
+            "en": "Time-resolved vibrational spectroscopy of proteins assisted by genetically encoded non-canonical amino acids"
+          }
+        },
+        {
+          "@v": "02e1a648-fdf4-4518-af78-9eaebad0f408::1",
+          "funder_name": "European Regional Development Fund",
+          "grant_id": "CZ.02.01.01/00/23_015/0008175",
+          "id": "oa:7c061965-092d-4282-a2c4-ad19673c3073",
+          "title": {
+            "en": "Innovation of Czech Infrastructure for Integrative Structural Biology"
+          }
+        },
+        {
+          "@v": "2e6bb2fe-89c3-48ce-8791-ad4f4df61ad0::1",
+          "funder_name": "MEYS CR",
+          "grant_id": " LM2023042",
+          "id": "oa:5e0f5b4f-78cb-469b-91bb-d6705c76f163",
+          "title": {
+            "en": "CIISB, Instruct-CZ Centre of Instruct-ERIC EU consortium"
+          }
+        }
+      ],
+      "instrument": {
+        "@v": "7db0ea68-7b8e-47a6-9e36-288f0b42e02f::1",
+        "id": "ins:32",
+        "manufacturer": "Sartorius",
+        "title": {
+          "en": "Octet R8 (Eight-Channel System)"
+        }
+      },
+      "method": "Bio-layer interferometry (BLI)",
+      "record_information": {
+        "access_rights": "open",
+        "copyright": "Anyone is free to distribute the data and metadata",
+        "date_available": "2026-01-05",
+        "deposition_date": "2025-07-23",
+        "external_identifier": "10.71479/xffwr-bf334",
+        "license": {
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        "publisher": "MBDB",
+        "resource_type": "BLI",
+        "resource_type_general": "Dataset",
+        "subject_category": "Biophysics",
+        "title": "Interaction of EL222 with DNA (light 3-min delay)"
+      },
+      "results": [
+        {
+          "entities_involved": [
+            {
+              "copy_number": 2.0,
+              "entity": {
+                "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                "name": "EL222"
+              }
+            },
+            {
+              "copy_number": 1.0,
+              "entity": {
+                "id": "a295a6fe-2106-4c8c-bbd7-e7713a451d4e",
+                "name": "dsDNA20"
+              }
+            }
+          ],
+          "id": "f195042d-979f-49fb-8590-8e6c6aa7d327",
+          "name": "ka,D-DNA (association rate of EL222 dimer interaction with DNA)",
+          "type": "Association rate kOn",
+          "unit": "M^-1 s^-1",
+          "value": 2000.0
+        },
+        {
+          "entities_involved": [
+            {
+              "copy_number": 2.0,
+              "entity": {
+                "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                "name": "EL222"
+              }
+            },
+            {
+              "copy_number": 1.0,
+              "entity": {
+                "id": "a295a6fe-2106-4c8c-bbd7-e7713a451d4e",
+                "name": "dsDNA20"
+              }
+            }
+          ],
+          "id": "3a848c52-1cc7-4ef9-86e8-bdd797fa9aba",
+          "name": "kd,D-DNA (dissociation constant of EL222 dimer interaction with DNA)",
+          "type": "Dissociation rate kOff",
+          "unit": "s^-1",
+          "value": 0.002
+        },
+        {
+          "entities_involved": [
+            {
+              "copy_number": 2.0,
+              "entity": {
+                "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                "name": "EL222"
+              }
+            },
+            {
+              "copy_number": 1.0,
+              "entity": {
+                "id": "a295a6fe-2106-4c8c-bbd7-e7713a451d4e",
+                "name": "dsDNA20"
+              }
+            }
+          ],
+          "id": "48231ff2-2e40-464c-96ed-c21e8c048da4",
+          "name": "KD,D-DNA (equilibrium dissociation constant of EL222 dimer interaction with DNA)",
+          "type": "Constant of dissociation KD",
+          "unit": "\u00b5M",
+          "value": 1.0
+        }
+      ],
+      "schema_version": "0.15.0"
+    },
+    "method_specific_parameters": {
+      "data_analysis": [
+        {
+          "data_fitting": {
+            "model": "Two-state binding model where monomeric EL222 is in equilibrium with 2 dimeric assemblies (D1 and D2). Both D1 and D2 are able to interact with DNA. For more details see the Supplementary Information of the associated paper (S9. Kinetic models).",
+            "software_name": "BIAevaluation",
+            "software_version": "4.1"
+          }
+        }
+      ],
+      "experiment_type": "Affinity",
+      "measurement_protocol": [
+        {
+          "id": "14775c7e-a7c8-4348-9acd-09fcf4ad9d23",
+          "name": "First baseline (before illumination)",
+          "shaking_speed": {
+            "unit": "RPM",
+            "value": 1000
+          },
+          "start_time": {
+            "unit": "seconds",
+            "value": 0.0
+          },
+          "time_length": {
+            "unit": "seconds",
+            "value": 880.0
+          },
+          "type": "Baseline"
+        },
+        {
+          "id": "ce0eca9b-ac62-4369-b6b1-b95d85bf0815",
+          "name": "Immobilization of biotinylated forward-ssDNA (before illumination)",
+          "shaking_speed": {
+            "unit": "RPM",
+            "value": 1000
+          },
+          "start_time": {
+            "unit": "seconds",
+            "value": 880.0
+          },
+          "time_length": {
+            "unit": "seconds",
+            "value": 90.0
+          },
+          "type": "Load"
+        },
+        {
+          "id": "1e18944b-f9e6-4e01-a2a7-708fbb38d057",
+          "name": "Second baseline (before illumination)",
+          "shaking_speed": {
+            "unit": "RPM",
+            "value": 1000
+          },
+          "start_time": {
+            "unit": "seconds",
+            "value": 970.0
+          },
+          "time_length": {
+            "unit": "seconds",
+            "value": 180.0
+          },
+          "type": "Baseline"
+        },
+        {
+          "id": "2d6d202d-6f89-4200-a9be-2b68d0c283c3",
+          "name": "Immobilization of reverse-ssDNA for in situ annealing of dsDNA (before illumination)",
+          "shaking_speed": {
+            "unit": "RPM",
+            "value": 1000
+          },
+          "start_time": {
+            "unit": "seconds",
+            "value": 1150.0
+          },
+          "time_length": {
+            "unit": "seconds",
+            "value": 90.0
+          },
+          "type": "Load"
+        },
+        {
+          "id": "54c9954c-3fc4-4b18-b20f-c84143eda83a",
+          "name": "Third baseline (immediately after illumination)",
+          "shaking_speed": {
+            "unit": "RPM",
+            "value": 1000
+          },
+          "start_time": {
+            "unit": "seconds",
+            "value": 0.0
+          },
+          "time_length": {
+            "unit": "seconds",
+            "value": 180.0
+          },
+          "type": "Baseline"
+        },
+        {
+          "id": "fd471101-1865-4b37-8c4d-41973305464b",
+          "name": "EL222-DNA association (3 minutes after illumination)",
+          "shaking_speed": {
+            "unit": "RPM",
+            "value": 1000
+          },
+          "start_time": {
+            "unit": "seconds",
+            "value": 180.0
+          },
+          "time_length": {
+            "unit": "seconds",
+            "value": 301.0
+          },
+          "type": "Association"
+        },
+        {
+          "id": "372a4d87-0b6b-4adb-bcfd-b216ea1810c1",
+          "name": "EL222-DNA dissociation (8 minutes after illumination)",
+          "shaking_speed": {
+            "unit": "RPM",
+            "value": 1000
+          },
+          "start_time": {
+            "unit": "seconds",
+            "value": 481.0
+          },
+          "time_length": {
+            "unit": "seconds",
+            "value": 1600.0
+          },
+          "type": "Dissociation"
+        }
+      ],
+      "measurements": [
+        {
+          "id": "f56a76b4-a3fb-4065-b699-2795eb0643f6",
+          "measurement_protocol_step": {
+            "id": "54c9954c-3fc4-4b18-b20f-c84143eda83a",
+            "name": "Third baseline (immediately after illumination)"
+          },
+          "name": "Set 2: EL222 20 uM third baseline",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 20.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "D5"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "52b6759c-11ea-457c-affe-23298e675d6c",
+          "measurement_protocol_step": {
+            "id": "54c9954c-3fc4-4b18-b20f-c84143eda83a",
+            "name": "Third baseline (immediately after illumination)"
+          },
+          "name": "Set 2: EL222 16 uM third baseline",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 16.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "C5"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "8b41a8bb-6c6e-4374-9f8b-c60745b84e18",
+          "measurement_protocol_step": {
+            "id": "54c9954c-3fc4-4b18-b20f-c84143eda83a",
+            "name": "Third baseline (immediately after illumination)"
+          },
+          "name": "Set 2: EL222 12 uM third baseline",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 12.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "G8"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "a43af15b-4184-4e9f-9d83-795225cf8306",
+          "measurement_protocol_step": {
+            "id": "54c9954c-3fc4-4b18-b20f-c84143eda83a",
+            "name": "Third baseline (immediately after illumination)"
+          },
+          "name": "Set 2: EL222 8 uM third baseline",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 8.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "E5"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "38a5ebfa-fc8e-4518-9da2-0dda486099ec",
+          "measurement_protocol_step": {
+            "id": "54c9954c-3fc4-4b18-b20f-c84143eda83a",
+            "name": "Third baseline (immediately after illumination)"
+          },
+          "name": "Set 2: EL222 6 uM third baseline",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 6.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "H8"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "93a61143-a7db-4669-87b8-10ce31a3f3e8",
+          "measurement_protocol_step": {
+            "id": "54c9954c-3fc4-4b18-b20f-c84143eda83a",
+            "name": "Third baseline (immediately after illumination)"
+          },
+          "name": "Set 2: EL222 4 uM third baseline",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 4.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "B5"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "2d217fef-f7ca-4929-bba3-391fa27f6bdb",
+          "measurement_protocol_step": {
+            "id": "54c9954c-3fc4-4b18-b20f-c84143eda83a",
+            "name": "Third baseline (immediately after illumination)"
+          },
+          "name": "Set 2: EL222 2 uM third baseline",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 2.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "F5"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "682a1de7-acc0-4183-9c78-315993d99f9f",
+          "measurement_protocol_step": {
+            "id": "54c9954c-3fc4-4b18-b20f-c84143eda83a",
+            "name": "Third baseline (immediately after illumination)"
+          },
+          "name": "Set 2: EL222 0 uM association (third baseline)",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 0.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "G5"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "c80f51d6-79eb-487b-93a4-4925d8979b7f",
+          "measurement_protocol_step": {
+            "id": "fd471101-1865-4b37-8c4d-41973305464b",
+            "name": "EL222-DNA association (3 minutes after illumination)"
+          },
+          "name": "Set 2: EL222 20 uM association (3 minutes after illumination)",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 20.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "preparation_protocol": [
+              {
+                "description": "Samples were illuminated ex situ for 300 seconds with a wavelength of 450 nm and an irradiance of around 5 mW/cm2. The time delay between the end of the illumination and the start of the association phase was 3 minutes (due to the 3 minutes requrired to measure the third baseline)",
+                "name": "Ex situ illumination"
+              }
+            ],
+            "well_position": "D6"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "5930834c-d2d4-4c2f-b968-cbe54a9bf27b",
+          "measurement_protocol_step": {
+            "id": "fd471101-1865-4b37-8c4d-41973305464b",
+            "name": "EL222-DNA association (3 minutes after illumination)"
+          },
+          "name": "Set 2: EL222 16 uM association (3 minutes after illumination)",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 16.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "preparation_protocol": [
+              {
+                "description": "Samples were illuminated ex situ for 300 seconds with a wavelength of 450 nm and an irradiance of around 5 mW/cm2. The time delay between the end of the illumination and the start of the association phase was 3 minutes (due to the 3 minutes requrired to measure the third baseline)",
+                "name": "Ex situ illumination"
+              }
+            ],
+            "well_position": "C6"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "a67ecd51-405f-4bf1-a113-fe4dbf595887",
+          "measurement_protocol_step": {
+            "id": "fd471101-1865-4b37-8c4d-41973305464b",
+            "name": "EL222-DNA association (3 minutes after illumination)"
+          },
+          "name": "Set 2: EL222 12 uM association (3 minutes after illumination)",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 12.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "preparation_protocol": [
+              {
+                "description": "Samples were illuminated ex situ for 300 seconds with a wavelength of 450 nm and an irradiance of around 5 mW/cm2. The time delay between the end of the illumination and the start of the association phase was 3 minutes (due to the 3 minutes requrired to measure the third baseline)",
+                "name": "Ex situ illumination"
+              }
+            ],
+            "well_position": "G9"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "3122480c-e4cd-451f-aeb9-9c7f7d9c5216",
+          "measurement_protocol_step": {
+            "id": "fd471101-1865-4b37-8c4d-41973305464b",
+            "name": "EL222-DNA association (3 minutes after illumination)"
+          },
+          "name": "Set 2: EL222 8 uM association (3 minutes after illumination)",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 8.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "preparation_protocol": [
+              {
+                "description": "Samples were illuminated ex situ for 300 seconds with a wavelength of 450 nm and an irradiance of around 5 mW/cm2. The time delay between the end of the illumination and the start of the association phase was 3 minutes (due to the 3 minutes requrired to measure the third baseline)",
+                "name": "Ex situ illumination"
+              }
+            ],
+            "well_position": "E6"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "c6738b80-40fa-435d-a0cd-9fe1ed1d24d6",
+          "measurement_protocol_step": {
+            "id": "fd471101-1865-4b37-8c4d-41973305464b",
+            "name": "EL222-DNA association (3 minutes after illumination)"
+          },
+          "name": "Set 2: EL222 6 uM association (3 minutes after illumination)",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 6.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "preparation_protocol": [
+              {
+                "description": "Samples were illuminated ex situ for 300 seconds with a wavelength of 450 nm and an irradiance of around 5 mW/cm2. The time delay between the end of the illumination and the start of the association phase was 3 minutes (due to the 3 minutes requrired to measure the third baseline)",
+                "name": "Ex situ illumination"
+              }
+            ],
+            "well_position": "H9"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "9251d9e8-f9f5-4cd1-bcf1-bb97648f3b2d",
+          "measurement_protocol_step": {
+            "id": "fd471101-1865-4b37-8c4d-41973305464b",
+            "name": "EL222-DNA association (3 minutes after illumination)"
+          },
+          "name": "Set 2: EL222 4 uM association (3 minutes after illumination)",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 4.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "preparation_protocol": [
+              {
+                "description": "Samples were illuminated ex situ for 300 seconds with a wavelength of 450 nm and an irradiance of around 5 mW/cm2. The time delay between the end of the illumination and the start of the association phase was 3 minutes (due to the 3 minutes requrired to measure the third baseline)",
+                "name": "Ex situ illumination"
+              }
+            ],
+            "well_position": "B6"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "3042aba0-dc14-4f2c-ba39-cfb2e0f415df",
+          "measurement_protocol_step": {
+            "id": "fd471101-1865-4b37-8c4d-41973305464b",
+            "name": "EL222-DNA association (3 minutes after illumination)"
+          },
+          "name": "Set 2: EL222 2 uM association (3 minutes after illumination)",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 2.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "preparation_protocol": [
+              {
+                "description": "Samples were illuminated ex situ for 300 seconds with a wavelength of 450 nm and an irradiance of around 5 mW/cm2. The time delay between the end of the illumination and the start of the association phase was 3 minutes (due to the 3 minutes requrired to measure the third baseline)",
+                "name": "Ex situ illumination"
+              }
+            ],
+            "well_position": "F6"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "81ca0f61-80ef-4ef9-94cc-e4445310a799",
+          "measurement_protocol_step": {
+            "id": "fd471101-1865-4b37-8c4d-41973305464b",
+            "name": "EL222-DNA association (3 minutes after illumination)"
+          },
+          "name": "Set 2: EL222 0 uM association (3 minutes after illumination)",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 0.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "G6"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "f3e03646-46b8-455b-84bc-344bf0dfb756",
+          "measurement_protocol_step": {
+            "id": "372a4d87-0b6b-4adb-bcfd-b216ea1810c1",
+            "name": "EL222-DNA dissociation (8 minutes after illumination)"
+          },
+          "name": "Set 2: EL222 20 uM dissociation",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 20.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "D7"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "732e01f6-4588-4a90-9043-8358549dc83e",
+          "measurement_protocol_step": {
+            "id": "372a4d87-0b6b-4adb-bcfd-b216ea1810c1",
+            "name": "EL222-DNA dissociation (8 minutes after illumination)"
+          },
+          "name": "Set 2: EL222 16 uM dissociation",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 16.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "C7"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "8f140977-d6e1-4c9b-bd3e-4105bed446e6",
+          "measurement_protocol_step": {
+            "id": "372a4d87-0b6b-4adb-bcfd-b216ea1810c1",
+            "name": "EL222-DNA dissociation (8 minutes after illumination)"
+          },
+          "name": "Set 2: EL222 12 uM dissociation",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 12.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "G10"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "d265e8e6-b687-41c6-8019-12c8fce86375",
+          "measurement_protocol_step": {
+            "id": "372a4d87-0b6b-4adb-bcfd-b216ea1810c1",
+            "name": "EL222-DNA dissociation (8 minutes after illumination)"
+          },
+          "name": "Set 2: EL222 8 uM dissociation",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 8.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "E7"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "e3131a32-7be2-410b-9d9e-cee11ed33e4f",
+          "measurement_protocol_step": {
+            "id": "372a4d87-0b6b-4adb-bcfd-b216ea1810c1",
+            "name": "EL222-DNA dissociation (8 minutes after illumination)"
+          },
+          "name": "Set 2: EL222 6 uM dissociation",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 6.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "H10"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "1d18d4df-4315-4756-b047-d04337f2292b",
+          "measurement_protocol_step": {
+            "id": "372a4d87-0b6b-4adb-bcfd-b216ea1810c1",
+            "name": "EL222-DNA dissociation (8 minutes after illumination)"
+          },
+          "name": "Set 2: EL222 4 uM dissociation",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 4.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "B7"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "02c59508-56aa-4b56-907f-2cfb313f4ed0",
+          "measurement_protocol_step": {
+            "id": "372a4d87-0b6b-4adb-bcfd-b216ea1810c1",
+            "name": "EL222-DNA dissociation (8 minutes after illumination)"
+          },
+          "name": "Set 2: EL222 2 uM dissociation",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 2.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "F7"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "064b55e0-6890-47f7-afd3-d177708529f0",
+          "measurement_protocol_step": {
+            "id": "372a4d87-0b6b-4adb-bcfd-b216ea1810c1",
+            "name": "EL222-DNA dissociation (8 minutes after illumination)"
+          },
+          "name": "Set 2: EL222 0 uM dissociation",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 0.0
+                },
+                "entity": {
+                  "id": "48ea2c66-1da9-4fd7-9c80-03c5f86944b1",
+                  "name": "EL222"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "G7"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "e3e1fb51-1030-434f-bbc4-1bf80d257238",
+          "measurement_protocol_step": {
+            "id": "14775c7e-a7c8-4348-9acd-09fcf4ad9d23",
+            "name": "First baseline (before illumination)"
+          },
+          "name": "Set 1: First baseline",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 0.0
+                },
+                "entity": {
+                  "id": "6b10c43b-fb59-460a-b545-01aaa980a53c",
+                  "name": "Consensus b-ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "1402edf6-d8c7-49ed-a5a9-1c8abbabd05a",
+              "name": "PBS"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "A1"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "a61f3733-7f4a-4b6b-8b52-05630acf0ea5",
+          "measurement_protocol_step": {
+            "id": "14775c7e-a7c8-4348-9acd-09fcf4ad9d23",
+            "name": "First baseline (before illumination)"
+          },
+          "name": "Set 1: First baseline",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 0.0
+                },
+                "entity": {
+                  "id": "6b10c43b-fb59-460a-b545-01aaa980a53c",
+                  "name": "Consensus b-ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "1402edf6-d8c7-49ed-a5a9-1c8abbabd05a",
+              "name": "PBS"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "B1"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "824f14e5-3894-4432-b8e4-7bbc740bd41b",
+          "measurement_protocol_step": {
+            "id": "14775c7e-a7c8-4348-9acd-09fcf4ad9d23",
+            "name": "First baseline (before illumination)"
+          },
+          "name": "Set 1: First baseline",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 0.0
+                },
+                "entity": {
+                  "id": "6b10c43b-fb59-460a-b545-01aaa980a53c",
+                  "name": "Consensus b-ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "1402edf6-d8c7-49ed-a5a9-1c8abbabd05a",
+              "name": "PBS"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "C1"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "dc3f4da4-1dc0-4249-acc9-242ddbe95b56",
+          "measurement_protocol_step": {
+            "id": "14775c7e-a7c8-4348-9acd-09fcf4ad9d23",
+            "name": "First baseline (before illumination)"
+          },
+          "name": "Set 1: First baseline",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 0.0
+                },
+                "entity": {
+                  "id": "6b10c43b-fb59-460a-b545-01aaa980a53c",
+                  "name": "Consensus b-ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "1402edf6-d8c7-49ed-a5a9-1c8abbabd05a",
+              "name": "PBS"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "D1"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "fc87d4eb-d3bd-4819-8738-ab247bc9555f",
+          "measurement_protocol_step": {
+            "id": "14775c7e-a7c8-4348-9acd-09fcf4ad9d23",
+            "name": "First baseline (before illumination)"
+          },
+          "name": "Set 1: First baseline",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 0.0
+                },
+                "entity": {
+                  "id": "6b10c43b-fb59-460a-b545-01aaa980a53c",
+                  "name": "Consensus b-ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "1402edf6-d8c7-49ed-a5a9-1c8abbabd05a",
+              "name": "PBS"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "E1"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "8e9aaa94-2146-422a-9b15-c53dce940595",
+          "measurement_protocol_step": {
+            "id": "14775c7e-a7c8-4348-9acd-09fcf4ad9d23",
+            "name": "First baseline (before illumination)"
+          },
+          "name": "Set 1: First baseline",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 0.0
+                },
+                "entity": {
+                  "id": "6b10c43b-fb59-460a-b545-01aaa980a53c",
+                  "name": "Consensus b-ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "1402edf6-d8c7-49ed-a5a9-1c8abbabd05a",
+              "name": "PBS"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "F1"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "3831f364-ac97-453c-a551-605d8ddfa948",
+          "measurement_protocol_step": {
+            "id": "ce0eca9b-ac62-4369-b6b1-b95d85bf0815",
+            "name": "Immobilization of biotinylated forward-ssDNA (before illumination)"
+          },
+          "name": "Set 1: Immobilization of biotinylated DNA (forward strand)",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "nM",
+                  "value": 500.0
+                },
+                "entity": {
+                  "id": "6b10c43b-fb59-460a-b545-01aaa980a53c",
+                  "name": "Consensus b-ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "1402edf6-d8c7-49ed-a5a9-1c8abbabd05a",
+              "name": "PBS"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "A2"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "3f98581a-a091-4d21-b2d8-cc24b01e4ee4",
+          "measurement_protocol_step": {
+            "id": "ce0eca9b-ac62-4369-b6b1-b95d85bf0815",
+            "name": "Immobilization of biotinylated forward-ssDNA (before illumination)"
+          },
+          "name": "Set 1: Immobilization of biotinylated DNA (forward strand)",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "nM",
+                  "value": 500.0
+                },
+                "entity": {
+                  "id": "6b10c43b-fb59-460a-b545-01aaa980a53c",
+                  "name": "Consensus b-ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "1402edf6-d8c7-49ed-a5a9-1c8abbabd05a",
+              "name": "PBS"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "B2"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "0e366ce9-8dff-4762-ac96-be584d0ac8aa",
+          "measurement_protocol_step": {
+            "id": "ce0eca9b-ac62-4369-b6b1-b95d85bf0815",
+            "name": "Immobilization of biotinylated forward-ssDNA (before illumination)"
+          },
+          "name": "Set 1: Immobilization of biotinylated DNA (forward strand)",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "nM",
+                  "value": 500.0
+                },
+                "entity": {
+                  "id": "6b10c43b-fb59-460a-b545-01aaa980a53c",
+                  "name": "Consensus b-ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "1402edf6-d8c7-49ed-a5a9-1c8abbabd05a",
+              "name": "PBS"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "C2"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "12dc242a-9537-4798-873c-040762b1baa6",
+          "measurement_protocol_step": {
+            "id": "ce0eca9b-ac62-4369-b6b1-b95d85bf0815",
+            "name": "Immobilization of biotinylated forward-ssDNA (before illumination)"
+          },
+          "name": "Set 1: Immobilization of biotinylated DNA (forward strand)",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "nM",
+                  "value": 500.0
+                },
+                "entity": {
+                  "id": "6b10c43b-fb59-460a-b545-01aaa980a53c",
+                  "name": "Consensus b-ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "1402edf6-d8c7-49ed-a5a9-1c8abbabd05a",
+              "name": "PBS"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "D2"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "99c18dcb-8c5b-4669-b387-764deed0c11c",
+          "measurement_protocol_step": {
+            "id": "ce0eca9b-ac62-4369-b6b1-b95d85bf0815",
+            "name": "Immobilization of biotinylated forward-ssDNA (before illumination)"
+          },
+          "name": "Set 1: Immobilization of biotinylated DNA (forward strand)",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "nM",
+                  "value": 500.0
+                },
+                "entity": {
+                  "id": "6b10c43b-fb59-460a-b545-01aaa980a53c",
+                  "name": "Consensus b-ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "1402edf6-d8c7-49ed-a5a9-1c8abbabd05a",
+              "name": "PBS"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "E2"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "d5ec8023-51fa-4be9-aec4-1d4288cdc3ce",
+          "measurement_protocol_step": {
+            "id": "ce0eca9b-ac62-4369-b6b1-b95d85bf0815",
+            "name": "Immobilization of biotinylated forward-ssDNA (before illumination)"
+          },
+          "name": "Set 1: Immobilization of biotinylated DNA (forward strand)",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "nM",
+                  "value": 500.0
+                },
+                "entity": {
+                  "id": "6b10c43b-fb59-460a-b545-01aaa980a53c",
+                  "name": "Consensus b-ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "1402edf6-d8c7-49ed-a5a9-1c8abbabd05a",
+              "name": "PBS"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "F2"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "81dd6a53-9074-45cd-a3ad-6b2e5b59cc3b",
+          "measurement_protocol_step": {
+            "id": "1e18944b-f9e6-4e01-a2a7-708fbb38d057",
+            "name": "Second baseline (before illumination)"
+          },
+          "name": "Set 1: Second baseline",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 0.0
+                },
+                "entity": {
+                  "id": "45b11561-480b-419f-8fe1-ef39e0512e1b",
+                  "name": "Complementary consensus ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "A3"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "5c1724f4-a58e-4c76-bace-64eb8637c14c",
+          "measurement_protocol_step": {
+            "id": "1e18944b-f9e6-4e01-a2a7-708fbb38d057",
+            "name": "Second baseline (before illumination)"
+          },
+          "name": "Set 1: Second baseline",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 0.0
+                },
+                "entity": {
+                  "id": "45b11561-480b-419f-8fe1-ef39e0512e1b",
+                  "name": "Complementary consensus ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "B3"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "bdc64d88-8992-4f78-9f28-d399f60486df",
+          "measurement_protocol_step": {
+            "id": "1e18944b-f9e6-4e01-a2a7-708fbb38d057",
+            "name": "Second baseline (before illumination)"
+          },
+          "name": "Set 1: Second baseline",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 0.0
+                },
+                "entity": {
+                  "id": "45b11561-480b-419f-8fe1-ef39e0512e1b",
+                  "name": "Complementary consensus ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "C3"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "bd567bdd-a159-4b2d-aec1-954bf142d253",
+          "measurement_protocol_step": {
+            "id": "1e18944b-f9e6-4e01-a2a7-708fbb38d057",
+            "name": "Second baseline (before illumination)"
+          },
+          "name": "Set 1: Second baseline",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 0.0
+                },
+                "entity": {
+                  "id": "45b11561-480b-419f-8fe1-ef39e0512e1b",
+                  "name": "Complementary consensus ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "D3"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "f57dc45b-ae05-44bc-a5cd-374c5592df76",
+          "measurement_protocol_step": {
+            "id": "1e18944b-f9e6-4e01-a2a7-708fbb38d057",
+            "name": "Second baseline (before illumination)"
+          },
+          "name": "Set 1: Second baseline",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 0.0
+                },
+                "entity": {
+                  "id": "45b11561-480b-419f-8fe1-ef39e0512e1b",
+                  "name": "Complementary consensus ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "E3"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "470f2572-d4f0-4d20-85ec-719abf830489",
+          "measurement_protocol_step": {
+            "id": "1e18944b-f9e6-4e01-a2a7-708fbb38d057",
+            "name": "Second baseline (before illumination)"
+          },
+          "name": "Set 1: Second baseline",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "\u00b5M",
+                  "value": 0.0
+                },
+                "entity": {
+                  "id": "45b11561-480b-419f-8fe1-ef39e0512e1b",
+                  "name": "Complementary consensus ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "F3"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "3d7a5b5a-9708-4dfd-ba24-8abd9007f835",
+          "measurement_protocol_step": {
+            "id": "2d6d202d-6f89-4200-a9be-2b68d0c283c3",
+            "name": "Immobilization of reverse-ssDNA for in situ annealing of dsDNA (before illumination)"
+          },
+          "name": "Set 1: Immobilization of DNA (reverse strand)",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "nM",
+                  "value": 100.0
+                },
+                "entity": {
+                  "id": "45b11561-480b-419f-8fe1-ef39e0512e1b",
+                  "name": "Complementary consensus ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "A4"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "352911c3-765b-4c89-980e-41d1110557f7",
+          "measurement_protocol_step": {
+            "id": "2d6d202d-6f89-4200-a9be-2b68d0c283c3",
+            "name": "Immobilization of reverse-ssDNA for in situ annealing of dsDNA (before illumination)"
+          },
+          "name": "Set 1: Immobilization of DNA (reverse strand)",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "nM",
+                  "value": 100.0
+                },
+                "entity": {
+                  "id": "45b11561-480b-419f-8fe1-ef39e0512e1b",
+                  "name": "Complementary consensus ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "B4"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "93ff0db9-a7eb-40fb-b465-9dafdea45642",
+          "measurement_protocol_step": {
+            "id": "ce0eca9b-ac62-4369-b6b1-b95d85bf0815",
+            "name": "Immobilization of biotinylated forward-ssDNA (before illumination)"
+          },
+          "name": "Set 1: Immobilization of DNA (reverse strand)",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "nM",
+                  "value": 100.0
+                },
+                "entity": {
+                  "id": "45b11561-480b-419f-8fe1-ef39e0512e1b",
+                  "name": "Complementary consensus ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "C4"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "aac3409a-85a3-4d45-862a-470dd7c5878b",
+          "measurement_protocol_step": {
+            "id": "2d6d202d-6f89-4200-a9be-2b68d0c283c3",
+            "name": "Immobilization of reverse-ssDNA for in situ annealing of dsDNA (before illumination)"
+          },
+          "name": "Set 1: Immobilization of DNA (reverse strand)",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "nM",
+                  "value": 100.0
+                },
+                "entity": {
+                  "id": "45b11561-480b-419f-8fe1-ef39e0512e1b",
+                  "name": "Complementary consensus ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "D4"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "51ba4402-661f-4a53-9a59-2983bca42643",
+          "measurement_protocol_step": {
+            "id": "2d6d202d-6f89-4200-a9be-2b68d0c283c3",
+            "name": "Immobilization of reverse-ssDNA for in situ annealing of dsDNA (before illumination)"
+          },
+          "name": "Set 1: Immobilization of DNA (reverse strand)",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "nM",
+                  "value": 100.0
+                },
+                "entity": {
+                  "id": "45b11561-480b-419f-8fe1-ef39e0512e1b",
+                  "name": "Complementary consensus ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "E4"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        },
+        {
+          "id": "0f31ca14-79b2-4dc5-a104-635c3ea2119f",
+          "measurement_protocol_step": {
+            "id": "2d6d202d-6f89-4200-a9be-2b68d0c283c3",
+            "name": "Immobilization of reverse-ssDNA for in situ annealing of dsDNA (before illumination)"
+          },
+          "name": "Set 1: Immobilization of DNA (reverse strand)",
+          "sample": {
+            "analytes": [
+              {
+                "concentration": {
+                  "unit": "nM",
+                  "value": 100.0
+                },
+                "entity": {
+                  "id": "45b11561-480b-419f-8fe1-ef39e0512e1b",
+                  "name": "Complementary consensus ssDNA"
+                }
+              }
+            ],
+            "chemical_environment": {
+              "id": "acb18049-a83b-4d44-9577-e7c44e7a61ec",
+              "name": "MES 50 mM, NaCl 150 mM, BSA 250 \u00b5g/mL"
+            },
+            "plate": {
+              "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+              "name": "96-well sample plate 1 (p1)"
+            },
+            "well_position": "F4"
+          },
+          "sensor": {
+            "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+            "name": "Streptavidin (SA)"
+          }
+        }
+      ],
+      "plates": [
+        {
+          "id": "6e8f7cb1-24a7-4b42-a51d-403b0724478c",
+          "name": "96-well sample plate 1 (p1)",
+          "wells": "96"
+        }
+      ],
+      "schema_version": "0.9.9",
+      "sensors": [
+        {
+          "id": "2153b699-b73f-417d-a1f7-9a857f4c0e86",
+          "name": "Streptavidin (SA)",
+          "supplier": {
+            "name": "Sartorius"
+          }
+        }
+      ]
+    }
+  },
+  "parent": {
+    "access": {
+      "grants": [],
+      "links": [],
+      "owned_by": {
+        "user": "51"
+      },
+      "settings": {
+        "accept_conditions_text": null,
+        "allow_guest_requests": true,
+        "allow_user_requests": true,
+        "secret_link_expiration": 0
+      }
+    },
+    "communities": {},
+    "id": "mjxnd-cj264",
+    "is_verified": false,
+    "pids": null,
+    "workflow": "individual"
+  },
+  "pids": {
+    "doi": {
+      "identifier": "10.71479/xffwr-bf334",
+      "provider": "datacite"
+    }
+  },
+  "revision_id": 4,
+  "state": "published",
+  "state_timestamp": "2026-01-05T12:36:49.323081+00:00",
+  "stats": {
+    "all_versions": {
+      "data_volume": 0.0,
+      "downloads": 0,
+      "unique_downloads": 0,
+      "unique_views": 0,
+      "views": 0
+    },
+    "this_version": {
+      "data_volume": 0.0,
+      "downloads": 0,
+      "unique_downloads": 0,
+      "unique_views": 0,
+      "views": 0
+    }
+  },
+  "status": "published",
+  "updated": "2026-01-05T12:36:50.361636+00:00",
+  "versions": {
+    "index": 1,
+    "is_latest": true,
+    "is_latest_draft": true
+  }
+}
