@@ -6,6 +6,7 @@
 | `<id>-converted.json` | The production copy repaired for the RDM 14 model by `convert_production.py` (see below). Imports with 0 validation errors. |
 | `6g5wd-zxy65-production.json`, `-converted.json` | MST record `6g5wd-zxy65`, complete (depositors, funding). |
 | `gf2bm-df854-production.json`, `-converted.json` | MST record `gf2bm-df854`, complete (depositors, funding incl. ERDF). |
+| `bli/xffwr-bf334.json`, `-converted.json` | BLI record `xffwr-bf334` (production copy, converted), complete (depositors, funding). |
 | `mst/6g5wd-zxy65.json` | Older simplified variant of the same record: depositors emptied, so the draft does not validate (missing `depositor`, `principal_contact`). |
 | `mst/orig_6g5wd-zxy65.json` | Unmodified older export of the same record (old MBDB format, does not import as-is). |
 | `convert_production.py` | Production parser (first version): production copy -> importable record. |
@@ -24,8 +25,8 @@
 3. Try the import (below). If it fails, the error says what else needs repairing; add that
    repair to `convert_production.py` and to the list below.
 
-`convert_production.py` currently handles MST records (`metadata.general_parameters`); other models
-may need more.
+`convert_production.py` converts `metadata.general_parameters`, which all methods share; it has been
+checked on MST and BLI records.
 
 ## Importing
 
@@ -67,7 +68,10 @@ version. The repairs done on these records are the list of what such a parser ha
    (European Commission: ERDF is an EU fund, not an organisation; ROR maps its Crossref funder id there).
 5. **Instrument:** top-level `manufacturer` -> `props.manufacturer`.
 6. **Drop old relation snapshots** (`"@v": "<uuid>::<revision>"`) everywhere in the record.
-7. **Missing vocabulary items** (affiliations, funders, awards, chemicals, organisms) must exist before the
+7. **Made-up ROR ids.** rdm-12 also has affiliations created locally, with a uuid written as a ROR id
+   (`"ror:87935ca9-..."`, Institute of Photonics and Electronics). They are kept with the uuid as id, but
+   without a ROR identifier (Invenio rejects it). Better: find the real ROR id and map it in the parser.
+8. **Missing vocabulary items** (affiliations, funders, awards, chemicals, organisms) must exist before the
    record is created: either created from the embedded data (as `upload_data.py` does) or added to
    `app_data/vocabularies`.
 
@@ -82,4 +86,4 @@ Open points for the parsers:
 - Award ids contain the grant number as-is, e.g. `00k4n6c32::CZ.02.01.01/00/23_015/0008175`: the `/` may be a
   problem in URLs like `/api/awards/<id>`.
 - Depositor identifiers stay as `orcid:...` strings (model field is a plain keyword array).
-- Only two MST records have been checked; other models (SPR, ITC, BLI, MP) and other records may need more repairs.
+- Checked so far: MST records and BLI `xffwr-bf334`; other models (SPR, ITC, MP) and other records may need more repairs.
