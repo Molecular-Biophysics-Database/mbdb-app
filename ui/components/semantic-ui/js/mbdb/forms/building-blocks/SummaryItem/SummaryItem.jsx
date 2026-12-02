@@ -22,6 +22,7 @@ export const SummaryItem = ({
   cells,
   onEdit,
   onRemove,
+  onDuplicate,
   detail = null,
   itemName,
 }) => {
@@ -118,6 +119,21 @@ export const SummaryItem = ({
               >
                 Edit
               </Button>{" "}
+              {onDuplicate && (
+                <>
+                  <Button
+                    basic
+                    icon
+                    size="mini"
+                    type="button"
+                    aria-label={`Duplicate ${itemName}`}
+                    title="Duplicate"
+                    onClick={onDuplicate}
+                  >
+                    <Icon name="copy outline" />
+                  </Button>{" "}
+                </>
+              )}
             </>
           )}
           {!reviewMode && onRemove !== undefined && (
@@ -161,6 +177,8 @@ SummaryItem.propTypes = {
   cells: PropTypes.arrayOf(PropTypes.func).isRequired,
   onEdit: PropTypes.func.isRequired,
   onRemove: PropTypes.func,
+  // adds a copy of the row (a "Duplicate" button), when given
+  onDuplicate: PropTypes.func,
   detail: PropTypes.node,
   itemName: PropTypes.string.isRequired,
 };

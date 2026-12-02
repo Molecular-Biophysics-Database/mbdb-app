@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext, useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { getIn, useFormikContext } from "formik";
 import cloneDeep from "lodash/cloneDeep";
@@ -28,6 +28,14 @@ import {
   useEditSession,
 } from "@js/mbdb/forms/building-blocks/EditModal";
 
+// The side list as a tree across two modal levels: a ModalArrayField with
+// `navChildren` gives the nested list of the edited item's children the whole
+// tree and a way to jump to another item's child. Another parent level (the
+// files' modal) provides the same value: { childOffsets: { <list path>: <its
+// first child's index> }, nav: { title, items, children, active },
+// select(index, childIndex), pendingChild, clearPending, setChildOpen }.
+export const NavTree = React.createContext(null);
+
 // Summary table of complex objects; editing happens in a modal bound directly
 // to the real Formik path (design/building-blocks/ModalArrayField.md).
 export const ModalArrayField = ({
@@ -41,6 +49,8 @@ export const ModalArrayField = ({
   crumbNoun,
   columns,
   newItemOptions,
+  copyOptions = [],
+  duplicate,
   initialValue = {},
   withIds = false,
   renderForm,
@@ -48,6 +58,8 @@ export const ModalArrayField = ({
   detailProps,
   navTitle,
   navType = true,
+  navChildren,
+  navNumbered = false,
 }) => {
   const { values } = useFormikContext();
   // review mode: no Add button or menu (and so the modal is never opened)
@@ -87,6 +99,79 @@ export const ModalArrayField = ({
   };
   const openEdit = (index, scrollToError = false) =>
     openExisting(index, { scrollToError });
+
+  // this list is (one of) the children of the item a parent level is
+  // editing: its side list is the parent's tree, where its own items start at
+  // `offset` (a parent may have several child lists), and a child picked
+  // there opens here
+  const tree = useContext(NavTree);
+  const offset = tree?.childOffsets[fieldPath];
+  const isChildList = offset !== undefined;
+  const ownChild = (c) =>
+    isChildList && c !== null && c >= offset && c < offset + items.length;
+  const pendingChild = tree?.pendingChild ?? null;
+  // a child list's open modal replaces the parent's on screen: the parent
+  // hides while it is open (one modal whose body changes)
+  const childOpen = isChildList && session !== null;
+  useEffect(() => {
+    if (isChildList) tree.setChildOpen(childOpen);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [childOpen]);
+  useEffect(() => {
+    if (!ownChild(pendingChild)) return;
+    openEdit(pendingChild - offset);
+    tree.clearPending();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingChild]);
+
+  // a parent level: each item's children, in the order of `navChildren`'s
+  // keys, as one flat list under it
+  const childKeys =
+    typeof navChildren === "string"
+      ? [[navChildren, undefined]]
+      : Object.entries(navChildren ?? {});
+  const childrenOf = (item) =>
+    childKeys.flatMap(([key, kind]) =>
+      (Array.isArray(item?.[key]) ? item[key] : []).map((child) => ({
+        key,
+        kind,
+        child,
+      }))
+    );
+  // the flat child index to open once its child list is mounted
+  const [pending, setPending] = useState(null);
+  // a parent level: whether a child's modal is open in place of this one
+  const [covered, setCovered] = useState(false);
+  const childNodes = navChildren
+    ? items.map((item) =>
+        childrenOf(item).map(({ kind, child }, i) => (
+          <NavItem
+            // eslint-disable-next-line react/no-array-index-key
+            key={i}
+            item={child}
+            label={child?.type ?? ""}
+            kind={kind}
+            withType={false}
+          />
+        ))
+      )
+    : undefined;
+  const hasChildren = childNodes?.some((c) => c.length > 0);
+  const navItems = items.map((item, index) => (
+    <NavItem
+      key={keyFor(item, index)}
+      item={item}
+      label={itemLabel(item)}
+      withType={navType}
+      number={navNumbered ? index + 1 : undefined}
+    />
+  ));
+  // switching keeps the edits, like Done; a picked child opens in the nested
+  // list once it is mounted (or at once, when it already is)
+  const selectInTree = (index, childIndex) => {
+    if (index !== session.key) openEdit(index);
+    setPending(childIndex ?? null);
+  };
 
   // the item currently being edited: its crumb goes to a nested modal's
   // breadcrumb (`crumbLabel`, default `itemLabel`) and its noun to the nested
@@ -137,6 +222,9 @@ export const ModalArrayField = ({
                     onRemove={
                       items.length > minItems ? () => remove(index) : undefined
                     }
+                    onDuplicate={
+                      duplicate ? () => openNew(duplicate(value)) : undefined
+                    }
                     detail={
                       detailGroups ? (
                         <DetailView
@@ -163,7 +251,7 @@ export const ModalArrayField = ({
         )}
         <ErrorMessages messages={listMessages} />
         {!reviewMode &&
-          (options.length === 1 ? (
+          (options.length === 1 && copyOptions.length === 0 ? (
             <Button
               type="button"
               icon
@@ -186,7 +274,7 @@ export const ModalArrayField = ({
               icon="add"
               className="icon small"
             >
-              <Dropdown.Menu>
+              <Dropdown.Menu className="mbdb-add-menu">
                 {options.map((option, i) => (
                   <Dropdown.Item
                     key={option.label ?? i}
@@ -194,6 +282,29 @@ export const ModalArrayField = ({
                     onClick={() => openNew(option.value)}
                   />
                 ))}
+                {copyOptions.length > 0 && (
+                  <>
+                    <Dropdown.Divider />
+                    <Dropdown.Header content="Copy of" />
+                    {copyOptions.map((option, i) => (
+                      <Dropdown.Item
+                        // eslint-disable-next-line react/no-array-index-key
+                        key={i}
+                        className="mbdb-copy-option"
+                        onClick={() => openNew(option.value)}
+                      >
+                        {/* the source on its own line: Semantic's floated
+                            description overlaps a long name */}
+                        <span>{option.label}</span>
+                        {option.description && (
+                          <span className="mbdb-copy-from">
+                            {option.description}
+                          </span>
+                        )}
+                      </Dropdown.Item>
+                    ))}
+                  </>
+                )}
               </Dropdown.Menu>
             </Dropdown>
           ))}
@@ -206,6 +317,7 @@ export const ModalArrayField = ({
           onCancel={cancel}
           onDone={done}
           scrollToError={session.scrollToError}
+          covered={navChildren ? covered : false}
           crumb={{
             label: (crumbLabel ?? itemLabel)(edited),
             noun:
@@ -215,23 +327,66 @@ export const ModalArrayField = ({
           // switching keeps the edits, like Done; Cancel then reverts only
           // the item it is pressed on
           nav={
-            navTitle && items.length > 1
+            isChildList
+              ? {
+                  ...tree.nav,
+                  activeChild: offset + session.key,
+                  onSelect: (index, childIndex) => {
+                    if (index === tree.nav.active && ownChild(childIndex))
+                      openEdit(childIndex - offset);
+                    else {
+                      // the parent itself or another list's child: keep the
+                      // edits, like Done
+                      done();
+                      if (index !== tree.nav.active || childIndex !== undefined)
+                        tree.select(index, childIndex);
+                    }
+                  },
+                }
+              : navTitle && (items.length > 1 || hasChildren)
               ? {
                   title: navTitle,
-                  items: items.map((item) => (
-                    <NavItem
-                      item={item}
-                      label={itemLabel(item)}
-                      withType={navType}
-                    />
-                  )),
+                  items: navItems,
+                  children: childNodes,
                   active: session.key,
-                  onSelect: (index) => openEdit(index),
+                  onSelect: selectInTree,
                 }
               : undefined
           }
         >
-          {renderForm(`${fieldPath}.${session.key}`)}
+          {navChildren ? (
+            <NavTree.Provider
+              value={{
+                // where each child list of the edited item starts in its
+                // flat list of children
+                childOffsets: Object.fromEntries(
+                  childKeys.map(([key], k) => [
+                    `${fieldPath}.${session.key}.${key}`,
+                    childKeys
+                      .slice(0, k)
+                      .reduce(
+                        (n, [prev]) => n + (edited?.[prev]?.length ?? 0),
+                        0
+                      ),
+                  ])
+                ),
+                nav: {
+                  title: navTitle,
+                  items: navItems,
+                  children: childNodes,
+                  active: session.key,
+                },
+                select: selectInTree,
+                pendingChild: pending,
+                setChildOpen: setCovered,
+                clearPending: () => setPending(null),
+              }}
+            >
+              {renderForm(`${fieldPath}.${session.key}`)}
+            </NavTree.Provider>
+          ) : (
+            renderForm(`${fieldPath}.${session.key}`)
+          )}
         </EditModal>
       )}
     </>
@@ -259,6 +414,17 @@ ModalArrayField.propTypes = {
   newItemOptions: PropTypes.arrayOf(
     PropTypes.shape({ label: PropTypes.string, value: PropTypes.object })
   ),
+  // existing items to add a copy of, under "Copy of" in the Add menu:
+  // `description` says where each is from
+  copyOptions: PropTypes.arrayOf(
+    PropTypes.shape({
+      label: PropTypes.string,
+      description: PropTypes.string,
+      value: PropTypes.object,
+    })
+  ),
+  // `(item) => copy`: a "Duplicate" button on each row adds and opens it
+  duplicate: PropTypes.func,
   initialValue: PropTypes.object,
   withIds: PropTypes.bool,
   renderForm: PropTypes.func.isRequired,
@@ -288,18 +454,34 @@ ModalArrayField.propTypes = {
   navTitle: PropTypes.string,
   // whether a nav item shows the item's `type` above its name
   navType: PropTypes.bool,
+  // the key of each item's child array (e.g. "components"): the side list
+  // becomes a tree, here and in the children's nested modal, to jump between
+  // an item and any item's children
+  // several keys as `{ key: label }`, the label shown small above each child
+  // (e.g. { constituents: "Constituent", solvent: "Solvent" })
+  // number the side list's items (1., 2., ...), where names repeat or are long
+  // (measurements)
+  navNumbered: PropTypes.bool,
+  navChildren: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.objectOf(PropTypes.string),
+  ]),
 };
 
 // one item of the modal's left list: type (small), name (bold), molecular
 // weight as value + unit (small); empty lines are left out
-const NavItem = ({ item, label, withType }) => {
+const NavItem = ({ item, label, withType, kind, number }) => {
   const weight = valueUnitText(item?.molecular_weight);
   return (
     <>
+      {kind && <span className="mbdb-modal-nav-small">{kind}</span>}
       {withType && item?.type && (
         <span className="mbdb-modal-nav-small">{item.type}</span>
       )}
-      <span className="mbdb-modal-nav-name">{item?.name || label}</span>
+      <span className="mbdb-modal-nav-name">
+        {number && `${number}. `}
+        {item?.name || label}
+      </span>
       {weight && <span className="mbdb-modal-nav-small">{weight}</span>}
     </>
   );
@@ -310,4 +492,8 @@ NavItem.propTypes = {
   // the name line when the item has no `name` (its itemLabel)
   label: PropTypes.node,
   withType: PropTypes.bool,
+  // what list a tree child is from, shown small above its name
+  kind: PropTypes.string,
+  // the item's position, shown before its name
+  number: PropTypes.number,
 };

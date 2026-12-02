@@ -111,6 +111,8 @@ const MeasurementsSectionComponent = () => {
       minItems={1}
       withIds
       navTitle="Measurements"
+      // numbered, so a long list of similar measurements stays traceable
+      navNumbered
       itemLabel={(v) => v?.name || "New measurement"}
       newItemOptions={[
         {

@@ -33,6 +33,7 @@ export const EditModal = ({
   scrollToError = false,
   nav,
   doneLabel,
+  covered = false,
 }) => {
   // the element with focus before the modal opened; focused back on close
   const triggerRef = useRef(null);
@@ -41,8 +42,10 @@ export const EditModal = ({
   // the parent levels (empty at depth 1): one breadcrumb line + a return target
   const trail = useContext(EditModalTrail);
   // a nested modal is one size smaller, so the parent stays visible as a frame
-  // (design cue 3); `size` is an explicit override.
-  const modalSize = size ?? (trail.length > 0 ? undefined : "large");
+  // (design cue 3); `size` is an explicit override. One with a side list is as
+  // large as its parent: the list and the breadcrumb say where it sits.
+  const inset = nav ? 0 : trail.length;
+  const modalSize = size ?? (inset > 0 ? undefined : "large");
   const parentNoun =
     trail.length > 0 ? trail[trail.length - 1]?.noun : undefined;
 
@@ -66,13 +69,14 @@ export const EditModal = ({
 
   // a switched item starts at its top, not where the previous one was scrolled
   const activeItem = nav?.active;
+  const activeChild = nav?.activeChild;
   const activeItemRef = useRef(null);
   useEffect(() => {
     // a long list (measurements) may have the edited item out of view
     activeItemRef.current?.scrollIntoView?.({ block: "nearest" });
     const box = contentRef.current?.closest(".scrolling.content");
     if (box && !scrollToError) box.scrollTop = 0;
-  }, [activeItem, scrollToError]);
+  }, [activeItem, activeChild, scrollToError]);
 
   // A Semantic Modal is a portal on document.body, so nothing inside it has a
   // `.ui.form` ancestor — and every Semantic form rule needs one: field/label
@@ -82,7 +86,7 @@ export const EditModal = ({
   const form = (
     <Form as="div">
       {/* keyed: a form's local state must not leak into the switched item */}
-      <div ref={contentRef} key={activeItem}>
+      <div ref={contentRef} key={activeChild ?? activeItem}>
         {children}
       </div>
     </Form>
@@ -91,10 +95,19 @@ export const EditModal = ({
   return (
     <EditModalTrail.Provider value={crumb ? [...trail, crumb] : trail}>
       <Modal
-        className={`mbdb-edit-modal${nav ? " with-nav" : ""}`}
+        className={[
+          "mbdb-edit-modal",
+          nav && "with-nav",
+          // a nested level with the side list takes its parent's place
+          // (the parent is `covered`): one modal whose body changes
+          nav && trail.length > 0 && "replaces-parent",
+          covered && "covered",
+        ]
+          .filter(Boolean)
+          .join(" ")}
         size={modalSize}
         // the CSS insets each nested level, so its parent stays visible
-        style={{ "--mbdb-modal-depth": trail.length }}
+        style={{ "--mbdb-modal-depth": inset }}
         open={open}
         onClose={onCancel}
         closeOnDimmerClick={false}
@@ -120,19 +133,49 @@ export const EditModal = ({
             <div className="mbdb-modal-layout">
               <nav className="mbdb-modal-nav" aria-label={nav.title}>
                 <div className="mbdb-modal-nav-title">{nav.title}</div>
-                {nav.items.map((label, index) => (
-                  <button
+                {nav.items.map((label, index) => {
+                  // at depth 2 the parent of the edited child is the active
+                  // branch, not the current item
+                  const current = index === activeItem && activeChild == null;
+                  return (
                     // rows can be neither reordered nor removed while open
                     // eslint-disable-next-line react/no-array-index-key
-                    key={index}
-                    type="button"
-                    ref={index === activeItem ? activeItemRef : undefined}
-                    aria-current={index === activeItem ? "true" : undefined}
-                    onClick={() => index !== activeItem && nav.onSelect(index)}
-                  >
-                    {label}
-                  </button>
-                ))}
+                    <React.Fragment key={index}>
+                      <button
+                        type="button"
+                        className={
+                          index === activeItem && !current
+                            ? "mbdb-modal-nav-branch"
+                            : undefined
+                        }
+                        ref={current ? activeItemRef : undefined}
+                        aria-current={current ? "true" : undefined}
+                        onClick={() => !current && nav.onSelect(index)}
+                      >
+                        {label}
+                      </button>
+                      {nav.children?.[index]?.map((child, childIndex) => {
+                        const childCurrent =
+                          index === activeItem && childIndex === activeChild;
+                        return (
+                          <button
+                            // eslint-disable-next-line react/no-array-index-key
+                            key={childIndex}
+                            type="button"
+                            className="mbdb-modal-nav-child"
+                            ref={childCurrent ? activeItemRef : undefined}
+                            aria-current={childCurrent ? "true" : undefined}
+                            onClick={() =>
+                              !childCurrent && nav.onSelect(index, childIndex)
+                            }
+                          >
+                            {child}
+                          </button>
+                        );
+                      })}
+                    </React.Fragment>
+                  );
+                })}
               </nav>
               {form}
             </div>
@@ -169,13 +212,20 @@ EditModal.propTypes = {
   children: PropTypes.node.isRequired,
   size: PropTypes.oneOf(["small", "large", "fullscreen"]),
   scrollToError: PropTypes.bool,
+  // hidden while a nested level's modal is open in its place
+  covered: PropTypes.bool,
   // the Done button's text, when the action is more than closing (Upload)
   doneLabel: PropTypes.string,
-  // the sibling items, listed on the left to switch between them
+  // the sibling items, listed on the left to switch between them. As a tree:
+  // `children[i]` lists item i's children under it, `activeChild` marks the
+  // edited child of `active` (a nested modal), and `onSelect(i, childIndex)`
+  // gets the child's index when one is clicked.
   nav: PropTypes.shape({
     title: PropTypes.string.isRequired,
     items: PropTypes.arrayOf(PropTypes.node).isRequired,
+    children: PropTypes.arrayOf(PropTypes.arrayOf(PropTypes.node)),
     active: PropTypes.number.isRequired,
+    activeChild: PropTypes.number,
     onSelect: PropTypes.func.isRequired,
   }),
 };

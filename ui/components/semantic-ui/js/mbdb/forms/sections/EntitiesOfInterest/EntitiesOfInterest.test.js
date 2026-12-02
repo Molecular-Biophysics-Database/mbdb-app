@@ -344,6 +344,110 @@ describe("Details column", () => {
   });
 });
 
+describe("the side list as a tree of entities and their components", () => {
+  const component = (name) => ({
+    type: "Polymer",
+    name,
+    copy_number: 1,
+    polymer_type: "polypeptide(L)",
+    expression_source_type: "Natively",
+  });
+  const twoAssemblies = () =>
+    render([
+      {
+        id: "e-1",
+        type: "Molecular assembly",
+        name: "RNA polymerase",
+        components: [component("alpha"), component("beta")],
+      },
+      {
+        id: "e-2",
+        type: "Molecular assembly",
+        name: "Ribosome",
+        components: [component("gamma")],
+      },
+    ]);
+  const modals = () => [...document.body.querySelectorAll(".ui.modal")];
+  const navButton = (modal, text) =>
+    [...modal.querySelectorAll(".mbdb-modal-nav button")].find((b) =>
+      b.textContent.includes(text)
+    );
+  const header = (modal) => modal.querySelector(".header").textContent;
+  const openFirstEntity = async () =>
+    clickOn(
+      [...container.querySelectorAll("button")].find(
+        (b) => b.textContent === "Edit"
+      )
+    );
+
+  it("lists each entity's components under it in the entity modal", async () => {
+    container = twoAssemblies();
+    await openFirstEntity();
+    const children = [
+      ...modals()[0].querySelectorAll(".mbdb-modal-nav-child"),
+    ].map((b) => b.textContent);
+    expect(children).toEqual([
+      "Componentalpha",
+      "Componentbeta",
+      "Componentgamma",
+    ]);
+  });
+
+  it("the component modal takes the entity modal's place, as large as it", async () => {
+    container = twoAssemblies();
+    await openFirstEntity();
+    await clickOn(navButton(modals()[0], "alpha"));
+    const [entity, comp] = modals();
+    expect(comp.classList.contains("large")).toBe(true);
+    // one modal: the entity's hides behind the component's, until Done
+    expect(entity.classList.contains("covered")).toBe(true);
+    expect(comp.classList.contains("replaces-parent")).toBe(true);
+    await clickOn(
+      [...comp.querySelectorAll("button")].find((b) =>
+        b.textContent.startsWith("Done")
+      )
+    );
+    expect(modals()).toHaveLength(1);
+    expect(modals()[0].classList.contains("covered")).toBe(false);
+    expect(comp.style.getPropertyValue("--mbdb-modal-depth")).toBe(
+      entity.style.getPropertyValue("--mbdb-modal-depth")
+    );
+  });
+
+  it("opens a component from the entity modal's tree, of another entity too", async () => {
+    container = twoAssemblies();
+    await openFirstEntity();
+    await clickOn(navButton(modals()[0], "gamma"));
+    const [entity, comp] = modals();
+    expect(modals()).toHaveLength(2);
+    expect(header(entity)).toContain("Ribosome");
+    expect(header(comp)).toContain("Edit gamma");
+  });
+
+  it("the component modal shows the whole tree and jumps across entities", async () => {
+    container = twoAssemblies();
+    await openFirstEntity();
+    await clickOn(navButton(modals()[0], "beta"));
+    let inner = modals()[1];
+    expect(
+      inner.querySelector(".mbdb-modal-nav [aria-current]").textContent
+    ).toBe("Componentbeta");
+    expect(navButton(inner, "Ribosome")).toBeTruthy();
+    // a sibling component: same nested modal
+    await clickOn(navButton(inner, "alpha"));
+    expect(header(modals()[1])).toContain("Edit alpha");
+    // another entity's component: the entity switches beneath it
+    await clickOn(navButton(modals()[1], "gamma"));
+    expect(header(modals()[0])).toContain("Ribosome");
+    expect(header(modals()[1])).toContain("Edit gamma");
+    // an entity: back to the entity modal alone
+    inner = modals()[1];
+    await clickOn(navButton(inner, "RNA polymerase"));
+    expect(modals()).toHaveLength(1);
+    expect(header(modals()[0])).toContain("RNA polymerase");
+  });
+});
+
 describe("ENTITY_TYPE_ORDER", () => {
   it("equals the model's Entity_base.type enum", () => {
     expect(ENTITY_TYPE_ORDER).toEqual(yamlEnum("Entity_base", "type"));

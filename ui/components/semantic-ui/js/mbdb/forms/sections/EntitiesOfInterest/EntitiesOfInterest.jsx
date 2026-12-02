@@ -51,6 +51,9 @@ export const EntitiesOfInterestSectionComponent = ({ formConfig }) => {
           minItems={1}
           withIds
           navTitle="Entities of interest"
+          // the side list is a tree: each assembly's components under it,
+          // here and in a component's modal
+          navChildren={{ components: "Component" }}
           itemLabel={(v) => `${v?.type ?? "Entity"}: ${v?.name || "new"}`}
           newItemOptions={ENTITY_TYPE_ORDER.map((type) => ({
             label: type,

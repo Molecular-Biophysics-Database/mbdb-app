@@ -1,6 +1,7 @@
 import React from "react";
 import PropTypes from "prop-types";
 import { getIn, useFormikContext } from "formik";
+import cloneDeep from "lodash/cloneDeep";
 import Overridable from "react-overridable";
 import { buildUID } from "react-searchkit";
 import { useReviewMode } from "mbdb-semantic-ui-react";
@@ -20,6 +21,7 @@ import {
   ENTITY_TYPE_ORDER,
 } from "@js/mbdb/forms/sections/EntitiesOfInterest/entityTypes";
 import { CONCENTRATION_UNITS } from "@js/mbdb/forms/shared/units";
+import { copySources } from "@js/mbdb/forms/shared/copies";
 import { CHEMICAL_ENVIRONMENTS_PATH } from "./path";
 
 // A constituent is an entity (same types, same fields) with a concentration
@@ -81,25 +83,35 @@ ConstituentForm.propTypes = {
   types: PropTypes.arrayOf(PropTypes.string).isRequired,
 };
 
-const ConstituentList = ({ fieldPath, types, minItems, noun, navTitle }) => (
-  <ModalArrayField
-    fieldPath={fieldPath}
-    minItems={minItems}
-    navTitle={navTitle}
-    itemLabel={(v) => v?.name || `New ${noun}`}
-    newItemOptions={types.map((type) => ({
-      label: types.length > 1 ? type : noun,
-      value: { type, ...ENTITY_SEEDS[type] },
-    }))}
-    columns={CONSTITUENT_COLUMNS}
-    detailGroups={constituentGroups}
-    detailProps={{ exclude: ["name", "type"] }}
-    crumbNoun={noun}
-    renderForm={(itemPath) => (
-      <ConstituentForm fieldPath={itemPath} types={types} />
-    )}
-  />
-);
+const ConstituentList = ({ fieldPath, types, minItems, noun, navTitle }) => {
+  const { values } = useFormikContext();
+  return (
+    <ModalArrayField
+      fieldPath={fieldPath}
+      minItems={minItems}
+      navTitle={navTitle}
+      itemLabel={(v) => v?.name || `New ${noun}`}
+      newItemOptions={types.map((type) => ({
+        label: types.length > 1 ? type : noun,
+        value: { type, ...ENTITY_SEEDS[type] },
+      }))}
+      // a constituent: a copy of another environment's constituent; a solvent:
+      // of an entity of interest, a component, or a constituent or solvent
+      copyOptions={copySources(values, {
+        types,
+        exceptPath: fieldPath,
+        only: fieldPath.endsWith(".constituents") ? "constituents" : undefined,
+      })}
+      columns={CONSTITUENT_COLUMNS}
+      detailGroups={constituentGroups}
+      detailProps={{ exclude: ["name", "type"] }}
+      crumbNoun={noun}
+      renderForm={(itemPath) => (
+        <ConstituentForm fieldPath={itemPath} types={types} />
+      )}
+    />
+  );
+};
 ConstituentList.propTypes = {
   fieldPath: PropTypes.string.isRequired,
   types: PropTypes.arrayOf(PropTypes.string).isRequired,
@@ -141,7 +153,10 @@ export const CHEMICAL_ENVIRONMENT_GROUPS = [
     title: "Constituents",
     fields: [{ field: "constituents", ...CONSTITUENT_ITEM_SPEC }],
   },
-  { title: "Solvent", fields: [{ field: "solvent", ...CONSTITUENT_ITEM_SPEC }] },
+  {
+    title: "Solvent",
+    fields: [{ field: "solvent", ...CONSTITUENT_ITEM_SPEC }],
+  },
   { title: "Additional specifications", fields: ["additional_specifications"] },
 ];
 
@@ -163,6 +178,9 @@ export const ChemicalEnvironmentsSectionComponent = ({ formConfig }) => {
           minItems={1}
           withIds
           navTitle="Chemical environments"
+          // the side list is a tree: each environment's constituents and
+          // solvent under it, here and in their modals
+          navChildren={{ constituents: "Constituent", solvent: "Solvent" }}
           itemLabel={(v) => v?.name || "New chemical environment"}
           newItemOptions={[{ label: "chemical environment", value: {} }]}
           columns={[
@@ -174,6 +192,11 @@ export const ChemicalEnvironmentsSectionComponent = ({ formConfig }) => {
           detailGroups={CHEMICAL_ENVIRONMENT_GROUPS}
           detailProps={{ exclude: ["id", "name", "ph"] }}
           crumbNoun="environment"
+          // a full copy (constituents, solvent), opened for editing
+          duplicate={(v) => ({
+            ...cloneDeep(v),
+            name: v?.name ? `${v.name} (copy)` : "",
+          })}
           renderForm={(itemPath) => <EnvironmentForm fieldPath={itemPath} />}
         />
       </React.Fragment>

@@ -221,9 +221,9 @@ describe("ModalArrayField", () => {
     const current = () =>
       modal().querySelector(".mbdb-modal-nav [aria-current]").textContent;
     const input = () => modal().querySelector("input");
-    expect(
-      modal().querySelector(".mbdb-modal-nav-title").textContent
-    ).toBe("Entities of interest");
+    expect(modal().querySelector(".mbdb-modal-nav-title").textContent).toBe(
+      "Entities of interest"
+    );
     expect(current()).toBe("A");
     await typeIn(input(), "A2");
     await click(modalButton("B"));
@@ -232,6 +232,22 @@ describe("ModalArrayField", () => {
     await typeIn(input(), "B2");
     await click(modalButton("Cancel"));
     expect(probe()).toEqual([{ name: "A2" }, { name: "B" }]);
+  });
+
+  it("navNumbered numbers the side list's items", async () => {
+    mount(entities({ navTitle: "Measurements", navNumbered: true }), {
+      initialValues: { entities: [{ name: "A" }, { name: "B" }] },
+    });
+    await click(
+      [...container.querySelectorAll("button")].find(
+        (b) => b.textContent === "Edit"
+      )
+    );
+    expect(
+      [...modal().querySelectorAll(".mbdb-modal-nav-name")].map(
+        (n) => n.textContent
+      )
+    ).toEqual(["1. A", "2. B"]);
   });
 
   it("Cancel on an existing item restores the snapshot; Done keeps the edits", async () => {
