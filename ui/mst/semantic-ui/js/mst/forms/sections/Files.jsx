@@ -34,6 +34,7 @@ import {
   TextField,
 } from "@js/mbdb/forms";
 import { EditModal } from "@js/mbdb/forms/building-blocks/EditModal";
+import { NavTree } from "@js/mbdb/forms/building-blocks/ModalArrayField";
 import { FILE_CONTENT_TYPES, FILE_CONTEXTS, FILE_ORIGINS } from "./constants";
 import {
   PROCESSING_COLUMNS,
@@ -111,21 +112,37 @@ const FileMetadataForm = () => (
 const useRequiredFields = () =>
   useFormConfig().config.file_required_fields ?? [];
 
-const EditFileModal = ({ file, onClose, onSaved }) => {
+// The side list is a tree of the files and their processing steps (the
+// nested list's NavTree, as in ModalArrayField). Switching to another file
+// saves this one first when it changed, like Save; when it cannot be saved,
+// the modal stays and says why.
+export const EditFileModal = ({
+  file,
+  files,
+  onClose,
+  onSaved,
+  onSwitch,
+  pendingStep,
+  setPendingStep,
+}) => {
   const required = useRequiredFields();
   const [problem, setProblem] = useState(null);
   const [saving, setSaving] = useState(false);
+  // a processing step's modal is open in place of this one
+  const [stepOpen, setStepOpen] = useState(false);
+  const active = files.findIndex((f) => f.key === file.key);
   return (
     <Formik
       initialValues={{ metadata: file.metadata ?? {} }}
       onSubmit={() => {}}
     >
-      {({ values, setErrors }) => {
-        const save = async () => {
-          if (saving) return;
+      {({ values, dirty, setErrors }) => {
+        // true when saved; `close` closes the modal after it
+        const save = async (close = true) => {
+          if (saving) return false;
           if (!isComplete(values.metadata, required)) {
             setProblem("Fill in the required details (marked with *).");
-            return;
+            return false;
           }
           setSaving(true);
           try {
@@ -133,22 +150,75 @@ const EditFileModal = ({ file, onClose, onSaved }) => {
               metadata: toPayload(values.metadata),
             });
             onSaved();
-            onClose();
+            if (close) onClose();
+            return true;
           } catch (error) {
             setErrors(toFormikErrors(error.response?.data?.errors));
             setProblem("The file details could not be saved.");
             setSaving(false);
+            return false;
           }
+        };
+        const select = async (index, step) => {
+          if (index === active) {
+            setPendingStep(step ?? null);
+            return;
+          }
+          if (dirty && !(await save(false))) return;
+          onSwitch(files[index], step ?? null);
+        };
+        const nav = {
+          title: "Files",
+          items: files.map((f) => (
+            <span key={f.key} className="mbdb-modal-nav-name">
+              {f.key}
+            </span>
+          )),
+          // this file's steps as edited, the others' as saved
+          children: files.map((f, i) =>
+            (
+              (i === active ? values.metadata : f.metadata)?.processing_steps ??
+              []
+            ).map((step, j) => (
+              // eslint-disable-next-line react/no-array-index-key
+              <React.Fragment key={j}>
+                <span className="mbdb-modal-nav-small">Processing step</span>
+                <span className="mbdb-modal-nav-name">
+                  {step?.name || "New processing step"}
+                </span>
+              </React.Fragment>
+            ))
+          ),
+          active,
         };
         return (
           <EditModal
             open
             header={`Edit ${file.key}`}
+            // a step's modal shows "<file> ›" and "Done, back to file"
+            crumb={{ label: file.key, noun: "file" }}
             onCancel={onClose}
-            onDone={save}
+            onDone={() => save()}
             doneLabel={saving ? "Saving…" : "Save"}
+            covered={stepOpen}
+            nav={
+              files.length > 1 || nav.children[active]?.length
+                ? { ...nav, onSelect: select }
+                : undefined
+            }
           >
-            <FileMetadataForm />
+            <NavTree.Provider
+              value={{
+                childOffsets: { "metadata.processing_steps": 0 },
+                nav,
+                select,
+                pendingChild: pendingStep,
+                clearPending: () => setPendingStep(null),
+                setChildOpen: setStepOpen,
+              }}
+            >
+              <FileMetadataForm />
+            </NavTree.Provider>
             {problem && (
               <Message negative visible>
                 {problem}
@@ -162,8 +232,14 @@ const EditFileModal = ({ file, onClose, onSaved }) => {
 };
 EditFileModal.propTypes = {
   file: PropTypes.object.isRequired,
+  // the files to switch between in the side list
+  files: PropTypes.arrayOf(PropTypes.object).isRequired,
   onClose: PropTypes.func.isRequired,
   onSaved: PropTypes.func.isRequired,
+  // (file, step index or null): edit another file, opening one of its steps
+  onSwitch: PropTypes.func.isRequired,
+  pendingStep: PropTypes.number,
+  setPendingStep: PropTypes.func.isRequired,
 };
 
 // A new file and its details in a modal; the upload starts on Upload and its
@@ -243,7 +319,8 @@ AddFileModal.propTypes = {
 // share and the bytes sent, then "finishing" while the server commits it.
 const UploadProgress = ({ entry }) => {
   const { config } = useFormConfig();
-  const size = (bytes) => humanReadableBytes(bytes, config.decimal_size_display);
+  const size = (bytes) =>
+    humanReadableBytes(bytes, config.decimal_size_display);
   if (entry.status === "error")
     return (
       <Label basic color="red" size="mini">
@@ -279,8 +356,7 @@ const FileRow = ({ entry, file, readOnly, onEdit }) => {
   const remove = readOnly ? undefined : () => dispatch(deleteFile(entry));
   const sending =
     entry.status === "uploading" ||
-    (entry.status === "pending" &&
-      pendingUploads.has(entry.name.normalize()));
+    (entry.status === "pending" && pendingUploads.has(entry.name.normalize()));
   if (entry.status !== "finished" || !file) {
     return (
       <Table.Row>
@@ -383,7 +459,13 @@ const useFileDetails = (entries) => {
 const FilesTable = ({ entries, readOnly }) => {
   const { byName, isError, refetch } = useFileDetails(entries);
   const [editing, setEditing] = useState(null);
+  // a processing step to open once the edited file's form is mounted
+  const [pendingStep, setPendingStep] = useState(null);
   const rows = Object.values(entries);
+  // the uploaded files, in the table's order
+  const editable = rows
+    .map((entry) => byName.get(entry.name.normalize()))
+    .filter(Boolean);
   if (isError)
     return (
       <Message negative visible>
@@ -420,9 +502,21 @@ const FilesTable = ({ entries, readOnly }) => {
       </Table>
       {editing && (
         <EditFileModal
+          // a switched file starts with its own form state
+          key={editing.key}
           file={editing}
-          onClose={() => setEditing(null)}
+          files={editable}
+          onClose={() => {
+            setEditing(null);
+            setPendingStep(null);
+          }}
           onSaved={() => refetch()}
+          onSwitch={(file, step) => {
+            setEditing(file);
+            setPendingStep(step);
+          }}
+          pendingStep={pendingStep}
+          setPendingStep={setPendingStep}
         />
       )}
     </>

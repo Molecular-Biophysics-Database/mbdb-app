@@ -306,6 +306,48 @@ button.mbdb-link.mbdb-error-text {
   }
 }
 
+// Denser forms in edit modals: a group heading ("Sample") sits closer to the
+// fields above it, and a table's Add button closer to the next field.
+// `.ui.modal .ui.form` beats Semantic's `.ui.form .ui.header`.
+.ui.modal.mbdb-edit-modal .ui.form .ui.header:not(:first-child) {
+  margin-top: 1rem;
+  margin-bottom: 0.75rem;
+}
+.ui.modal.mbdb-edit-modal .ui.form .ui.table {
+  margin-bottom: 0.5rem;
+}
+
+// A nested level with the side list takes its parent's place: the parent
+// hides and the nested level adds no second dimmer, so it reads as one modal
+// whose body changes (EditModal `covered`, `replaces-parent`).
+// !important: Semantic keeps an open modal shown with
+// `.visible.transition { visibility: visible !important }`, which beat this
+// rule, so the parent showed below a nested modal shorter than itself (an
+// environment behind a constituent)
+.ui.modal.mbdb-edit-modal.covered {
+  visibility: hidden !important;
+}
+.ui.dimmer:has(> .ui.modal.mbdb-edit-modal.replaces-parent) {
+  background-color: transparent;
+}
+
+// An Add menu with "Copy of" options (ModalArrayField `copyOptions`): it may
+// be long, so it scrolls; each copy shows where it is from on a second line.
+.ui.dropdown .menu.mbdb-add-menu {
+  max-height: 22rem;
+  overflow-y: auto;
+}
+.ui.dropdown .menu > .item.mbdb-copy-option {
+  > span {
+    display: block;
+  }
+  > .mbdb-copy-from {
+    margin-top: 0.15rem;
+    color: @mbdbMutedColor;
+    font-size: 0.857em;
+  }
+}
+
 // The list of sibling items on the left of an edit modal (EditModal `nav`),
 // the edited one highlighted. Below 1200px it stacks above the form.
 @mbdbModalNavActive: #023850;
@@ -313,7 +355,7 @@ button.mbdb-link.mbdb-error-text {
 .mbdb-modal-layout > .mbdb-modal-nav {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.125rem;
   max-height: 10rem;
   margin-bottom: 1.5rem;
   overflow-y: auto;
@@ -325,7 +367,7 @@ button.mbdb-link.mbdb-error-text {
 }
 .mbdb-modal-nav > button {
   flex: none;
-  padding: 0.6rem 0.75rem;
+  padding: 0.4rem 0.75rem;
   border: 0;
   border-radius: 0.28571429rem;
   background: none;
@@ -357,10 +399,32 @@ button.mbdb-link.mbdb-error-text {
     font-weight: 700;
   }
 }
+// a tree node under its item (EditModal `nav.children`), and the item whose
+// child is being edited in a nested modal
+// Items read as headings (bold); their children are smaller, indented and
+// hang off a guide line, so the two levels (e.g. chemical environment and its
+// constituents) tell apart at a glance.
+.mbdb-modal-nav:has(> button.mbdb-modal-nav-child) > button:not(.mbdb-modal-nav-child) {
+  font-weight: 700;
+}
+.mbdb-modal-nav > button.mbdb-modal-nav-child {
+  margin-left: 1.25rem;
+  padding: 0.35rem 0.75rem;
+  border-left: 3px solid #c3d6de;
+  border-radius: 0 0.28571429rem 0.28571429rem 0;
+  font-size: 0.929em;
+
+  &[aria-current] {
+    border-left-color: @mbdbModalNavActive;
+  }
+}
+.mbdb-modal-nav > button.mbdb-modal-nav-branch {
+  background: @mbdbModalNavHover;
+}
 @media (min-width: 1200px) {
   .mbdb-modal-layout {
     display: grid;
-    grid-template-columns: 13rem minmax(0, 1fr);
+    grid-template-columns: 20rem minmax(0, 1fr);
     gap: 2rem;
   }
   .mbdb-modal-layout > .mbdb-modal-nav {
