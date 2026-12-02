@@ -14,7 +14,8 @@ from pathlib import Path
 
 from flask import current_app, g, url_for
 from invenio_records_resources.proxies import current_service_registry
-from invenio_vocabularies.services.facets import VocabularyLabels
+from invenio_vocabularies.contrib.funders.facets import FundersLabels
+from invenio_vocabularies.services.facets import VocabularyLabels, lazy_get_label
 from oarepo_model.datatypes import vocabularies as oarepo_model_vocabularies
 from oarepo_vocabularies.services.service import VocabularyTypeService
 from oarepo_vocabularies.ui.resources.config import InvenioVocabulariesUIResourceConfig
@@ -116,3 +117,25 @@ class FixedVocabularyLabels(VocabularyLabels):
 
 # facets are created when the models are built, so this module must be imported before them
 oarepo_model_vocabularies.VocabularyLabels = FixedVocabularyLabels
+
+
+def _funder_label(self, vocab):
+    """Label a funder as "title (country)", tolerating what our funders lack.
+
+    Invenio's FundersLabels (the award search's funder facet) needs both title and country;
+    funders created from ROR or the sample import have no country, so the awards search failed.
+    """
+    title = lazy_get_label(vocab["title"]) if vocab.get("title") else vocab.get("name") or vocab["id"]
+    return f"{title} ({vocab['country']})" if vocab.get("country") else title
+
+
+_funders_labels_init = FundersLabels.__init__
+
+
+def _funders_labels_init_with_name(self, *args, **kwargs):
+    _funders_labels_init(self, *args, **kwargs)
+    self.fields = ("id", "title", "name", "country")
+
+
+FundersLabels.__init__ = _funders_labels_init_with_name
+FundersLabels._vocab_to_label = _funder_label  # noqa: SLF001

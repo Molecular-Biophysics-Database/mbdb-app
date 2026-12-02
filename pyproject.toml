@@ -31,6 +31,7 @@ ui_mst = "ui.mst:create_blueprint"
 ui_bli = "ui.bli:create_blueprint"
 ui_advanced_search = "ui.advanced_search:create_blueprint"
 ui_choose_method = "ui.choose_method:create_blueprint"
+vocabulary_admin = "ui.vocabulary_admin:create_blueprint"
 
 [project.entry-points."invenio_base.api_blueprints"]
 ror = "common.ror:create_blueprint"
