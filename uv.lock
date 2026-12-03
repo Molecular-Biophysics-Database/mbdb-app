@@ -2,15 +2,6 @@ version = 1
 revision = 3
 requires-python = "==3.14.*"
 
-[manifest]
-overrides = [
-    { name = "oarepo-model", specifier = ">=6.2.3,<7" },
-    { name = "oarepo-rdm", specifier = ">=9.2.0,<10" },
-    { name = "oarepo-related-resources", specifier = ">=6.1.0,<7" },
-    { name = "oarepo-requests", specifier = ">=10.0.0,<11" },
-    { name = "oarepo-workflows", specifier = ">=8.0.1,<9" },
-]
-
 [[package]]
 name = "aiobotocore"
 version = "2.26.0"
@@ -910,6 +901,15 @@ wheels = [
 ]
 
 [[package]]
+name = "decorator"
+version = "5.3.2"
+source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/4e/a2/dc08c667e7e51cb035ffab38ae98d7d0f249092591130db4f67dc26b0021/decorator-5.3.2.tar.gz", hash = "sha256:d9883f1b8259e3bfc42565d0bc6fdc760012008552aa449f75efd2d48319b82b", size = 62733, upload-time = "2026-11-21T05:12:51.05Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c0/bb/03ad4489fe19a410fe0065bbfb5424d28455eac9115e9cee7a56b6b1ec37/decorator-5.3.2-py3-none-any.whl", hash = "sha256:d3fb2a434ac31e231d14175ecbda823d83f26b7e45270cd7cd4d0350264b79e2", size = 11830, upload-time = "2026-11-21T05:12:50.003Z" },
+]
+
+[[package]]
 name = "deepmerge"
 version = "4.0.1"
 source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
@@ -1181,6 +1181,20 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/47/03/4e464a50860f9adf08b5c1d3479cb8ea1f12af2aa69535c7042c6e628135/flask_cors-6.0.5.tar.gz", hash = "sha256:30c5031552cd59f620ac0c8211dac45b345d3b2df310e7721879e4f46ef9c601", size = 101386, upload-time = "2026-06-08T20:20:17.765Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/49/55/5bb1a2d918e9f02f131e47a59032bae70e48050e986e941511fd737a935c/flask_cors-6.0.5-py3-none-any.whl", hash = "sha256:68fcf75693e961f3af26683b23c4b9a8fb6b64de17d20d0c37b95e8de7ab2ed8", size = 16692, upload-time = "2026-06-08T20:20:16.247Z" },
+]
+
+[[package]]
+name = "flask-gssapi"
+version = "1.5.0"
+source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
+dependencies = [
+    { name = "flask" },
+    { name = "gssapi" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/31/4f/0891f75fd07e6fd263aa04241c274acd032c2e2a77875edb181607e785aa/Flask-GSSAPI-1.5.0.tar.gz", hash = "sha256:cd3e945a17f66d644f3d7dd6bf4b1a8907213a71496cd090b0b5c23dab82d13e", size = 4519, upload-time = "2021-03-07T19:54:51.442Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5b/b5/26d09de7592862bdcc8a69a7c834a32535acc6b44dd71592b85dcae2ac3b/Flask_GSSAPI-1.5.0-py2.py3-none-any.whl", hash = "sha256:36ca9efee284703ace9f17e4108cc55b79b4113ca0beb9d4cc26691f91c63e17", size = 4844, upload-time = "2021-03-09T15:43:58.19Z" },
+    { url = "https://files.pythonhosted.org/packages/53/3b/51b0bce2dff1c0bf1a016715d3e52fe4f83fb4fb77219e17a15ea237b203/Flask_GSSAPI-1.5.0-py3-none-any.whl", hash = "sha256:d3b2b69ea44b08570e6f3afaf5472f529d387a4718b1400497302f6847acac1c", size = 4841, upload-time = "2021-03-09T15:43:59.772Z" },
 ]
 
 [[package]]
@@ -1611,6 +1625,25 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/b2/04/0d018e0d05bcdde19a0fcb907834155f1fc853a9bedd3f3f5e6acadcae19/greenlet-3.5.6-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:ca80a49b53ed1d22f7282da7255f7bb2fd1935fd0f623d8613fda38745f18961", size = 1641479, upload-time = "2026-09-14T15:10:11.216Z" },
     { url = "https://files.pythonhosted.org/packages/59/bb/f02ef9073919158f6403fe3701d4ed4403d646720e7201dfc6e9d264bac3/greenlet-3.5.6-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:916f92f2a8db10508f739d0b5e00b83defe5d1115a997c54532a6d7cf8c95404", size = 1698758, upload-time = "2026-09-14T14:35:54.336Z" },
     { url = "https://files.pythonhosted.org/packages/08/a5/1f48fe647473a2dcccfd1839b2ff2c78eb57009be776b4da071e901c9bff/greenlet-3.5.6-cp314-cp314t-win_amd64.whl", hash = "sha256:886bcf1870af74c32bc310fd00a6b803445e17e51b7d5a107c7b35c0f362cc16", size = 331574, upload-time = "2026-09-14T14:27:18.451Z" },
+]
+
+[[package]]
+name = "gssapi"
+version = "1.12.0"
+source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
+dependencies = [
+    { name = "decorator" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/6b/fb/9492eb37b5786369b7e96fff2cf4040713acb33b96124813e058cbbd4356/gssapi-1.12.0.tar.gz", hash = "sha256:0b48f17296f869db89221c3bde463fdff35152a4cb99ae4aaa42b0b64333fc6c", size = 95321, upload-time = "2026-08-26T03:00:50.067Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4b/c5/abbccc9f3c7efaef68efbb8f2dbcebb610dc6631fd1108556dd2a9d967b4/gssapi-1.12.0-cp311-abi3-macosx_10_9_x86_64.whl", hash = "sha256:fbcf4213d72bde6f836dc96511d7410c4c95e0470ccc690bc7f85e402c9ff5ec", size = 644184, upload-time = "2026-08-26T03:00:23.018Z" },
+    { url = "https://files.pythonhosted.org/packages/f3/3d/14bb64c34a1cb1ad6dd86dfdb2d50f2dd9719799edaf5c0a624efbe79a3f/gssapi-1.12.0-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:ca29e1d31a6edd78d33ec37d0cf7bfde7e259b376051f742816c08380e23e973", size = 676810, upload-time = "2026-08-26T03:00:24.746Z" },
+    { url = "https://files.pythonhosted.org/packages/35/3d/d5f0c7b04c57a1701e664cc50eea88d1c91b876ea7f4b8505aab990210bc/gssapi-1.12.0-cp311-abi3-win32.whl", hash = "sha256:06f3363a5d201cf328e4964e491c37b0777636d67ef19549bbb96792b7293dca", size = 1588670, upload-time = "2026-08-26T03:00:26.438Z" },
+    { url = "https://files.pythonhosted.org/packages/3e/4e/ae027a2e7578a879f476ab0728f32cef86580df05ca56ca1e1918ecb61e8/gssapi-1.12.0-cp311-abi3-win_amd64.whl", hash = "sha256:a953e21f80169bd55fef0d0bf050109ce93d055931558c3b353e8c4e7751f08e", size = 1751663, upload-time = "2026-08-26T03:00:28.267Z" },
+    { url = "https://files.pythonhosted.org/packages/db/5b/22d5bb1b687b1c8c2a12b708299ab041d2b9bc2ae30bbaa527989d94bb4a/gssapi-1.12.0-cp314-cp314t-macosx_10_15_x86_64.whl", hash = "sha256:82fa870b03277494d351912d2f48f55bd305fdc28953dd9c5fd3d82f07bf00c9", size = 761179, upload-time = "2026-08-26T03:00:29.801Z" },
+    { url = "https://files.pythonhosted.org/packages/79/17/ec335f3c3ed42b81c343ef11b71212a4378635029433a7fe23801d526779/gssapi-1.12.0-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:ada649cbca078a8c2fb398257c93e66f4807a988d6ad36f8bb12744fb21aaf5a", size = 779738, upload-time = "2026-08-26T03:00:31.303Z" },
+    { url = "https://files.pythonhosted.org/packages/cc/21/bf546a0862c0e829beabd8fe337ed0255b2d434575e60ffc61182d8663b3/gssapi-1.12.0-cp314-cp314t-win32.whl", hash = "sha256:89d747b301317e9ab2d5776eafa9bb5e1b37a736bf295eb789aeb57752f23fb0", size = 1783923, upload-time = "2026-08-26T03:00:32.855Z" },
+    { url = "https://files.pythonhosted.org/packages/f1/a9/5006c8dce263b01708d024c25680b0648b294d6e36f1d56c2d797b52c3cb/gssapi-1.12.0-cp314-cp314t-win_amd64.whl", hash = "sha256:59c601325789d9aa34f14117f534f224031de455174ac01b64b7bbbdff6d2bd0", size = 1978925, upload-time = "2026-08-26T03:00:34.623Z" },
 ]
 
 [[package]]
@@ -3249,7 +3282,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "oarepo", extras = ["s3", "rdm"], specifier = ">=14.0.0,<15.0.0" },
-    { name = "oarepo-app", extras = ["development"], specifier = ">=7.0.0,<8.0.0" },
+    { name = "oarepo-app", extras = ["development"], specifier = ">=8.0.0,<9.0.0" },
 ]
 
 [[package]]
@@ -3797,14 +3830,14 @@ tests = [
 
 [[package]]
 name = "oarepo-app"
-version = "7.0.3"
+version = "8.3.0"
 source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
 dependencies = [
     { name = "json5" },
 ]
-sdist = { url = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/files/74c0cb956a0ddd4a764cbc8ddfa6bb696d9d0e166ef8493ce6fb7111ecbe0ebb/oarepo_app-7.0.3.tar.gz", hash = "sha256:74c0cb956a0ddd4a764cbc8ddfa6bb696d9d0e166ef8493ce6fb7111ecbe0ebb" }
+sdist = { url = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/files/4dd1356a8073a1d2afd75d1d417b7dc46ca9ac6285a4c7b9d936b1b75ad5133d/oarepo_app-8.3.0.tar.gz", hash = "sha256:4dd1356a8073a1d2afd75d1d417b7dc46ca9ac6285a4c7b9d936b1b75ad5133d" }
 wheels = [
-    { url = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/files/f75290b229c45a0ff3779ba3f1403a6f85a1888aedceca2d51bf0bf8ba70a55d/oarepo_app-7.0.3-py3-none-any.whl", hash = "sha256:f75290b229c45a0ff3779ba3f1403a6f85a1888aedceca2d51bf0bf8ba70a55d" },
+    { url = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/files/ba2ebe7439712d78b834ec625d4fc2de9fe99420a1e1e0df60c936b9910e6272/oarepo_app-8.3.0-py3-none-any.whl", hash = "sha256:ba2ebe7439712d78b834ec625d4fc2de9fe99420a1e1e0df60c936b9910e6272" },
 ]
 
 [package.optional-dependencies]
@@ -3815,10 +3848,13 @@ development = [
     { name = "oarepo-config" },
     { name = "oarepo-dashboard" },
     { name = "oarepo-doi" },
+    { name = "oarepo-formats" },
     { name = "oarepo-glitchtip" },
     { name = "oarepo-invenio-typing-stubs" },
+    { name = "oarepo-kerberos" },
     { name = "oarepo-model" },
     { name = "oarepo-oidc-einfra" },
+    { name = "oarepo-previewer" },
     { name = "oarepo-rdm" },
     { name = "oarepo-related-resources" },
     { name = "oarepo-requests" },
@@ -3827,11 +3863,12 @@ development = [
     { name = "oarepo-ui" },
     { name = "oarepo-vocabularies" },
     { name = "oarepo-workflows" },
+    { name = "pygelf" },
 ]
 
 [[package]]
 name = "oarepo-communities"
-version = "12.1.6"
+version = "14.0.0"
 source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
 dependencies = [
     { name = "invenio-app-rdm" },
@@ -3844,14 +3881,14 @@ dependencies = [
     { name = "oarepo-runtime" },
     { name = "oarepo-workflows" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/84/a8/66a44ccc955d013dd3018ea28219b546eb40ef13561523f63f31b6cc6248/oarepo_communities-12.1.6.tar.gz", hash = "sha256:35ac1cc35822d0ebdf30857f0afdc9e814e5c903e6ff55313cf74dcada8b6bcf", size = 77055, upload-time = "2026-11-06T09:56:15.515Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ec/12/359a041bcd4e141589b47ae4bcb8623d57f6d381962cdd64e221aff99609/oarepo_communities-14.0.0.tar.gz", hash = "sha256:e6fd18bfdfa19e84fd51fd3f073f4fc050ceb5d0db9b1fcc9f84fa59a47ce7c4", size = 68861, upload-time = "2026-11-17T09:39:19.171Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/59/3f/997022cb1a84dd22c169a8f7cf0057a1dff3f8cb6d9c01278377169a7844/oarepo_communities-12.1.6-py3-none-any.whl", hash = "sha256:aea368d05799c195a94c452f08c2b8a6782f63ee4ed46f6c446d985edd3c8cbe", size = 135812, upload-time = "2026-11-06T09:56:14.3Z" },
+    { url = "https://files.pythonhosted.org/packages/0d/b2/5c691a25f3fc9464c894bc5c0a78f0a80d6fcb5b57a67a7e5fb23945f820/oarepo_communities-14.0.0-py3-none-any.whl", hash = "sha256:a8e8a37eb9665dc9663f5fb803b8cfc781989dc3478340584910cfd7ca5e6671", size = 116793, upload-time = "2026-11-17T09:39:18.049Z" },
 ]
 
 [[package]]
 name = "oarepo-config"
-version = "2.4.0"
+version = "3.1.0"
 source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
 dependencies = [
     { name = "invenio-administration" },
@@ -3871,14 +3908,14 @@ dependencies = [
     { name = "invenio-vocabularies" },
     { name = "oarepo", extra = ["tests"] },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/64/20/b27ce31cd83fea2b49437483728d1d80ba8279ddcedec2a332cfedad6ffd/oarepo_config-2.4.0.tar.gz", hash = "sha256:77f1e830e88aff03e45b6b00405f5239c2138fb16f1f287a886b683b5ec70467", size = 55114, upload-time = "2026-11-13T09:46:16.221Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/db/f0/482fdac3a8e6f7ed1192a7f2bcd0cc54b710e75869d47905844fa322374b/oarepo_config-3.1.0.tar.gz", hash = "sha256:6d046d62af9665cf7fe35fe286dab9a06ad3745cd0b8d479764da1ebe3e97880", size = 55944, upload-time = "2026-11-26T16:39:34.864Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e1/b9/648642059d06b1cdbcc5f74b3573c125a0aa6f140256eef41d5357a3a6e9/oarepo_config-2.4.0-py3-none-any.whl", hash = "sha256:63c981c45ff8866e6ade1b352a82dda1cac31c4e52ab7da853a364d903279b82", size = 69648, upload-time = "2026-11-13T09:46:15.073Z" },
+    { url = "https://files.pythonhosted.org/packages/08/fc/7e6ac92c2844358f923d0e2f176962e5e0aa80fdcc32d3d24e2cc5bee3a1/oarepo_config-3.1.0-py3-none-any.whl", hash = "sha256:d6302b4f51fab5900478a04534dd0d4ef37ee70a95a94e7e63398fe562a3ef97", size = 70778, upload-time = "2026-11-26T16:39:33.796Z" },
 ]
 
 [[package]]
 name = "oarepo-dashboard"
-version = "8.0.1"
+version = "9.0.0"
 source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
 dependencies = [
     { name = "cachetools" },
@@ -3890,22 +3927,37 @@ dependencies = [
     { name = "oarepo-ui" },
     { name = "openpyxl" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/74/64/2a22d2623424a3df0212e742f90800ad8fe6b61ee6a8f4de109829ba9c56/oarepo_dashboard-8.0.1.tar.gz", hash = "sha256:6b82db3a95b75ec63a668514643a3c229942759b81c13c69c1a94ffdafa33cdc", size = 13827, upload-time = "2026-11-13T09:45:02.681Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/21/b6/353d31665791eca98a1577a9bbe64acfc9ba58dee48168b570604b590273/oarepo_dashboard-9.0.0.tar.gz", hash = "sha256:36c9fa8c69cc5e28dc671128531ac5bb18900fb053726e900a655e4436763f14", size = 13819, upload-time = "2026-11-16T19:32:57.953Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f1/ce/3089647510d958cf2320fea3981f31b961374a97ad33d1be9b1cd2d6bff9/oarepo_dashboard-8.0.1-py3-none-any.whl", hash = "sha256:3807f75a4c640b63abb867413ad2f7bdde2c1e4afcec19fb3b130ca789f7783b", size = 20258, upload-time = "2026-11-13T09:45:01.745Z" },
+    { url = "https://files.pythonhosted.org/packages/53/b8/6b43d7cc196b6f4fec8c4b50285a2d7f41b2d4833ca048ebe2aa49347d38/oarepo_dashboard-9.0.0-py3-none-any.whl", hash = "sha256:6c79dc43340c25c870679ce9f59cc6b7376fa603cfd01dbccf517b5980525897", size = 20263, upload-time = "2026-11-16T19:32:56.91Z" },
 ]
 
 [[package]]
 name = "oarepo-doi"
-version = "7.2.0"
+version = "8.0.0"
 source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
 dependencies = [
     { name = "oarepo", extra = ["tests"] },
     { name = "oarepo-runtime" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/2c/16/29cdf40a188c99752bcab25ad1dc2e40d5d6183eb321c2d3e4e229e5276b/oarepo_doi-7.2.0.tar.gz", hash = "sha256:88864175f25734c20987ae9f39932cb306f32a01eae983a808fd0f65eb4b3ffc", size = 22022, upload-time = "2026-10-12T13:47:40.083Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2a/32/b08950b127110e09f5755e52803c2c5ab88414301210092758ca929c14de/oarepo_doi-8.0.0.tar.gz", hash = "sha256:741c602ccbc3124d62f3ed31a010a2fef2155f01ee803280f8fd3c4836dfb747", size = 21940, upload-time = "2026-11-16T09:20:47.04Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/78/e9/a794772c5453d718dd8656f0f88ed7275259e91d417af12c91f669f968a7/oarepo_doi-7.2.0-py3-none-any.whl", hash = "sha256:fa9022de6cc6f8e66cee2e0711d95256d05c42b42cba29d56d7fa0723a34ff86", size = 35402, upload-time = "2026-10-12T13:47:38.901Z" },
+    { url = "https://files.pythonhosted.org/packages/b1/68/3a4d14aab8a861c56fd60386933f406ec5d3ef01694fac50daacd98109a8/oarepo_doi-8.0.0-py3-none-any.whl", hash = "sha256:f8c197372a4703be87a03f9e55bd7366b8786de65963edc2798e42a62ee71a97", size = 35418, upload-time = "2026-11-16T09:20:46.054Z" },
+]
+
+[[package]]
+name = "oarepo-formats"
+version = "1.1.0"
+source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
+dependencies = [
+    { name = "oarepo-model" },
+    { name = "oarepo-runtime" },
+    { name = "saxonche" },
+    { name = "zipstream-ng" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a1/b4/e46cd32d6697ec5d0a3d1a8646ea9c5d2a51eee3db7ce31991d6841c1c14/oarepo_formats-1.1.0.tar.gz", hash = "sha256:79c95ad267c4f1cb4eecc1e07f9968ede545b784530b04780c585602d5105d89", size = 117510, upload-time = "2026-11-17T14:40:01.19Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/64/6f/77f745ca6f4c905ab0cf2abb3f1dd32f8c9db7accc47eaa5c84f4e620bdb/oarepo_formats-1.1.0-py3-none-any.whl", hash = "sha256:703a4527b61d638e5bc5bf2c199fb1ee12b652c6e723e8a3ca65abfd08601527", size = 148188, upload-time = "2026-11-17T14:39:59.954Z" },
 ]
 
 [[package]]
@@ -3935,8 +3987,21 @@ wheels = [
 ]
 
 [[package]]
+name = "oarepo-kerberos"
+version = "0.2.0"
+source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
+dependencies = [
+    { name = "flask-gssapi" },
+    { name = "oarepo" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/9f/11/345db01baeb83c057cef243231fe47cf816e5126daec367c818ea81d6a9d/oarepo_kerberos-0.2.0.tar.gz", hash = "sha256:c8f25cf156bb37b90be837cb4447019bb906f971c8e477df97e4b63e0c6b1223", size = 5686, upload-time = "2026-09-23T08:18:12.399Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/af/72/d99ce2c872045e9f88b8c00ab885602bba230e3c3337f1f915229087ea2c/oarepo_kerberos-0.2.0-py3-none-any.whl", hash = "sha256:74838b0ac45ebbfcf4983f9c4e8c9af1b63a129db1177622a6101c01d162d5e6", size = 8221, upload-time = "2026-09-23T08:18:11.529Z" },
+]
+
+[[package]]
 name = "oarepo-model"
-version = "6.3.0"
+version = "7.0.0"
 source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
 dependencies = [
     { name = "deepmerge" },
@@ -3950,14 +4015,14 @@ dependencies = [
     { name = "shapely" },
     { name = "wrapt" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ff/11/5e06917e1eeb9a10ad0dfc59cf30a2c9094048c890b6ab7ff324f996eb94/oarepo_model-6.3.0.tar.gz", hash = "sha256:a72b2d60607a3bd7e8e316fdcbd3eb4a552647f270d4ad869be7ed5bcd008003", size = 524108, upload-time = "2026-11-12T11:32:48.022Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f4/da/c8783097a1dbafe5234ba141710c92f76ee17fc4f78c2ebf533b78b711cb/oarepo_model-7.0.0.tar.gz", hash = "sha256:017bcd22152d98963edb954263f9cf5e1a3863171e062b1b4273b17de5c890d2", size = 524105, upload-time = "2026-11-16T09:56:45.281Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ae/cc/4fc7c97d05011d3e5a02923b1c607de82693aec72c9a15f4682a3be45017/oarepo_model-6.3.0-py3-none-any.whl", hash = "sha256:33b28812fadaea8fe667b10be0c0e6bd1caa8907e6acf564350cba425c2aca40", size = 303494, upload-time = "2026-11-12T11:32:46.631Z" },
+    { url = "https://files.pythonhosted.org/packages/ce/7f/c9b570958a6fa4c2b026fcd88f9b16edf450b800d3b00ce3049bdbf666a9/oarepo_model-7.0.0-py3-none-any.whl", hash = "sha256:8fecea0366e8fb524418a532532272870ab24813daa75e4d9d6e488f3407b259", size = 303490, upload-time = "2026-11-16T09:56:43.649Z" },
 ]
 
 [[package]]
 name = "oarepo-oidc-einfra"
-version = "8.0.1"
+version = "9.1.0"
 source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
 dependencies = [
     { name = "boto3" },
@@ -3969,14 +4034,26 @@ dependencies = [
     { name = "tqdm" },
     { name = "urnparse" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/fe/38/7a2a8f933eb7ff24f4466793149edf5fb37ad0957d1de336ca414d696217/oarepo_oidc_einfra-8.0.1.tar.gz", hash = "sha256:1bd79fc6e9075be0bf32cf0aa30ec00ed471447e60a78f1ea21910a69bb3dbe7", size = 25748, upload-time = "2026-08-30T11:53:18.679Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ad/db/069fc1c38392fa4e908847b17af03d434ac0ecac9a9b5f4dac1369473565/oarepo_oidc_einfra-9.1.0.tar.gz", hash = "sha256:f70e69f47b64c89ed507f54244f7c4b9c148440435e749afb8c79bf7e64daa01", size = 27323, upload-time = "2026-11-26T14:10:51.254Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/35/05/c0577ddeb17f8e9c088c5b74de2d8ef796cd56e9b829bceae81f9de23141/oarepo_oidc_einfra-8.0.1-py3-none-any.whl", hash = "sha256:8d8cafd0c1c52ef6098fac06408616127a54febbe35c246ffd2e28eb37f3f493", size = 34858, upload-time = "2026-08-30T11:53:17.791Z" },
+    { url = "https://files.pythonhosted.org/packages/52/d5/3cf4536e0a40df8f63497b88b4627143cfa7940e28fc2bb8d644579e55de/oarepo_oidc_einfra-9.1.0-py3-none-any.whl", hash = "sha256:424ba533f28aea35fee99133d6a83f643c4db8e1db22077bf9c5827b55bd0baf", size = 36895, upload-time = "2026-11-26T14:10:50.331Z" },
+]
+
+[[package]]
+name = "oarepo-previewer"
+version = "1.0.2"
+source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
+dependencies = [
+    { name = "invenio-previewer" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/95/58/d69541ef04a2621e41f97fd92ac6922633bb6ac2c5ddb64a09211222db19/oarepo_previewer-1.0.2.tar.gz", hash = "sha256:bb819e19d7b86ea558a909fd5bb6561cd032c2cf754f40ec45261be648be1a6d", size = 13315, upload-time = "2026-11-06T09:57:43.208Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/bd/cc/ad5de832f690e2a653abf8bfc5ddd6758abaf788587c2e30603dfbf36b7d/oarepo_previewer-1.0.2-py3-none-any.whl", hash = "sha256:68f8037e7f8106aca606d01a3271547cf8e8c97e372e3bbd96487bbd0855a2ad", size = 21239, upload-time = "2026-11-06T09:57:42.296Z" },
 ]
 
 [[package]]
 name = "oarepo-rdm"
-version = "9.4.0"
+version = "10.0.0"
 source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
 dependencies = [
     { name = "invenio-app-rdm" },
@@ -3986,14 +4063,14 @@ dependencies = [
     { name = "oarepo-runtime" },
     { name = "oarepo-ui" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/7d/5c/87ef48573195a2cf890c24fe9ab030be9c18b3fe75619c1ee41ee9768da8/oarepo_rdm-9.4.0.tar.gz", hash = "sha256:b5fb8b46121213a62a3de5bef4b6df5d8c547287be842ca4cda39554507e4db7", size = 58032, upload-time = "2026-11-13T13:41:21.912Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b9/f0/3323b6b7534bbb983fef9aef888d33e9fbb3a72a25d77ee3aeca0cc000d8/oarepo_rdm-10.0.0.tar.gz", hash = "sha256:3f9770a7e8b261a525b042b29d2ddc0974876cb120be94e874afbdb4e4264ebb", size = 58050, upload-time = "2026-11-16T19:11:43.369Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/0b/40/57bcfd57f47a59c7ef6ecf209fe1e64ec5ed0b29eb2f5ce2329d1e064081/oarepo_rdm-9.4.0-py3-none-any.whl", hash = "sha256:2d6f82cdec2903e2adb40f649f0f37e389101ff46e8b99b5968292078239008e", size = 119373, upload-time = "2026-11-13T13:41:20.595Z" },
+    { url = "https://files.pythonhosted.org/packages/10/30/acfaba9025e6361c3d0ae0ce0b0afee9b8795578a647384ecfe6cdc328c6/oarepo_rdm-10.0.0-py3-none-any.whl", hash = "sha256:c60cab636ab3164da75730c9a275de69845e7fc9bc01544df6600ce6bfdc4aab", size = 119378, upload-time = "2026-11-16T19:11:42.09Z" },
 ]
 
 [[package]]
 name = "oarepo-related-resources"
-version = "6.2.0"
+version = "7.0.0"
 source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
 dependencies = [
     { name = "beautifulsoup4" },
@@ -4007,14 +4084,14 @@ dependencies = [
     { name = "rapidfuzz" },
     { name = "types-python-dateutil" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/42/f3/bfd19f8a27b5d9f5c14910a8c66fa8be9503755cef6be0d57937d2ae1cc3/oarepo_related_resources-6.2.0.tar.gz", hash = "sha256:ef0760b00e5d982d3500971746a9146772036eaac44994b5e44c387c3a4b9c79", size = 24465, upload-time = "2026-11-13T13:06:41.478Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a2/a4/3279731fa0faade8cc03ebc88f247a6ad6e8053a4ed6a563bc085b79c2f4/oarepo_related_resources-7.0.0.tar.gz", hash = "sha256:f58bffef286cefa55a88bc17ebc727049f70e95b2bb6b3a070315cd65431a6e3", size = 24459, upload-time = "2026-11-16T20:52:23.666Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ee/21/b1a6c9b40e7c8477d82c0397f00c6abe00a44f874cb4cd3b753a7be29256/oarepo_related_resources-6.2.0-py3-none-any.whl", hash = "sha256:805799f2b7c5ab9ad04f0fe1a6a3ca8e710200a5b1c603bbbe234c31ecffd78f", size = 37877, upload-time = "2026-11-13T13:06:40.303Z" },
+    { url = "https://files.pythonhosted.org/packages/18/0e/9a995bd1bd32b466064a31e395a9cdd87e7dc91aad25664a14591dba9011/oarepo_related_resources-7.0.0-py3-none-any.whl", hash = "sha256:65caca5355f1c97206180ed702b9bc58bb9952db29cf2a011a828873e57922c1", size = 37878, upload-time = "2026-11-16T20:52:22.641Z" },
 ]
 
 [[package]]
 name = "oarepo-requests"
-version = "10.2.1"
+version = "11.0.0"
 source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
 dependencies = [
     { name = "invenio-app-rdm" },
@@ -4026,14 +4103,14 @@ dependencies = [
     { name = "oarepo-ui" },
     { name = "oarepo-workflows" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/bf/5b/975ea6291e6d89bb26c55b6594849cc600eb8fb480ea0efd96f3cbd7a5f7/oarepo_requests-10.2.1.tar.gz", hash = "sha256:9f83d95b159078d3f04815378947f80df0a30ba573820075752e797e86a8cb39", size = 100280, upload-time = "2026-11-13T09:35:14.253Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/84/47/949072bca5ec7c5f0ad5eaeb19d2deab3ef048aca81c0bd5307a3f511d15/oarepo_requests-11.0.0.tar.gz", hash = "sha256:5d0d0f4a478c510d965b92ebd98ae9ef1a24931d085dd551f896b5da89bea2da", size = 100272, upload-time = "2026-11-17T08:36:22.298Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/09/61/bc321ae88e167b5639bdddc7e889ac508ceafd2dfd46385e8f2bbe66543a/oarepo_requests-10.2.1-py3-none-any.whl", hash = "sha256:e33dcbb0552b3f2cb08c9a624d99fe8099207733e79a1ba6757d10722692f323", size = 170398, upload-time = "2026-11-13T09:35:12.805Z" },
+    { url = "https://files.pythonhosted.org/packages/7e/cf/8d84f3750f49e1effb1d329b31bfc3411490c022fbe4a6a7eadf2072f93a/oarepo_requests-11.0.0-py3-none-any.whl", hash = "sha256:24ad4d3f57ee2e0906b2de2248412c180d94ac53a25d94073459bfb40ffcfa78", size = 170395, upload-time = "2026-11-17T08:36:20.917Z" },
 ]
 
 [[package]]
 name = "oarepo-runtime"
-version = "7.13.1"
+version = "8.0.0"
 source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
 dependencies = [
     { name = "invenio-app" },
@@ -4045,27 +4122,27 @@ dependencies = [
     { name = "setuptools" },
     { name = "signposting" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/21/41/c1b99d57c093fe3c4d6c19b2f67e0b11acf40a801abab5582401f4e82bff/oarepo_runtime-7.13.1.tar.gz", hash = "sha256:1e9a2ce86d448e6b261ce43e0e0545ee1d20031629b48957a53e99a5cc788578", size = 66131, upload-time = "2026-11-10T13:02:13.998Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/9a/0a/c4e5cfa4dbe7e596a0d0fa1ef49f449d607080dc1ce4a431f420794e3ac4/oarepo_runtime-8.0.0.tar.gz", hash = "sha256:1d95d1e1a059f3464f04edafff2a59217f57d4f51189cbf916e5db83f0c28b86", size = 66127, upload-time = "2026-11-16T08:34:12.139Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3a/56/1121fcb304a4ecc7962562ca399feffb3544a4daddb4837393cdd7d5b5cc/oarepo_runtime-7.13.1-py3-none-any.whl", hash = "sha256:fac424d4a9ef747ad5ec7eab1c9442466153333fd91259f9ffa6d6155e1f777a", size = 89465, upload-time = "2026-11-10T13:02:12.394Z" },
+    { url = "https://files.pythonhosted.org/packages/27/d5/95e74edce8714c59fd0e846644ac8e94cfa9b5f1497ef991e8c8c1e70c25/oarepo_runtime-8.0.0-py3-none-any.whl", hash = "sha256:db16b0aecbc3b67452c0b9c84c28012ab6b3e7494993fb5053ed7d156a3da219", size = 89440, upload-time = "2026-11-16T08:34:10.899Z" },
 ]
 
 [[package]]
 name = "oarepo-theme"
-version = "6.0.0"
+version = "7.0.0"
 source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
 dependencies = [
     { name = "invenio-assets" },
     { name = "oarepo", extra = ["tests"] },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ef/8a/fc62bb44b227f73f4cd3d6b05cd26a9d2b9f7d04f0082509164123206b1c/oarepo_theme-6.0.0.tar.gz", hash = "sha256:24e9d3d37949afeae0b1b0f408875aebabc463db0b15d88a09118a5341a36752", size = 8759, upload-time = "2026-06-16T05:23:49.7Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/89/74/b98ff4187400e2929abdabd1b585bc765c1f0022f3c14f0d1c051dfcdd08/oarepo_theme-7.0.0.tar.gz", hash = "sha256:85cd8236975e235c782f28a94d3da5ff9a8ef11538acbbdf6978ec39b475b121", size = 8760, upload-time = "2026-11-16T10:09:01.456Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1c/fd/2799c21137caed2e3766ab6541c7c448f4a1c57d71095521d3588b477a93/oarepo_theme-6.0.0-py3-none-any.whl", hash = "sha256:052563a1dc0d32ab5253ae0d8cc2a9fd55a7fd3d7761754f6286856bf3883678", size = 7997, upload-time = "2026-06-16T05:23:48.767Z" },
+    { url = "https://files.pythonhosted.org/packages/88/21/4f8d24b0ecb1995420888b2af15e9a51461020cfcbcc7b8447302b2580c5/oarepo_theme-7.0.0-py3-none-any.whl", hash = "sha256:ebeb660dfbe45b111dfecd7cbb98b03ca9d27a69efec4187212aa908ef4822ff", size = 7893, upload-time = "2026-11-16T10:09:00.521Z" },
 ]
 
 [[package]]
 name = "oarepo-ui"
-version = "13.7.3"
+version = "14.2.0"
 source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
 dependencies = [
     { name = "deepmerge" },
@@ -4079,14 +4156,14 @@ dependencies = [
     { name = "oarepo-theme" },
     { name = "python-dotenv" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a0/09/68ce006c4d95e8ba1813dc0f6a5acf99edf27088dc2e30cc110122091cbd/oarepo_ui-13.7.3.tar.gz", hash = "sha256:f9161ba43c13b4c32c392bc7a61c58bd0041ab33ce811f78e17311e4509004b1", size = 219697, upload-time = "2026-11-11T11:43:02.527Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c9/5f/799d72fbc5c85c25865265292573f579f07e840f9642a3ce05e7a4f0e4e3/oarepo_ui-14.2.0.tar.gz", hash = "sha256:261484860cc6cdda237ee662a4eef971054beb5c527653ff36f1007fea0bb75f", size = 208120, upload-time = "2026-11-30T19:18:51.642Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c4/60/554bd9020d34374a26688d3f58942884a68b70d1f69385d610bd975395cf/oarepo_ui-13.7.3-py3-none-any.whl", hash = "sha256:fd30732757f8d6c7cafd2a34845f35e8393645d1a6f1a641df19f2de2b69b7de", size = 360110, upload-time = "2026-11-11T11:43:00.549Z" },
+    { url = "https://files.pythonhosted.org/packages/47/ae/3fe39c9851a563f1a0d8e1f9af2b343fe2b5f9c63345b196754d8f3f1322/oarepo_ui-14.2.0-py3-none-any.whl", hash = "sha256:538afba8cd996b97825604587ea88706b646f2657ffcea286badbf95458d77fa", size = 337793, upload-time = "2026-11-30T19:18:50.284Z" },
 ]
 
 [[package]]
 name = "oarepo-vocabularies"
-version = "10.5.0"
+version = "11.0.0"
 source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
 dependencies = [
     { name = "cachetools" },
@@ -4101,14 +4178,14 @@ dependencies = [
     { name = "requests" },
     { name = "tqdm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/31/d2/f41368ffb44eab65f9172b4f619133ccd84f60bea8f4dc81cb23a8ebbb70/oarepo_vocabularies-10.5.0.tar.gz", hash = "sha256:5c6fed2365e4f01094580f793694a53735c67ad77e167c0e1a08b2840bde14aa", size = 112272, upload-time = "2026-11-05T09:06:42.26Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/37/a5/e349fdf706aa2842eed4276e33bc0631797c2cec71c75f8bf9847ad61648/oarepo_vocabularies-11.0.0.tar.gz", hash = "sha256:4ff8a157ae55b274596fcdff7e25b9256dcc65a26de8d3ff31a48d976361c835", size = 112278, upload-time = "2026-11-16T20:25:12.324Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4c/85/9bbb75d36ec1f44dd5c76aa5929fc940a7ea36a4b36b58b1769028279f4a/oarepo_vocabularies-10.5.0-py3-none-any.whl", hash = "sha256:59ed7ad99d9fcb56c30ebe1f540f7eb878cbb4b23128a2271b823a8588fdea4e", size = 198715, upload-time = "2026-11-05T09:06:41.006Z" },
+    { url = "https://files.pythonhosted.org/packages/4f/86/5a1113c58a01a057b9f4adc4098ef696dfdf628774d32752e6d8ceab879d/oarepo_vocabularies-11.0.0-py3-none-any.whl", hash = "sha256:2d50c57b9d925a9200c692635472b799cec60e7af68dc13ab4aef6136b6ac175", size = 198717, upload-time = "2026-11-16T20:25:10.943Z" },
 ]
 
 [[package]]
 name = "oarepo-workflows"
-version = "8.1.1"
+version = "9.0.0"
 source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
 dependencies = [
     { name = "invenio-rdm-records" },
@@ -4117,9 +4194,9 @@ dependencies = [
     { name = "oarepo-model" },
     { name = "oarepo-runtime" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/bc/05/94f2e3f5ccb21496c7fe62c8236ec3fe1d7cc9e9e21cae5c878cd20d9dc0/oarepo_workflows-8.1.1.tar.gz", hash = "sha256:5387c5be2f72f3bdfccbaba85dc449ef6781339515a6d6f8891c3abdcf067b66", size = 36280, upload-time = "2026-11-13T07:27:36.576Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/da/63/d1400cbe174750bb1f0091e52998458f0bf8d50f71eaa81b283975f615e0/oarepo_workflows-9.0.0.tar.gz", hash = "sha256:9664b97c5e1eb8733468c2df6ffef3ee5bea571056e9e1a737ef1eff90fdab15", size = 36272, upload-time = "2026-11-17T07:55:33.14Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f5/85/ae1fc2dfd4fa94243868981bd062cf5f551fa97652c73c6133990d5e6755/oarepo_workflows-8.1.1-py3-none-any.whl", hash = "sha256:fff7a5d86f80112f9481e1f262458d66defe47d4ec169945d0e47a7de76f204f", size = 68341, upload-time = "2026-11-13T07:27:35.402Z" },
+    { url = "https://files.pythonhosted.org/packages/8f/17/811b6c69d777711275f1ecfa1bd309952b8ba6fe266676aa0be2eb9270fb/oarepo_workflows-9.0.0-py3-none-any.whl", hash = "sha256:130095eec0e10ebb66f1fca28fba2a9570769cb370988cc0fa060866dba23c34", size = 68342, upload-time = "2026-11-17T07:55:31.812Z" },
 ]
 
 [[package]]
@@ -4583,6 +4660,15 @@ source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/py
 sdist = { url = "https://files.pythonhosted.org/packages/67/1f/3a10f8d2d106bb68330c43a5cd0faf922d1816f65a1581f35015ac654a79/pydyf-0.13.0.tar.gz", hash = "sha256:3c1bd536c7161d9f472b82a8aaa27d3359a9058ec12de15302d92b3690dae7f5", size = 19566, upload-time = "2026-10-14T09:41:32.161Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/78/0a/091fdda21512cc4a149c5d43a3d29b8b336f4f04181f2553f43ed54f7490/pydyf-0.13.0-py3-none-any.whl", hash = "sha256:85b28a3af8c35e6fe1415f2b3f1d6851cb3b52f53592c2cda4db9a00a8979677", size = 8140, upload-time = "2026-10-14T09:41:30.954Z" },
+]
+
+[[package]]
+name = "pygelf"
+version = "0.4.3"
+source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/49/91/ac1605bb40092ae41fbb833ee55447f72e19ce5459efa6bd3beecc67e971/pygelf-0.4.3.tar.gz", hash = "sha256:8ed972563be3c8f168483f01dbf522b6bc697959c97a3f4881324b3f79638911", size = 11017, upload-time = "2025-06-14T19:21:19.832Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d4/ee/ebac3de919431912e0be380fafd01059a091a489f6b5d7896c2a04548895/pygelf-0.4.3-py3-none-any.whl", hash = "sha256:0876c99a77f9f021834982c9808205b3239fabf5886788d701f31b495b65c8ae", size = 8750, upload-time = "2025-06-14T19:21:16.953Z" },
 ]
 
 [[package]]
@@ -5169,6 +5255,23 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/ca/bb/940d6af975948c1cc18f44545ffb219d3c35d78ec972b42ae229e8e37e08/s3transfer-0.15.0.tar.gz", hash = "sha256:d36fac8d0e3603eff9b5bfa4282c7ce6feb0301a633566153cbd0b93d11d8379", size = 152185, upload-time = "2025-11-20T20:28:56.327Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/5f/e1/5ef25f52973aa12a19cf4e1375d00932d7fb354ffd310487ba7d44225c1a/s3transfer-0.15.0-py3-none-any.whl", hash = "sha256:6f8bf5caa31a0865c4081186689db1b2534cef721d104eb26101de4b9d6a5852", size = 85984, upload-time = "2025-11-20T20:28:55.046Z" },
+]
+
+[[package]]
+name = "saxonche"
+version = "13.1.1"
+source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/83/5d/bf62593264fef13adde70810ea11e8be5bef1ef117471b5af2c89e452e61/saxonche-13.1.1-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:66ec8bba0b278f2f2b8706cb239c30c11f0b5f9ab71d2c533f680e539f33a0fd", size = 37534025, upload-time = "2026-10-27T13:37:08.034Z" },
+    { url = "https://files.pythonhosted.org/packages/e9/c6/27d6934d2740ccfb6be924cc054b5d3a788a12426967f6047a8364c6dde8/saxonche-13.1.1-cp314-cp314-macosx_11_0_x86_64.whl", hash = "sha256:87e6c855ecd795803147f12ad5b7f07b5930e68cb48368fb491303f57e9975c9", size = 39295637, upload-time = "2026-10-27T13:37:28.809Z" },
+    { url = "https://files.pythonhosted.org/packages/d0/ac/a77b65f460de1b8ad0c754d0e8a5dc53fb95c6a326b2eba12ed936090526/saxonche-13.1.1-cp314-cp314-manylinux_2_24_aarch64.whl", hash = "sha256:3c25f51ae65dfe6cf3f71f5b7440db4826f7f1bd15d969d4f3d903f32e517dcf", size = 38229167, upload-time = "2026-10-27T13:37:47.289Z" },
+    { url = "https://files.pythonhosted.org/packages/be/18/25a5a2889211975d74f3bd05f945c8fd8cf79e59193d7d58941b1e40c7e9/saxonche-13.1.1-cp314-cp314-manylinux_2_24_x86_64.whl", hash = "sha256:a424520ec53d0f3b4714c26f44432f8ede7ab17fc89b73e2301640159657b2e9", size = 38947477, upload-time = "2026-10-27T13:38:10.642Z" },
+    { url = "https://files.pythonhosted.org/packages/11/d5/d5788c9c17eb9e7dacde9ddbae28a402c0c6d4c0d9d5379ba5b40433625a/saxonche-13.1.1-cp314-cp314-win_amd64.whl", hash = "sha256:f4749a2313d97f5fc1d1a766abd191b4e76142ef0c4eda8f277bc318ed1c38d7", size = 37066177, upload-time = "2026-10-27T13:38:30.255Z" },
+    { url = "https://files.pythonhosted.org/packages/96/c2/47dcdbf92389ccfb303ce9b251a22bf851b11962f3813d7c28dff2e4d094/saxonche-13.1.1-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:dcb60337054ae36810337c5be7734c491894f9c605f0043beda971dc0f39511d", size = 37552378, upload-time = "2026-10-27T13:38:51.734Z" },
+    { url = "https://files.pythonhosted.org/packages/5b/47/6013ffabc151193bf7d599611e9adae7883cc34710bd3c83f7f822ccd5d0/saxonche-13.1.1-cp314-cp314t-macosx_11_0_x86_64.whl", hash = "sha256:9587c20f9a6db2b667ca7b1ff9a5da803223f9c09bbf6ac060cdf156d25f5eec", size = 39330094, upload-time = "2026-10-27T13:39:13.264Z" },
+    { url = "https://files.pythonhosted.org/packages/ac/08/4ad52327fb498d814227ae46884263aab3404fb1442c11967380fb450022/saxonche-13.1.1-cp314-cp314t-manylinux_2_24_aarch64.whl", hash = "sha256:e8e49f408c6233e6e9783a25107b6869ddd7ed7e4cc65db098180f628c57cc2d", size = 38498404, upload-time = "2026-10-27T13:39:35.163Z" },
+    { url = "https://files.pythonhosted.org/packages/06/12/8b9148984500731da2e99e1b20c5b1aa48f3db984545138147a5029624f0/saxonche-13.1.1-cp314-cp314t-manylinux_2_24_x86_64.whl", hash = "sha256:0ca90c5e179764d21c14fabae2dcf0a2a3b082a9164268c9dc30560e5bc2c573", size = 39144427, upload-time = "2026-10-27T13:39:55.85Z" },
+    { url = "https://files.pythonhosted.org/packages/b6/36/f86fbaf73d638655ae0e5bec98f5f38d8a4158af6ec01a897d7ee010b78b/saxonche-13.1.1-cp314-cp314t-win_amd64.whl", hash = "sha256:55face89726a4bd528c41c4295198cc5dc74f12c1ef97c4b1a12ef2774ab8972", size = 37109508, upload-time = "2026-10-27T13:40:14.714Z" },
 ]
 
 [[package]]
