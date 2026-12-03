@@ -131,52 +131,56 @@ export const EditModal = ({
         <Modal.Content scrolling>
           {nav ? (
             <div className="mbdb-modal-layout">
-              <nav className="mbdb-modal-nav" aria-label={nav.title}>
-                <div className="mbdb-modal-nav-title">{nav.title}</div>
-                {nav.items.map((label, index) => {
-                  // at depth 2 the parent of the edited child is the active
-                  // branch, not the current item
-                  const current = index === activeItem && activeChild == null;
-                  return (
-                    // rows can be neither reordered nor removed while open
-                    // eslint-disable-next-line react/no-array-index-key
-                    <React.Fragment key={index}>
-                      <button
-                        type="button"
-                        className={
-                          index === activeItem && !current
-                            ? "mbdb-modal-nav-branch"
-                            : undefined
-                        }
-                        ref={current ? activeItemRef : undefined}
-                        aria-current={current ? "true" : undefined}
-                        onClick={() => !current && nav.onSelect(index)}
-                      >
-                        {label}
-                      </button>
-                      {nav.children?.[index]?.map((child, childIndex) => {
-                        const childCurrent =
-                          index === activeItem && childIndex === activeChild;
-                        return (
-                          <button
-                            // eslint-disable-next-line react/no-array-index-key
-                            key={childIndex}
-                            type="button"
-                            className="mbdb-modal-nav-child"
-                            ref={childCurrent ? activeItemRef : undefined}
-                            aria-current={childCurrent ? "true" : undefined}
-                            onClick={() =>
-                              !childCurrent && nav.onSelect(index, childIndex)
-                            }
-                          >
-                            {child}
-                          </button>
-                        );
-                      })}
-                    </React.Fragment>
-                  );
-                })}
-              </nav>
+              <div className="mbdb-modal-side">
+                <nav className="mbdb-modal-nav" aria-label={nav.title}>
+                  <div className="mbdb-modal-nav-title">{nav.title}</div>
+                  {nav.items.map((label, index) => {
+                    // at depth 2 the parent of the edited child is the active
+                    // branch, not the current item
+                    const current = index === activeItem && activeChild == null;
+                    return (
+                      // rows can be neither reordered nor removed while open
+                      // eslint-disable-next-line react/no-array-index-key
+                      <React.Fragment key={index}>
+                        <button
+                          type="button"
+                          className={
+                            index === activeItem && !current
+                              ? "mbdb-modal-nav-branch"
+                              : undefined
+                          }
+                          ref={current ? activeItemRef : undefined}
+                          aria-current={current ? "true" : undefined}
+                          onClick={() => !current && nav.onSelect(index)}
+                        >
+                          {label}
+                        </button>
+                        {nav.children?.[index]?.map((child, childIndex) => {
+                          const childCurrent =
+                            index === activeItem && childIndex === activeChild;
+                          return (
+                            <button
+                              // eslint-disable-next-line react/no-array-index-key
+                              key={childIndex}
+                              type="button"
+                              className="mbdb-modal-nav-child"
+                              ref={childCurrent ? activeItemRef : undefined}
+                              aria-current={childCurrent ? "true" : undefined}
+                              onClick={() =>
+                                !childCurrent && nav.onSelect(index, childIndex)
+                              }
+                            >
+                              {child}
+                            </button>
+                          );
+                        })}
+                      </React.Fragment>
+                    );
+                  })}
+                </nav>
+                {/* outside the scrolling list, so its menu is not clipped */}
+                {nav.add && <div className="mbdb-modal-nav-add">{nav.add}</div>}
+              </div>
               {form}
             </div>
           ) : (
@@ -227,5 +231,7 @@ EditModal.propTypes = {
     active: PropTypes.number.isRequired,
     activeChild: PropTypes.number,
     onSelect: PropTypes.func.isRequired,
+    // the list's Add button or menu, under the list
+    add: PropTypes.node,
   }),
 };
