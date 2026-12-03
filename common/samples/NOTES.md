@@ -7,6 +7,8 @@
 | `6g5wd-zxy65-production.json`, `-converted.json` | MST record `6g5wd-zxy65`, complete (depositors, funding). |
 | `gf2bm-df854-production.json`, `-converted.json` | MST record `gf2bm-df854`, complete (depositors, funding incl. ERDF). |
 | `bli/xffwr-bf334.json`, `-converted.json` | BLI record `xffwr-bf334` (production copy, converted), complete (depositors, funding). |
+| `mp/example.json`, `-converted.json` | MP example from mbdb-model (`metadata_examples/MP.json`; production has no MP records). Its made-up OpenAIRE funding is left out, its affiliations got their ROR names. |
+| `mp/rdm12-MP.json`, `-converted.json` | The MP sample of mbdb-app-rdm-12 (`sample_data/mp/MP.json`), an older version of the same example. Ported like it, and its schema versions (0.13.0, 0.2.0) set to the current 0.15.0 and 1.0.2: its fields fit them unchanged. |
 | `mst/6g5wd-zxy65.json` | Older simplified variant of the same record: depositors emptied, so the draft does not validate (missing `depositor`, `principal_contact`). |
 | `mst/orig_6g5wd-zxy65.json` | Unmodified older export of the same record (old MBDB format, does not import as-is). |
 | `convert_production.py` | Production parser (first version): production copy -> importable record. |
