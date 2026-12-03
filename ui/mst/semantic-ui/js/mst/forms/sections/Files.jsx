@@ -122,6 +122,7 @@ export const EditFileModal = ({
   onClose,
   onSaved,
   onSwitch,
+  onReplace,
   pendingStep,
   setPendingStep,
 }) => {
@@ -158,6 +159,17 @@ export const EditFileModal = ({
             setSaving(false);
             return false;
           }
+        };
+        // another file in place of this one, uploaded with these details
+        const replace = (newFile) => {
+          if (!newFile) return;
+          if (!isComplete(values.metadata, required)) {
+            setProblem("Fill in the required details (marked with *).");
+            return;
+          }
+          const refused = onReplace(file, newFile, values.metadata);
+          if (refused) setProblem(refused);
+          else onClose();
         };
         const select = async (index, step) => {
           if (index === active) {
@@ -217,6 +229,37 @@ export const EditFileModal = ({
                 setChildOpen: setStepOpen,
               }}
             >
+              <div className="mbdb-file-actions">
+                {file.links?.content && (
+                  <Button
+                    as="a"
+                    href={file.links.content}
+                    download={file.key}
+                    size="small"
+                    icon
+                    labelPosition="left"
+                  >
+                    <Icon name="download" />
+                    Download
+                  </Button>
+                )}
+                <Button
+                  as="label"
+                  htmlFor="mbdb-replace-file"
+                  size="small"
+                  icon
+                  labelPosition="left"
+                >
+                  <Icon name="upload" />
+                  Replace file
+                </Button>
+                <input
+                  id="mbdb-replace-file"
+                  type="file"
+                  hidden
+                  onChange={(e) => replace(e.target.files?.[0])}
+                />
+              </div>
               <FileMetadataForm />
             </NavTree.Provider>
             {problem && (
@@ -238,6 +281,8 @@ EditFileModal.propTypes = {
   onSaved: PropTypes.func.isRequired,
   // (file, step index or null): edit another file, opening one of its steps
   onSwitch: PropTypes.func.isRequired,
+  // (file, new File, details): replaces the file; an error message when refused
+  onReplace: PropTypes.func.isRequired,
   pendingStep: PropTypes.number,
   setPendingStep: PropTypes.func.isRequired,
 };
@@ -287,9 +332,25 @@ const AddFileModal = ({ draft, takenNames, onClose, onFailed }) => {
           >
             <Form.Field required>
               <label htmlFor="mbdb-new-file">File</label>
+              {/* the edit modal's Replace file button, in place of the browser's input */}
+              {/* in a div: Semantic styles a field's direct label child as its label */}
+              <div>
+                <Button
+                  as="label"
+                  htmlFor="mbdb-new-file"
+                  size="small"
+                  icon
+                  labelPosition="left"
+                >
+                  <Icon name="upload" />
+                  {file ? "Choose another file" : "Choose file"}
+                </Button>
+                {file && <span>{file.name}</span>}
+              </div>
               <input
                 id="mbdb-new-file"
                 type="file"
+                hidden
                 onChange={(e) => {
                   setFile(e.target.files?.[0] ?? null);
                   setProblem(null);
@@ -464,7 +525,11 @@ const useFileDetails = (entries) => {
   return { byName, isError, refetch };
 };
 
-const FilesTable = ({ entries, readOnly }) => {
+const FilesTable = ({ entries, readOnly, onFailed }) => {
+  const dispatch = useDispatch();
+  const { config } = useFormConfig();
+  // the deposit form's values, saved before an upload starts
+  const { values: draft } = useFormikContext();
   const { byName, isError, refetch } = useFileDetails(entries);
   const [editing, setEditing] = useState(null);
   // a processing step to open once the edited file's form is mounted
@@ -474,6 +539,25 @@ const FilesTable = ({ entries, readOnly }) => {
   const editable = rows
     .map((entry) => byName.get(entry.name.normalize()))
     .filter(Boolean);
+  // A new name is uploaded first and the old file removed after it; the same
+  // name cannot exist twice, so the old file goes first.
+  const replace = (file, newFile, metadata) => {
+    const name = newFile.name.normalize();
+    const same = name === file.key.normalize();
+    if (!same && Object.keys(entries).some((n) => n.normalize() === name))
+      return `There already is a file named ${newFile.name}.`;
+    pendingUploads.set(name, { metadata, size: newFile.size });
+    const old = { name: file.key, links: file.links };
+    const upload = () =>
+      startUpload({ dispatch, config, draft, file: newFile }).then((ok) => {
+        if (!ok) onFailed(newFile.name);
+        return ok;
+      });
+    if (same)
+      dispatch(deleteFile(old)).then(upload, () => onFailed(newFile.name));
+    else upload().then((ok) => ok && dispatch(deleteFile(old)));
+    return null;
+  };
   if (isError)
     return (
       <Message negative visible>
@@ -523,6 +607,7 @@ const FilesTable = ({ entries, readOnly }) => {
             setEditing(file);
             setPendingStep(step);
           }}
+          onReplace={replace}
           pendingStep={pendingStep}
           setPendingStep={setPendingStep}
         />
@@ -533,6 +618,7 @@ const FilesTable = ({ entries, readOnly }) => {
 FilesTable.propTypes = {
   entries: PropTypes.object.isRequired,
   readOnly: PropTypes.bool.isRequired,
+  onFailed: PropTypes.func.isRequired,
 };
 
 const FileDetailsProvider = ({ children }) => {
@@ -619,7 +705,11 @@ const FilesSectionComponent = ({ record }) => {
         <FileDetailsProvider>
           {/* review mode hides Edit and Remove, a locked record shows the same */}
           <ReviewModeProvider review={readOnly}>
-            <FilesTable entries={entries} readOnly={readOnly} />
+            <FilesTable
+              entries={entries}
+              readOnly={readOnly}
+              onFailed={(name) => setFailed((names) => [...names, name])}
+            />
           </ReviewModeProvider>
         </FileDetailsProvider>
       )}

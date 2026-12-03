@@ -10,6 +10,7 @@ import {
   setStructuredUiModel,
   realUiModel,
 } from "@js/mbdb/forms/building-blocks/testUtils";
+import { act, Simulate } from "react-dom/test-utils";
 import { httpApplicationJson } from "@js/oarepo_ui/util";
 import { EditFileModal } from "./Files";
 
@@ -75,6 +76,7 @@ const navButton = (modal, text) =>
 const header = (modal) => modal.querySelector(".header").textContent;
 
 // FilesTable's state, as a tiny host
+const onReplace = jest.fn(() => null);
 const Host = ({ start = 0 }) => {
   const [editing, setEditing] = React.useState(FILES[start]);
   const [pendingStep, setPendingStep] = React.useState(null);
@@ -85,6 +87,7 @@ const Host = ({ start = 0 }) => {
       files={FILES}
       onClose={() => setEditing(null)}
       onSaved={() => {}}
+      onReplace={onReplace}
       onSwitch={(f, step) => {
         setEditing(f);
         setPendingStep(step);
@@ -157,6 +160,38 @@ describe("the files side list", () => {
     expect(header(modals()[0])).toContain("Edit b.csv");
     expect(modals()[0].querySelector(".message").textContent).toContain(
       "required details"
+    );
+  });
+});
+
+describe("replacing a file", () => {
+  const choose = async (input, f) => {
+    await act(async () => {
+      Simulate.change(input, { target: { files: [f] } });
+    });
+  };
+
+  it("hands the new file and the details over, and closes", async () => {
+    container = renderInForm(<Host />);
+    const f = new File(["x"], "a2.csv");
+    await choose(modals()[0].querySelector("#mbdb-replace-file"), f);
+    expect(onReplace).toHaveBeenCalledWith(
+      FILES[0],
+      f,
+      expect.objectContaining({ processing_steps: expect.any(Array) })
+    );
+    expect(modals()).toHaveLength(0);
+  });
+
+  it("stays open and says why when refused", async () => {
+    onReplace.mockReturnValueOnce("There already is a file named b.csv.");
+    container = renderInForm(<Host />);
+    await choose(
+      modals()[0].querySelector("#mbdb-replace-file"),
+      new File(["x"], "b.csv")
+    );
+    expect(modals()[0].querySelector(".message").textContent).toContain(
+      "already is a file"
     );
   });
 });
