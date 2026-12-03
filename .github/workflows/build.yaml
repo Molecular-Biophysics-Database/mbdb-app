@@ -1,0 +1,27 @@
+name: Build and test
+
+on:
+  workflow_call:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      # oarepo packages and the patched invenio-cli live in the CESNET registry (see run.sh)
+      UV_EXTRA_INDEX_URL: https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install dependencies
+        run: uv sync --frozen --python 3.14
+
+      # unit tests only: they need no database, search or network
+      - name: Run tests
+        run: uv run --frozen pytest -q tests
