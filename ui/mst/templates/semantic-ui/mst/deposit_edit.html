@@ -30,6 +30,8 @@
           value='{{ config.RECORDS_RESOURCES_ALLOW_EMPTY_FILES | tojson }}'>
   <input type="hidden" name="deposits-use-uppy-ui"
           value='{{ config.APP_RDM_DEPOSIT_NG_FILES_UI_ENABLED | tojson }}'>
+  <input type="hidden" name="deposits-file-modification"
+          value='{{ file_modification | default({}, true) | tojson }}'>
 
   {%- if forms_config %}
     <input type="hidden" name="deposits-config"
