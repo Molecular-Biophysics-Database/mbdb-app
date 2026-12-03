@@ -19,6 +19,10 @@ jobs:
           enable-cache: true
           cache-dependency-glob: uv.lock
 
+      # gssapi (oarepo-kerberos, from oarepo-app 8) has no Linux wheel and builds against Kerberos
+      - name: Install system libraries
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libkrb5-dev
+
       - name: Install dependencies
         run: uv sync --frozen --python 3.14
 
