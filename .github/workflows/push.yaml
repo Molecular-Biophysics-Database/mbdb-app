@@ -1,0 +1,10 @@
+name: Build and test
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yaml
