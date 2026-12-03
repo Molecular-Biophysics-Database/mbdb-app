@@ -2,7 +2,6 @@ import React from "react";
 import PropTypes from "prop-types";
 import { useFormikContext } from "formik";
 import { copySources } from "@js/mbdb/forms/shared/copies";
-import { ENTITIES_OF_INTEREST_PATH } from "@js/mbdb/forms/sections/EntitiesOfInterest/path";
 import { ModalArrayField } from "@js/mbdb/forms/building-blocks/ModalArrayField";
 import { ComponentFields } from "./ComponentFields";
 import { COMPONENT_TYPES } from "./constants";
@@ -29,15 +28,10 @@ export const Components = ({ fieldPath }) => {
         label: type,
         value: { type },
       }))}
-      // a copy of an entity of interest or another assembly's component; an
-      // assembly in an environment may also copy a constituent or solvent
-      copyOptions={copySources(values, {
-        types: COMPONENT_TYPES,
-        exceptPath: fieldPath,
-        only: fieldPath.startsWith(ENTITIES_OF_INTEREST_PATH)
-          ? "entities"
-          : undefined,
-      })}
+      // a copy of an entity of interest, of any assembly's component (this
+      // one's too: subunit alpha -> beta) or of an environment's constituent
+      // or solvent
+      copyOptions={copySources(values, { types: COMPONENT_TYPES })}
       renderForm={(itemPath) => <ComponentFields fieldPath={itemPath} />}
       detailGroups={componentDetailGroups}
       // Name, Type and Copy number are already in the row: do not repeat them

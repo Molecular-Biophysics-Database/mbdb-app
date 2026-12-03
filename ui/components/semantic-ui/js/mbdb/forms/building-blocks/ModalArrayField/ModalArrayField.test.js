@@ -234,6 +234,32 @@ describe("ModalArrayField", () => {
     expect(probe()).toEqual([{ name: "A2" }, { name: "B" }]);
   });
 
+  it("the side list, there even for one item, adds another item and keeps the edits", async () => {
+    mount(entities({ navTitle: "Entities of interest" }), {
+      initialValues: { entities: [{ name: "A" }] },
+    });
+    await click(
+      [...container.querySelectorAll("button")].find(
+        (b) => b.textContent === "Edit"
+      )
+    );
+    await typeIn(modal().querySelector("input"), "A2");
+    const add = modal().querySelector(".mbdb-modal-nav-add .ui.dropdown");
+    await click(add);
+    await click(
+      [...add.querySelectorAll(".item")].find(
+        (i) => i.textContent === "Chemical"
+      )
+    );
+    // the new item is open, highlighted in the list (its type above its name)
+    expect(
+      modal().querySelector(".mbdb-modal-nav [aria-current]").textContent
+    ).toBe("Chemicalentity: new");
+    await typeIn(modal().querySelector("input"), "B");
+    await click(modalButton("Done"));
+    expect(probe()).toEqual([{ name: "A2" }, { type: "Chemical", name: "B" }]);
+  });
+
   it("navNumbered numbers the side list's items", async () => {
     mount(entities({ navTitle: "Measurements", navNumbered: true }), {
       initialValues: { entities: [{ name: "A" }, { name: "B" }] },

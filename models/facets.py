@@ -121,6 +121,18 @@ BLI_FACETS = _facets(
 )
 
 
+_MODE = f"{_MSP}.mode"
+# the mode is polymorphic (flow or static), so its facets are not generated
+MP_FACETS = _facets(
+    _terms(f"{_MODE}.type", _("Mode")),
+    _terms(f"{_MODE}.flow_cell", _("Flow cell")),
+    _terms(f"{_MODE}.sample_carrier.material", _("Sample carrier material")),
+    _terms(f"{_MODE}.sample_carrier.surface_modification", _("Sample carrier surface")),
+    _terms(f"{_MODE}.sample_carrier.supplier.name", _("Sample carrier supplier")),
+    _terms(f"{_MSP}.calibrants.name", _("Calibrant")),
+    _terms(f"{_MSP}.calibrants.type", _("Calibrant type")),
+)
+
 def facet_customizations(method_facets):
     """Define the model's facets and show the general ones, then the method's own."""
     facets = [*GENERAL_FACETS, *method_facets]

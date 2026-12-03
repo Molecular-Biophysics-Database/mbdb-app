@@ -1,0 +1,26 @@
+{% macro amounts(items) %}{% for item in items or [] %}<div>{{ (item.entity or {}).name }} <ValueUnit v={{ item.concentration }} /></div>{% endfor %}{% endmacro %}
+{% set mode = msp.mode or {} %}
+<SubSection title="Experimental setup">
+  <dl class="mbdb-name-value-list">
+    <Field label="Mode" v={{ mode.type }} />
+    <Field label="Flow cell" v={{ mode.flow_cell }} />
+    <Field label="Sample carrier" v={{ (mode.sample_carrier or {}).surface_modification }} />
+    <Field label="Primary laser wavelength"><ValueUnit v={{ msp.primary_laser_wavelength }} /></Field>
+    <Field label="Calibrants">{% for calibrant in msp.calibrants or [] %}<div>{{ calibrant.name }} ({{ calibrant.type }})</div>{% endfor %}</Field>
+  </dl>
+</SubSection>
+{% for measurement in msp.measurements or [] %}
+{% set sample = measurement.sample or {} %}
+{% set dilution = measurement.sample_dilution or {} %}
+<SubSection title={{ "Measurement " ~ loop.index }}>
+  <dl class="mbdb-name-value-list">
+    <Field label="Name" v={{ measurement.name }} />
+    <Field label="Targets">{{ amounts(sample.targets) }}</Field>
+    <Field label="Chemical environment" v={{ (sample.chemical_environment or {}).name }} />
+    <Field label="Dilution buffer" v={{ ((dilution.dilution_buffer or {}).chemical_environment or {}).name }} />
+    <Field label="Dilution factor" v={{ dilution.dilution_factor }} />
+    <Field label="Duration"><ValueUnit v={{ measurement.duration }} /></Field>
+    <Field label="Temperature"><ValueUnit v={{ measurement.temperature }} /></Field>
+  </dl>
+</SubSection>
+{% endfor %}

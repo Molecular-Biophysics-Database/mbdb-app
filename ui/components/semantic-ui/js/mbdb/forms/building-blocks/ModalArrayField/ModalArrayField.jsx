@@ -173,6 +173,65 @@ export const ModalArrayField = ({
     setPending(childIndex ?? null);
   };
 
+  // the Add button (one option) or menu (several, and copies): under the
+  // table and at the foot of the modal's side list
+  const addControl = reviewMode ? null : options.length === 1 &&
+    copyOptions.length === 0 ? (
+    <Button
+      type="button"
+      icon
+      labelPosition="left"
+      size="small"
+      onClick={() => openNew(options[0].value)}
+    >
+      <Icon name="add" />
+      {`Add${options[0].label ? ` ${options[0].label}` : ""}`}
+    </Button>
+  ) : (
+    // menu items only fire onClick — Semantic's default
+    // selectOnBlur/selectOnNavigation would ADD an item on blur
+    // or arrow keys. "icon" + "small" match the one-option button.
+    <Dropdown
+      text="Add"
+      button
+      labeled
+      floating
+      icon="add"
+      className="icon small"
+    >
+      <Dropdown.Menu className="mbdb-add-menu">
+        {options.map((option, i) => (
+          <Dropdown.Item
+            key={option.label ?? i}
+            text={option.label}
+            onClick={() => openNew(option.value)}
+          />
+        ))}
+        {copyOptions.length > 0 && (
+          <>
+            <Dropdown.Divider />
+            <Dropdown.Header content="Copy of" />
+            {copyOptions.map((option, i) => (
+              <Dropdown.Item
+                // eslint-disable-next-line react/no-array-index-key
+                key={i}
+                className="mbdb-copy-option"
+                onClick={() => openNew(option.value)}
+              >
+                {/* the source on its own line: Semantic's floated
+                        description overlaps a long name */}
+                <span>{option.label}</span>
+                {option.description && (
+                  <span className="mbdb-copy-from">{option.description}</span>
+                )}
+              </Dropdown.Item>
+            ))}
+          </>
+        )}
+      </Dropdown.Menu>
+    </Dropdown>
+  );
+
   // the item currently being edited: its crumb goes to a nested modal's
   // breadcrumb (`crumbLabel`, default `itemLabel`) and its noun to the nested
   // Done button (specific to the level the caller nests fields into)
@@ -250,64 +309,7 @@ export const ModalArrayField = ({
           </Table>
         )}
         <ErrorMessages messages={listMessages} />
-        {!reviewMode &&
-          (options.length === 1 && copyOptions.length === 0 ? (
-            <Button
-              type="button"
-              icon
-              labelPosition="left"
-              size="small"
-              onClick={() => openNew(options[0].value)}
-            >
-              <Icon name="add" />
-              {`Add${options[0].label ? ` ${options[0].label}` : ""}`}
-            </Button>
-          ) : (
-            // menu items only fire onClick — Semantic's default
-            // selectOnBlur/selectOnNavigation would ADD an item on blur
-            // or arrow keys. "icon" + "small" match the one-option button.
-            <Dropdown
-              text="Add"
-              button
-              labeled
-              floating
-              icon="add"
-              className="icon small"
-            >
-              <Dropdown.Menu className="mbdb-add-menu">
-                {options.map((option, i) => (
-                  <Dropdown.Item
-                    key={option.label ?? i}
-                    text={option.label}
-                    onClick={() => openNew(option.value)}
-                  />
-                ))}
-                {copyOptions.length > 0 && (
-                  <>
-                    <Dropdown.Divider />
-                    <Dropdown.Header content="Copy of" />
-                    {copyOptions.map((option, i) => (
-                      <Dropdown.Item
-                        // eslint-disable-next-line react/no-array-index-key
-                        key={i}
-                        className="mbdb-copy-option"
-                        onClick={() => openNew(option.value)}
-                      >
-                        {/* the source on its own line: Semantic's floated
-                            description overlaps a long name */}
-                        <span>{option.label}</span>
-                        {option.description && (
-                          <span className="mbdb-copy-from">
-                            {option.description}
-                          </span>
-                        )}
-                      </Dropdown.Item>
-                    ))}
-                  </>
-                )}
-              </Dropdown.Menu>
-            </Dropdown>
-          ))}
+        {addControl}
       </Form.Field>
       {/* the modal is a SIBLING of Form.Field, not nested inside it
           (guide §8), so depth-2 modals stack correctly */}
@@ -331,6 +333,9 @@ export const ModalArrayField = ({
               ? {
                   ...tree.nav,
                   activeChild: offset + session.key,
+                  // adding from here adds to this list (a component), not the
+                  // parent's
+                  add: addControl,
                   onSelect: (index, childIndex) => {
                     if (index === tree.nav.active && ownChild(childIndex))
                       openEdit(childIndex - offset);
@@ -343,13 +348,16 @@ export const ModalArrayField = ({
                     }
                   },
                 }
-              : navTitle && (items.length > 1 || hasChildren)
+              : navTitle
               ? {
                   title: navTitle,
                   items: navItems,
                   children: childNodes,
                   active: session.key,
                   onSelect: selectInTree,
+                  // always there, so another item can be added without
+                  // closing the modal (the edits are kept, like switching)
+                  add: addControl,
                 }
               : undefined
           }

@@ -383,13 +383,19 @@ button.mbdb-link.mbdb-error-text {
 // the edited one highlighted. Below 1200px it stacks above the form.
 @mbdbModalNavActive: #023850;
 @mbdbModalNavHover: #edf5f8;
-.mbdb-modal-layout > .mbdb-modal-nav {
+.mbdb-modal-layout > .mbdb-modal-side {
+  margin-bottom: 1.5rem;
+}
+.mbdb-modal-side > .mbdb-modal-nav {
   display: flex;
   flex-direction: column;
   gap: 0.125rem;
   max-height: 10rem;
-  margin-bottom: 1.5rem;
   overflow-y: auto;
+}
+.mbdb-modal-side > .mbdb-modal-nav-add {
+  margin-top: 0.5rem;
+  padding: 0 0.75rem;
 }
 .mbdb-modal-nav > .mbdb-modal-nav-title {
   padding: 0 0.75rem 0.25rem;
@@ -458,12 +464,15 @@ button.mbdb-link.mbdb-error-text {
     grid-template-columns: 20rem minmax(0, 1fr);
     gap: 2rem;
   }
-  .mbdb-modal-layout > .mbdb-modal-nav {
+  .mbdb-modal-layout > .mbdb-modal-side {
     position: sticky;
     top: 0;
     align-self: start;
-    max-height: calc(100vh - 17rem - var(--mbdb-modal-depth, 0) * 4rem);
     margin-bottom: 0;
+  }
+  // the Add under it takes about 3rem
+  .mbdb-modal-side > .mbdb-modal-nav {
+    max-height: calc(100vh - 20rem - var(--mbdb-modal-depth, 0) * 4rem);
   }
 }
 

@@ -121,14 +121,15 @@ describe("EntitiesOfInterestSection", () => {
         polymer_type: "polypeptide(L)",
       },
     ]);
-    // Edit opens the entity modal; the type discriminator is its first dropdown
+    // Edit opens the entity modal; the type discriminator is the first
+    // dropdown of its form (the side list has the Add menu)
     await clickOn(
       [...container.querySelectorAll("button")].find(
         (b) => b.textContent === "Edit"
       )
     );
     const modal = document.body.querySelector(".ui.modal");
-    const typeDropdown = modal.querySelector(".ui.dropdown");
+    const typeDropdown = modal.querySelector(".ui.form .ui.dropdown");
     await clickOn(typeDropdown);
     const option = [...typeDropdown.querySelectorAll(".menu .item")].find(
       (el) => el.textContent.trim() === "Complex substance of chemical origin"

@@ -374,6 +374,32 @@ describe("Components", () => {
     expect(readProbe(container)[0].components[0].name).toBe("alpha");
   });
 
+  it("offers copies of the assembly's own components and of the buffers' chemicals", async () => {
+    const values = assembly([
+      { type: "Polymer", name: "Subunit alpha", copy_number: 2 },
+    ]);
+    values.metadata.general_parameters.chemical_environments = [
+      {
+        name: "Buffer A",
+        constituents: [{ type: "Chemical", name: "NaCl", concentration: {} }],
+        solvent: [{ type: "Chemical", name: "Water" }],
+      },
+    ];
+    render({ initialValues: values });
+    await clickOn(container.querySelector(".ui.dropdown"));
+    const copies = [...document.querySelectorAll(".mbdb-copy-option")].map(
+      (o) => o.textContent
+    );
+    expect(copies).toEqual([
+      "Subunit alphaComponent of RNA polymerase",
+      "NaClConstituent of Buffer A",
+      "WaterSolvent of Buffer A",
+    ]);
+    // a copy is a new component: its copy number is its own
+    await clickOn(document.querySelector(".mbdb-copy-option"));
+    expect(probe()[1]).toEqual({ type: "Polymer", name: "Subunit alpha" });
+  });
+
   it("uses the component's own name help, not the entity's", async () => {
     // the real fixture: the component's name help is its own, not
     // the entity's; both texts are in the real ui_model
