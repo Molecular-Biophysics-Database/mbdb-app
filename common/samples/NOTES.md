@@ -36,6 +36,14 @@ checked on MST and BLI records.
 .venv/bin/invenio shell common/samples/upload_data.py common/samples/<id>-converted.json user@demo.org
 ```
 
+Several at once: give more files or folders (a folder means its `*-converted.json` files), or none
+for every converted sample. For testing, all of them as drafts of `mbdb_user@email.cz`:
+
+```
+.venv/bin/invenio shell common/samples/upload_data.py mbdb_user@email.cz
+.venv/bin/invenio shell common/samples/upload_data.py common/samples/mp mbdb_user@email.cz   # only MP
+```
+
 - The draft is created by the system user and then handed over to the given owner, so they can edit it in the UI
   (users can only create records through a community/workflow).
 - Invenio never creates vocabulary items on its own. The script creates referenced items that are missing,

@@ -1,8 +1,10 @@
-"""Upload a sample record (MST, BLI, ...; the model is taken from its "$schema"):
+"""Upload sample records (MST, BLI, MP, ...; the model is taken from each one's "$schema") as drafts:
 
-    invenio shell common/samples/upload_data.py <record.json> [owner email]
+    invenio shell common/samples/upload_data.py <record.json or folder>... [owner email]
 
-Without an owner email the draft belongs to the system user, so nobody can edit it in the UI.
+A folder means the ``*-converted.json`` files in it and below; without any record, all of
+common/samples. Each run creates new drafts. Without an owner email the drafts belong to the
+system user, so nobody can edit them in the UI. A record that fails is reported and skipped.
 
 Invenio never creates vocabulary items on its own, so vocabulary items the record references
 but that do not exist yet are created first, from the data embedded in the record:
@@ -12,6 +14,7 @@ weight, ...) and organisms (title, rank).
 
 import json
 import sys
+from pathlib import Path
 
 import idutils
 
@@ -160,10 +163,33 @@ def upload(path, owner_email=None, uow=None):
     return result
 
 
+def record_paths(args):
+    """The record files: the given ones, the converted records in given folders, or all samples."""
+    paths = []
+    for arg in args or [Path(__file__).parent]:
+        path = Path(arg)
+        paths.extend(sorted(path.rglob("*-converted.json")) if path.is_dir() else [path])
+    return paths
+
+
 if __name__ == "__main__":
-    result = upload(sys.argv[1], owner_email=sys.argv[2] if len(sys.argv) > 2 else None)
-    links = result.data["links"]
-    print(f"record:  {result.id}")
-    print(f"edit:    {links['self_html']}")
-    print(f"preview: {links['preview_html']}")
-    print(f"API:     {links['self']}")
+    owners = [arg for arg in sys.argv[1:] if "@" in arg]
+    paths = record_paths([arg for arg in sys.argv[1:] if "@" not in arg])
+    failed = []
+    for path in paths:
+        print(f"== {path}")
+        try:
+            result = upload(path, owner_email=owners[0] if owners else None)
+        except Exception as e:  # report and go on with the other records
+            db.session.rollback()
+            failed.append(path)
+            print(f"FAILED: {type(e).__name__}: {e}")
+            continue
+        links = result.data["links"]
+        print(f"record:  {result.id}")
+        print(f"edit:    {links['self_html']}")
+        print(f"preview: {links['preview_html']}")
+        print(f"API:     {links['self']}")
+    print(f"{len(paths) - len(failed)} of {len(paths)} records uploaded")
+    if failed:
+        sys.exit(1)
