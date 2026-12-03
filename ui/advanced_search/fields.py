@@ -12,6 +12,7 @@ _TYPES = {
     **from_yaml("../../models/general_parameters-definitions-rdm.yaml", __file__),
     **from_yaml("../../models/mst/mst-definitions.yaml", __file__),
     **from_yaml("../../models/bli/bli-definitions.yaml", __file__),
+    **from_yaml("../../models/mp/mp-definitions.yaml", __file__),
 }
 _GP = "metadata.general_parameters"
 _INFO = f"{_GP}.record_information"
@@ -65,4 +66,7 @@ FIELDS = [
     _field("BLI", "Experiment type", f"{_MSP}.experiment_type", "enum", _enum("BLI_specific_parameters", "experiment_type")),
     _field("BLI", "Protocol step type", f"{_MSP}.measurement_protocol.type", "enum", _enum("BLI_protocol_step", "type")),
     _field("BLI", "Plate wells", f"{_MSP}.plates.wells", "enum", _enum("Plate", "wells")),
+    _field("MP", "Mode", f"{_MSP}.mode.type", "enum", _enum("MP_mode_base", "type")),
+    _field("MP", "Calibrant type", f"{_MSP}.calibrants.type", "enum", _enum("Calibrant", "type")),
+    _field("MP", "Primary laser wavelength", f"{_MSP}.primary_laser_wavelength.value", "number"),
 ]
