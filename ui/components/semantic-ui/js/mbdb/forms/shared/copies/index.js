@@ -16,9 +16,8 @@ export const copyOf = (item) => {
 // The record's entities of interest, their components, and the environments'
 // constituents and solvents that are of `types`, as "Copy of" options of an
 // Add menu (ModalArrayField `copyOptions`). The list at `exceptPath` (the one
-// being added to) is left out. `only: "entities"` offers just the entities
-// and their components (adding a component of an entity of interest),
-// `only: "constituents"` just the environments' constituents.
+// being added to) is left out. `only: "constituents"` offers just the
+// environments' constituents.
 export const copySources = (values, { types, exceptPath, only }) => {
   const sources = [];
   const add = (list, path, where) => {
@@ -42,7 +41,6 @@ export const copySources = (values, { types, exceptPath, only }) => {
       `Component of ${entity?.name || "an assembly"}`
     )
   );
-  if (only === "entities") return sources;
   (getIn(values, CHEMICAL_ENVIRONMENTS_PATH) ?? []).forEach((env, i) => {
     const path = `${CHEMICAL_ENVIRONMENTS_PATH}.${i}`;
     const name = env?.name || "an environment";

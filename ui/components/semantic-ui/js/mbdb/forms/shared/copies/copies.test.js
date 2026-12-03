@@ -61,12 +61,12 @@ describe("copySources", () => {
     expect(labels).toEqual(["Zn", "NaCl"]);
   });
 
-  it("offers only the environments' constituents, or only the entities and their components", () => {
-    const labels = (only) =>
-      copySources(values, { types: ["Polymer", "Chemical"], only }).map(
-        (s) => s.label
-      );
-    expect(labels("constituents")).toEqual(["NaCl"]);
-    expect(labels("entities")).toEqual(["Lysozyme", "Zn"]);
+  it("offers only the environments' constituents", () => {
+    expect(
+      copySources(values, {
+        types: ["Polymer", "Chemical"],
+        only: "constituents",
+      }).map((s) => s.label)
+    ).toEqual(["NaCl"]);
   });
 });
