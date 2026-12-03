@@ -2,11 +2,11 @@ affiliations:
   pid-type: aff
   data-file: vocabularies/affiliations.yaml
 
-body-fluids:
+body_fluids:
   pid-type: v-bod
   data-file: vocabularies/body_fluids.yaml
 
-cell-fractions:
+cell_fractions:
   pid-type: v-cel
   data-file: vocabularies/cell_fractions.yaml
 
@@ -14,7 +14,7 @@ chemicals:
   pid-type: v-che
   data-file: vocabularies/chemicals.yaml
 
-environment-types:
+environment_types:
   pid-type: v-env
   data-file: vocabularies/environment_types.yaml
 
