@@ -14,7 +14,10 @@
   {% if entity.type == "Chemical" %}
   {% set info = entity.basic_information or {} %}
   <Field label="Pubchem Title" v={{ (info.title or {}).en }} />
-  <Field label="Molecular weight"><ValueUnit v={{ info.molecular_weight }} /></Field>
+  {# the PubChem facts are copied from the chemicals vocabulary item under custom_fields #}
+  {% if (info.id or "").startswith("inchikey:") %}
+  <Field label="Molecular weight"><ValueUnit v={{ (info.custom_fields or {}).molecular_weight }} /></Field>
+  {% endif %}
   <Field label="InChI key" v={{ (info.id or "").removeprefix("inchikey:") }} />
   {% else %}
   <Field label="Molecular weight"><ValueUnit v={{ entity.molecular_weight }} /></Field>
