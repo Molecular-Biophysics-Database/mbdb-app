@@ -156,7 +156,7 @@ class IndividualWorkflowRequests(WorkflowRequestPolicy):
     submit_draft = WorkflowRequest(
         # reviewers are notified when a draft is submitted
         requesters=[
-            IfInState(["draft"], then_=[RecordOwners()]),
+            IfInState(["draft"], then_=[RecordOwners(), UserWithRole("editor")]),
         ],
         recipients=[DynamicReviewer()],
         transitions=WorkflowTransitions(
