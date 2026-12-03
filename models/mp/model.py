@@ -26,6 +26,7 @@ from oarepo_workflows.model.presets import workflows_preset
 
 from ..facets import MP_FACETS, facet_customizations
 from ..text_search import TEXT_SEARCH_CUSTOMIZATIONS, TEXT_SEARCH_TYPES
+from ..synthetic import SYNTHETIC_METADATA_CUSTOMIZATIONS
 # same file metadata as MST (identical schema in mbdb-app-rdm-12)
 from ..mst.files import FileMetadataComponent, FileMetadataServiceMixin, MstFileServiceConfigMixin
 from common.internal_relations import FreshInternalRelationsComponent
@@ -69,6 +70,7 @@ mp_model = model(
 
         *facet_customizations(MP_FACETS),
         *TEXT_SEARCH_CUSTOMIZATIONS,
+        *SYNTHETIC_METADATA_CUSTOMIZATIONS,
 
         # export for datacite
         AddMetadataExport(

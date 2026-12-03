@@ -27,6 +27,7 @@ from oarepo_workflows.model.presets import workflows_preset
 
 from ..facets import BLI_FACETS, facet_customizations
 from ..text_search import TEXT_SEARCH_CUSTOMIZATIONS, TEXT_SEARCH_TYPES
+from ..synthetic import SYNTHETIC_METADATA_CUSTOMIZATIONS
 # same file metadata as MST (identical schema in mbdb-app-rdm-12)
 from ..mst.files import FileMetadataComponent, FileMetadataServiceMixin, MstFileServiceConfigMixin
 from common.internal_relations import FreshInternalRelationsComponent
@@ -70,6 +71,7 @@ bli_model = model(
 
         *facet_customizations(BLI_FACETS),
         *TEXT_SEARCH_CUSTOMIZATIONS,
+        *SYNTHETIC_METADATA_CUSTOMIZATIONS,
         # as in mbdb-app-rdm-12: the BLI mapping is close to the default 1000 fields
         SetIndexTotalFieldsLimit(3000),
 
