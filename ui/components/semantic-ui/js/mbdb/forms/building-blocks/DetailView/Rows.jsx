@@ -17,6 +17,10 @@ import {
 // formatters by leaf name (sequence, location, …): mini cells use them too,
 // so a mini table never dumps a full sequence into a cell
 import { ErrorNote, Value, textOf } from "./values";
+import {
+  FindingNote,
+  useFindingsAt,
+} from "@js/mbdb/forms/building-blocks/ReviewFindings";
 import { formatters } from "./formatters";
 import { DetailLabel } from "./DetailLabel";
 import { collectRows, useSections } from "./collect";
@@ -141,7 +145,10 @@ Section.propTypes = {
 // (design §5). The error comes through useFieldErrors so it survives edits.
 const FieldRow = ({ row, onEdit }) => {
   const { hasError } = useFieldErrors(row.path);
-  if (isEmptyValue(row.value) && !hasError && !row.notFilled) return null;
+  // an empty row stays while a check finding points at it, as for an error
+  const hasFinding = useFindingsAt(row.path, true).length > 0;
+  if (isEmptyValue(row.value) && !hasError && !hasFinding && !row.notFilled)
+    return null;
   return (
     <>
       <Table.Cell
@@ -165,6 +172,7 @@ const FieldRow = ({ row, onEdit }) => {
               vocabulary={row.vocabulary}
             />
             <ErrorNote path={row.path} onEdit={onEdit} />
+            <FindingNote path={row.path} under />
           </>
         )}
       </Table.Cell>

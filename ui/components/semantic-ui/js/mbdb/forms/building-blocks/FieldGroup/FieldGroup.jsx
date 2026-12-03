@@ -14,6 +14,7 @@ import {
   useOwnErrorMessages,
 } from "@js/mbdb/forms/building-blocks/errors";
 import { ErrorMessages } from "@js/mbdb/forms/building-blocks/ErrorMessages";
+import { FindingMessages } from "@js/mbdb/forms/building-blocks/ReviewFindings";
 
 // A titled group of related fields. Does not bind to Formik; only reads
 // errors under `fieldPath` to turn the header red and gives the header an
@@ -65,6 +66,7 @@ export const FieldGroup = ({
       {actions}
       <FieldHelp help={data.helpText} />
       <ErrorMessages messages={ownMessages} />
+      <FindingMessages path={fieldPath} />
       {nested ? (
         <Segment basic className="mbdb-nested">
           {content}

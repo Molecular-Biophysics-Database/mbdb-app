@@ -17,6 +17,7 @@ import {
   useOwnErrorMessages,
 } from "@js/mbdb/forms/building-blocks/errors";
 import { ErrorMessages } from "@js/mbdb/forms/building-blocks/ErrorMessages";
+import { FindingMessages } from "@js/mbdb/forms/building-blocks/ReviewFindings";
 import { useModelFieldData } from "@js/mbdb/forms/building-blocks/fieldData";
 import { SummaryItem } from "@js/mbdb/forms/building-blocks/SummaryItem";
 import { DetailView } from "@js/mbdb/forms/building-blocks/DetailView";
@@ -150,6 +151,7 @@ export const ModalObjectField = ({
           </Table>
         )}
         <ErrorMessages messages={objectMessages} />
+        <FindingMessages path={fieldPath} />
       </Form.Field>
       {/* the modal is a SIBLING of Form.Field, not nested inside it, so
           depth-2 modals stack correctly (same as ModalArrayField) */}

@@ -102,6 +102,8 @@ export const OrcidField = ({ fieldPath }) => {
 
   return (
     <FieldShell
+      fieldPath={fieldPath}
+      exactFindings
       label={f.label}
       help={f.help}
       required={f.required}

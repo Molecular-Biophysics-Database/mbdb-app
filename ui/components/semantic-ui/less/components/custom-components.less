@@ -691,6 +691,36 @@ button.mbdb-link.mbdb-error-text {
   font-family: monospace;
 }
 
+// The read-only form's "Run checks" and its results (ReviewChecks.jsx)
+.mbdb-review-checks {
+  margin-bottom: 0.5rem;
+  > .ui.message {
+    margin-top: 0.5rem;
+  }
+}
+// its findings in the form (ReviewFindings.jsx): under a field, a yellow
+// pointing label (as the red error label); in an item's details, dark yellow
+// text (as the red error note); on list rows and tabs, a count
+.ui.label.mbdb-finding-label > div + div {
+  margin-top: 0.25em;
+}
+.mbdb-finding-text {
+  color: #8a6d00;
+}
+// a finding's location in the checks' list links to its field (goToFinding),
+// which flashes when scrolled to
+button.mbdb-link.mbdb-finding-link {
+  font-weight: bold;
+}
+.mbdb-finding-flash {
+  outline: 3px solid #fbbd08;
+  outline-offset: 2px;
+  transition: outline-color 0.3s;
+}
+.ui.label.mbdb-finding-count {
+  margin: 0 0.25em 0 0;
+}
+
 // The buttons above the deposit form
 .mbdb-form-actions {
   display: flex;

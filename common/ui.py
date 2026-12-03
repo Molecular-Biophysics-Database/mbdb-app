@@ -6,6 +6,7 @@ from invenio_app_rdm.records_ui.views.decorators import no_cache_response
 from invenio_records_resources.services.errors import PermissionDeniedError
 from marshmallow import ValidationError
 
+from common.review_checks import check_groups
 from common.workflows.generators import reviewer_role
 from oarepo_runtime import current_runtime
 from oarepo_runtime.typing import record_from_result
@@ -66,6 +67,10 @@ class ReviewOnlyFormComponent(UIResourceComponent):
         requests = ((api_record.to_dict().get("expanded") or {}).get("requests") or []) if api_record else []
         submitted = next((r for r in requests if r.get("status") == "submitted"), None)
         form_config["request_url"] = (submitted or {}).get("links", {}).get("self_html")
+        # the reviewer's "Run checks" (common.review_checks)
+        if review_only and api_record:
+            form_config["review_checks_url"] = f"/api/review-checks/{self.resource.config.model_name}/{api_record.id}"
+            form_config["review_checks"] = check_groups()
 
     def before_ui_detail(self, *, identity, render_kwargs, **kwargs):
         role = reviewer_role(current_runtime.models[self.resource.config.model_name])

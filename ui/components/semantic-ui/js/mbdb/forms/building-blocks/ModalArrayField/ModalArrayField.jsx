@@ -18,6 +18,7 @@ import {
   useOwnErrorMessages,
 } from "@js/mbdb/forms/building-blocks/errors";
 import { ErrorMessages } from "@js/mbdb/forms/building-blocks/ErrorMessages";
+import { FindingMessages } from "@js/mbdb/forms/building-blocks/ReviewFindings";
 import { valueUnitText } from "@js/mbdb/forms/building-blocks/DetailView/values";
 import { useModelFieldData } from "@js/mbdb/forms/building-blocks/fieldData";
 import { useArrayRows } from "@js/mbdb/forms/building-blocks/useArrayRows";
@@ -309,6 +310,7 @@ export const ModalArrayField = ({
           </Table>
         )}
         <ErrorMessages messages={listMessages} />
+        <FindingMessages path={fieldPath} />
         {addControl}
       </Form.Field>
       {/* the modal is a SIBLING of Form.Field, not nested inside it

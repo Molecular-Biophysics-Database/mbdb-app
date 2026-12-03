@@ -13,6 +13,10 @@ import {
   useReviewMode,
 } from "mbdb-semantic-ui-react";
 import { hasData, useFieldErrors } from "@js/mbdb/forms/building-blocks/errors";
+import {
+  FindingCount,
+  FindingListRow,
+} from "@js/mbdb/forms/building-blocks/ReviewFindings";
 
 // A one-line summary row of a complex object plus, when `detail` is given, a
 // second row with the read-only details (design/building-blocks/SummaryItem.md).
@@ -59,6 +63,8 @@ export const SummaryItem = ({
   return (
     <>
       <Table.Row
+        // where a finding's link in the checks' list scrolls to (goToFinding)
+        data-finding-path={fieldPath}
         className={open ? "mbdb-row-open" : undefined}
         onClick={onRowClick}
         onKeyDown={onRowKeyDown}
@@ -88,6 +94,8 @@ export const SummaryItem = ({
           );
         })}
         <Table.Cell collapsing textAlign="right">
+          {/* the reviewer's check findings inside this item (ReviewFindings) */}
+          <FindingCount paths={[fieldPath]} />
           {errorCount > 0 &&
             (reviewMode ? (
               <Label color="red" size="mini">
@@ -163,6 +171,7 @@ export const SummaryItem = ({
           )}
         </Table.Cell>
       </Table.Row>
+      <FindingListRow path={fieldPath} colSpan={colSpan} />
       {detail && open && (
         <Table.Row className="mbdb-details mbdb-row-open">
           <Table.Cell colSpan={colSpan}>{detail}</Table.Cell>

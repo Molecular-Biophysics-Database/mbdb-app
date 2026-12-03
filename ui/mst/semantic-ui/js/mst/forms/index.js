@@ -24,6 +24,8 @@ import {
   PreviewButton,
   RecordInformationSection,
   ResultsSection,
+  ReviewChecks,
+  withFindingCount,
   entityHasField,
   requiredCompletion,
   withMethodTitle,
@@ -79,7 +81,8 @@ const sections = [
   sectionCompletion: (props) =>
     requiredCompletion({ ...props, belongs: entityHasField }),
   sectionCompletionThreshold: 1,
-  ...section,
+  // its label counts the reviewer's check findings in it
+  ...withFindingCount(section),
   component: withMethodTitle("MST", section.component),
 }));
 
@@ -109,6 +112,13 @@ const FormActions = () => {
             </a>
           )}
         </div>
+        {config.review_checks_url && (
+          <ReviewChecks
+            url={config.review_checks_url}
+            checks={config.review_checks}
+            sections={sections}
+          />
+        )}
         <div className="mbdb-form-help-toggle">
           <HelpModeToggle />
         </div>

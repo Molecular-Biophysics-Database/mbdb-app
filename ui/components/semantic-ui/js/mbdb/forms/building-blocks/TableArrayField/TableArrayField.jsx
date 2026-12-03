@@ -16,6 +16,7 @@ import {
   useOwnErrorMessages,
 } from "@js/mbdb/forms/building-blocks/errors";
 import { ErrorMessages } from "@js/mbdb/forms/building-blocks/ErrorMessages";
+import { FindingMessages } from "@js/mbdb/forms/building-blocks/ReviewFindings";
 import { useModelFieldData } from "@js/mbdb/forms/building-blocks/fieldData";
 import { useUnsetField } from "@js/mbdb/forms/building-blocks/unset";
 import { randomUUID } from "@js/mbdb/forms/building-blocks/randomUUID";
@@ -107,7 +108,8 @@ const Row = ({
           </Table.Cell>
         )}
         <Table.Cell collapsing textAlign="right">
-          <ErrorMessages messages={rowMessages} />{" "}
+          <ErrorMessages messages={rowMessages} />
+          <FindingMessages path={itemPath} />{" "}
           {hint && (
             <Label basic color="yellow" size="mini">
               {hint}
@@ -276,6 +278,7 @@ const TableArrayFieldInner = ({
         </Table.Body>
       </Table>
       <ErrorMessages messages={listMessages} />
+      <FindingMessages path={fieldPath} />
       <Button
         type="button"
         icon

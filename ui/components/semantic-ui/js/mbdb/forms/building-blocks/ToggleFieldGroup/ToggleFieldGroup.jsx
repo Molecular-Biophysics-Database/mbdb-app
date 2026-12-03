@@ -16,6 +16,7 @@ import {
   useOwnErrorMessages,
 } from "@js/mbdb/forms/building-blocks/errors";
 import { ErrorMessages } from "@js/mbdb/forms/building-blocks/ErrorMessages";
+import { FindingMessages } from "@js/mbdb/forms/building-blocks/ReviewFindings";
 import { useModelFieldData } from "@js/mbdb/forms/building-blocks/fieldData";
 import { useUnsetField } from "@js/mbdb/forms/building-blocks/unset";
 
@@ -87,6 +88,7 @@ export const ToggleFieldGroup = ({
         />
         {data.helpText && <FieldHelp help={data.helpText} />}
         <ErrorMessages messages={objectMessages} />
+        <FindingMessages path={fieldPath} />
       </Form.Field>
       {checked && (
         <Segment basic className="mbdb-indent">

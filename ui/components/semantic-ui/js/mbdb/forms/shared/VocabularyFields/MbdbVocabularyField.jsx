@@ -164,6 +164,7 @@ export const MbdbVocabularyField = ({
     // dropdown's own error prop label below (never duplicated under the
     // label, so the shell gets no error list)
     <FieldShell
+      fieldPath={fieldPath}
       label={undefined}
       help={f.help}
       required={f.required}

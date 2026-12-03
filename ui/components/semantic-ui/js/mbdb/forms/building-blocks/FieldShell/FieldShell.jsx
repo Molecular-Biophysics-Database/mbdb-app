@@ -7,6 +7,7 @@ import {
   useReviewMode,
 } from "mbdb-semantic-ui-react";
 import { ErrorMessages } from "@js/mbdb/forms/building-blocks/ErrorMessages";
+import { FindingMessages } from "@js/mbdb/forms/building-blocks/ReviewFindings";
 
 // The label slot of a field: a real <label htmlFor> holding the HelpLabel
 // (model label + optional "?" icon in popup mode). Without an `inputId`
@@ -66,6 +67,8 @@ const READ_ONLY_HANDLERS = {
 // placement). Errors always stay after the control.
 export const FieldShell = ({
   inputId,
+  fieldPath,
+  exactFindings = false,
   label,
   help,
   required,
@@ -80,6 +83,8 @@ export const FieldShell = ({
   const readOnly = useReviewMode();
   return (
     <Form.Field
+      // where a finding's link in the checks' list scrolls to (goToFinding)
+      data-finding-path={fieldPath ?? inputId}
       required={required}
       error={markError ? hasError ?? messages.length > 0 : false}
       width={width}
@@ -100,6 +105,8 @@ export const FieldShell = ({
       {helpPlacement === "label" && <FieldHelp help={help} placement="label" />}
       {children}
       <ErrorMessages messages={messages} />
+      {/* the reviewer's check findings at this field (ReviewFindings) */}
+      <FindingMessages path={fieldPath ?? inputId} under={!exactFindings} />
       {helpPlacement === "control" && <FieldHelp help={help} />}
     </Form.Field>
   );
@@ -109,6 +116,13 @@ FieldShell.propTypes = {
   // id of the control, for <label htmlFor>; omit to render <label> without
   // one (the control still gets styled as an input label)
   inputId: PropTypes.string,
+  // the field's path, for the reviewer's check findings; defaults to inputId,
+  // which is the path wherever the control is labelable
+  fieldPath: PropTypes.string,
+  // a field holding other fields (a person, a list): only the findings at its
+  // own path, not those inside it (its inner fields show them); else a field
+  // also shows the findings inside its value (a vocabulary item's title)
+  exactFindings: PropTypes.bool,
   label: PropTypes.node,
   help: PropTypes.node,
   required: PropTypes.bool,

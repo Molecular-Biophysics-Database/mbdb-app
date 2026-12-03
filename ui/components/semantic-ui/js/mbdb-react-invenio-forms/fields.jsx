@@ -293,6 +293,8 @@ export const StringArrayField = ({
     // inner field structure; the shell's FieldHelp still reads the mode and
     // sits inside the same column, never a sibling of the control.
     <FieldShell
+      fieldPath={fieldPath}
+      exactFindings
       label={f.label}
       help={f.help}
       required={f.required}

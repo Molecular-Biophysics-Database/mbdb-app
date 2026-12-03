@@ -29,6 +29,7 @@ import {
   DetailView,
   FieldRow,
   ModalArrayField,
+  NoFindings,
   SelectField,
   SummaryItem,
   TextField,
@@ -667,7 +668,13 @@ FilesSectionComponent.propTypes = { record: PropTypes.object };
 export const FilesSection = {
   key: "files",
   label: "Raw measurement files",
-  component: FilesSectionComponent,
+  // the files' metadata forms have paths "metadata.…" of their own, which must
+  // not pick up the record's check findings
+  component: (props) => (
+    <NoFindings>
+      <FilesSectionComponent {...props} />
+    </NoFindings>
+  ),
   includesPaths: ["files.enabled"],
   // no metadata-only records: complete only with files
   sectionCompletion: ({ reduxState }) =>

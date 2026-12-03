@@ -7,6 +7,8 @@ authors = []
 dependencies = [
     "oarepo[s3,rdm]>=14.0.0,<15.0.0",
     "oarepo-app[development]>=8.0.0,<9.0.0",
+    # reviewer checks (common.review_checks); the "ai" extra for MBDB_REVIEW_CHECKS_AI
+    "mbdb-review-checks[ai]",
     #"oarepo-model",
 ]
 requires-python = ">=3.14,<3.15"
@@ -38,6 +40,7 @@ vocabulary_admin = "ui.vocabulary_admin:create_blueprint"
 [project.entry-points."invenio_base.api_blueprints"]
 ror = "common.ror:create_blueprint"
 openaire = "common.openaire:create_blueprint"
+review_checks = "common.review_checks:create_blueprint"
 
 [project.entry-points."invenio_base.finalize_app"]
 ui_mst = "ui.mst:finalize_app"
@@ -55,6 +58,8 @@ module-name = [
 ]
 
 [tool.uv.sources]
+# shortcut: a local checkout of the fork; switch to { git = "https://github.com/timkadlec/krejcidiplomka", branch = "rdm-14" } once that branch is pushed
+mbdb-review-checks = { path = "../krejcidiplomka", editable = true }
 #oarepo-model = {path = "../oarepo-lib/oarepo-model", editable = true}
 
 [build-system]
