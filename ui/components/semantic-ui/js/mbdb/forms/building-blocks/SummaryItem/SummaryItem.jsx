@@ -2,7 +2,7 @@
 /* eslint-disable react/no-array-index-key */
 import React, { useState } from "react";
 import PropTypes from "prop-types";
-import { getIn, useFormikContext } from "formik";
+import { getIn, setIn, useFormikContext } from "formik";
 import {
   Button,
   Confirm,
@@ -13,6 +13,7 @@ import {
   useReviewMode,
 } from "mbdb-semantic-ui-react";
 import { hasData, useFieldErrors } from "@js/mbdb/forms/building-blocks/errors";
+import { findReferences } from "@js/mbdb/forms/building-blocks/useArrayRows";
 
 // A one-line summary row of a complex object plus, when `detail` is given, a
 // second row with the read-only details (design/building-blocks/SummaryItem.md).
@@ -40,8 +41,19 @@ export const SummaryItem = ({
 
   const colSpan = cells.length + 2; // toggle cell + data cells + actions cell
 
-  const requestRemove = () =>
-    hasData(value) ? setConfirming(true) : onRemove();
+  // the fields elsewhere in the record that link to this item: removing it
+  // clears them (useArrayRows), so the confirmation lists them
+  const [linkedFields, setLinkedFields] = useState([]);
+
+  const requestRemove = () => {
+    // the item itself is not one of them
+    const linked = value?.id
+      ? findReferences(setIn(values, fieldPath, undefined), value.id)
+      : [];
+    setLinkedFields(linked);
+    if (hasData(value) || linked.length > 0) setConfirming(true);
+    else onRemove();
+  };
 
   // Row clicks and Enter toggle the details, except clicks on buttons, and
   // except clicks inside the Confirm portal: React bubbles synthetic events
@@ -151,7 +163,31 @@ export const SummaryItem = ({
               <Confirm
                 open={confirming}
                 header={`Remove ${itemName}?`}
-                content="This cannot be undone."
+                content={
+                  <div className="content">
+                    {linkedFields.length > 0 && (
+                      <>
+                        <p>
+                          {`${
+                            linkedFields.length === 1
+                              ? "This field refers"
+                              : `These ${linkedFields.length} fields refer`
+                          } to it and will be cleared:`}
+                        </p>
+                        <ul>
+                          {linkedFields.map((field) => (
+                            <li key={field}>{field}</li>
+                          ))}
+                        </ul>
+                        <p>
+                          Required ones then have to be filled in again before
+                          the record can be submitted.
+                        </p>
+                      </>
+                    )}
+                    <p>This cannot be undone.</p>
+                  </div>
+                }
                 confirmButton="Remove"
                 onCancel={() => setConfirming(false)}
                 onConfirm={() => {

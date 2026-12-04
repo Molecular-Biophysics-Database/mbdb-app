@@ -48,6 +48,12 @@ nrp ui components create <component-type> <component-name>
 .mbdb-muted-text {
   color: @mbdbMutedColor;
 }
+// a line describing the value of the field above it (a chemical's formula, weight, InChI key):
+// right under its input, and the usual gap before the next field
+.mbdb-field-meta {
+  margin-top: -0.5em;
+  margin-bottom: 1em;
+}
 // review mode's "Not filled: …" line and the empty depth-0 "not filled" value:
 // these are optional fields, so greyed out, not a warning, so the reviewer is
 // not alarmed (required ones keep the red "Missing" label)

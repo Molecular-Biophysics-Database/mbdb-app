@@ -121,7 +121,7 @@ metadata by `common/datacite.py`.
 - `variables` - environment of the local instance
 - `pyproject.toml` / `uv.lock` - python dependencies and the registration of blueprints, webpack bundles, ...
 - `package.json` / `pnpm-lock.yaml` - JS tooling (eslint, prettier, jest)
-- `models` - the data models (MST, BLI, MP) and their search facets, see [models/README.md](models/README.md)
+- `models` - the data models (MST, BLI, MP, SPR) and their search facets, see [models/README.md](models/README.md)
 - `common` - shared code: workflows, requests, DataCite, ROR/OpenAIRE lookups, sample data,
   see [common/README.md](common/README.md)
 - `ui` - UI of the models and the custom pages, see [ui/README.md](ui/README.md)
@@ -203,7 +203,7 @@ export REPOTOKEN=$(invenio tokens create -n resttest -u test.user@fake.no)
 
 ### REST API (local development)
 
-Each model has its own endpoint, `/api/<model>/` (`mst`, `bli`, `mp`); `/api/records` and
+Each model has its own endpoint, `/api/<model>/` (`mst`, `bli`, `mp`, `spr`); `/api/records` and
 `/api/user/records` search all models. With a token (`REPOTOKEN`, e.g. from
 `~/Desktop/mbdb_localdev_tokens.txt`):
 

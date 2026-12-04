@@ -13,6 +13,7 @@ _TYPES = {
     **from_yaml("../../models/mst/mst-definitions.yaml", __file__),
     **from_yaml("../../models/bli/bli-definitions.yaml", __file__),
     **from_yaml("../../models/mp/mp-definitions.yaml", __file__),
+    **from_yaml("../../models/spr/spr-definitions.yaml", __file__),
 }
 _GP = "metadata.general_parameters"
 _INFO = f"{_GP}.record_information"
@@ -69,4 +70,8 @@ FIELDS = [
     _field("MP", "Mode", f"{_MSP}.mode.type", "enum", _enum("MP_mode_base", "type")),
     _field("MP", "Calibrant type", f"{_MSP}.calibrants.type", "enum", _enum("Calibrant", "type")),
     _field("MP", "Primary laser wavelength", f"{_MSP}.primary_laser_wavelength.value", "number"),
+    _field("SPR", "Experiment type", f"{_MSP}.experiment_type", "enum", _enum("SPR_specific_parameters", "experiment_type")),
+    _field("SPR", "Protocol step type", f"{_MSP}.measurement_protocol.type", "enum", _enum("Measurement_step", "type")),
+    _field("SPR", "Flow direction", f"{_MSP}.measurement_protocol.flow.direction", "enum", _enum("Flow", "direction")),
+    _field("SPR", "Flow cell", f"{_MSP}.measurement_positions.flow_cell", "keyword"),
 ]

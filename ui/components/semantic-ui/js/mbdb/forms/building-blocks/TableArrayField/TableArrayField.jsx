@@ -262,8 +262,11 @@ const TableArrayFieldInner = ({
                 expanded={toggles[key]}
                 onToggleExpand={(current) => toggleExpand(key, current)}
                 onRowChange={(newRow) => setRow(index, newRow)}
+                // every stored row is removable, also the last ones: a list
+                // under minItems is the required-field error, not a hidden
+                // button; a VIRTUAL row has nothing to remove
                 onRemove={
-                  index >= minItems ? () => removeRow(index) : undefined
+                  index < items.length ? () => removeRow(index) : undefined
                 }
                 renderExpanded={renderExpanded}
                 expandToggle={expandToggle}

@@ -128,11 +128,9 @@ export const ModalObjectField = ({
                 cells={summaryColumns(value)}
                 itemName={text}
                 onEdit={openEdit}
-                onRemove={
-                  data.required
-                    ? undefined
-                    : () => setFieldValue(fieldPath, undefined)
-                }
+                // removable also when required: a missing required object
+                // is the required-field error, as for lists
+                onRemove={() => setFieldValue(fieldPath, undefined)}
                 detail={
                   detailGroups ? (
                     <DetailView

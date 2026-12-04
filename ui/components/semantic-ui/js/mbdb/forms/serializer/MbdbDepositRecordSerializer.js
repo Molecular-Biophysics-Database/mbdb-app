@@ -20,7 +20,12 @@ export class MbdbDepositRecordSerializer extends EmptyDepositRecordSerializer {
   serialize(record) {
     const serialized = super.serialize(record);
     if (serialized.metadata) {
-      serialized.metadata = cleaner.serialize(serialized.metadata);
+      // metadata.title is synthetic (models/synthetic.py: added to the UI JSON
+      // for the administration), not a model field: sent back, it is refused
+      // as "Unknown field"
+      // eslint-disable-next-line no-unused-vars
+      const { title, ...metadata } = serialized.metadata;
+      serialized.metadata = cleaner.serialize(metadata);
     }
     // The empty record's `parent` is a schema skeleton of "" values
     // (communities.default, workflow, review, ...). Sent as-is, the server

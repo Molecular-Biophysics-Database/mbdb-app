@@ -35,6 +35,20 @@ class DraftIncompleteComponent(UIResourceComponent):
             self.resource.api_service.validate_draft(identity, api_record.id, ignore_field_permissions=True)
         except ValidationError:
             extra_context["draft_incomplete"] = True
+        # submitting also refuses a draft with files enabled and none uploaded (oarepo-requests'
+        # PublishRequestType.validate_topic), which validate_draft does not check
+        files = getattr(record_from_result(api_record), "files", None)
+        if files is not None and files.enabled and not files.items():
+            extra_context["draft_incomplete"] = True
+
+
+class IncompleteDraftPreviewMixin:
+    """The page of a draft that fails validation is shown, with the notice of DraftIncompleteComponent,
+    instead of oarepo-ui's 404 (invenio-app-rdm #1051: incomplete drafts could break its landing page;
+    the MBDB templates handle missing values)."""
+
+    def _validate_draft_preview(self, record):
+        pass
 
 
 class CitationComponent(UIResourceComponent):

@@ -155,9 +155,11 @@ describe("EntitiesOfInterestSection", () => {
     ]);
   });
 
-  it("does not offer to remove the only entity (minItems 1)", () => {
+  it("offers to remove also the only entity (minItems 1 is the required error)", () => {
     container = render([{ id: "e-1", type: "Polymer", name: "SigA" }]);
-    expect(container.querySelector('button[aria-label^="Remove "]')).toBeNull();
+    expect(
+      container.querySelector('button[aria-label^="Remove "]')
+    ).not.toBeNull();
   });
 
   it("marks a duplicated name with a hint label on each row", () => {

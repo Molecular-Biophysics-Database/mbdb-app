@@ -4,7 +4,8 @@ This contains the data model definitions and settings. In rdm-14 the models are 
 [oarepo-model](https://github.com/oarepo/oarepo-model) from Python (`model.py`) and YAML files; there is no
 compile step and no generated code (rdm-12: `nrp model compile`).
 
-Registered models: `mst` (Microscale Thermophoresis), `bli` (Biolayer interferometry), `mp` (Mass photometry).
+Registered models: `mst` (Microscale Thermophoresis), `bli` (Biolayer interferometry), `mp` (Mass photometry),
+`spr` (Surface plasmon resonance).
 
 ## A model's folder (`models/<model-name>/`)
 
@@ -22,8 +23,14 @@ The top level model definition (`Metadata`): `general_parameters` and `method_sp
 
 The method specific definitions (the metadata item `method_specific_parameters`).
 
-The YAML files come from [mbdb-model](https://github.com/Molecular-Biophysics-Database/mbdb-model).
+The YAML files come from [mbdb-model](https://github.com/Molecular-Biophysics-Database/mbdb-model)
+(`models/oarepo/`, with `help.en`/`label.en` written as nested `help: {en: ...}`).
 Make changes there first and copy them here, so both stay the same.
+
+One known difference: in `spr/spr-definitions.yaml` the items of `Flow.path` (a list of lists of measurement
+positions) are plain `{id, name}` objects instead of an `internal-relation`, because oarepo-model/oarepo-runtime
+cannot resolve a relation in a list directly inside a list. The data are the same, but the ids are not checked
+and the names not refreshed. Switch back once oarepo supports it.
 
 ### `serializers.py`
 
@@ -46,7 +53,7 @@ rdm-14 version, used by all models.
 ### `facets.py`
 
 Search facets: which are shown, in what order and how they are labelled. `GENERAL_FACETS` first, then each
-method's own (`MST_FACETS`, `BLI_FACETS`, `MP_FACETS`).
+method's own (`MST_FACETS`, `BLI_FACETS`, `MP_FACETS`, `SPR_FACETS`).
 
 ### `text_search.py`
 
@@ -59,7 +66,7 @@ field, e.g. the administration's Drafts list. **Every model must add `SYNTHETIC_
 
 ## Not yet ported from rdm-12
 
-`itc-*.yaml`, `spr-*.yaml`, `mst-*.yaml`, `general_parameters-definitions.yaml` and `files.yaml` in this
+`itc-*.yaml`, `mst-*.yaml`, `general_parameters-definitions.yaml` and `files.yaml` in this
 folder are the rdm-12 model files, kept as the source for porting the remaining methods. They are not used by
 any registered model.
 

@@ -104,13 +104,13 @@ describe("HelpLabel", () => {
     expect(helpIcons().length).toBe(0);
   });
 
-  it("the icon has tabIndex 0", () => {
+  it("the icon is reachable by keyboard (a button)", () => {
     render(
       <HelpModeProvider mode="popup">
         <HelpLabel label="Name" help="Some help" />
       </HelpModeProvider>
     );
-    expect(helpIcons()[0].getAttribute("tabindex")).toBe("0");
+    expect(helpIcons()[0].tagName).toBe("BUTTON");
   });
 });
 
