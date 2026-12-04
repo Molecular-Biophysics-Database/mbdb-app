@@ -1,0 +1,85 @@
+# models
+
+This contains the data model definitions and settings. In rdm-14 the models are built at runtime by
+[oarepo-model](https://github.com/oarepo/oarepo-model) from Python (`model.py`) and YAML files; there is no
+compile step and no generated code (rdm-12: `nrp model compile`).
+
+Registered models: `mst` (Microscale Thermophoresis), `bli` (Biolayer interferometry), `mp` (Mass photometry).
+
+## A model's folder (`models/<model-name>/`)
+
+### `model.py`
+
+The model definition: presets (RDM, workflows, requests, communities, internal relations), the YAML types
+it is built from, and the customizations (file metadata, facets, full-text search, synthetic title,
+DataCite and ISO 690 exports, ...).
+
+### `<model-name>-metadata.yaml`
+
+The top level model definition (`Metadata`): `general_parameters` and `method_specific_parameters`.
+
+### `<model-name>-definitions.yaml`
+
+The method specific definitions (the metadata item `method_specific_parameters`).
+
+The YAML files come from [mbdb-model](https://github.com/Molecular-Biophysics-Database/mbdb-model).
+Make changes there first and copy them here, so both stay the same.
+
+### `serializers.py`
+
+The model's DataCite and ISO 690 serializers (`common/datacite.py`).
+
+### `__init__.py`
+
+Exports the model (`<model-name>_model`); `invenio.cfg` registers it with `<model-name>_model.register()`.
+
+`mst/files.py` - metadata of the uploaded files and its validation (required fields), shared by MST and MP.
+
+## Shared files
+
+### `general_parameters-definitions-rdm.yaml`
+
+Contains the metadata item `general_parameters` (record information, depositors, funding, entities,
+...), shared among all models, and definitions used by more than one method specific model. This is the
+rdm-14 version, used by all models.
+
+### `facets.py`
+
+Search facets: which are shown, in what order and how they are labelled. `GENERAL_FACETS` first, then each
+method's own (`MST_FACETS`, `BLI_FACETS`, `MP_FACETS`).
+
+### `text_search.py`
+
+Full-text search over the fields marked with `copy_to: collected_default_search_fields` in the YAML files.
+
+### `synthetic.py`
+
+`metadata.title` (taken from `general_parameters.record_information.title`) for code that expects the RDM
+field, e.g. the administration's Drafts list. **Every model must add `SYNTHETIC_METADATA_CUSTOMIZATIONS`.**
+
+## Not yet ported from rdm-12
+
+`itc-*.yaml`, `spr-*.yaml`, `mst-*.yaml`, `general_parameters-definitions.yaml` and `files.yaml` in this
+folder are the rdm-12 model files, kept as the source for porting the remaining methods. They are not used by
+any registered model.
+
+## Adding a new model
+
+1. `./run.sh model create <model-name>` - creates `models/<model-name>/` and `ui/<model-name>/` from the
+   oarepo model template, registers the model in `invenio.cfg` and the UI in `pyproject.toml`, and
+   reinstalls the repository.
+2. Put `<model-name>-metadata.yaml` and `<model-name>-definitions.yaml` (from mbdb-model) into the model's
+   folder and load them in `model.py`, together with `../general_parameters-definitions-rdm.yaml`
+   (see `mp/model.py`).
+3. Add the customizations the other models have (`mp/model.py` is a good template): file metadata,
+   `facet_customizations(...)` with the method's facets in `facets.py`, `TEXT_SEARCH_CUSTOMIZATIONS`,
+   `SYNTHETIC_METADATA_CUSTOMIZATIONS`, `FreshInternalRelationsComponent`, the DataCite and ISO 690 exports.
+4. Add the method's reviewer role: it is created from the registered models (`./run.sh invenio shell
+   scripts/setup_roles.py`; locally on the next start of the server).
+5. Recreate the search indices (`./run.sh index rebuild`) and add a sample record to `common/samples`.
+
+`./run.sh model update <model-name>` updates the model's scaffolding from the template.
+
+---
+
+Last updated: 2026-12-04, Tim Kadlec

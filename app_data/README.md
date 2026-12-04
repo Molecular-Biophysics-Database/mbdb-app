@@ -1,0 +1,82 @@
+# app_data
+
+Data loaded whenever a new instance of MBDB is set up. Currently this only includes vocabularies
+(rdm-12: `common/fixtures`).
+
+## Loading
+
+The vocabularies are loaded by `./run.sh services setup` (also part of `./run.sh reset`), or by hand:
+
+```bash
+./run.sh invenio rdm-records fixtures
+```
+
+`invenio.cfg` loads them sequentially (`MAX_VOCABULARIES_PARALLEL_WORKERS = 1`).
+
+## Configuring the loader (`vocabularies.yaml`)
+
+In order for a vocabulary to be loaded, it needs to be registered in `vocabularies.yaml` with its pid type
+and data file:
+
+```yaml
+chemicals:
+  pid-type: v-che
+  data-file: vocabularies/chemicals.yaml
+```
+
+## Structure
+
+The basic structure of a vocabulary item is:
+
+```yaml
+- id: !!str
+  title:
+    en: !!str
+  props:          # optional
+    !!str: !!str
+```
+
+`id` and `title` are mandatory. Affiliations, funders and awards are Invenio's dedicated vocabularies, with
+their own structure (e.g. affiliations: `id` is the plain ROR id, `name`, `identifiers`, `country_name`).
+
+### Custom fields
+
+Non-string data (e.g. a chemical's molecular weight) is stored in `custom_fields`, defined in `invenio.cfg`
+as `VOCABULARIES_CF`:
+
+```python
+VOCABULARIES_CF = [
+    ComplexCF("molecular_weight", [DoubleCF("value"), KeywordCF("unit")]),
+    KeywordCF("chemical_formula"),
+    KeywordCF("additional_identifiers", multiple=True),
+]
+```
+
+```yaml
+- id: inchikey:XLYOFNOQVPJJNP-UHFFFAOYSA-N
+  title:
+    en: Water
+  custom_fields:
+    chemical_formula: H2O
+    molecular_weight: {unit: g/mol, value: 18.02}
+    additional_identifiers: [cid:962]
+```
+
+Custom fields are added to **all** vocabularies, so use them sparingly and avoid name conflicts. They cannot
+be made mandatory, as that would make them required in all vocabularies. After changing them, run
+`./run.sh invenio oarepo cf init`.
+
+## External searching
+
+Affiliations and awards are searched live in the deposit form (ROR and OpenAIRE, see
+[common/README.md](../common/README.md)); a picked item is created in the local vocabulary when the record is
+saved, so the local files hold only a small starting set.
+
+## Convertors (`vocabularies/convertors`)
+
+One-off scripts that converted the rdm-12 vocabularies (affiliations, chemicals, grants) to the rdm-14
+format. `grants/convert_grants.py` looks up the funders' ROR ids on api.ror.org.
+
+---
+
+Last updated: 2026-12-04, Tim Kadlec
