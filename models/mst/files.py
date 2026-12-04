@@ -9,11 +9,14 @@ from __future__ import annotations
 
 import marshmallow as ma
 from invenio_i18n import gettext as _
+from invenio_records_resources.services.files.components import FileServiceComponent
 from invenio_records_resources.services.files.schema import FileSchema
+from invenio_records_resources.services.uow import RecordIndexOp
 from invenio_records_resources.services.records.components import ServiceComponent
 from oarepo_ui.resources.components import UIResourceComponent
 from marshmallow import fields as ma_fields
 from marshmallow.validate import OneOf
+from oarepo_runtime import current_runtime
 
 
 def _not_blank(value):
@@ -74,8 +77,27 @@ class MstFileSchema(FileSchema):
     metadata = ma_fields.Nested(MstFileMetadataSchema, required=True)
 
 
+class ReindexOnFileChangeComponent(FileServiceComponent):
+    """Reindex the record when a file is added or removed, so its indexed files.count (models.facets
+    FilesCountDumperExt, the "Files" facet) does not wait for the next save of the draft."""
+
+    def _reindex(self, record):
+        indexer = current_runtime.get_record_service_for_record(record).indexer
+        self.uow.register(RecordIndexOp(record, indexer=indexer, index_refresh=True))
+
+    def commit_file(self, identity, id_, file_key, record, **kwargs):
+        self._reindex(record)
+
+    def delete_file(self, identity, id_, file_key, record, deleted_file, **kwargs):
+        self._reindex(record)
+
+
 class MstFileServiceConfigMixin:
     file_schema = MstFileSchema
+
+    @property
+    def components(self):
+        return [*super().components, ReindexOnFileChangeComponent]
 
 
 def file_metadata_error(record):

@@ -12,9 +12,10 @@ first model puts it.
 from __future__ import annotations
 
 from invenio_i18n import lazy_gettext as _
+from invenio_records.dumpers import SearchDumperExt
 from invenio_records_resources.services.records.facets import TermsFacet
 from invenio_search.engine import dsl
-from oarepo_model.customizations import AddFacetGroup, AddToDictionary
+from oarepo_model.customizations import AddFacetGroup, AddToDictionary, AddToList
 
 from common.oarepo_vocabularies_fixes import FixedVocabularyLabels
 
@@ -47,6 +48,45 @@ class AnyOfTermsFacet(TermsFacet):
         return None
 
 
+class FilesCountDumperExt(SearchDumperExt):
+    """Index the number of uploaded files as files.count, for HasFilesFacet: the models' files field does not
+    dump its entries into the index (oarepo-rdm's minimal preset, drafts and published records alike)."""
+
+    def dump(self, record, data):
+        files = getattr(record, "files", None)
+        if files is not None and files.enabled:
+            data.setdefault("files", {})["count"] = len(files.entries)
+
+    def load(self, data, record_cls):
+        (data.get("files") or {}).pop("count", None)
+
+
+class HasFilesFacet(TermsFacet):
+    """Records with uploaded files ("true") or without ("false"), by files.count (FilesCountDumperExt). Not
+    files.enabled: a draft has files enabled before any is uploaded."""
+
+    _HAS_FILES = dsl.Q("range", **{"files.count": {"gt": 0}})
+
+    def __init__(self, **kwargs):
+        super().__init__(field="files.count", **kwargs)
+
+    def get_aggregation(self):
+        return dsl.A(
+            "terms",
+            script={
+                "source": "doc.containsKey('files.count') && doc['files.count'].size() > 0"
+                " && doc['files.count'].value > 0 ? 'true' : 'false'"
+            },
+        )
+
+    def add_filter(self, filter_values):
+        if set(filter_values) == {"true"}:
+            return self._HAS_FILES
+        if set(filter_values) == {"false"}:
+            return ~self._HAS_FILES
+        return None
+
+
 def _iso_dates(values):
     """Label date buckets: the index returns them as 20260723."""
     return {v: f"{v[:4]}-{v[4:6]}-{v[6:]}" for v in values}
@@ -63,6 +103,7 @@ def _terms(field, label, **kwargs):
 
 GENERAL_FACETS = _facets(
     _terms(f"{_GP}.method", _("Method")),
+    ("files", HasFilesFacet(label=_("Files"), value_labels={"true": _("With files"), "false": _("Metadata only")})),
     f"{_GP}.instrument",
     _terms(f"{_GP}.instrument.props.manufacturer", _("Instrument manufacturer")),
     _terms(f"{_GP}.entities_of_interest.type", _("Entity type")),
@@ -157,6 +198,7 @@ def facet_customizations(method_facets):
     names = list(dict.fromkeys(name for name, _facet in facets))
     return [
         AddToDictionary("RecordFacets", {name: facet for name, facet in facets if facet}),
+        AddToList("record_dumper_extensions", FilesCountDumperExt()),
         # the user dashboard also tells published records from drafts
         AddFacetGroup("default", names, draft_facets=["is_published", *names]),
     ]
