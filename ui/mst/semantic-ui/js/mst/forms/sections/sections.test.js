@@ -42,7 +42,7 @@ jest.mock("@js/mbdb/forms/building-blocks/randomUUID", () =>
 const record = () => {
   const sample = path.join(
     path.dirname(modelYamlPath()),
-    "../common/samples/6g5wd-zxy65-converted.json"
+    "../common/samples/mst/rdm12-MST-converted.json"
   );
   const { metadata } = JSON.parse(fs.readFileSync(sample, "utf8"));
   const gp = metadata.general_parameters;
@@ -73,12 +73,8 @@ const buttons = (label) =>
   );
 
 describe.each([
-  [ChemicalEnvironmentsSection, "potassium phosphate buffer pH 7.5", "pH"],
-  [
-    MeasurementsSection,
-    "RNA polymerase sigma factor SigA 26000 nM",
-    "Position",
-  ],
+  [ChemicalEnvironmentsSection, "Measurement buffer", "pH"],
+  [MeasurementsSection, "1 nM hemoglobin + 10 mg/ml Human serum", "Position"],
   [ResultsSection, "1.5 nM", "Entity"],
   [DataAnalysisSection, "Kd of sigA", "Model"],
 ])("%#", (section, rowText, modalText) => {
