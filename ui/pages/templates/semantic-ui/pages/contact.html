@@ -1,0 +1,22 @@
+{% set title = _("Contact us") %}
+{% extends config.BASE_TEMPLATE %}
+
+{%- block page_body %}
+<div class="mbdb-page">
+  <h1>{{ title }}</h1>
+  <ul class="mbdb-page-cards mbdb-contact-cards">
+    {%- for name, phone, email in [
+      ("Jan Dohnálek", "(+420) 325 873 758", "jan.dohnalek@ibt.cas.cz"),
+      ("Jitka Plucarová", "(+420) 325 873 756", "jitka.plucarova@ibt.cas.cz"),
+      (_("MBDB Support"), None, "mbdb@ibt.cas.cz"),
+    ] %}
+    <li>
+      <img class="mbdb-page-card-arrow" src="{{ url_for('static', filename='images/cornerArrow.png') }}" alt=""/>
+      <div>{{ name }}</div>
+      {%- if phone %}<div>{{ _("phone") }}: <span>{{ phone }}</span></div>{% endif %}
+      <div>{{ _("email") }}: <a href="mailto:{{ email }}">{{ email }}</a></div>
+    </li>
+    {%- endfor %}
+  </ul>
+</div>
+{%- endblock page_body %}

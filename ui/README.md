@@ -36,6 +36,7 @@ Components replacing the InvenioRDM ones are wired in `invenio.cfg` (`OAREPO_UI_
 ## Custom pages
 
 - `choose_method` - `/choose-method`, the start of a new deposition (pick a method)
+- `pages` - static information pages linked from the header, footer and front page: `/tutorial`, `/supported-methods`, `/developers-team`, `/contact` (ported from rdm-12)
 - `advanced_search` - the advanced search page
 - `vocabulary_admin` - opens a vocabulary from the administration's Vocabulary Types list
 

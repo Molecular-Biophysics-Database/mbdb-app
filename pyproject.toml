@@ -37,6 +37,7 @@ ui_spr = "ui.spr:create_blueprint"
 ui_itc = "ui.itc:create_blueprint"
 ui_advanced_search = "ui.advanced_search:create_blueprint"
 ui_choose_method = "ui.choose_method:create_blueprint"
+ui_pages = "ui.pages:create_blueprint"
 vocabulary_admin = "ui.vocabulary_admin:create_blueprint"
 
 [project.entry-points."invenio_base.api_blueprints"]

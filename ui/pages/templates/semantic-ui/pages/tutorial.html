@@ -1,0 +1,38 @@
+{% set title = _("Tutorials") %}
+{% extends config.BASE_TEMPLATE %}
+
+{%- block page_body %}
+<div class="mbdb-page">
+  <h1>{{ title }}</h1>
+  <p><strong>We are still working on building the tutorial page</strong></p>
+  <p><a href="https://molecular-biophysics-database.github.io/mbdb-docs/record-workflows/prerequisites" target="_blank">What to prepare for a deposition</a></p>
+  <p>You need a valid email address and an ORCID account to make a deposition. If you don't have an ORCID account, you can create one <a href="https://orcid.org/" target="_blank">here</a>.</p>
+
+  <h2>How to deposit a dataset?</h2>
+  <ol class="mbdb-tutorial-steps">
+    <li>Click the <span class="mbdb-button-chip">Start new deposition</span> button in the top right corner</li>
+    <li>Choose the method appropriate for your data</li>
+    <li>Fill the form (we don't recommend using a mobile device for this)</li>
+    <li>Click the <span class="mbdb-button-chip">Submit</span> button to submit the record for review</li>
+    <li>When the record has been accepted, click the <span class="mbdb-button-chip">Publish</span> button on the preview page to publish the record</li>
+  </ol>
+  <p>(You can save your unfinished deposition at any time by pressing the save button, and come back to it later)</p>
+
+  <div class="mbdb-page-boxes">
+    <section>
+      <h2>Things that we're working on, but which aren't implemented yet</h2>
+      <ul class="mbdb-dash-list">
+        <li>Automatic extraction of metadata from measurement files</li>
+        <li>Collections of records aren't implemented yet</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Additional information</h2>
+      <ul class="mbdb-dash-list">
+        <li>To see the listing of all the records you have access to, press the search icon on the homepage while leaving the search field empty</li>
+        <li>By pressing the title, you'll get a simplified view of the record</li>
+      </ul>
+    </section>
+  </div>
+</div>
+{%- endblock page_body %}
