@@ -58,6 +58,7 @@ const PlatesSectionComponent = () => {
       fieldPath={PLATES_PATH}
       minItems={1}
       withIds
+      navTitle="Plates"
       itemLabel={(v) => v?.name || "New plate"}
       newItemOptions={[{ label: "plate", value: {} }]}
       columns={[

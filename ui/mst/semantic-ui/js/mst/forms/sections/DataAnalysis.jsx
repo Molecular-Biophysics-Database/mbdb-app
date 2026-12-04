@@ -55,12 +55,16 @@ export const PROCESSING_GROUPS = [
   },
 ];
 
-// withTimeWindow: MST's F cold/hot time window, which BLI does not have
-const DataAnalysisForm = ({ fieldPath, withTimeWindow }) => {
+// withTimeWindow: MST's F cold/hot time window, which BLI does not have;
+// analysisTypes: the options of ITC's model type, which only ITC has
+const DataAnalysisForm = ({ fieldPath, withTimeWindow, analysisTypes }) => {
   const timeWindow = `${fieldPath}.f_cold_and_hot`;
   const fitting = `${fieldPath}.data_fitting`;
   return (
     <>
+      {analysisTypes && (
+        <SelectField fieldPath={`${fieldPath}.type`} options={analysisTypes} />
+      )}
       <ReferenceField
         fieldPath={`${fieldPath}.measurements`}
         targetPath={MEASUREMENTS_PATH}
@@ -116,6 +120,7 @@ const DataAnalysisForm = ({ fieldPath, withTimeWindow }) => {
 DataAnalysisForm.propTypes = {
   fieldPath: PropTypes.string.isRequired,
   withTimeWindow: PropTypes.bool.isRequired,
+  analysisTypes: PropTypes.arrayOf(PropTypes.string),
 };
 
 const dataAnalysisGroups = (withTimeWindow) => [
@@ -138,7 +143,7 @@ const dataAnalysisGroups = (withTimeWindow) => [
 
 const count = (items) => items?.length ?? 0;
 
-const dataAnalysisSectionComponent = (withTimeWindow) => {
+const dataAnalysisSectionComponent = (withTimeWindow, analysisTypes) => {
   const DataAnalysisSectionComponent = () => {
     const reviewMode = useReviewMode();
     return (
@@ -164,6 +169,7 @@ const dataAnalysisSectionComponent = (withTimeWindow) => {
           <DataAnalysisForm
             fieldPath={itemPath}
             withTimeWindow={withTimeWindow}
+            analysisTypes={analysisTypes}
           />
         )}
       />
@@ -173,10 +179,10 @@ const dataAnalysisSectionComponent = (withTimeWindow) => {
 };
 
 // the data analysis tab of a method; BLI reuses it without the time window
-export const dataAnalysisSection = ({ withTimeWindow }) => ({
+export const dataAnalysisSection = ({ withTimeWindow, analysisTypes }) => ({
   key: "data-analysis",
   label: "Data analysis",
-  component: dataAnalysisSectionComponent(withTimeWindow),
+  component: dataAnalysisSectionComponent(withTimeWindow, analysisTypes),
   includesPaths: [DATA_ANALYSIS_PATH],
 });
 

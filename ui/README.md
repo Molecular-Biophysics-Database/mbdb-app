@@ -7,7 +7,7 @@ Each is registered in `pyproject.toml` (`invenio_base.blueprints`, `invenio_asse
 For branding, title page etc. follow the [customization page](https://nrp-cz.github.io/docs/customize);
 the site-wide template overrides are in [templates](../templates/README.md).
 
-## Model UI (`mst`, `bli`, `mp`, `spr`)
+## Model UI (`mst`, `bli`, `mp`, `spr`, `itc`)
 
 Created by `./run.sh model create <model-name>` together with the model; the sources are yours to modify,
 the template does not touch them later.
@@ -27,7 +27,9 @@ the template does not touch them later.
 - `mbdb/dashboard` - the user dashboard (My MBDB): foldable facets, empty results
 - `mbdb/requests` - request labels and badges in the dashboard
 - `mbdb/vocabularies` - vocabulary list items
-- `mbdb-react-invenio-forms`, `mbdb-semantic-ui-react` - form fields, field help, help/review mode
+- `mbdb-react-invenio-forms`, `mbdb-semantic-ui-react` - form fields, field help, help/review mode; its `Dropdown`
+  replaces Semantic's: typing `*` or only spaces into a field with choices lists all of them (vocabulary
+  fields send it to the server as the empty query, `MbdbVocabularyField`)
 
 Components replacing the InvenioRDM ones are wired in `invenio.cfg` (`OAREPO_UI_OVERRIDES`).
 

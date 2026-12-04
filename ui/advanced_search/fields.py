@@ -14,6 +14,7 @@ _TYPES = {
     **from_yaml("../../models/bli/bli-definitions.yaml", __file__),
     **from_yaml("../../models/mp/mp-definitions.yaml", __file__),
     **from_yaml("../../models/spr/spr-definitions.yaml", __file__),
+    **from_yaml("../../models/itc/itc-definitions.yaml", __file__),
 }
 _GP = "metadata.general_parameters"
 _INFO = f"{_GP}.record_information"
@@ -74,4 +75,8 @@ FIELDS = [
     _field("SPR", "Protocol step type", f"{_MSP}.measurement_protocol.type", "enum", _enum("Measurement_step", "type")),
     _field("SPR", "Flow direction", f"{_MSP}.measurement_protocol.flow.direction", "enum", _enum("Flow", "direction")),
     _field("SPR", "Flow cell", f"{_MSP}.measurement_positions.flow_cell", "keyword"),
+    _field("ITC", "Injection mode", f"{_MSP}.injection_mode.type", "enum", _enum("Injection_mode_base", "type")),
+    _field("ITC", "Feedback mode", f"{_MSP}.feedback_mode", "enum", _enum("ITC_specific_parameters", "feedback_mode")),
+    _field("ITC", "Data analysis model", f"{_MSP}.data_analysis.type", "enum", _enum("ITC_data_analysis", "type")),
+    _field("ITC", "Cell temperature", f"{_MSP}.cell_temperature.value", "number"),
 ]

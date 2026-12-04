@@ -5,7 +5,7 @@ This contains the data model definitions and settings. In rdm-14 the models are 
 compile step and no generated code (rdm-12: `nrp model compile`).
 
 Registered models: `mst` (Microscale Thermophoresis), `bli` (Biolayer interferometry), `mp` (Mass photometry),
-`spr` (Surface plasmon resonance).
+`spr` (Surface plasmon resonance), `itc` (Isothermal titration calorimetry). All rdm-12 methods are ported.
 
 ## A model's folder (`models/<model-name>/`)
 
@@ -53,7 +53,8 @@ rdm-14 version, used by all models.
 ### `facets.py`
 
 Search facets: which are shown, in what order and how they are labelled. `GENERAL_FACETS` first, then each
-method's own (`MST_FACETS`, `BLI_FACETS`, `MP_FACETS`, `SPR_FACETS`).
+method's own (`MST_FACETS`, `BLI_FACETS`, `MP_FACETS`, `SPR_FACETS`,
+`ITC_FACETS`).
 
 ### `text_search.py`
 
@@ -64,11 +65,10 @@ Full-text search over the fields marked with `copy_to: collected_default_search_
 `metadata.title` (taken from `general_parameters.record_information.title`) for code that expects the RDM
 field, e.g. the administration's Drafts list. **Every model must add `SYNTHETIC_METADATA_CUSTOMIZATIONS`.**
 
-## Not yet ported from rdm-12
+## Left over from rdm-12
 
-`itc-*.yaml`, `mst-*.yaml`, `general_parameters-definitions.yaml` and `files.yaml` in this
-folder are the rdm-12 model files, kept as the source for porting the remaining methods. They are not used by
-any registered model.
+`mst-*.yaml`, `general_parameters-definitions.yaml` and `files.yaml` in this folder are the rdm-12 model
+files, kept as the source of the port. They are not used by any registered model.
 
 ## Adding a new model
 
@@ -83,7 +83,10 @@ any registered model.
    `SYNTHETIC_METADATA_CUSTOMIZATIONS`, `FreshInternalRelationsComponent`, the DataCite and ISO 690 exports.
 4. Add the method's reviewer role: it is created from the registered models (`./run.sh invenio shell
    scripts/setup_roles.py`; locally on the next start of the server).
-5. Recreate the search indices (`./run.sh index rebuild`) and add a sample record to `common/samples`.
+5. Create the model's database tables (`./run.sh invenio db create`: adds only the missing tables) and its
+   search indices (`./run.sh index rebuild`, or only the new model's with
+   `current_search.create(ignore_existing=True, index_list=[...])` to keep local data), then add a sample
+   record to `common/samples`.
 
 `./run.sh model update <model-name>` updates the model's scaffolding from the template.
 

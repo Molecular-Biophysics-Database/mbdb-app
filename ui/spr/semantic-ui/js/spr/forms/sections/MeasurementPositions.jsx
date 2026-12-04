@@ -49,6 +49,8 @@ const MeasurementPositionsSectionComponent = () => {
       minItems={1}
       withIds
       navTitle="Measurement positions"
+      // the other required field, to tell positions apart
+      navDescription={(v) => v?.flow_cell}
       itemLabel={(v) => v?.name || "New measurement position"}
       newItemOptions={[{ label: "measurement position", value: {} }]}
       columns={[

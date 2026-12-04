@@ -9,6 +9,7 @@ The samples are the prepared example records of mbdb-app-rdm-12 (`sample_data/<m
 | `bli/rdm12-BLI.json` | The BLI sample of rdm-12, as it is there. |
 | `mp/rdm12-MP.json` | The MP sample of rdm-12, as it is there. |
 | `spr/rdm12-SPR.json` | The SPR sample of rdm-12, as it is there. |
+| `itc/rdm12-ITC.json` | The ITC sample of rdm-12, as it is there. |
 | `<method>/rdm12-<METHOD>-converted.json` | The same, ported to the RDM 14 model (see below). Import with 0 validation errors. |
 | `mp/example.json`, `-converted.json` | MP example from mbdb-model (`metadata_examples/MP.json`), ported the same way. |
 | `upload_data.py` | Import script, see below. |
@@ -16,8 +17,6 @@ The samples are the prepared example records of mbdb-app-rdm-12 (`sample_data/<m
 
 The `-converted.json` files are also used by the tests (`tests/test_datacite.py` runs over all of them, the forms'
 `sections.test.js`).
-
-ITC has an rdm-12 sample too; port it the same way once its model is in rdm-14.
 
 ## How the rdm-12 samples were ported
 
@@ -28,8 +27,10 @@ With `convert()` from `convert_production.py`, plus:
   (`02hpadn98` Bielefeld University, `05gq02987` Brown University);
 - `funding_references` left out: rdm-12's are only made-up OpenAIRE ids;
 - schema versions set to the current ones: `general_parameters` 0.15.0, MST 0.9.12, BLI 0.9.9, MP 1.0.2,
-  SPR 0.10.2 (their fields fit them unchanged);
+  SPR 0.10.2, ITC 0.1.1 (their fields fit them unchanged);
 - SPR: same depositors as the BLI sample, taken over converted;
+- ITC: instrument `ins:4` (an MST instrument, which the ITC form does not offer) replaced by `ins:48`
+  (MicroCal VP-ITC);
 - BLI and SPR: `data_fitting` moved from inside the result reference to the data analysis item, where the model has it.
 
 ## Importing

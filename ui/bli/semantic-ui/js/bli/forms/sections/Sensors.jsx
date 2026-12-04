@@ -66,6 +66,7 @@ const SensorsSectionComponent = () => {
       fieldPath={SENSORS_PATH}
       minItems={1}
       withIds
+      navTitle="Sensors"
       itemLabel={(v) => v?.name || "New sensor"}
       newItemOptions={[{ label: "sensor", value: {} }]}
       columns={[
