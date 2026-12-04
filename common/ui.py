@@ -1,11 +1,13 @@
 from collections.abc import Mapping
 from functools import cached_property
 
-from flask import g
+from flask import g, render_template
+from invenio_app_rdm.records_ui.views.records import not_found_error
 from invenio_app_rdm.records_ui.views.decorators import no_cache_response
 from invenio_records_resources.services.errors import PermissionDeniedError
 from marshmallow import ValidationError
 
+from common.datacite import iso690_citation
 from common.workflows.generators import reviewer_role
 from oarepo_runtime import current_runtime
 from oarepo_runtime.typing import record_from_result
@@ -33,6 +35,14 @@ class DraftIncompleteComponent(UIResourceComponent):
             self.resource.api_service.validate_draft(identity, api_record.id, ignore_field_permissions=True)
         except ValidationError:
             extra_context["draft_incomplete"] = True
+
+
+class CitationComponent(UIResourceComponent):
+    """ISO 690 citation of a published record for its page; drafts are not citable yet."""
+
+    def before_ui_detail(self, *, api_record, render_kwargs, **kwargs):
+        if not render_kwargs.get("is_draft"):
+            render_kwargs["extra_context"]["citation"] = iso690_citation(api_record.to_dict())
 
 
 class ReviewFormMixin:
@@ -92,3 +102,20 @@ class PlainUiModelMixin:
     @cached_property
     def ui_model(self):
         return _plain(super().ui_model)
+
+
+class TombstoneMixin:
+    """The tombstone page of a deleted record as in mbdb-app-rdm-12 (common/utils/tombstone.py there).
+
+    oarepo-ui's page has other texts and no removal date or remover.
+    """
+
+    def tombstone(self, error, *args, **kwargs):
+        record = getattr(error, "record", None)
+        tombstone = getattr(record, "tombstone", None)
+        if tombstone is None:  # e.g. PIDDeletedError, no record
+            return super().tombstone(error, *args, **kwargs)
+        if not tombstone.is_visible:
+            return not_found_error(error)
+        # the template masks the remover and formats the date (it also serves RDM's /records/<id>)
+        return render_template("invenio_app_rdm/records/tombstone.html", record={"id": record.get("id"), "tombstone": tombstone.dump(), "pids": record.get("pids") or {}}), 410

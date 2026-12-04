@@ -1,0 +1,56 @@
+{#- To the administrators: the record owner asks to delete a published record (common.requests.delete_published_record) -#}
+{% import "invenio_notifications/email/_layout.jinja" as layout %}
+{% import "invenio_notifications/email/_macros.jinja" as m %}
+
+{% set request = notification.context.request %}
+{% set topic_id = request.topic.id or request.topic.record %}
+{% set record_title = request.title or topic_id %}
+{% set removal_reason = (request.payload or {}).removal_reason %}
+{% set request_html_page = request.links.self_html %}
+
+{%- block subject -%}
+{{ _("DELETION REQUEST: MBDB record '{topic_id}'").format(topic_id=topic_id) }}
+{%- endblock subject -%}
+
+{%- block html_body -%}
+    {% set body %}
+        {% trans record_title=record_title|e %}
+          <p>The owner of the published record <b>"{{ record_title }}"</b> asks for it to be deleted.</p>
+        {% endtrans %}
+        <p><b>{{ _("Reason for deletion:") }}</b><br>{{ removal_reason|e }}</p>
+        {% trans %}
+          <p>
+            If you <b>accept</b> the request, the record is deleted and replaced by a page with the reason of the deletion and its citation.
+            If you <b>decline</b> it, the record stays published.
+          </p>
+        {% endtrans %}
+
+        {{ m.button(request_html_page, _("Accept or decline the request")) }}
+
+        <p>
+          {% trans request_html_page=request_html_page %}
+            If the button does not work, copy and paste this link into your browser:<br>
+            <a href="{{ request_html_page }}">{{ request_html_page }}</a>
+          {% endtrans %}
+        </p>
+    {% endset %}
+    {{ layout.render_html(body, text_align="center") }}
+{%- endblock html_body -%}
+
+{%- block plain_body -%}
+    {% set body %}
+        {% trans record_title=record_title, removal_reason=removal_reason, request_html_page=request_html_page %}
+        The owner of the published record "{{ record_title }}" asks for it to be deleted.
+
+        Reason for deletion:
+        {{ removal_reason }}
+
+        If you accept the request, the record is deleted and replaced by a page with the reason
+        of the deletion and its citation. If you decline it, the record stays published.
+        Accept or decline the request on the request page:
+
+        {{ request_html_page }}
+        {% endtrans %}
+    {% endset %}
+    {{ layout.render_plain(body) }}
+{%- endblock plain_body -%}

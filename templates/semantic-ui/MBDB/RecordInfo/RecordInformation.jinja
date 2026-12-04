@@ -1,4 +1,4 @@
-{# def d #}
+{# def d, citation=None #}
 
 {% set gp = d.metadata.general_parameters %}
 {% set info = gp.record_information %}
@@ -17,4 +17,5 @@
   {% if value(info.license) %}<IBaseField label={{ ui_label(info.license) }}><License license={{ info.license }} /></IBaseField>{% endif %}
   {% if value(gp.funding_references) %}<IBaseField label={{ ui_label(gp.funding_references) }}><Funding funding_refs={{ gp.funding_references }} /></IBaseField>{% endif %}
   <IField d={{ gp.method }} />
+  {% if citation %}<IBaseField label={{ _("Citation") }}>{{ citation }} <ClipboardCopyButton copyText="{{ citation }}" /></IBaseField>{% endif %}
 </dl>

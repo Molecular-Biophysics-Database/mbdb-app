@@ -1,5 +1,5 @@
-"""DataCite export of the record; shared by the MBDB models."""
+"""DataCite export and citation of the record; shared by the MBDB models."""
 
-from common.datacite import DataCiteJSONSerializer, DataCiteSchema
+from common.datacite import DataCiteJSONSerializer, DataCiteSchema, ISO690CitationSerializer
 
-__all__ = ("DataCiteJSONSerializer", "DataCiteSchema")
+__all__ = ("DataCiteJSONSerializer", "DataCiteSchema", "ISO690CitationSerializer")

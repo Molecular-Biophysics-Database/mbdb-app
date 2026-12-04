@@ -1,0 +1,77 @@
+{#
+Copyright (C) 2021-2025 CERN.
+Copyright (C) 2023 TU Wien.
+
+Invenio App RDM is free software; you can redistribute it and/or modify it
+under the terms of the MIT License; see LICENSE file for more details.
+
+MBDB: mbdb-app-rdm-12's common/templates/mbdb/tombstone.html, for /<model>/<id> (common.ui.TombstoneMixin) and
+RDM's /records/<id>, whose own page has a Manage menu for everyone, puts the whole record (the internal note
+too) into the page and looks the reason up in a vocabulary we do not have. It reads the raw tombstone (record.tombstone):
+the remover masked as RDM did in rdm-12, the date as dd.mm.yyyy (rdm-12 parsed the English medium format).
+#}
+{% extends config.THEME_ERROR_TEMPLATE %}
+
+{%- set title = _("Tombstone") + " | " + config.THEME_SITENAME -%}
+{%- set tombstone = record.tombstone or {} %}
+{%- set removal_reason = (tombstone.removal_reason or {}).id or _("Reason unknown") %}
+{%- set removed_by_user = (tombstone.removed_by or {}).user %}
+{%- set removed_by = _("System (automatic)") if removed_by_user == "system" else _("Admin") if removed_by_user else _("Unknown") %}
+{%- set removal_date = (tombstone.removal_date or "")[:10].split("-") %}
+
+{%- block message %}
+<div class="container centered rel-pt-2">
+    <h1 class="ui header inline-block">
+        <i class="icon lightning" aria-hidden="true"></i>
+        <div class="content pl-0 rel-pr-1">
+            {{ _('Record removed') }}
+        </div>
+    </h1>
+
+    <p>
+        {%- trans sitename=config.THEME_SITENAME %}
+        The record you are trying to access was removed from {{ sitename }}. The
+        metadata of the record is kept for archival purposes.
+        {%- endtrans %}
+    </p>
+
+    <div class="ui message compact text-align-left">
+        <div class="content">
+            <p>
+                <strong>{{ _("Reason for removal:") }}</strong> {{ removal_reason }}
+            </p>
+            <p>
+                <strong>{{ _("Removed by:") }}</strong> {{ removed_by }}
+            </p>
+            {%- if tombstone.deletion_policy %}
+            <p>
+                <strong>{{ _("Deletion Policy:") }}</strong> {{ tombstone.deletion_policy.id }}
+            </p>
+            {%- endif %}
+
+            <strong>{{ _("Date of removal:") }}</strong>
+            {{ removal_date | reverse | join(".") }}
+            {%- if removal_reason != "Spam" %}
+            <p>
+                <strong>{{ _("Citation:") }}</strong> {{ tombstone.citation_text }}
+            </p>
+            {%- endif %}
+            {%- if record.pids.doi %}
+            <p>
+                <strong>{{ _("Identifier:") }}</strong> {{ record.pids.doi.identifier }}
+            </p>
+            {%- endif %}
+        </div>
+
+    </div>
+    {#- MBDB: instead of RDM's Manage menu, which needs can_moderate (granted to nobody), those with the
+        administration pages get there to restore the record (administration_permission: ui/mst finalize_app) #}
+    {%- if record.id and administration_permission is defined and administration_permission.can() %}
+    <div class="rel-mt-1">
+        <a class="ui button" href="/administration/records?q=id:{{ record.id | urlencode }}&f=allversions:true&f=status:D">
+            <i class="cog icon" aria-hidden="true"></i>{{ _("Manage record") }}
+        </a>
+    </div>
+    {%- endif %}
+</div>
+{% endblock message %}

@@ -1,5 +1,6 @@
 """Two-step publication: a reviewer accepts the draft, then its owner publishes it."""
 
+from .delete_published_record import MbdbDeletePublishedRecordRequestType
 from .publish_approved import PublishApprovedDraftRequestType
 from .return_to_draft import ReturnToDraftRequestType
 from .review import (
@@ -18,6 +19,7 @@ REQUEST_TYPES = [
     ReviewChangedMetadataRequestType(),
     PublishApprovedDraftRequestType(),
     ReturnToDraftRequestType(),
+    MbdbDeletePublishedRecordRequestType(),
 ]
 
 NOTIFICATION_BUILDERS = {

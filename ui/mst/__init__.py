@@ -23,8 +23,9 @@ from oarepo_ui.overrides import UIComponent
 from oarepo_ui.overrides.components import UIComponentImportMode
 from oarepo_ui.proxies import current_oarepo_ui
 
+from invenio_administration.permissions import administration_permission
 from common.requests.waiting import waiting_requests_count
-from common.ui import DraftIncompleteComponent, PlainUiModelMixin, ReviewFormMixin, ReviewOnlyFormComponent
+from common.ui import CitationComponent, DraftIncompleteComponent, PlainUiModelMixin, TombstoneMixin, ReviewFormMixin, ReviewOnlyFormComponent
 from models.mst.files import FileMetadataFormComponent
 
 
@@ -49,6 +50,7 @@ class MstUIResourceConfig(RecordsUIResourceConfig):
         FilesQuotaAndTransferComponent,
         FileMetadataFormComponent,
         DraftIncompleteComponent,
+        CitationComponent,
         ReviewOnlyFormComponent,
     ]
 
@@ -68,7 +70,7 @@ class MstUIResourceConfig(RecordsUIResourceConfig):
     }
 
 
-class MstUIResource(PlainUiModelMixin, ReviewFormMixin, RecordsUIResource):
+class MstUIResource(TombstoneMixin, PlainUiModelMixin, ReviewFormMixin, RecordsUIResource):
     @login_required
     @no_cache_response
     @pass_query_args("create")
@@ -124,7 +126,10 @@ def finalize_app(app):
     """Finalize app"""
     init_menu(app)
     ui_overrides(app)
-    app.context_processor(lambda: {"waiting_requests_count": waiting_requests_count})
+    # administration_permission: the tombstone (templates/semantic-ui/invenio_app_rdm/records/tombstone.html) links admins to restoring
+    app.context_processor(
+        lambda: {"waiting_requests_count": waiting_requests_count, "administration_permission": administration_permission}
+    )
 
 def create_blueprint(app):
     """Register blueprint for this resource."""

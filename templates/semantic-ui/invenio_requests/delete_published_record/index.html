@@ -1,0 +1,11 @@
+{% extends "invenio_requests/review_base.html" %}
+{% set request_name = _("Delete record") %}
+
+{#- the owner's reason, the administrator decides on it (common.requests.delete_published_record) -#}
+{%- block request_header %}
+  {{ super() }}
+  <div class="ui warning message">
+    <div class="header">{{ _("Reason for deletion") }}</div>
+    <p class="mbdb-pre-line">{{ (invenio_request.payload or {}).removal_reason }}</p>
+  </div>
+{%- endblock request_header %}

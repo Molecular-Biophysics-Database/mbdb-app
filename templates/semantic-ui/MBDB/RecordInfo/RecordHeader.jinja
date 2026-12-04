@@ -1,4 +1,4 @@
-{# def d, export_url, edit_url=None, request_url=None, review_url=None, view_url=None #}
+{# def d, export_url, edit_url=None, request_url=None, delete_url=None, deletion_request=None, review_url=None, view_url=None #}
 
 {# Status, title and buttons of the record #}
 {% if ui_value(d.state) in ("draft", "submitted", "accepted") %}
@@ -15,6 +15,9 @@
     <a class="ui primary button" href="{{ request_url }}">{{ _("View request") }}</a>
     {% endif %}
     <a class="ui primary button" href="{{ export_url }}">{{ _("Download") }}</a>
+    {%- if delete_url %}
+    <button type="button" class="ui negative button" data-open-dialog="delete-record-dialog">{{ _("Request deletion") }}</button>
+    {%- endif %}
     {% if edit_url %}
     <a class="ui primary button" href="{{ edit_url }}">{{ _("Edit") }}</a>
     {% endif %}
@@ -24,3 +27,33 @@
     {% endif %}
   </div>
 </div>
+{#- an open request of the owner to delete the published record, for those who may see it (the owner, administrators) #}
+{% if deletion_request %}
+<div class="ui warning message" role="status">
+  <div class="header">{{ _("Deletion of this record has been requested") }}</div>
+  <p>{{ _("An administrator decides on the request; until then the record stays published.") }}</p>
+  {%- if (deletion_request.payload or {}).removal_reason %}
+  <p><strong>{{ _("Reason for deletion:") }}</strong> <span class="mbdb-pre-line">{{ deletion_request.payload.removal_reason }}</span></p>
+  {%- endif %}
+</div>
+{% endif %}
+{#- the record owner asks an administrator to delete the published record (common.requests.delete_published_record) #}
+{% if delete_url %}
+<dialog id="delete-record-dialog" class="mbdb-dialog" aria-labelledby="delete-record-dialog-title">
+  <form class="ui small modal visible active form mbdb-request-form" data-create-url="{{ delete_url }}">
+    <div class="header" id="delete-record-dialog-title">{{ _("Request deletion of this record") }}</div>
+    <div class="content">
+      <p>{{ _("An administrator decides on the request. A deleted record is replaced by a page with the reason of the deletion.") }}</p>
+      <div class="required field">
+        <label for="delete-removal-reason">{{ _("Reason for deletion") }}</label>
+        <textarea id="delete-removal-reason" name="removal_reason" rows="3" required></textarea>
+      </div>
+      <div class="ui negative message" role="alert" hidden>{{ _("Requesting the deletion failed, please try again.") }}</div>
+    </div>
+    <div class="actions">
+      <button type="button" class="ui button" data-close-dialog>{{ _("Cancel") }}</button>
+      <button type="submit" class="ui negative button">{{ _("Request deletion") }}</button>
+    </div>
+  </form>
+</dialog>
+{% endif %}
