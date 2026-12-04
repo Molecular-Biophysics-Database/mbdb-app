@@ -41,11 +41,11 @@ jest.mock("@js/mbdb/forms/building-blocks/randomUUID", () =>
     .mockRandomUUID()
 );
 
-// the production record xffwr-bf334
+// the rdm-12 BLI sample
 const record = () => {
   const sample = path.join(
     path.dirname(modelYamlPath()),
-    "../common/samples/bli/xffwr-bf334-converted.json"
+    "../common/samples/bli/rdm12-BLI-converted.json"
   );
   return { metadata: JSON.parse(fs.readFileSync(sample, "utf8")).metadata };
 };
@@ -59,17 +59,21 @@ const buttons = (label) =>
   );
 
 describe.each([
-  [PlatesSection, "96-well sample plate 1 (p1)", "Wells"],
-  [SensorsSection, "Streptavidin (SA)", "Surface properties"],
-  [MeasurementProtocolSection, "880 seconds", "Shaking speed"],
   [
-    MeasurementsSection,
-    "Third baseline (immediately after illumination)",
-    "Well position",
+    PlatesSection,
+    "Solid Black Flat Bottom Polystyrene TC-treated Microplates",
+    "Wells",
   ],
+  [SensorsSection, "protein A", "Surface properties"],
+  [
+    MeasurementProtocolSection,
+    "Bringing the measurement to baseline",
+    "Shaking speed",
+  ],
+  [MeasurementsSection, "Baseline of sensor A1", "Well position"],
   [
     dataAnalysisSection({ withTimeWindow: false }),
-    "Two-state binding model",
+    "KD of hemoglobin to unknown component in serum",
     "Software name",
   ],
 ])("%#", (section, rowText, modalText) => {
