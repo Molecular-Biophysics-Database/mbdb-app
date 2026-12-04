@@ -37,4 +37,5 @@
   <button type="submit" class="ui button">{{ _("Return to draft") }}</button>
 </form>
 {%- endif %}
-{%- if publish or return_to_draft %}{{ webpack['publish_approved.js'] }}{% endif %}
+{#- delete_request: set in record_detail/main.html, its form is in RecordHeader #}
+{%- if publish or return_to_draft or delete_request %}{{ webpack['publish_approved.js'] }}{% endif %}

@@ -900,3 +900,25 @@ button.mbdb-link.mbdb-error-text {
     outline: 2px solid currentColor;
   }
 }
+/* native <dialog> (RecordHeader) around a Semantic modal: centered over a dimmed page like the React modals */
+dialog.mbdb-dialog {
+  /* explicit: the theme resets the browser's centering of a modal dialog */
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(680px, 95vw);
+  height: fit-content;
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+  max-width: none;
+}
+dialog.mbdb-dialog > .ui.modal {
+  position: static;
+  margin: 0;
+  width: 100%;
+}
+dialog.mbdb-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.85);
+}

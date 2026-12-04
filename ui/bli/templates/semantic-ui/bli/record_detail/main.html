@@ -1,6 +1,8 @@
 {%- set permissions = extra_context.permissions -%}
 {# only the requests the user may see, newest first #}
 {%- set active_request = ((record.data.get("expanded") or {}).get("requests") or []) | selectattr("status", "equalto", "submitted") | first -%}
+{#- the owner of a published record asks an administrator to delete it; offered only while no such request is open #}
+{%- set delete_request = ((record.data.get("expanded") or {}).get("request_types") or []) | selectattr("type_id", "equalto", "delete_published_record") | first if not is_draft -%}
 {#- In the frame of the request page: view_url links to the whole record page, request_url is left out (the request is the page around it). review_url: the reviewer of the method reviews a draft in the form, read only, at the edit page route (its edit_html link exists only for who may edit) (common.ui.ReviewOnlyFormComponent); no quotes in comments inside the tag, JinjaX parses them #}
 <RecordHeader
   d={{ d }}
@@ -8,6 +10,8 @@
   {#- no editing of published records until versions are worked out #}
   edit_url={{ record_ui["links"]["edit_html"] if permissions.can_update_draft and is_draft else None }}
   request_url={{ active_request["links"]["self_html"] if active_request and not embedded else None }}
+  delete_url={{ delete_request.links.actions.create if delete_request else None }}
+  deletion_request={{ active_request if active_request and active_request.type == "delete_published_record" else None }}
   review_url={{ model.ui_url(view_name="deposit_edit", pid_value=record_ui["id"]) if extra_context.reviews_in_form else None }}
   view_url={{ model.ui_url(view_name="record_detail", pid_value=record_ui["id"], preview=1 if is_preview else None) if embedded else None }}
 />
