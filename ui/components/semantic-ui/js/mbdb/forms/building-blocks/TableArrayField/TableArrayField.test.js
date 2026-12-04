@@ -205,7 +205,7 @@ describe("TableArrayField", () => {
     ).toBeNull();
   });
 
-  it("renders initial values and keeps extra minItems rows removable", () => {
+  it("renders initial values and every stored row is removable", () => {
     mount(protocol(), {
       initialValues: {
         steps: [
@@ -217,10 +217,17 @@ describe("TableArrayField", () => {
     expect(input("Name").value).toBe("Centrifugation");
     expect(
       container.querySelector('button[aria-label="Remove row 1"]')
-    ).toBeNull();
+    ).not.toBeNull();
     expect(
       container.querySelector('button[aria-label="Remove row 2"]')
     ).not.toBeNull();
+  });
+
+  it("an empty minItems row (nothing stored yet) has no remove button", () => {
+    mount(protocol());
+    expect(
+      container.querySelector('button[aria-label="Remove row 1"]')
+    ).toBeNull();
   });
 
   it("writes edits back to Formik", async () => {

@@ -43,6 +43,9 @@
       {% endfor %}
       {% endset %}
       {% if depth == 0 %}<Field label={{ label }}><dl class="mbdb-name-value-list">{{ titled }}</dl></Field>{% else %}{{ titled }}{% endif %}
+    {% elif v[0] is sequence and v[0] is not string %}
+    {# lists of references, e.g. SPR's flow path: a line per parallel flow, its serially connected positions in order #}
+    <Field label={{ label }}>{% for items in v %}<div>{{ items | map(attribute="name") | join(" → ") }}</div>{% endfor %}</Field>
     {% else %}
     <Field label={{ label }}>{% for item in v %}<div>{{ item }}</div>{% endfor %}</Field>
     {% endif %}

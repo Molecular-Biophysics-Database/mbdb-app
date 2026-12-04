@@ -128,7 +128,7 @@ describe("ModalArrayField", () => {
     ).not.toBeNull();
   });
 
-  it("with exactly minItems rows, none is removable (count-based)", () => {
+  it("with exactly minItems rows, the last one is still removable", () => {
     mount(entities(), {
       initialValues: {
         entities: [{ id: "e1", type: "Polymer", name: "Lysozyme" }],
@@ -136,7 +136,7 @@ describe("ModalArrayField", () => {
     });
     expect(
       container.querySelector('button[aria-label="Remove entity: Lysozyme"]')
-    ).toBeNull();
+    ).not.toBeNull();
   });
 
   it("adds an item through the dropdown menu (click only), seeds it, gives it an id with withIds, and opens its modal", async () => {

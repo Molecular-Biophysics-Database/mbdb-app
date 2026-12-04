@@ -49,6 +49,20 @@ describe("MbdbDepositRecordSerializer", () => {
     });
   });
 
+  it("does not send back the synthetic metadata.title", () => {
+    const record = {
+      metadata: {
+        title: "SPR measurement",
+        general_parameters: {
+          record_information: { title: "SPR measurement" },
+        },
+      },
+    };
+    expect(serializer.serialize(record).metadata).toEqual({
+      general_parameters: { record_information: { title: "SPR measurement" } },
+    });
+  });
+
   it("drops the empty parent skeleton of a new record", () => {
     const record = {
       metadata: {},

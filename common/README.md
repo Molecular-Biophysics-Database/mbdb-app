@@ -82,7 +82,8 @@ Mapping of the OAI-PMH percolator index, which merges all the models into one in
 ### `ui.py`
 
 UI resource components shared by the models' UI, e.g. `DraftIncompleteComponent` that tells the record
-page whether a draft still fails validation.
+page whether a draft still fails validation. Every model's UI resource needs `IncompleteDraftPreviewMixin`
+too: without it oarepo-ui answers the preview of such a draft with 404, so the notice is never seen.
 
 ---
 

@@ -7,7 +7,7 @@ Each is registered in `pyproject.toml` (`invenio_base.blueprints`, `invenio_asse
 For branding, title page etc. follow the [customization page](https://nrp-cz.github.io/docs/customize);
 the site-wide template overrides are in [templates](../templates/README.md).
 
-## Model UI (`mst`, `bli`, `mp`)
+## Model UI (`mst`, `bli`, `mp`, `spr`)
 
 Created by `./run.sh model create <model-name>` together with the model; the sources are yours to modify,
 the template does not touch them later.
@@ -40,7 +40,9 @@ Components replacing the InvenioRDM ones are wired in `invenio.cfg` (`OAREPO_UI_
 ## Building the UI
 
 `./run.sh run` builds the assets and watches the sources. JS checks: `./run.sh jslint` (ESLint and Prettier)
-and `./run.sh jstest` (Jest, `*.test.js`).
+and `npx jest [path]` (Jest, `*.test.js`, configured in `jest.config.js`; oarepo-cli's `./run.sh jstest --setup`
+is not implemented). Jest resolves the `@js/...` aliases from the webpack project, so run `./run.sh install` (or
+`invenio webpack create`) once before, and again after adding a model.
 
 ---
 

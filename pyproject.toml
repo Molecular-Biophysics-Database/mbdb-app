@@ -17,6 +17,7 @@ components = "ui.components.webpack:theme"
 ui_mst = "ui.mst.webpack:theme"
 ui_bli = "ui.bli.webpack:theme"
 ui_mp = "ui.mp.webpack:theme"
+ui_spr = "ui.spr.webpack:theme"
 
 [project.entry-points."invenio_i18n.translations"]
 translations = "i18n"
@@ -31,6 +32,7 @@ vocabularies_custom_fields = "common.vocabularies:init_vocabularies_custom_field
 ui_mst = "ui.mst:create_blueprint"
 ui_bli = "ui.bli:create_blueprint"
 ui_mp = "ui.mp:create_blueprint"
+ui_spr = "ui.spr:create_blueprint"
 ui_advanced_search = "ui.advanced_search:create_blueprint"
 ui_choose_method = "ui.choose_method:create_blueprint"
 vocabulary_admin = "ui.vocabulary_admin:create_blueprint"
@@ -43,6 +45,7 @@ openaire = "common.openaire:create_blueprint"
 ui_mst = "ui.mst:finalize_app"
 ui_bli = "ui.bli:finalize_app"
 ui_mp = "ui.mp:finalize_app"
+ui_spr = "ui.spr:finalize_app"
 test_users = "common.workflows.roles:finalize_app"
 
 [tool.uv.build-backend]

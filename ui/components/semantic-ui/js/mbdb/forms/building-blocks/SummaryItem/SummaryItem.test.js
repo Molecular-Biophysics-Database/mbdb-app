@@ -241,6 +241,26 @@ describe("SummaryItem", () => {
     expect(onRemove).toHaveBeenCalledTimes(1);
   });
 
+  it("lists the fields that link to the item and will be cleared", () => {
+    const env = { id: "env-1", name: "Buffer" };
+    mount(row({ fieldPath: "envs.0", onEdit: () => {}, onRemove: () => {} }), {
+      initialValues: {
+        envs: [env],
+        measurements: [
+          { name: "Activation", samples: [{ chemical_environment: env }] },
+        ],
+      },
+    });
+    act(() => Simulate.click(removeButton()));
+    const modal = confirmOnBody();
+    expect(modal.textContent).toContain(
+      "This field refers to it and will be cleared:"
+    );
+    expect(modal.textContent).toContain(
+      "Measurements › Activation › Samples › 1 › Chemical environment"
+    );
+  });
+
   it("hides the remove button when onRemove is undefined", () => {
     mount(row({ onEdit: () => {}, onRemove: undefined }), {
       initialValues: { o: {} },

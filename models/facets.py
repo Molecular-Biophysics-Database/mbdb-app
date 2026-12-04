@@ -120,6 +120,17 @@ BLI_FACETS = _facets(
     _terms(f"{_MSP}.measurement_protocol.type", _("Measurement step type")),
 )
 
+SPR_FACETS = _facets(
+    f"{_MSP}.experiment_type",
+    _terms(f"{_MSP}.sensor.supplier.name", _("Sensor supplier")),
+    _terms(f"{_MSP}.sensor.surface_properties", _("Sensor surface")),
+    f"{_MSP}.sensor.sensor_initialization",
+    f"{_MSP}.measurement_positions.ligand.immobilization_chemistry",
+    _terms(f"{_MSP}.measurement_positions.flow_cell", _("Flow cell")),
+    _terms(f"{_MSP}.measurement_protocol.type", _("Measurement step type")),
+    f"{_MSP}.measurement_protocol.flow.direction",
+)
+
 
 _MODE = f"{_MSP}.mode"
 # the mode is polymorphic (flow or static), so its facets are not generated

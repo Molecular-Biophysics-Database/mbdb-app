@@ -153,17 +153,17 @@ describe("ModalObjectField", () => {
     expect(probe()).toEqual(null);
   });
 
-  it("required + absent shows 'Not filled in' and no remove button", () => {
+  it("required + absent shows 'Not filled in'; present + required is removable", () => {
     mount(storage({ required: true }));
     expect(container.textContent).toContain("Not filled in");
 
-    // present + required: no remove
+    // present + required: removable, it then shows 'Not filled in' again
     mount(storage({ required: true }), {
       initialValues: { storage: { temperature: "4 °C" } },
     });
     expect(
       container.querySelector('button[aria-label="Remove Storage"]')
-    ).toBeNull();
+    ).not.toBeNull();
   });
 
   it("Edit → change → Cancel restores the original snapshot (F2)", () => {

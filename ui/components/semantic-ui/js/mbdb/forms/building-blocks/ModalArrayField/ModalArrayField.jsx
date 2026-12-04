@@ -274,13 +274,11 @@ export const ModalArrayField = ({
                     cells={columns.map((c) => c.value)}
                     itemName={itemLabel(value)}
                     onEdit={(scrollToError) => openEdit(index, scrollToError)}
-                    // count-based removal: every row is removable
-                    // while more than `minItems` remain, so the first of
-                    // several rows can be dropped. When exactly `minItems`
-                    // rows are left, none is removable.
-                    onRemove={
-                      items.length > minItems ? () => remove(index) : undefined
-                    }
+                    // every item is removable, also the last one: a list
+                    // under minItems is the required-field error, not a
+                    // hidden button (to replace the only item, remove it
+                    // and add a new one)
+                    onRemove={() => remove(index)}
                     onDuplicate={
                       duplicate ? () => openNew(duplicate(value)) : undefined
                     }

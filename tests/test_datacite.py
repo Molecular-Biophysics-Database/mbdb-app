@@ -3,13 +3,26 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from common.datacite import DataCiteSchema, iso690_citation
 
-SAMPLE = Path(__file__).parent.parent / "common/samples/mst/rdm12-MST-converted.json"
+SAMPLES = Path(__file__).parent.parent / "common/samples"
+# every ported method; the rdm-12 samples share the depositors and differ in the method
+METHODS = ["MST", "BLI", "MP", "SPR"]
 
 
-def test_sample_record():
-    record = json.loads(SAMPLE.read_text())
+def sample(method):
+    return json.loads((SAMPLES / method.lower() / f"rdm12-{method}-converted.json").read_text())
+
+
+def test_every_ported_method_is_covered():
+    assert sorted(p.parent.name.upper() for p in SAMPLES.glob("*/rdm12-*-converted.json")) == sorted(METHODS)
+
+
+@pytest.mark.parametrize("method", METHODS)
+def test_sample_record(method):
+    record = sample(method)
     general = record["metadata"]["general_parameters"]
     # a dereferenced affiliation carries its ROR id in identifiers
     general["depositors"]["depositor"]["affiliations"][0]["identifiers"] = [
@@ -25,8 +38,8 @@ def test_sample_record():
 
     data = DataCiteSchema().dump(record)
 
-    assert data["types"] == {"resourceTypeGeneral": "Dataset", "resourceType": "MST"}
-    assert data["titles"] == [{"title": "MST measurement of hemoglobin serum elements"}]
+    assert data["types"] == {"resourceTypeGeneral": "Dataset", "resourceType": method}
+    assert data["titles"] == [{"title": f"{method} measurement of hemoglobin serum elements"}]
     assert data["publisher"] == "MBDB"
     assert data["publicationYear"] == "2023"
     # depositor, principal contact and contributors
@@ -53,8 +66,9 @@ def test_sample_record():
     ]
 
 
-def test_depositor_listed_once():
-    record = json.loads(SAMPLE.read_text())
+@pytest.mark.parametrize("method", METHODS)
+def test_depositor_listed_once(method):
+    record = sample(method)
     depositors = record["metadata"]["general_parameters"]["depositors"]
     # the depositor is also the principal contact
     depositors["principal_contact"] = depositors["depositor"]
@@ -76,11 +90,12 @@ def test_restricted_record_without_license_gets_copyright():
     assert data["creators"] == []
 
 
-def test_iso690_citation():
-    record = json.loads(SAMPLE.read_text())
+@pytest.mark.parametrize("method", METHODS)
+def test_iso690_citation(method):
+    record = sample(method)
     assert iso690_citation(record) == (
         "MUSTERMANN, Max; CARBERRY, Josiah; DOE, Jane; DOE, John. "
-        "MST measurement of hemoglobin serum elements [dataset]. MBDB, 2023."
+        f"{method} measurement of hemoglobin serum elements [dataset]. MBDB, 2023."
     )
     record["pids"] = {"doi": {"identifier": "10.1234/abc"}}
     assert iso690_citation(record).endswith("MBDB, 2023. Available from: https://doi.org/10.1234/abc")
