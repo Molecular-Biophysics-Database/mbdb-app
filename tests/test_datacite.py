@@ -9,7 +9,7 @@ from common.datacite import DataCiteSchema, iso690_citation
 
 SAMPLES = Path(__file__).parent.parent / "common/samples"
 # every ported method; the rdm-12 samples share the depositors and differ in the method
-METHODS = ["MST", "BLI", "MP", "SPR"]
+METHODS = ["MST", "BLI", "MP", "SPR", "ITC"]
 
 
 def sample(method):

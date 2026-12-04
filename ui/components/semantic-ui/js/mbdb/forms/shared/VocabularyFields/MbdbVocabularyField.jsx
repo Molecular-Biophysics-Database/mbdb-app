@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import axios from "axios";
 import { FieldDataContext } from "@js/oarepo_ui/forms";
 import { VocabularyField } from "@js/oarepo_vocabularies/form/components/VocabularyField";
-import { HelpLabel } from "mbdb-semantic-ui-react";
+import { HelpLabel, isShowAllQuery } from "mbdb-semantic-ui-react";
 import { FieldShell } from "@js/mbdb/forms/building-blocks/FieldShell";
 import { useFieldBinding } from "@js/mbdb/forms/building-blocks/fieldData";
 import { unsetFieldValue } from "@js/mbdb/forms/building-blocks/unset";
@@ -208,6 +208,8 @@ export const MbdbVocabularyField = ({
             value?.id ? [{ id: value.id, title_l10n: title }] : []
           }
           serializeAddedValue={serializeAddedValue}
+          // "*" or spaces: the empty query, which the server answers with all items
+          preSearchChange={(query) => (isShowAllQuery(query) ? "" : query)}
           onValueChange={onValueChange}
           filterFunction={(options) =>
             (optionFilter ? options.filter(optionFilter) : options).map(

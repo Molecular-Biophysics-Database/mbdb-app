@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import PropTypes from "prop-types";
-import { Button, Dropdown, Form, Message } from "semantic-ui-react";
+import { Button, Form, Message } from "semantic-ui-react";
+import { Dropdown } from "mbdb-semantic-ui-react";
 import { OPERATORS, buildQuery, defaultOperator } from "./query";
 
 const JOINS = ["AND", "OR", "AND NOT"].map((join) => ({ value: join, text: join }));

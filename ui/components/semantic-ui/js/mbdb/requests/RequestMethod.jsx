@@ -8,7 +8,7 @@ import {
   MobileRequestItem,
 } from "@js/invenio_requests/search";
 
-// The method of a request's record (MST, BLI, MP, SPR) as a pill beside its type label,
+// The method of a request's record (MST, BLI, MP, SPR, ITC) as a pill beside its type label,
 // as on the request page (record_title.html). The request title stores it
 // (common.requests.titles: "MST: <title> (<pid>)"); the list shows it as the
 // pill and the title without it.
@@ -19,6 +19,7 @@ const METHOD_NAMES = {
   BLI: "Bio-layer interferometry",
   MP: "Mass photometry",
   SPR: "Surface plasmon resonance",
+  ITC: "Isothermal titration calorimetry",
 };
 const PREFIX = /^([A-Z]+): /;
 

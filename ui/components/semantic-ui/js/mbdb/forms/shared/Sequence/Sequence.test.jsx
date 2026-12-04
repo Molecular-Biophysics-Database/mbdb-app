@@ -133,16 +133,23 @@ describe("Sequence", () => {
     expect(counter().textContent).toBe("4 residues");
   });
 
-  it("shows the BLAST link only when a sequence is present", () => {
-    expect(container.querySelector("a.button")).toBeNull();
+  it("links UniProt, and BLAST with the sequence once there is one", () => {
+    const link = (text) =>
+      [...container.querySelectorAll("a.button")].find(
+        (a) => a.textContent === text
+      );
+    expect(link("UniProt").getAttribute("href")).toBe(
+      "https://www.uniprot.org/"
+    );
+    expect(link("BLAST").getAttribute("href")).toBe(
+      "https://blast.ncbi.nlm.nih.gov/Blast.cgi"
+    );
     const el = textarea();
     el.value = "MIEI";
     act(() => {
       Simulate.change(el);
     });
-    const link = container.querySelector("a.button");
-    expect(link.textContent).toContain("BLAST");
-    expect(link.getAttribute("href")).toBe(
+    expect(link("BLAST").getAttribute("href")).toBe(
       "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE=Proteins&PROGRAM=blastp&QUERY=MIEI"
     );
   });

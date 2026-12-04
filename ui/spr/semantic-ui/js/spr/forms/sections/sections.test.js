@@ -86,6 +86,18 @@ describe.each([
   });
 });
 
+it("the side list of measurement positions shows each one's flow cell", async () => {
+  const Section = MeasurementPositionsSection.component;
+  container = renderInForm(<Section formConfig={{}} />, {
+    initialValues: record(),
+  });
+  await clickOn(buttons("Edit")[0]);
+  const nav = [...document.querySelectorAll(".mbdb-modal-nav button")].map(
+    (b) => b.textContent
+  );
+  expect(nav).toEqual(["MeasurementFlow cell 1", "ReferenceFlow cell 2"]);
+});
+
 it("SPR data analysis has no F cold and hot time window", async () => {
   const Section = dataAnalysisSection({ withTimeWindow: false }).component;
   container = renderInForm(<Section formConfig={{}} />, {

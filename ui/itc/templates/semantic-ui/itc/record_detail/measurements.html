@@ -1,0 +1,25 @@
+{% macro amounts(items) %}{% for item in items or [] %}<div>{{ (item.entity or {}).name }} <ValueUnit v={{ item.concentration }} /></div>{% endfor %}{% endmacro %}
+{% set injection = msp.injection_mode or {} %}
+<SubSection title="Experimental setup">
+  <dl class="mbdb-name-value-list">
+    <Field label="Injection mode" v={{ injection.type }} />
+    <Field label="Number of injections" v={{ injection.number_injections }} />
+    <Field label="Injection volume"><ValueUnit v={{ injection.volume }} /></Field>
+    <Field label="Cell temperature"><ValueUnit v={{ msp.cell_temperature }} /></Field>
+    <Field label="Cell volume"><ValueUnit v={{ msp.cell_volume }} /></Field>
+    <Field label="Stirring speed"><ValueUnit v={{ msp.stirring_speed }} /></Field>
+  </dl>
+</SubSection>
+{% for measurement in msp.measurements or [] %}
+{% set cell = measurement.sample_in_cell or {} %}
+{% set syringe = measurement.sample_in_syringe or {} %}
+<SubSection title={{ "Measurement " ~ loop.index }}>
+  <dl class="mbdb-name-value-list">
+    <Field label="Name" v={{ measurement.name }} />
+    <Field label="In cell">{{ amounts(cell.targets) }}</Field>
+    <Field label="Cell chemical environment" v={{ (cell.chemical_environment or {}).name }} />
+    <Field label="In syringe">{{ amounts(syringe.targets) }}</Field>
+    <Field label="Syringe chemical environment" v={{ (syringe.chemical_environment or {}).name }} />
+  </dl>
+</SubSection>
+{% endfor %}

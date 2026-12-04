@@ -1,21 +1,45 @@
 import React from "react";
 import PropTypes from "prop-types";
 import { getIn, useFormikContext } from "formik";
-import { Label } from "mbdb-semantic-ui-react";
+import { Button, Label } from "mbdb-semantic-ui-react";
 import { TextAreaField } from "@js/mbdb/forms/building-blocks/TextField";
 import { blastUrl, countResidues, normalizeSequence } from "./sequenceText";
 
-// The primary sequence of a polymer: a monospace textarea, a BLAST lookup link
-// and a residue counter. Normalization (drop FASTA header, strip whitespace) is
-// onBlur only — never on every keystroke or in an effect, or the cursor would
-// jump mid-paste. The blur handler reads the value from Formik because the
-// DOM value can lag one keystroke in tests and because semantic may pass the
-// event only.
+const LinkButton = (props) => (
+  <Button
+    as="a"
+    primary
+    circular
+    size="small"
+    target="_blank"
+    rel="noreferrer"
+    {...props}
+  />
+);
+
+// The primary sequence of a polymer: UniProt and BLAST links (pills, as in
+// rdm-12), a monospace textarea and a residue counter. Normalization (drop
+// FASTA header, strip whitespace) is onBlur only — never on every keystroke or
+// in an effect, or the cursor would jump mid-paste. The blur handler reads the
+// value from Formik because the DOM value can lag one keystroke in tests and
+// because semantic may pass the event only.
 export const Sequence = ({ fieldPath }) => {
   const { values, setFieldValue } = useFormikContext();
   const sequence = getIn(values, fieldPath);
   return (
     <>
+      <div className="mbdb-sequence-links">
+        <LinkButton href="https://www.uniprot.org/" content="UniProt" />
+        <LinkButton
+          // with the sequence filled in once there is one
+          href={
+            sequence
+              ? blastUrl(sequence)
+              : "https://blast.ncbi.nlm.nih.gov/Blast.cgi"
+          }
+          content="BLAST"
+        />
+      </div>
       <TextAreaField
         fieldPath={fieldPath}
         monospace
@@ -28,11 +52,6 @@ export const Sequence = ({ fieldPath }) => {
           // write is a dispatch plus a validation run (which resets `errors`).
           if (normalized !== current) setFieldValue(fieldPath, normalized);
         }}
-        links={
-          sequence
-            ? [{ label: "BLAST ↗", href: blastUrl(sequence) }]
-            : undefined
-        }
       />
       <Label basic size="tiny">
         {`${countResidues(sequence)} residues`}

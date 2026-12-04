@@ -60,6 +60,7 @@ export const ModalArrayField = ({
   navType = true,
   navChildren,
   navNumbered = false,
+  navDescription,
 }) => {
   const { values } = useFormikContext();
   // review mode: no Add button or menu (and so the modal is never opened)
@@ -164,6 +165,7 @@ export const ModalArrayField = ({
       label={itemLabel(item)}
       withType={navType}
       number={navNumbered ? index + 1 : undefined}
+      description={navDescription?.(item)}
     />
   ));
   // switching keeps the edits, like Done; a picked child opens in the nested
@@ -468,6 +470,8 @@ ModalArrayField.propTypes = {
   // number the side list's items (1., 2., ...), where names repeat or are long
   // (measurements)
   navNumbered: PropTypes.bool,
+  // item -> a small line under its name in the side list (e.g. SPR's flow cell)
+  navDescription: PropTypes.func,
   navChildren: PropTypes.oneOfType([
     PropTypes.string,
     PropTypes.objectOf(PropTypes.string),
@@ -476,7 +480,7 @@ ModalArrayField.propTypes = {
 
 // one item of the modal's left list: type (small), name (bold), molecular
 // weight as value + unit (small); empty lines are left out
-const NavItem = ({ item, label, withType, kind, number }) => {
+const NavItem = ({ item, label, withType, kind, number, description }) => {
   const weight = valueUnitText(item?.molecular_weight);
   return (
     <>
@@ -488,6 +492,9 @@ const NavItem = ({ item, label, withType, kind, number }) => {
         {number && `${number}. `}
         {item?.name || label}
       </span>
+      {description && (
+        <span className="mbdb-modal-nav-small">{description}</span>
+      )}
       {weight && <span className="mbdb-modal-nav-small">{weight}</span>}
     </>
   );
@@ -502,4 +509,6 @@ NavItem.propTypes = {
   kind: PropTypes.string,
   // the item's position, shown before its name
   number: PropTypes.number,
+  // a small line under its name
+  description: PropTypes.node,
 };

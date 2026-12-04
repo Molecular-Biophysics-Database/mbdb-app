@@ -131,6 +131,13 @@ SPR_FACETS = _facets(
     f"{_MSP}.measurement_protocol.flow.direction",
 )
 
+ITC_FACETS = _facets(
+    # injection_mode is polymorphic, so its facet is not generated
+    _terms(f"{_MSP}.injection_mode.type", _("Injection mode")),
+    f"{_MSP}.feedback_mode",
+    _terms(f"{_ANALYSIS}.type", _("Data analysis model")),
+)
+
 
 _MODE = f"{_MSP}.mode"
 # the mode is polymorphic (flow or static), so its facets are not generated
