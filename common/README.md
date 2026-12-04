@@ -1,17 +1,89 @@
-# `common` folder
+# `common`
 
-This folder contains your shared packages - packages that
-are used by multiple models/uis in the monorepo.
-
-Feel free to add any python/resources here. If you need to
-reference external packages, add them to `project.toml`.
+This folder contains shared packages - packages that are used by multiple models/UIs in the app.
 
 ## Usage
 
-This folder is automatically installed to the running repository
-when `nrp build` or `nrp develop` is called. You can then import
-the modules in your models/uis as follows:
+This folder is installed into `.venv` by `./run.sh install` (it is a module of the `mbdb-app` package,
+see `[tool.uv.build-backend]` in `pyproject.toml`). You can then import the modules found in common
+into your models/UIs and `invenio.cfg` as follows:
 
 ```python
 from common import my_module
 ```
+
+## Folder overview
+
+- `alembic` - database migrations of the repository (`invenio_db.alembic` entry point, `./run.sh alembic`)
+- `requests` - MBDB custom requests (review, publish, delete), see [requests/README.md](requests/README.md)
+- `workflows` - MBDB workflow (permissions, requests and record states) and roles,
+  see [workflows/README.md](workflows/README.md)
+- `samples` - sample records and the scripts to convert and import them, see [samples/NOTES.md](samples/NOTES.md)
+
+The vocabularies (rdm-12: `common/fixtures`) are in [`app_data`](../app_data/README.md).
+
+## Modules overview
+
+### `datacite.py`
+
+Translation of MBDB metadata to DataCite DOI metadata. MBDB keeps its citation metadata under
+`metadata.general_parameters`, not in the RDM fields that invenio-rdm-records' DataCite serializer and
+provider read, so this module provides its own serializer (`DataCiteJSONSerializer`) and provider
+(`MbdbDataCiteProvider`). They are registered in `invenio.cfg` (`RDM_PERSISTENT_IDENTIFIER_PROVIDERS`)
+and in each model's exports. It also builds the ISO 690 citation (`ISO690CitationSerializer`) shown on
+published records and tombstones.
+
+### `ror.py`
+
+Live ROR (Research Organization Registry) API for affiliations, API blueprint under `/api`.
+The deposit form's affiliation picker searches the live ROR API through it (as in rdm-12); a picked
+affiliation is created in the local vocabulary when the record is saved
+(`vocabularies.AutoCreateAffiliationsMixin`).
+
+API: ROR REST API v2<br>
+API Documentation: https://ror.readme.io/docs/rest-api<br>
+Rate limit: 2000 per 5 minutes
+
+### `openaire.py`
+
+Live OpenAIRE Graph API for awards (grants), API blueprint under `/api`, same pattern as `ror.py`.
+Award ids are Invenio's `<funder ROR id>::<grant number>`. `CZECH_FUNDERS` adds the Czech funders to
+`VOCABULARIES_AWARDS_OPENAIRE_FUNDERS`; projects of funders without a known ROR id are left out and the
+depositor enters them manually.
+
+API: OpenAIRE Graph API<br>
+API Documentation: https://graph.openaire.eu/docs/apis/graph-api/
+
+### `vocabularies.py`
+
+- `init_vocabularies_custom_fields_mapping` - adds the vocabulary custom fields (`VOCABULARIES_CF` in
+  `invenio.cfg`: molecular weight, chemical formula, ...) to the vocabularies search mapping
+  (`oarepo.cli.search.init` entry point).
+- marshmallow schema mixins used by the models (registered in the model YAML through
+  `marshmallow_schema_mixins`), auto-creation of picked affiliations (`AutoCreateAffiliationsMixin`) and of funders and awards
+  (`AutoCreateFundingSchema`).
+
+### `oarepo_vocabularies_fixes.py`
+
+**TEMPORARY.** Makes the oarepo-vocabularies UI (`/vocabularies/`) work with Invenio's dedicated
+vocabularies (affiliations, funders, awards, names), which have their own services. Remove it, and its
+lines in `invenio.cfg`, once fixed in oarepo-vocabularies.
+
+### `internal_relations.py`
+
+`FreshInternalRelationsComponent` - drops the cached internal-relation lookup after the metadata is set,
+so a save that adds an entity and refers to it in the same request validates.
+
+### `percolator.py`
+
+Mapping of the OAI-PMH percolator index, which merges all the models into one index
+(`OAREPO_PERCOLATOR_MAPPING` in `invenio.cfg`).
+
+### `ui.py`
+
+UI resource components shared by the models' UI, e.g. `DraftIncompleteComponent` that tells the record
+page whether a draft still fails validation.
+
+---
+
+Last updated: 2026-12-04, Tim Kadlec

@@ -1,13 +1,47 @@
 # `ui` folder
 
-Contains user interface for your repository.
+Contains the user interface of the repository: the UI of each model and the custom pages.
+Each is registered in `pyproject.toml` (`invenio_base.blueprints`, `invenio_assets.webpack`,
+`invenio_base.finalize_app`).
 
-## Branding, title page, etc
+For branding, title page etc. follow the [customization page](https://nrp-cz.github.io/docs/customize);
+the site-wide template overrides are in [templates](../templates/README.md).
 
-Follow the documentation at [customization page](https://nrp-cz.github.io/docs/customize)
+## Model UI (`mst`, `bli`, `mp`)
 
-## Model UI
+Created by `./run.sh model create <model-name>` together with the model; the sources are yours to modify,
+the template does not touch them later.
 
-When you create a new model, the UI for the model will be created automatically
-and a folder with sources will be placed in the `ui` directory.
-Please modify the sources, they will not be touched later.
+- `__init__.py` - the UI resource (record detail, search, deposit create/edit, tombstone) and its
+  components, blueprint and `finalize_app`
+- `templates/semantic-ui/<model>/` - the Jinja templates of the pages
+- `semantic-ui/js/<model>/` - the React entry points of the deposit form (`forms`) and the search (`search`)
+- `webpack.py` - registration of the JS entry points
+
+## Shared components (`components`)
+
+`components/semantic-ui/js` is the `@js` webpack alias, used by all models:
+
+- `mbdb/forms` - the MBDB deposit form (sections, entities, building blocks, serializer)
+- `mbdb/advanced-search` - the advanced search query builder
+- `mbdb/dashboard` - the user dashboard (My MBDB): foldable facets, empty results
+- `mbdb/requests` - request labels and badges in the dashboard
+- `mbdb/vocabularies` - vocabulary list items
+- `mbdb-react-invenio-forms`, `mbdb-semantic-ui-react` - form fields, field help, help/review mode
+
+Components replacing the InvenioRDM ones are wired in `invenio.cfg` (`OAREPO_UI_OVERRIDES`).
+
+## Custom pages
+
+- `choose_method` - `/choose-method`, the start of a new deposition (pick a method)
+- `advanced_search` - the advanced search page
+- `vocabulary_admin` - opens a vocabulary from the administration's Vocabulary Types list
+
+## Building the UI
+
+`./run.sh run` builds the assets and watches the sources. JS checks: `./run.sh jslint` (ESLint and Prettier)
+and `./run.sh jstest` (Jest, `*.test.js`).
+
+---
+
+Last updated: 2026-12-04, Tim Kadlec
