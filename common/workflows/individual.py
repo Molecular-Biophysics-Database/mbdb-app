@@ -4,7 +4,8 @@ Site-wide roles (created by scripts/setup_roles.py):
 
 reviewer_<model> == reads drafts of the method, accepts/declines their publish requests
 editor           == reads all drafts and can edit them
-administrator    == reads all drafts and can delete them
+administrator    == reads all drafts and can delete them, accepts the owners' requests to
+                    delete published records (they leave a tombstone with the reason)
 
 Record states: draft -> submitted -> approved -> published, or revision_requested when
 declined. The owner publishes the approved draft, or returns it to draft to edit it and
@@ -12,7 +13,7 @@ submit it for review again. Submitted and approved drafts are locked, nobody can
 """
 
 from invenio_i18n import lazy_gettext as _
-from invenio_rdm_records.services.generators import RecordOwners
+from invenio_rdm_records.services.generators import IfRecordDeleted, RecordOwners
 from invenio_records_permissions.generators import SameAs
 from invenio_requests.customizations import CommentEventType
 from oarepo_config import IndividualWorkflow
@@ -50,11 +51,17 @@ def extend_permissions(policy):
             *policy.can_publish,
             IfInState("approved", [RequestActive()]),
         )
+        # replaced, not extended: the base disables deleting published records for everyone
         can_delete = (
-            *policy.can_delete,
             IfInState(
                 ["draft", "submitted", "approved", "revision_requested"],
-                [UserWithRole("administrator")],
+                [SameAs("can_rdm_curate"), UserWithRole("administrator")],
+            ),
+            # only through an accepted delete_published_record request; once deleted, an
+            # administrator may restore it (RDM checks this permission for restore_record too)
+            IfInState(
+                "published",
+                [IfRecordDeleted(then_=[UserWithRole("administrator")], else_=[RequestActive()])],
             ),
         )
 
@@ -97,6 +104,12 @@ class IndividualWorkflowRequests(WorkflowRequestPolicy):
         requesters=[IfInState("approved", [RecordOwners()])],
         recipients=[AutoApprove()],
         transitions=WorkflowTransitions(accepted="draft"),
+    )
+    # accepting makes the record a tombstone (its deletion_status); no state transition: a "deleted"
+    # state is not readable, the read permission is checked before RDM renders the tombstone
+    delete_published_record = WorkflowRequest(
+        requesters=[IfInState("published", [RecordOwners()])],
+        recipients=[UserWithRole("administrator")],
     )
 
 
