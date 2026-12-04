@@ -25,7 +25,7 @@ from ..text_search import TEXT_SEARCH_CUSTOMIZATIONS, TEXT_SEARCH_TYPES
 from ..synthetic import SYNTHETIC_METADATA_CUSTOMIZATIONS
 from .files import FileMetadataComponent, FileMetadataServiceMixin, MstFileServiceConfigMixin
 from common.internal_relations import FreshInternalRelationsComponent
-from .serializers import DataCiteJSONSerializer
+from .serializers import DataCiteJSONSerializer, ISO690CitationSerializer
 
 # TODO: Consider letting users add an image/icon for the model,
 # so that the deposit model selection page is more visually appealing.
@@ -73,6 +73,13 @@ mst_model = model(
             name=_("Datacite export"),
             mimetype="application/vnd.datacite.datacite+json",
             serializer=DataCiteJSONSerializer()
+        ),
+        # citation on the tombstone of a deleted record (common.requests.delete_published_record)
+        AddMetadataExport(
+            code="iso690",
+            name=_("Citation (ISO 690)"),
+            mimetype="text/x-iso-690+plain",
+            serializer=ISO690CitationSerializer(),
         ),
     ],
     configuration={

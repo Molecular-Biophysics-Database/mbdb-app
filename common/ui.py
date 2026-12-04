@@ -6,6 +6,7 @@ from invenio_app_rdm.records_ui.views.decorators import no_cache_response
 from invenio_records_resources.services.errors import PermissionDeniedError
 from marshmallow import ValidationError
 
+from common.datacite import iso690_citation
 from common.workflows.generators import reviewer_role
 from oarepo_runtime import current_runtime
 from oarepo_runtime.typing import record_from_result
@@ -33,6 +34,14 @@ class DraftIncompleteComponent(UIResourceComponent):
             self.resource.api_service.validate_draft(identity, api_record.id, ignore_field_permissions=True)
         except ValidationError:
             extra_context["draft_incomplete"] = True
+
+
+class CitationComponent(UIResourceComponent):
+    """ISO 690 citation of a published record for its page; drafts are not citable yet."""
+
+    def before_ui_detail(self, *, api_record, render_kwargs, **kwargs):
+        if not render_kwargs.get("is_draft"):
+            render_kwargs["extra_context"]["citation"] = iso690_citation(api_record.to_dict())
 
 
 class ReviewFormMixin:

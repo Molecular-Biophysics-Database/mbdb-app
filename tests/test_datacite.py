@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from common.datacite import DataCiteSchema
+from common.datacite import DataCiteSchema, iso690_citation
 
 SAMPLE = Path(__file__).parent.parent / "common/samples/mst/8djbh-4w835-converted.json"
 
@@ -51,3 +51,12 @@ def test_restricted_record_without_license_gets_copyright():
     assert data["rightsList"] == [{"rights": "The depositors retains copyright to the data files and metadata"}]
     assert data["fundingReferences"] == []
     assert data["creators"] == []
+
+
+def test_iso690_citation():
+    record = json.loads(SAMPLE.read_text())
+    assert iso690_citation(record) == (
+        "FUERTES, Gustavo; PHAM, Phuong Ngoc. Interaction of EL222 with DNA (light 30-min delay) [dataset]. MBDB, 2026."
+    )
+    record["pids"] = {"doi": {"identifier": "10.1234/abc"}}
+    assert iso690_citation(record).endswith("MBDB, 2026. Available from: https://doi.org/10.1234/abc")

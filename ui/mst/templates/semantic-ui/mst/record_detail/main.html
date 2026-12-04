@@ -19,7 +19,7 @@
 </div>
 {% endif %}
 {% include "mst/record_detail/publish_approved.html" %}
-<RecordInformation d={{ d }} />
+<RecordInformation d={{ d }} citation={{ extra_context.citation }} />
 
 {# raw values: FieldData hides lists and objects without UI values #}
 {%- set gp = record_ui["metadata"]["general_parameters"] or {} -%}

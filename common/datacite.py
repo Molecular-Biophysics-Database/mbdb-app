@@ -156,6 +156,32 @@ class DataCiteJSONSerializer(MarshmallowSerializer):
         )
 
 
+def iso690_citation(obj: Any) -> str:
+    """ISO 690 citation from the DataCite fields, e.g. on the tombstone of a deleted record.
+
+    FUERTES, Gustavo; PHAM, Phuong Ngoc. Title [dataset]. MBDB, 2026. Available from: https://doi.org/...
+    """
+    schema = DataCiteSchema()
+    authors = "; ".join(
+        ", ".join(filter(None, (c["familyName"].upper(), c["givenName"]))) for c in schema.get_creators(obj)
+    )
+    title = _record_information(obj).get("title") or ""
+    published = ", ".join(filter(None, (schema.get_publisher(obj), schema.get_publication_year(obj))))
+    citation = " ".join(f"{part}." for part in (authors, f"{title} [dataset]" if title else "", published) if part)
+    doi = ((obj.get("pids") or {}).get("doi") or {}).get("identifier")
+    return f"{citation} Available from: https://doi.org/{doi}" if doi else citation
+
+
+class ISO690CitationSerializer:
+    """``text/x-iso-690+plain``: oarepo-requests stores it as the tombstone's citation on deletion."""
+
+    def serialize_object(self, obj: Any) -> str:
+        return iso690_citation(obj)
+
+    def serialize_object_list(self, obj_list: dict[str, Any]) -> str:
+        return "\n".join(iso690_citation(hit) for hit in obj_list["hits"]["hits"])
+
+
 class MbdbDataCiteProvider(DataCiteRecordAwareProvider):
     """oarepo-doi's provider, reading the MBDB metadata."""
 
