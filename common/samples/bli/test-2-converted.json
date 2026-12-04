@@ -1,0 +1,1219 @@
+{
+  "$schema": "local://bli-1.0.0.json",
+  "metadata": {
+    "general_parameters": {
+      "schema_version": "0.15.0",
+      "record_information": {
+        "publisher": "MBDB",
+        "resource_type_general": "Dataset",
+        "resource_type": "BLI",
+        "access_rights": "embargoed",
+        "title": "Test BLI 2: BLI measurement of hemoglobin serum elements",
+        "deposition_date": "2022-01-23",
+        "date_available": "2027-06-30",
+        "subject_category": "Biophysics",
+        "copyright": "Anyone is free to distribute the data and metadata",
+        "license": {
+          "name": "CC0 1.0 Universal",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      },
+      "depositors": {
+        "depositor": {
+          "given_name": "Max",
+          "family_name": "Mustermann",
+          "affiliations": [
+            {
+              "id": "02hpadn98",
+              "name": "Bielefeld University"
+            }
+          ]
+        },
+        "principal_contact": {
+          "given_name": "Josiah",
+          "family_name": "Carberry",
+          "identifiers": [
+            "orcid:0000-0002-1825-0097"
+          ],
+          "affiliations": [
+            {
+              "id": "05gq02987",
+              "name": "Brown University"
+            }
+          ]
+        },
+        "contributors": [
+          {
+            "given_name": "Jane",
+            "family_name": "Doe",
+            "affiliations": [
+              {
+                "id": "02hpadn98",
+                "name": "Bielefeld University"
+              }
+            ]
+          },
+          {
+            "given_name": "John",
+            "family_name": "Doe",
+            "affiliations": [
+              {
+                "id": "02hpadn98",
+                "name": "Bielefeld University"
+              }
+            ]
+          }
+        ]
+      },
+      "funding_references": [],
+      "method": "Bio-layer interferometry (BLI)",
+      "instrument": {
+        "id": "ins:32"
+      },
+      "chemical_environments": [
+        {
+          "id": "chem-env-measurement-buffer",
+          "name": "Measurement buffer",
+          "solvent": [
+            {
+              "name": "Water",
+              "type": "Chemical",
+              "basic_information": {
+                "id": "inchikey:XLYOFNOQVPJJNP-UHFFFAOYSA-N"
+              },
+              "concentration": {
+                "value": 50,
+                "unit": "w/w %"
+              }
+            }
+          ],
+          "ph": 7.4,
+          "constituents": [
+            {
+              "name": "Tris:HCl",
+              "type": "Chemical",
+              "basic_information": {
+                "id": "inchikey:QKNYBSVHEMOAJP-UHFFFAOYSA-N"
+              },
+              "concentration": {
+                "value": 50,
+                "unit": "mM"
+              }
+            },
+            {
+              "name": "Sodium chhhhride",
+              "type": "Chemical",
+              "basic_information": {
+                "id": "inchikey:FAPWRFPIFSIZLT-UHFFFAOYSA-M"
+              },
+              "concentration": {
+                "value": 150,
+                "unit": "mM"
+              }
+            }
+          ]
+        },
+        {
+          "id": "chem-env-regeneration-buffer",
+          "name": "Regeneration buffer",
+          "solvent": [
+            {
+              "name": "Water",
+              "type": "Chemical",
+              "basic_information": {
+                "id": "inchikey:XLYOFNOQVPJJNP-UHFFFAOYSA-N"
+              },
+              "concentration": {
+                "value": 50,
+                "unit": "w/w %"
+              }
+            }
+          ],
+          "ph": 1,
+          "constituents": [
+            {
+              "name": "HCl",
+              "type": "Chemical",
+              "basic_information": {
+                "id": "inchikey:VEXZGXHMUGYJMC-UHFFFAOYSA-N"
+              },
+              "concentration": {
+                "value": 100,
+                "unit": "mM"
+              }
+            }
+          ]
+        },
+        {
+          "id": "test-chem-env-2",
+          "name": "Test buffer 2",
+          "solvent": [
+            {
+              "type": "Chemical",
+              "name": "Water",
+              "basic_information": {
+                "id": "inchikey:XLYOFNOQVPJJNP-UHFFFAOYSA-N"
+              },
+              "concentration": {
+                "value": 100,
+                "unit": "v/v %"
+              }
+            }
+          ],
+          "constituents": [
+            {
+              "type": "Chemical",
+              "name": "HEPES",
+              "basic_information": {
+                "id": "inchikey:RDZTWEVXRGYCFV-UHFFFAOYSA-M"
+              },
+              "concentration": {
+                "value": 20,
+                "unit": "mM"
+              }
+            },
+            {
+              "type": "Complex substance of chemical origin",
+              "class": "Lipid assembly",
+              "name": "SDS micelles",
+              "assembly_type": "Micelle",
+              "components": [
+                {
+                  "type": "Chemical",
+                  "name": "SDS",
+                  "copy_number": 62,
+                  "basic_information": {
+                    "id": "inchikey:DBMJMQXJHONAFJ-UHFFFAOYSA-M"
+                  }
+                }
+              ],
+              "number_of_mono_layers": 1,
+              "size": {
+                "type": "diameter",
+                "mean": 4.2,
+                "median": 4.1,
+                "lower": 3.8,
+                "upper": 4.6,
+                "unit": "nm"
+              },
+              "preparation_protocol": [
+                {
+                  "name": "Centrifugation",
+                  "description": "10 min at 4000 g, 4 °C"
+                },
+                {
+                  "name": "Filtration",
+                  "description": "0.22 µm PES filter"
+                }
+              ],
+              "storage": {
+                "temperature": {
+                  "value": -80,
+                  "unit": "°C"
+                },
+                "duration": {
+                  "value": 2,
+                  "unit": "months"
+                },
+                "storage_preparation": [
+                  {
+                    "name": "Flash freezing",
+                    "description": "Aliquots frozen in liquid nitrogen"
+                  }
+                ]
+              },
+              "additional_specifications": [
+                "Above the critical micelle concentration"
+              ],
+              "concentration": {
+                "value": 1,
+                "unit": "mg/mL"
+              }
+            },
+            {
+              "type": "Complex substance of industrial origin",
+              "name": "Whey protein isolate",
+              "product": {
+                "id": "prod:2"
+              },
+              "preparation_protocol": [
+                {
+                  "name": "Centrifugation",
+                  "description": "10 min at 4000 g, 4 °C"
+                },
+                {
+                  "name": "Filtration",
+                  "description": "0.22 µm PES filter"
+                }
+              ],
+              "storage": {
+                "temperature": {
+                  "value": -80,
+                  "unit": "°C"
+                },
+                "duration": {
+                  "value": 2,
+                  "unit": "months"
+                },
+                "storage_preparation": [
+                  {
+                    "name": "Flash freezing",
+                    "description": "Aliquots frozen in liquid nitrogen"
+                  }
+                ]
+              },
+              "additional_specifications": [
+                "Food grade"
+              ],
+              "concentration": {
+                "value": 2,
+                "unit": "mg/mL"
+              }
+            }
+          ],
+          "ph": 7.5,
+          "additional_specifications": [
+            "Degassed before use"
+          ]
+        }
+      ],
+      "entities_of_interest": [
+        {
+          "id": "eoi-human-serum",
+          "name": "Human serum",
+          "type": "Complex substance of biological origin",
+          "derived_from": "Body fluid",
+          "fluid": {
+            "id": "bf:2"
+          },
+          "health_status": "Healthy",
+          "source_organism": {
+            "id": "taxid:12374"
+          },
+          "additional_specifications": [
+            "Blood was drawn after 12 hours of fasting"
+          ],
+          "preparation_protocol": [
+            {
+              "name": "Centrifugation",
+              "description": "Tubes were centrifuged for 10 min at 1,300g at 4°C within 2 hours of collection"
+            },
+            {
+              "name": "Aliquotation",
+              "description": "The supernatant was distributed among 0.5mL cryostorage tubes that were maintained at 4°C"
+            }
+          ],
+          "storage": {
+            "temperature": {
+              "value": -80,
+              "unit": "°C"
+            },
+            "storage_preparation": [
+              {
+                "name": "Flash freezing in liquid nitrogen",
+                "description": "Aliquotes were placed in liquid nitrogen for 5 min"
+              }
+            ]
+          }
+        },
+        {
+          "id": "eoi-human-hemoglobin",
+          "name": "human Hemoglobin",
+          "type": "Molecular assembly",
+          "external_databases": [
+            "pdb:2HCO"
+          ],
+          "molecular_weight": {
+            "value": 64.5,
+            "unit": "kDa"
+          },
+          "components": [
+            {
+              "name": "Hemoglobin subunit alpha",
+              "type": "Polymer",
+              "molecular_weight": {
+                "value": 16,
+                "unit": "kDa"
+              },
+              "copy_number": 2,
+              "polymer_type": "polypeptide(L)",
+              "source_organism": {
+                "id": "taxid:12374"
+              },
+              "variant": "WT",
+              "expression_source_type": "Natively",
+              "external_databases": [
+                "Uniprot:P69905"
+              ]
+            },
+            {
+              "name": "Hemoglobin subunit beta",
+              "type": "Polymer",
+              "molecular_weight": {
+                "value": 16,
+                "unit": "kDa"
+              },
+              "copy_number": 2,
+              "polymer_type": "polypeptide(L)",
+              "source_organism": {
+                "id": "taxid:12374"
+              },
+              "variant": "V2A",
+              "modifications": {
+                "biological_postprocessing": [
+                  {
+                    "position": "S10",
+                    "type": "Phosphorylation"
+                  }
+                ],
+                "chemical": [
+                  {
+                    "type": "FITC labelling",
+                    "protocol": [
+                      {
+                        "name": "Make the solution more alkaline",
+                        "description": "Addition of 10 ul 1 M bicarbonate to 90 ul protein solution"
+                      },
+                      {
+                        "name": "Solubilise NHS-FITC",
+                        "description": "100 % DMSO was added to make a 2 mM concentrated stock of NHS-FITC"
+                      },
+                      {
+                        "name": "Labelling reaction",
+                        "description": "Added NHS-FITC stock to protein in a 5:1 molar ratio and incubated sample for 15 min."
+                      },
+                      {
+                        "name": "Removal of unconjugated dye",
+                        "description": "Using a 2 ml PD10 column, the unconjugated dye was removed"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "sequence": "MAHLTPEEKSAVTALWGKVNVDEVGGEALGRLLVVYPWTQRFFESFGDLSTPDAVMGNPKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSELHCDKLHVDPENFRLLGNVLVCVLAHHFGKEFTPPVQAAYQKVVAGVANALAHKYH",
+              "expression_source_type": "Recombinantly",
+              "external_databases": [
+                "Uniprot:P68871"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "eoi-hemoglobin-antibody",
+          "name": "Hemoglobin antibody",
+          "type": "Molecular assembly",
+          "external_databases": [
+            "pdb:2HCO"
+          ],
+          "molecular_weight": {
+            "value": 64.5,
+            "unit": "kDa"
+          },
+          "components": [
+            {
+              "name": "Hemoglobin subunit alpha",
+              "type": "Polymer",
+              "molecular_weight": {
+                "value": 16,
+                "unit": "kDa"
+              },
+              "copy_number": 2,
+              "polymer_type": "polypeptide(L)",
+              "source_organism": {
+                "id": "taxid:12374"
+              },
+              "variant": "WT",
+              "expression_source_type": "Natively",
+              "external_databases": [
+                "Uniprot:P69905"
+              ]
+            },
+            {
+              "name": "Hemoglobin subunit beta",
+              "type": "Polymer",
+              "molecular_weight": {
+                "value": 16,
+                "unit": "kDa"
+              },
+              "copy_number": 2,
+              "polymer_type": "polypeptide(L)",
+              "source_organism": {
+                "id": "taxid:12374"
+              },
+              "variant": "V2A",
+              "modifications": {
+                "biological_postprocessing": [
+                  {
+                    "position": "S10",
+                    "type": "Phosphorylation"
+                  }
+                ],
+                "chemical": [
+                  {
+                    "type": "FITC labelling",
+                    "protocol": [
+                      {
+                        "name": "Make the solution more alkaline",
+                        "description": "Addition of 10 ul 1 M bicarbonate to 90 ul protein solution"
+                      },
+                      {
+                        "name": "Solubilise NHS-FITC",
+                        "description": "100 % DMSO was added to make a 2 mM concentrated stock of NHS-FITC"
+                      },
+                      {
+                        "name": "Labelling reaction",
+                        "description": "Added NHS-FITC stock to protein in a 5:1 molar ratio and incubated sample for 15 min."
+                      },
+                      {
+                        "name": "Removal of unconjugated dye",
+                        "description": "Using a 2 ml PD10 column, the unconjugated dye was removed"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "sequence": "MAHLTPEEKSAVTALWGKVNVDEVGGEALGRLLVVYPWTQRFFESFGDLSTPDAVMGNPKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSELHCDKLHVDPENFRLLGNVLVCVLAHHFGKEFTPPVQAAYQKVVAGVANALAHKYH",
+              "expression_source_type": "Recombinantly",
+              "external_databases": [
+                "Uniprot:P68871"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "test-eoi-hela-ribosomes",
+          "type": "Complex substance of biological origin",
+          "derived_from": "Cell fraction",
+          "name": "HeLa ribosomes",
+          "source_organism": {
+            "id": "taxid:9606"
+          },
+          "preparation_protocol": [
+            {
+              "name": "Centrifugation",
+              "description": "10 min at 4000 g, 4 °C"
+            },
+            {
+              "name": "Filtration",
+              "description": "0.22 µm PES filter"
+            }
+          ],
+          "storage": {
+            "temperature": {
+              "value": -80,
+              "unit": "°C"
+            },
+            "duration": {
+              "value": 2,
+              "unit": "months"
+            },
+            "storage_preparation": [
+              {
+                "name": "Flash freezing",
+                "description": "Aliquots frozen in liquid nitrogen"
+              }
+            ]
+          },
+          "additional_specifications": [
+            "Anonymized donor"
+          ],
+          "fraction": {
+            "id": "cf:1"
+          },
+          "organ": "Cervix",
+          "tissue": "Epithelium",
+          "cell_type": "HeLa",
+          "health_status": "Cancer cell line"
+        },
+        {
+          "id": "test-eoi-aav2-particles",
+          "type": "Complex substance of biological origin",
+          "derived_from": "Virion",
+          "name": "AAV2 particles",
+          "source_organism": {
+            "id": "taxid:9606"
+          },
+          "preparation_protocol": [
+            {
+              "name": "Centrifugation",
+              "description": "10 min at 4000 g, 4 °C"
+            },
+            {
+              "name": "Filtration",
+              "description": "0.22 µm PES filter"
+            }
+          ],
+          "storage": {
+            "temperature": {
+              "value": -80,
+              "unit": "°C"
+            },
+            "duration": {
+              "value": 2,
+              "unit": "months"
+            },
+            "storage_preparation": [
+              {
+                "name": "Flash freezing",
+                "description": "Aliquots frozen in liquid nitrogen"
+              }
+            ]
+          },
+          "additional_specifications": [
+            "Anonymized donor"
+          ],
+          "genetic_material": "Synthetic",
+          "capsid_type": "Native",
+          "envelope_type": "None",
+          "host_organism": {
+            "id": "taxid:9606"
+          },
+          "host_cell_type": "HEK293"
+        },
+        {
+          "id": "test-eoi-mouse-liver-homogenate",
+          "type": "Complex substance of biological origin",
+          "derived_from": "Solid tissue sample",
+          "name": "Mouse liver homogenate",
+          "source_organism": {
+            "id": "taxid:10090"
+          },
+          "preparation_protocol": [
+            {
+              "name": "Centrifugation",
+              "description": "10 min at 4000 g, 4 °C"
+            },
+            {
+              "name": "Filtration",
+              "description": "0.22 µm PES filter"
+            }
+          ],
+          "storage": {
+            "temperature": {
+              "value": -80,
+              "unit": "°C"
+            },
+            "duration": {
+              "value": 2,
+              "unit": "months"
+            },
+            "storage_preparation": [
+              {
+                "name": "Flash freezing",
+                "description": "Aliquots frozen in liquid nitrogen"
+              }
+            ]
+          },
+          "additional_specifications": [
+            "Anonymized donor"
+          ],
+          "organ": "Liver",
+          "homogenized": true,
+          "health_status": "Healthy"
+        },
+        {
+          "id": "test-eoi-coastal-seawater",
+          "type": "Complex substance of environmental origin",
+          "name": "Coastal seawater",
+          "environment_type": {
+            "id": "env:2"
+          },
+          "preparation_protocol": [
+            {
+              "name": "Centrifugation",
+              "description": "10 min at 4000 g, 4 °C"
+            },
+            {
+              "name": "Filtration",
+              "description": "0.22 µm PES filter"
+            }
+          ],
+          "location": {
+            "latitude": 54.18,
+            "longitude": 7.89,
+            "altitude": 0
+          },
+          "storage": {
+            "temperature": {
+              "value": -80,
+              "unit": "°C"
+            },
+            "duration": {
+              "value": 2,
+              "unit": "months"
+            },
+            "storage_preparation": [
+              {
+                "name": "Flash freezing",
+                "description": "Aliquots frozen in liquid nitrogen"
+              }
+            ]
+          },
+          "additional_specifications": [
+            "Sampled at low tide"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "id": "de-par-kd-hemo",
+          "name": "KD of hemoglobin to unknown component in serum",
+          "type": "Constant of dissociation KD",
+          "entities_involved": [
+            {
+              "entity": {
+                "id": "eoi-human-hemoglobin",
+                "name": "human Hemoglobin"
+              },
+              "copy_number": -1
+            },
+            {
+              "entity": {
+                "id": "eoi-human-serum",
+                "name": "Human serum"
+              },
+              "copy_number": -1
+            }
+          ],
+          "value": 10.3,
+          "unit": "nM"
+        },
+        {
+          "id": "test-result-2-1",
+          "name": "Dissociation rate kOff (test)",
+          "type": "Dissociation rate kOff",
+          "value": 0.002,
+          "unit": "s^-1",
+          "value_error": {
+            "lower": 0.0018000000000000002,
+            "upper": 0.0022,
+            "is_relative": false
+          },
+          "entities_involved": [
+            {
+              "entity": {
+                "id": "test-eoi-hela-ribosomes",
+                "name": "HeLa ribosomes"
+              },
+              "copy_number": 1
+            },
+            {
+              "entity": {
+                "id": "test-eoi-aav2-particles",
+                "name": "AAV2 particles"
+              },
+              "copy_number": 1
+            }
+          ]
+        },
+        {
+          "id": "test-result-2-2",
+          "name": "Change in enthalpy deltaH (test)",
+          "type": "Change in enthalpy deltaH",
+          "value": -12.4,
+          "unit": "kcal/mol",
+          "value_error": {
+            "lower": -11.16,
+            "upper": -13.640000000000002,
+            "is_relative": false
+          },
+          "entities_involved": [
+            {
+              "entity": {
+                "id": "test-eoi-hela-ribosomes",
+                "name": "HeLa ribosomes"
+              },
+              "copy_number": 1
+            },
+            {
+              "entity": {
+                "id": "test-eoi-aav2-particles",
+                "name": "AAV2 particles"
+              },
+              "copy_number": 1
+            }
+          ]
+        },
+        {
+          "id": "test-result-2-3",
+          "name": "Change in entropy deltaS (test)",
+          "type": "Change in entropy deltaS",
+          "value": -0.012,
+          "unit": "kcal/molK",
+          "value_error": {
+            "lower": -0.0108,
+            "upper": -0.013200000000000002,
+            "is_relative": false
+          },
+          "entities_involved": [
+            {
+              "entity": {
+                "id": "test-eoi-hela-ribosomes",
+                "name": "HeLa ribosomes"
+              },
+              "copy_number": 1
+            },
+            {
+              "entity": {
+                "id": "test-eoi-aav2-particles",
+                "name": "AAV2 particles"
+              },
+              "copy_number": 1
+            }
+          ]
+        },
+        {
+          "id": "test-result-2-4",
+          "name": "Change in Gibbs free energy deltaG (test)",
+          "type": "Change in Gibbs free energy deltaG",
+          "value": -8.7,
+          "unit": "kcal/mol",
+          "value_error": {
+            "lower": -7.829999999999999,
+            "upper": -9.57,
+            "is_relative": false
+          },
+          "entities_involved": [
+            {
+              "entity": {
+                "id": "test-eoi-hela-ribosomes",
+                "name": "HeLa ribosomes"
+              },
+              "copy_number": 1
+            },
+            {
+              "entity": {
+                "id": "test-eoi-aav2-particles",
+                "name": "AAV2 particles"
+              },
+              "copy_number": 1
+            }
+          ]
+        },
+        {
+          "id": "test-result-2-5",
+          "name": "Molecular weight (test)",
+          "type": "Molecular weight",
+          "value": 53,
+          "unit": "kDa",
+          "value_error": {
+            "lower": 47.7,
+            "upper": 58.300000000000004,
+            "is_relative": false
+          },
+          "entities_involved": [
+            {
+              "entity": {
+                "id": "test-eoi-hela-ribosomes",
+                "name": "HeLa ribosomes"
+              },
+              "copy_number": 1
+            },
+            {
+              "entity": {
+                "id": "test-eoi-aav2-particles",
+                "name": "AAV2 particles"
+              },
+              "copy_number": 1
+            }
+          ]
+        }
+      ],
+      "associated_publication": {
+        "type": "Book",
+        "pid": "isbn:978-3-16-148410-0",
+        "title": "A test book",
+        "publisher": "Test Press"
+      }
+    },
+    "method_specific_parameters": {
+      "schema_version": "0.9.9",
+      "experiment_type": "Quantification",
+      "plates": [
+        {
+          "id": "plate-1",
+          "name": "Sample plate",
+          "wells": "96",
+          "type": "Solid Black Flat Bottom Polystyrene TC-treated Microplates",
+          "supplier": {
+            "name": "Corning",
+            "catalog_number": "3916"
+          }
+        }
+      ],
+      "sensors": [
+        {
+          "id": "sensor-1-measure",
+          "name": "A1",
+          "surface_properties": "protein A",
+          "supplier": {
+            "name": "Sartorius",
+            "catalog_number": "18-5010"
+          },
+          "ligand": {
+            "entity": {
+              "id": "eoi-human-hemoglobin",
+              "name": "human Hemoglobin"
+            }
+          }
+        },
+        {
+          "id": "sensor-2-measure",
+          "name": "A2",
+          "surface_properties": "protein A",
+          "supplier": {
+            "name": "Sartorius",
+            "catalog_number": "18-5010"
+          },
+          "ligand": {
+            "entity": {
+              "id": "eoi-human-hemoglobin",
+              "name": "human Hemoglobin"
+            }
+          }
+        }
+      ],
+      "measurement_protocol": [
+        {
+          "id": "protocol-step-baseline",
+          "name": "Bringing the measurement to baseline",
+          "type": "Baseline",
+          "start_time": {
+            "value": 0,
+            "unit": "seconds"
+          },
+          "time_length": {
+            "value": 60,
+            "unit": "seconds"
+          },
+          "shaking_speed": {
+            "value": 500,
+            "unit": "RPM"
+          }
+        },
+        {
+          "id": "protocol-step-association",
+          "name": "Association of ligand and target",
+          "type": "Association",
+          "start_time": {
+            "value": 60,
+            "unit": "seconds"
+          },
+          "time_length": {
+            "value": 180,
+            "unit": "seconds"
+          },
+          "shaking_speed": {
+            "value": 500,
+            "unit": "RPM"
+          }
+        },
+        {
+          "id": "protocol-step-dissociation",
+          "name": "Dissociation of ligand and target",
+          "type": "Dissociation",
+          "start_time": {
+            "value": 240,
+            "unit": "seconds"
+          },
+          "time_length": {
+            "value": 300,
+            "unit": "seconds"
+          },
+          "shaking_speed": {
+            "value": 500,
+            "unit": "RPM"
+          }
+        },
+        {
+          "id": "protocol-step-regeneration",
+          "name": "Regeneration of the sensor",
+          "type": "Regeneration",
+          "start_time": {
+            "value": 40,
+            "unit": "seconds"
+          },
+          "time_length": {
+            "value": 15,
+            "unit": "seconds"
+          },
+          "shaking_speed": {
+            "value": 500,
+            "unit": "RPM"
+          }
+        }
+      ],
+      "data_analysis": [
+        {
+          "data_fitting": {
+            "model": "1:1",
+            "software_name": "Octet analysis software"
+          },
+          "results": [
+            {
+              "id": "de-par-kd-hemo",
+              "name": "KD of hemoglobin to unknown component in serum"
+            }
+          ]
+        }
+      ],
+      "measurements": [
+        {
+          "id": "a1-baseline",
+          "name": "Baseline of sensor A1",
+          "sensor": {
+            "id": "sensor-1-measure",
+            "name": "A1"
+          },
+          "measurement_protocol_step": {
+            "id": "protocol-step-baseline",
+            "name": "Bringing the measurement to baseline"
+          },
+          "sample": {
+            "plate": {
+              "id": "plate-1",
+              "name": "Sample plate"
+            },
+            "well_position": "A01",
+            "chemical_environment": {
+              "id": "chem-env-measurement-buffer",
+              "name": "Measurement buffer"
+            },
+            "analytes": [
+              {
+                "entity": {
+                  "id": "eoi-human-hemoglobin",
+                  "name": "human Hemoglobin"
+                },
+                "concentration": {
+                  "value": 40,
+                  "unit": "nM"
+                }
+              },
+              {
+                "entity": {
+                  "id": "eoi-hemoglobin-antibody",
+                  "name": "Hemoglobin antibody"
+                },
+                "concentration": {
+                  "value": 20,
+                  "unit": "nM"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "a1-assoc",
+          "name": "Association of sensor A1",
+          "sensor": {
+            "id": "sensor-1-measure",
+            "name": "A1"
+          },
+          "measurement_protocol_step": {
+            "id": "protocol-step-association",
+            "name": "Association of ligand and target"
+          },
+          "sample": {
+            "plate": {
+              "id": "plate-1",
+              "name": "Sample plate"
+            },
+            "well_position": "A03",
+            "chemical_environment": {
+              "id": "chem-env-measurement-buffer",
+              "name": "Measurement buffer"
+            },
+            "analytes": [
+              {
+                "entity": {
+                  "id": "eoi-human-serum",
+                  "name": "Human serum"
+                },
+                "concentration": {
+                  "value": 100,
+                  "unit": "v/v %"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "a1-diss",
+          "name": "Dissociation of sensor A1",
+          "sensor": {
+            "id": "sensor-1-measure",
+            "name": "A1"
+          },
+          "measurement_protocol_step": {
+            "id": "protocol-step-dissociation",
+            "name": "Dissociation of ligand and target"
+          },
+          "sample": {
+            "plate": {
+              "id": "plate-1",
+              "name": "Sample plate"
+            },
+            "well_position": "A04",
+            "chemical_environment": {
+              "id": "chem-env-measurement-buffer",
+              "name": "Measurement buffer"
+            }
+          }
+        },
+        {
+          "id": "a1-regen",
+          "name": "Regeneration of sensor A1",
+          "sensor": {
+            "id": "sensor-1-measure",
+            "name": "A1"
+          },
+          "measurement_protocol_step": {
+            "id": "protocol-step-regeneration",
+            "name": "Regeneration of the sensor"
+          },
+          "sample": {
+            "plate": {
+              "id": "plate-1",
+              "name": "Sample plate"
+            },
+            "well_position": "A05",
+            "chemical_environment": {
+              "id": "chem-env-regeneration-buffer",
+              "name": "Regeneration buffer"
+            }
+          }
+        },
+        {
+          "id": "a2-baseline",
+          "name": "Baseline of sensor A2",
+          "sensor": {
+            "id": "sensor-2-measure",
+            "name": "A2"
+          },
+          "measurement_protocol_step": {
+            "id": "protocol-step-baseline",
+            "name": "Bringing the measurement to baseline"
+          },
+          "sample": {
+            "plate": {
+              "id": "plate-1",
+              "name": "Sample plate"
+            },
+            "well_position": "A01",
+            "chemical_environment": {
+              "id": "chem-env-measurement-buffer",
+              "name": "Measurement buffer"
+            },
+            "analytes": [
+              {
+                "entity": {
+                  "id": "eoi-human-hemoglobin",
+                  "name": "human Hemoglobin"
+                },
+                "concentration": {
+                  "value": 40,
+                  "unit": "nM"
+                }
+              },
+              {
+                "entity": {
+                  "id": "eoi-hemoglobin-antibody",
+                  "name": "Hemoglobin antibody"
+                },
+                "concentration": {
+                  "value": 20,
+                  "unit": "nM"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "a2-assoc",
+          "name": "Association of sensor A2",
+          "sensor": {
+            "id": "sensor-2-measure",
+            "name": "A2"
+          },
+          "measurement_protocol_step": {
+            "id": "protocol-step-association",
+            "name": "Association of ligand and target"
+          },
+          "sample": {
+            "plate": {
+              "id": "plate-1",
+              "name": "Sample plate"
+            },
+            "well_position": "C03",
+            "chemical_environment": {
+              "id": "chem-env-measurement-buffer",
+              "name": "Measurement buffer"
+            },
+            "analytes": [
+              {
+                "entity": {
+                  "id": "eoi-human-serum",
+                  "name": "Human serum"
+                },
+                "concentration": {
+                  "value": 50,
+                  "unit": "v/v %"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "a2-diss",
+          "name": "Dissociation of sensor A2",
+          "sensor": {
+            "id": "sensor-2-measure",
+            "name": "A2"
+          },
+          "measurement_protocol_step": {
+            "id": "protocol-step-dissociation",
+            "name": "Dissociation of ligand and target"
+          },
+          "sample": {
+            "plate": {
+              "id": "plate-1",
+              "name": "Sample plate"
+            },
+            "well_position": "C04",
+            "chemical_environment": {
+              "id": "chem-env-measurement-buffer",
+              "name": "Measurement buffer"
+            }
+          }
+        },
+        {
+          "id": "a2-regen",
+          "name": "Regeneration of sensor A2",
+          "sensor": {
+            "id": "sensor-2-measure",
+            "name": "A2"
+          },
+          "measurement_protocol_step": {
+            "id": "protocol-step-regeneration",
+            "name": "Regeneration of the sensor"
+          },
+          "sample": {
+            "plate": {
+              "id": "plate-1",
+              "name": "Sample plate"
+            },
+            "well_position": "C05",
+            "chemical_environment": {
+              "id": "chem-env-regeneration-buffer",
+              "name": "Regeneration buffer"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "files": {
+    "enabled": true
+  }
+}
