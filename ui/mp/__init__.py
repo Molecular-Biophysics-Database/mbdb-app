@@ -24,7 +24,7 @@ from oarepo_ui.overrides.components import UIComponentImportMode
 from oarepo_ui.proxies import current_oarepo_ui
 
 from common.requests.waiting import waiting_requests_count
-from common.ui import CitationComponent, DraftIncompleteComponent, PlainUiModelMixin, ReviewFormMixin, ReviewOnlyFormComponent
+from common.ui import CitationComponent, DraftIncompleteComponent, PlainUiModelMixin, TombstoneMixin, ReviewFormMixin, ReviewOnlyFormComponent
 from models.mst.files import FileMetadataFormComponent
 
 
@@ -69,7 +69,7 @@ class MpUIResourceConfig(RecordsUIResourceConfig):
     }
 
 
-class MpUIResource(PlainUiModelMixin, ReviewFormMixin, RecordsUIResource):
+class MpUIResource(TombstoneMixin, PlainUiModelMixin, ReviewFormMixin, RecordsUIResource):
     @login_required
     @no_cache_response
     @pass_query_args("create")
