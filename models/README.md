@@ -55,6 +55,9 @@ rdm-14 version, used by all models.
 Search facets: which are shown, in what order and how they are labelled. `GENERAL_FACETS` first, then each
 method's own (`MST_FACETS`, `BLI_FACETS`, `MP_FACETS`, `SPR_FACETS`,
 `ITC_FACETS`).
+The general "Files" facet (with files / metadata only) counts the uploaded files: the models do not index
+their file entries, so `FilesCountDumperExt` indexes `files.count`, and `mst/files.py`'s
+`ReindexOnFileChangeComponent` reindexes a record when a file is added or removed.
 
 ### `text_search.py`
 

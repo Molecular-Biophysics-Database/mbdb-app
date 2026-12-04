@@ -165,8 +165,7 @@
           "storage": {
             "temperature": {
               "value": -80,
-              "unit": "°C",
-              "controlled": true
+              "unit": "°C"
             },
             "storage_preparation": [
               {
