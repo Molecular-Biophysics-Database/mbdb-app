@@ -27,7 +27,8 @@ reviewers and the owner on submit, accept and decline.
 ### publish_approved.py
 
 `publish_approved_draft` - the owner publishes an approved draft. It is accepted right away
-(`AutoApprove`), without a notification.
+(`AutoApprove`), without a notification. A draft in a work community becomes a record of the community
+(`include_in_community`, see [workflows](../workflows/README.md#communitypy)).
 
 ### return_to_draft.py
 

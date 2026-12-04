@@ -1,0 +1,49 @@
+{#- The community invitation emails (community-invitation.*.jinja) in MBDB's style. -#}
+{% import "invenio_notifications/email/_layout.jinja" as layout %}
+{% import "invenio_notifications/email/_macros.jinja" as m %}
+
+{%- macro user_name(user) -%}
+{{ user.profile.full_name or user.username or user.email }}
+{%- endmacro %}
+
+{%- macro html(text, link, label, message="") -%}
+  {% set body %}
+    <p>{{ text | e }}</p>
+    {%- if message %}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0;">
+      <tr>
+        <td align="left" style="padding:12px 16px; border-left:4px solid #023850; background-color:#f5f7f9; text-align:left;">
+          {{ message }}
+        </td>
+      </tr>
+    </table>
+    {%- endif %}
+
+    {{ m.button(link, label, bg="#023850") }}
+
+    <p>
+      {{ _("If the button does not work, copy and paste this link into your browser:") }}<br>
+      <a href="{{ link }}">{{ link }}</a>
+    </p>
+  {% endset %}
+  {{ layout.render_html(body, text_align="center") }}
+{%- endmacro %}
+
+{%- macro plain(text, link, label, message="") -%}
+  {% set body %}
+{{ text }}
+{% if message %}
+{{ message | striptags }}
+{% endif %}
+{{ label }}: {{ link }}
+  {% endset %}
+  {{ layout.render_plain(body) }}
+{%- endmacro %}
+
+{%- macro md(text, link, label, message="") -%}
+{{ text }}
+{% if message %}
+{{ message | striptags }}
+{% endif %}
+[{{ label }}]({{ link }})
+{%- endmacro %}

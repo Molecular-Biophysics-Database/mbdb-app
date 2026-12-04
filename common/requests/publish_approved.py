@@ -11,6 +11,8 @@ from oarepo_requests.types import PublishChangedMetadataRequestType
 from oarepo_requests.utils import get_draft_record_service
 from oarepo_runtime.typing import record_from_result
 
+from common.workflows.community import include_in_community
+
 from .titles import request_title
 
 
@@ -28,6 +30,7 @@ class PublishApprovedAcceptAction(MakeTopicDraftMixin, PublishMixin, OARepoAccep
     @override
     def apply(self, identity, uow, *args, **kwargs):
         service = get_draft_record_service(self.topic)
+        include_in_community(self.topic, uow)
         self.topic = record_from_result(
             service.publish(identity, self.topic["id"], uow=uow, expand=False)
         )

@@ -1,0 +1,29 @@
+{% import "invenio_notifications/email/_community_invitation.jinja" as inv %}
+
+{% set invitation_request = notification.context.request %}
+{% set receiver = invitation_request.receiver %}
+{% set community = invitation_request.created_by %}
+{% set community_title = community.metadata.title %}
+{% set receiver_name = inv.user_name(receiver) %}
+{% set message = notification.context.message | safe if notification.context.message else "" %}
+{# sent to the invitee #}
+{% set request_link = invenio_url_for("invenio_app_rdm_requests.user_dashboard_request_view", request_pid_value=invitation_request.id) %}
+{% set text = _("The invitation to join the community '{community_title}' was cancelled.").format(community_title=community_title) %}
+{% set label = _("Check out the invitation") %}
+
+{%- block subject -%}
+{{ _("MBDB: invitation to '{community_title}' cancelled").format(community_title=community_title) }}
+{%- endblock subject -%}
+
+{%- block html_body -%}
+{{ inv.html(text, request_link, label, message) }}
+{%- endblock html_body -%}
+
+{%- block plain_body -%}
+{{ inv.plain(text, request_link, label, message) }}
+{%- endblock plain_body -%}
+
+{# Markdown for Slack/Mattermost/chat #}
+{%- block md_body -%}
+{{ inv.md(text, request_link, label, message) }}
+{%- endblock md_body -%}

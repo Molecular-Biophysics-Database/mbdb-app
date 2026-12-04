@@ -72,6 +72,19 @@ Affiliations and awards are searched live in the deposit form (ROR and OpenAIRE,
 [common/README.md](../common/README.md)); a picked item is created in the local vocabulary when the record is
 saved, so the local files hold only a small starting set.
 
+## Community types (`vocabularies/community_types.yaml`)
+
+The types of a community (its settings): Invenio's (organization, event, topic, project) and MBDB's
+laboratory. A vocabulary registered here replaces Invenio's fixture of the same type, so the file repeats
+Invenio's types; keep them in sync when upgrading. The fixtures load only on setup: in an existing instance
+add a new type by hand (Python, in `invenio shell`):
+
+```python
+from invenio_access.permissions import system_identity
+from invenio_vocabularies.proxies import current_service
+current_service.create(system_identity, {"id": "laboratory", "type": "communitytypes", "title": {"en": "Laboratory", "cs": "Laboratoř"}})
+```
+
 ## Convertors (`vocabularies/convertors`)
 
 One-off scripts that converted the rdm-12 vocabularies (affiliations, chemicals, grants) to the rdm-14

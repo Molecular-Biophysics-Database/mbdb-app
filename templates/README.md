@@ -29,8 +29,38 @@ See the official docs: [Customize templates](https://inveniordm.docs.cern.ch/ope
   Base layout for rendering pages.  
   Other templates extend this file to ensure consistent structure across the site.
 
+- **semantic-ui/invenio_communities/frontpage.html**  
+  The communities page (`/communities`) in the style of the choose method page (styles `.mbdb-communities*`
+  in `assets/less/site/globals/site.overrides`). "New community" is shown to everybody, anonymous users
+  go through the login.
+
+- **semantic-ui/invenio_communities/details/header.html**, **oarepo/invenio_communities/details/header.html**  
+  The community page header: "New deposition" leads to the choice of the method with the community
+  (instead of RDM's "New upload"). See [workflows](../common/workflows/README.md#communitypy).
+  `semantic-ui/...` is a full copy of invenio-communities' header (keep in sync when upgrading): an override
+  under `oarepo/` alone is not used locally, `./run.sh` (oarepo-cli) sets `INVENIO_APP_THEME=["semantic-ui"]`
+  instead of invenio.cfg's `["mbdb-app", "oarepo", "semantic-ui"]`. With the latter, `oarepo/...` (it only
+  extends the copy) wins over oarepo-communities' own override.
+
+- **semantic-ui/invenio_communities/records/index.html**  
+  A copy of invenio-app-rdm's community records tab (keep in sync when upgrading): the members see the
+  community's drafts too. See [workflows](../common/workflows/README.md#communitypy).
+
+- **oarepo/invenio_app_rdm/users/header.html**  
+  The dashboard header: "New deposition" and "Records" instead of "New upload" and "Uploads".
+
+- **semantic-ui/invenio_notifications/email/**  
+  The emails in MBDB's style (`_layout.jinja`: the body, the navy button and the MBDB signature). Besides
+  the request emails, `community-invitation.*.jinja` (invitation, accept, decline, cancel, expire; their
+  common part in `_community_invitation.jinja`) replace invenio-communities' unstyled ones. Notification
+  templates are not autoescaped: escape user text (`| e`).
+
 ## Notes
 
 - All templates are written in Jinja2 (with optional use of JinjaX), following the Invenio theming system.  
 - To apply changes, restart the development server or re-build assets if necessary.  
 - Keep customizations minimal and well-documented to simplify future upgrades of Invenio repository.
+
+---
+
+Last updated: 2026-12-04, Tim Kadlec

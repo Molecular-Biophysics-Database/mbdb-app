@@ -1,0 +1,21 @@
+{#- MBDB copy of invenio-app-rdm's community records tab (keep in sync when upgrading): the community's
+    members see its drafts and published records together, as in the dashboard
+    (ui/choose_method: community_records_search); others the published records. -#}
+{% extends "invenio_communities/details/base.html" %}
+
+{%- set title = _("Search ") + community.metadata.title -%}
+
+{%- block javascript %}
+    {{ super() }}
+    {{ webpack['invenio-app-rdm-community-records-search.js'] }}
+{%- endblock %}
+
+{%- block page_body %}
+{{ super() }}
+{%- if is_community_member(community.id) %}
+  {%- set endpoint = url_for("choose_method.community_records_search", pid_value=community_ui["slug"]) %}
+{%- endif %}
+<div data-invenio-search-config='{{
+  search_app_communities_records_config(app_id="InvenioCommunities.DetailsSearch",
+  endpoint=endpoint) | tojson }}'></div>
+{%- endblock page_body %}

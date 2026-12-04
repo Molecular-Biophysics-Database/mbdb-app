@@ -37,3 +37,6 @@ organisms:
 products:
   pid-type: v-pro
   data-file: vocabularies/products.yaml
+communitytypes:
+  pid-type: comtyp
+  data-file: vocabularies/community_types.yaml

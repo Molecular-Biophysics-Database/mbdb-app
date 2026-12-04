@@ -38,6 +38,10 @@ export const ResultsListItem = ({ result }) => {
     (contact.affiliations ?? []).map(({ name }) => name).filter(Boolean).join(", "),
   ].filter(Boolean);
   const names = (items) => items.map(({ name }) => name).filter(Boolean).join(", ");
+  // the work community of the record (common/workflows/community.py)
+  const community = (result.parent?.communities?.entries ?? []).find(
+    ({ id }) => id === result.parent?.communities?.default
+  );
 
   return (
     <article className="mbdb-result" data-testid="result-item">
@@ -60,6 +64,13 @@ export const ResultsListItem = ({ result }) => {
           {result.state?.replaceAll("_", " ")}
         </span>
       </Row>
+      {community && (
+        <Row label="Community">
+          <a className="mbdb-result-community" href={`/communities/${community.slug}`}>
+            {community.metadata?.title}
+          </a>
+        </Row>
+      )}
       <Row label="Method">{method}</Row>
       <Row label="Results">{names(results)}</Row>
       <Row label="Entities of interest">{names(entities)}</Row>
