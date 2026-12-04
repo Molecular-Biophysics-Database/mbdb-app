@@ -17,6 +17,7 @@ from oarepo_model.customizations import (
     AddMetadataExport,
     AddToList,
     PrependMixin,
+    SetIndexTotalFieldsLimit,
 )
 from oarepo_model.datatypes.registry import from_yaml
 from oarepo_model.presets.records_resources import records_resources_preset
@@ -71,6 +72,8 @@ mp_model = model(
         *facet_customizations(MP_FACETS),
         *TEXT_SEARCH_CUSTOMIZATIONS,
         *SYNTHETIC_METADATA_CUSTOMIZATIONS,
+        # as in mbdb-app-rdm-12 (all its models had 3000); the default 1000 refuses larger records
+        SetIndexTotalFieldsLimit(3000),
 
         # export for datacite
         AddMetadataExport(
