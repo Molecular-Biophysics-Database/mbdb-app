@@ -31,6 +31,9 @@ With `convert()` from `convert_production.py`, plus:
 - SPR: same depositors as the BLI sample, taken over converted;
 - ITC: instrument `ins:4` (an MST instrument, which the ITC form does not offer) replaced by `ins:48`
   (MicroCal VP-ITC);
+- ITC: `controlled` dropped from an entity's storage temperature (not in the model);
+- MP (also `example-converted.json`): the data analysis' measurement links all had the id `rep_1`; each now
+  has the id of the measurement it names (`rep_1`, `rep_2`, `rep_3`);
 - BLI and SPR: `data_fitting` moved from inside the result reference to the data analysis item, where the model has it.
 
 ## Importing
