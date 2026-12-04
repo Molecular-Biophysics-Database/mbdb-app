@@ -1,0 +1,40 @@
+{% set title = _("Team of developers") %}
+{% extends config.BASE_TEMPLATE %}
+
+{%- macro people(list) %}
+<ul class="mbdb-page-cards">
+  {%- for name, organization in list %}
+  <li>
+    <img class="mbdb-page-card-arrow" src="{{ url_for('static', filename='images/cornerArrow.png') }}" alt=""/>
+    <div>{{ organization }}</div>
+    <div>{{ name }}</div>
+  </li>
+  {%- endfor %}
+</ul>
+{%- endmacro %}
+
+{%- block page_body %}
+<div class="mbdb-page">
+  <h1>{{ title }}</h1>
+  {{ people([
+    ("Jan Dohnálek", "IBT"),
+    ("Emil Dandanell Agerschou", "IBT"),
+    ("Michal Malý", "IBT"),
+    ("Terezie Prchalová", "IBT"),
+    ("Jakub Svoboda", "IBT"),
+    ("Jitka Plucarová", "IBT"),
+    ("Tim Kadlec", "IBT"),
+    ("Mirek Šimek", "Cesnet"),
+    ("Mirek Bauer", "Cesnet"),
+    ("Kryštof Krejčí", "ČVUT"),
+    ("Andrea Santisteban Veiga", "AFFINImeter"),
+  ]) }}
+  <h1>{{ _("Other contributors") }}</h1>
+  {{ people([
+    ("Jan Stránský", "IBT"),
+    ("Juan Sabín", "AFFINImeter"),
+    ("Nykola Jones", "Isa"),
+    ("Michal Strnad", "Cesnet"),
+  ]) }}
+</div>
+{%- endblock page_body %}

@@ -1078,3 +1078,141 @@ body {
     cursor: not-allowed;
   }
 }
+
+/* Information pages (ui/pages): tutorial, supported methods, developers team, contact (look of rdm-12) */
+.mbdb-page {
+  .mbdb-landing-width();
+  padding: 1rem 2rem 6rem;
+  color: @mbdbDark;
+
+  @media all and (min-width: 1024px) {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+
+  h1 {
+    margin: 0 0 1rem;
+    font-family: "Jost", sans-serif;
+    font-size: 2rem;
+    font-weight: 500;
+    color: @mbdbDark;
+  }
+  h2 {
+    margin: 2rem 0 1rem;
+    font-family: "Jost", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: inherit;
+  }
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+.mbdb-page-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 300px));
+  gap: 1rem 14px;
+  margin: 0 0 3rem;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    position: relative;
+    padding: 3rem 1rem 0.75rem;
+    font-family: "Jost", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.3;
+    border: 1px solid @mbdbDark;
+    border-radius: 0.28571429rem;
+  }
+  span,
+  a {
+    font-weight: 400;
+    text-decoration: none;
+  }
+}
+.mbdb-page-card-arrow {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+.mbdb-contact-cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 348px), 348px));
+}
+.mbdb-page-boxes {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+
+  @media all and (min-width: 1024px) {
+    grid-template-columns: auto 1fr;
+  }
+  > section {
+    padding: 1rem;
+    border: 1px solid @mbdbDark;
+    border-radius: 0.28571429rem;
+  }
+  h2 {
+    margin: 0 0 0.5rem;
+  }
+}
+.mbdb-supported-methods > section {
+  margin-bottom: 0.75rem;
+  padding: 1.5rem 1.25rem;
+  border: 1px solid @mbdbDark;
+  border-radius: 0.28571429rem;
+
+  > h2 {
+    margin: 0;
+  }
+  > p,
+  > h3 {
+    margin: 0;
+  }
+  > h3 {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+  }
+  > ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+}
+/* Tutorial: bold "1." numbering, inline button look-alikes, "- " bullets */
+.mbdb-tutorial-steps {
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+
+  > li {
+    margin-bottom: 0.75rem;
+    counter-increment: step;
+  }
+  > li::before {
+    content: counter(step) ". ";
+    font-weight: 700;
+  }
+}
+.mbdb-button-chip {
+  display: inline-block;
+  margin: 0 0.25rem;
+  padding: 0.4rem 0.75rem;
+  color: @white;
+  background-color: @mbdbDark;
+  border-radius: 0.28571429rem;
+}
+.mbdb-dash-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li::before {
+    content: "- ";
+  }
+}

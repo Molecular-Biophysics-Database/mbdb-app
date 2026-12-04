@@ -1,17 +1,16 @@
 {#- MBDB footer, ported from the old mbdb-app-rdm-12 footer. Includes the version
-    and "powered by", so invenio_app_rdm/site_footer.html is empty.
-    "#" links are placeholders: those pages are not ported yet. -#}
+    and "powered by", so invenio_app_rdm/site_footer.html is empty. -#}
 <div class="mbdb-footer">
   <div class="mbdb-footer-inner">
     <div class="mbdb-footer-title">{{ _("Connect with us") }}</div>
     <div>
-      <a href="#">{{ _("Supported methods") }}</a>
+      <a href="{{ url_for('mbdb_pages.supported_methods') }}">{{ _("Supported methods") }}</a>
       <a href="https://molecular-biophysics-database.github.io/mbdb-docs/" target="_blank">{{ _("Documentation") }}</a>
-      <a href="#">{{ _("Tutorials") }}</a>
+      <a href="{{ url_for('mbdb_pages.tutorial') }}">{{ _("Tutorials") }}</a>
     </div>
     <div>
-      <a href="#">{{ _("Developers team") }}</a>
-      <a href="#">{{ _("Contact us") }}</a>
+      <a href="{{ url_for('mbdb_pages.developers_team') }}">{{ _("Developers team") }}</a>
+      <a href="{{ url_for('mbdb_pages.contact') }}">{{ _("Contact us") }}</a>
     </div>
     <div>{{ _("Version") }}: {{ config.DEPLOYMENT_VERSION }}</div>
     <div>
