@@ -18,6 +18,8 @@ from flask_security import login_required
 from invenio_app_rdm.records_ui.views.decorators import no_cache_response
 from invenio_records_resources.services.errors import PermissionDeniedError
 from oarepo_ui.resources.decorators import pass_draft_community, pass_query_args
+
+from common.workflows.community import join_community
 from invenio_i18n import lazy_gettext as _
 from oarepo_ui.overrides import UIComponent
 from oarepo_ui.overrides.components import UIComponentImportMode
@@ -79,10 +81,9 @@ class MpUIResource(TombstoneMixin, IncompleteDraftPreviewMixin, PlainUiModelMixi
         so the record identifier exists before the form is filled in."""
         if not self.has_deposit_permissions(g.identity):
             raise PermissionDeniedError(_("User does not have permission to create a record."))
-        data = {"metadata": {}}
+        draft = self.api_service.create(g.identity, {"metadata": {}})
         if community is not None:
-            data["parent"] = {"communities": {"default": {"id": community.id}}}
-        draft = self.api_service.create(g.identity, data)
+            join_community(self.api_service, g.identity, draft.id, community.id)
         return redirect(url_for(f"{self.config.blueprint_name}.deposit_edit", pid_value=draft.id))
 
     def _edit(self, draft, *args, **kwargs):

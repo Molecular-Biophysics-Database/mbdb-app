@@ -31,7 +31,8 @@ from oarepo_workflows.services.permissions.generators import UserWithRole
 from .generators import DynamicReviewer, IfHasReviewerRole
 
 
-def extend_permissions(policy):
+def extend_permissions(policy, draft_deleters=(SameAs("can_rdm_curate"),)):
+    """`draft_deleters`: who delete drafts besides administrators (the community workflow: their creator)."""
     class IndividualWorkflowPermissions(policy):
         can_rdm_preview = (
             *policy.can_rdm_preview,
@@ -55,7 +56,7 @@ def extend_permissions(policy):
         can_delete = (
             IfInState(
                 ["draft", "submitted", "approved", "revision_requested"],
-                [SameAs("can_rdm_curate"), UserWithRole("administrator")],
+                [*draft_deleters, UserWithRole("administrator")],
             ),
             # only through an accepted delete_published_record request; once deleted, an
             # administrator may restore it (RDM checks this permission for restore_record too)
@@ -68,12 +69,12 @@ def extend_permissions(policy):
     return IndividualWorkflowPermissions
 
 
-def publish_request():
+def publish_request(owners):
     return WorkflowRequest(
         requesters=[
             IfInState(
                 ["draft", "revision_requested"],
-                [IfHasReviewerRole([RecordOwners()])],
+                [IfHasReviewerRole(owners)],
             )
         ],
         recipients=[DynamicReviewer()],
@@ -85,32 +86,40 @@ def publish_request():
         ),
         events={
             CommentEventType.type_id: WorkflowEvent(
-                submitters=[RecordOwners(), DynamicReviewer()]
+                submitters=[*owners, DynamicReviewer()]
             )
         },
     )
 
 
-class IndividualWorkflowRequests(WorkflowRequestPolicy):
-    publish_draft = publish_request()
-    publish_new_version = publish_request()
-    publish_changed_metadata = publish_request()
-    publish_approved_draft = WorkflowRequest(
-        requesters=[IfInState("approved", [RecordOwners()])],
-        recipients=[AutoApprove()],
-        transitions=WorkflowTransitions(accepted="published"),
-    )
-    return_approved_draft = WorkflowRequest(
-        requesters=[IfInState("approved", [RecordOwners()])],
-        recipients=[AutoApprove()],
-        transitions=WorkflowTransitions(accepted="draft"),
-    )
-    # accepting makes the record a tombstone (its deletion_status); no state transition: a "deleted"
-    # state is not readable, the read permission is checked before RDM renders the tombstone
-    delete_published_record = WorkflowRequest(
-        requesters=[IfInState("published", [RecordOwners()])],
-        recipients=[UserWithRole("administrator")],
-    )
+def workflow_requests(owners):
+    """The requests of MBDB's workflows; `owners` are who submit, publish and ask to delete the record."""
+
+    class Requests(WorkflowRequestPolicy):
+        publish_draft = publish_request(owners)
+        publish_new_version = publish_request(owners)
+        publish_changed_metadata = publish_request(owners)
+        publish_approved_draft = WorkflowRequest(
+            requesters=[IfInState("approved", owners)],
+            recipients=[AutoApprove()],
+            transitions=WorkflowTransitions(accepted="published"),
+        )
+        return_approved_draft = WorkflowRequest(
+            requesters=[IfInState("approved", owners)],
+            recipients=[AutoApprove()],
+            transitions=WorkflowTransitions(accepted="draft"),
+        )
+        # accepting makes the record a tombstone (its deletion_status); no state transition: a "deleted"
+        # state is not readable, the read permission is checked before RDM renders the tombstone
+        delete_published_record = WorkflowRequest(
+            requesters=[IfInState("published", owners)],
+            recipients=[UserWithRole("administrator")],
+        )
+
+    return Requests
+
+
+IndividualWorkflowRequests = workflow_requests([RecordOwners()])
 
 
 individual_workflow = IndividualWorkflow(

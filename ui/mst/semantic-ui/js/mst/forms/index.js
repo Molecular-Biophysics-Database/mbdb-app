@@ -1,11 +1,13 @@
 import {
   DepositFormApp,
-  PublishButton,
   TabForm,
   parseFormAppConfig,
   useFormConfig,
 } from "@js/oarepo_ui/forms";
 import React, { useState } from "react";
+// not in @js/mbdb/forms: it loads the deposit state, which the section tests do not have
+import { PublishButton } from "@js/mbdb/forms/building-blocks/PublishButton";
+import { CommunityLabel } from "@js/mbdb/forms/building-blocks/CommunityLabel";
 import PropTypes from "prop-types";
 import ReactDOM from "react-dom";
 import { DeleteButton, SaveButton } from "@js/invenio_rdm_records";
@@ -124,6 +126,7 @@ const FormActions = () => {
         </div>
         {/* the steps that end the deposit, apart on the right */}
         <div className="mbdb-form-actions-end">
+          <CommunityLabel />
           {permissions?.can_delete_draft && (
             <DeleteButton icon={null} labelPosition={null} />
           )}

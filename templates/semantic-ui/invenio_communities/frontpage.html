@@ -1,0 +1,52 @@
+{#- MBDB override of invenio-communities' frontpage (/communities): in the style of the choose method
+    page, "New community" also for anonymous users (through the login). Keep the element ids and the
+    webpack entry in sync with upstream when upgrading. -#}
+{% extends "invenio_communities/base.html" %}
+
+{%- set title = _("Communities") -%}
+
+{%- block javascript %}
+  {{ super() }}
+  {{ webpack['invenio-communities-frontpage.js'] }}
+{%- endblock %}
+
+{%- block page_body %}
+{%- set new_community_url = config.COMMUNITIES_ROUTES['new'] %}
+<div class="mbdb-communities">
+  <div class="mbdb-communities-intro">
+    <div>
+      <h1>{{ _("Communities") }}</h1>
+      <p>
+        {{ _("Prepare depositions together with your colleagues. Create a community and invite them: every member edits the community's drafts, the author of a deposition or the community owner submits it for review.") }}
+      </p>
+    </div>
+    <a class="mbdb-communities-new"
+       href="{{ new_community_url if current_user.is_authenticated else url_for_security('login', next=new_community_url) }}">
+      {{ _("New community") }}
+    </a>
+  </div>
+
+  <form class="mbdb-communities-search" action="{{ url_for('invenio_communities.communities_search') }}" role="search">
+    <input type="text" name="q" placeholder="{{ _('Search communities') }}" aria-label="{{ _('Search communities') }}">
+    <button type="submit" aria-label="{{ _('Search') }}"><i class="search icon" aria-hidden="true"></i></button>
+  </form>
+
+  {%- if current_user.is_authenticated %}
+  <section>
+    <div class="mbdb-communities-heading">
+      <h2>{{ _("My communities") }}</h2>
+      <a href="{{ url_for('invenio_app_rdm_users.communities') }}">{{ _("See all") }}</a>
+    </div>
+    <div id="user-communities"></div>
+  </section>
+  {%- endif %}
+
+  <section>
+    <div class="mbdb-communities-heading">
+      <h2>{{ _("New communities") }}</h2>
+      <a href="{{ url_for('invenio_communities.communities_search') }}">{{ _("See all") }}</a>
+    </div>
+    <div id="new-communities"></div>
+  </section>
+</div>
+{%- endblock page_body %}

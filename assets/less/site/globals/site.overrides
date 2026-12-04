@@ -919,7 +919,9 @@ body {
     border-color: @mbdbYellow;
   }
 }
-#dashboard-user-header-container {
+// the community pages' header (no id of its own) as the dashboard's
+#dashboard-user-header-container,
+.ui.container.page-subheader-outer:has(.community-header) {
   background: @mbdbSectionBackground;
 
   .ui.secondary.pointing.menu {
@@ -947,7 +949,8 @@ body {
     }
   }
 }
-#dashboard-user-header-container ~ .ui.container {
+#dashboard-user-header-container ~ .ui.container,
+.ui.container.page-subheader-outer:has(.community-header) ~ .ui.container {
   .ui.search.button,
   .ui.search.button:hover,
   .ui.search.button:focus {
@@ -982,6 +985,159 @@ body {
       font-size: 1rem;
       font-weight: 500;
     }
+  }
+}
+
+/* Community pages: plain tabs as the dashboard's, the title as its heading */
+.ui.container.page-subheader-outer:has(.community-header) {
+  .ui.secondary.pointing.menu .item > .icon {
+    display: none;
+  }
+  .community-header .ui.small.header {
+    font-family: "Jost", sans-serif;
+    font-size: 1.75rem;
+    font-weight: 500;
+    color: @mbdbDark;
+  }
+  .community-image img {
+    border-radius: 0.5rem;
+  }
+}
+
+/* Communities page (/communities), in the style of the choose method page */
+.mbdb-communities {
+  .mbdb-landing-width();
+  padding: 3rem 2rem 8rem;
+  color: @mbdbDark;
+
+  @media all and (min-width: 1024px) {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+
+  h1,
+  h2 {
+    margin: 0;
+    font-family: "Jost", sans-serif;
+    font-weight: 500;
+    color: @mbdbDark;
+  }
+  h1 {
+    margin-bottom: 0.75rem;
+    font-size: 2rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+  p {
+    max-width: 48rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+  section + section {
+    margin-top: 3rem;
+  }
+
+  // the community cards (rendered by invenio-communities): bordered as the method cards
+  .ui.cards > .card {
+    border: 1px solid @mbdbDark;
+    border-radius: 0.28571429rem;
+    box-shadow: none;
+    transition: background-color 150ms;
+
+    &:hover {
+      background-color: @mbdbSectionBackground;
+      box-shadow: none;
+      transform: none;
+    }
+    > .image {
+      padding: 1rem 1rem 0;
+      background: none;
+
+      > img {
+        width: 4rem;
+        height: 4rem;
+        object-fit: cover;
+        border-radius: 0.28571429rem;
+      }
+    }
+    > .content {
+      border-top: none;
+
+      > .header {
+        font-family: "Jost", sans-serif;
+        font-size: 1.25rem;
+        font-weight: 500;
+        color: @mbdbDark;
+      }
+      > .description {
+        color: @mbdbDark;
+      }
+    }
+  }
+}
+.mbdb-communities-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.mbdb-communities-new {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 1.5rem;
+  font-size: 1.125rem;
+  color: @white;
+  background-color: @mbdbDark;
+  border-radius: 0.28571429rem;
+  transition: background-color 150ms;
+
+  &:hover {
+    color: @white;
+    background-color: fade(@mbdbDark, 75%);
+  }
+}
+.mbdb-communities-search {
+  display: flex;
+  max-width: 32rem;
+  margin: 2rem 0 3rem;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0 1rem;
+    font: inherit;
+    color: @mbdbDark;
+    border: 1px solid @mbdbDark;
+    border-right: 0;
+    border-radius: 0.28571429rem 0 0 0.28571429rem;
+  }
+  button {
+    width: 48px;
+    height: 40px;
+    color: @white;
+    background-color: @mbdbDark;
+    border: 0;
+    border-radius: 0 0.28571429rem 0.28571429rem 0;
+    cursor: pointer;
+
+    &:hover {
+      background-color: fade(@mbdbDark, 75%);
+    }
+  }
+}
+.mbdb-communities-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  a {
+    color: @mbdbDark;
+    text-decoration: underline;
   }
 }
 
@@ -1022,6 +1178,16 @@ body {
     gap: 0.75rem;
     padding: 0;
     list-style: none;
+  }
+}
+.mbdb-methods-community {
+  margin: -0.75rem 0 1.5rem;
+  font-size: 1.125rem;
+
+  a {
+    color: @mbdbDark;
+    font-weight: 500;
+    text-decoration: underline;
   }
 }
 .mbdb-method {

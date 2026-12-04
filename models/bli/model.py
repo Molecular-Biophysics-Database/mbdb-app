@@ -31,6 +31,7 @@ from ..synthetic import SYNTHETIC_METADATA_CUSTOMIZATIONS
 # same file metadata as MST (identical schema in mbdb-app-rdm-12)
 from ..mst.files import FileMetadataComponent, FileMetadataServiceMixin, MstFileServiceConfigMixin
 from common.internal_relations import FreshInternalRelationsComponent
+from common.workflows.community import CommunityDraftComponent
 from .serializers import DataCiteJSONSerializer, ISO690CitationSerializer
 
 # TODO: Consider letting users add an image/icon for the model,
@@ -68,6 +69,7 @@ bli_model = model(
         PrependMixin("RecordService", FileMetadataServiceMixin),
         AddToList("record_service_components", FileMetadataComponent),
         AddToList("record_service_components", FreshInternalRelationsComponent),
+        AddToList("record_service_components", CommunityDraftComponent),
 
         *facet_customizations(BLI_FACETS),
         *TEXT_SEARCH_CUSTOMIZATIONS,

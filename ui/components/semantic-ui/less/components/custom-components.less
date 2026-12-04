@@ -13,6 +13,8 @@ nrp ui components create <component-type> <component-name>
 // re-review CSS rule): this file compiles standalone, without theme vars.
 @mbdbErrorColor: #db2828;
 @mbdbMutedColor: rgba(0, 0, 0, 0.6);
+@mbdbCommunityColor: #023850;
+@mbdbCommunityBg: #edf5f8;
 // The old mbdb-app-rdm-12 record view's field-name colour
 // (mbdbv-name-value-item-name): accent blue, bold.
 @mbdbLabelColor: #62a9d9;
@@ -736,6 +738,17 @@ button.mbdb-link.mbdb-error-text {
   }
   > .mbdb-form-actions-end {
     margin-left: auto;
+  }
+  // the draft's work community, before Delete and the publish request
+  .ui.label.mbdb-form-community {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0 1em;
+    font-size: 1rem;
+    font-weight: 400;
+    color: @mbdbCommunityColor;
+    background-color: @mbdbCommunityBg;
   }
   // the read-only form's "Read-only review" tag: as tall and as wide-padded
   // as the buttons beside it
