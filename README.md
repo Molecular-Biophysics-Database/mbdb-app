@@ -75,6 +75,8 @@ with an rdm-12 instance or other projects. The ports are set in `variables`:
 - `s3-init` creates the `default` bucket once; without it uploads fail with `NoSuchBucket`. Large files are uploaded
   in parts from the browser straight to S3, which needs the CORS rules `S3_BUCKET_CORS_RULES` in `invenio.cfg`
   (applied by `invenio s3 create-bucket`).
+- Metadata-only records are off (`allow_metadata_only_records=False` in `configure_files`): every record
+  carries files, so a draft without files reports just "Missing uploaded files."
 - In local development (`FLASK_DEBUG`, set by `./run.sh run`) all emails go to Mailpit, open
   http://127.0.0.1:8125 to read them.
 
