@@ -8,6 +8,8 @@ from typing import override
 from invenio_i18n import gettext
 from invenio_i18n import lazy_gettext as _
 from invenio_notifications.services.uow import NotificationOp
+from invenio_requests.customizations import CommentEventType
+from invenio_requests.proxies import current_events_service
 from oarepo_requests.actions.generic import OARepoAcceptAction
 from oarepo_requests.actions.publish_changed_metadata import (
     PublishChangedMetadataSubmitAction,
@@ -30,6 +32,8 @@ from oarepo_requests.types import (
     PublishDraftRequestType,
     PublishNewVersionRequestType,
 )
+
+from common.workflows.generators import DynamicReviewer
 
 from .titles import request_title
 
@@ -57,8 +61,42 @@ class ReviewAcceptNotificationBuilder(PublishDraftRequestAcceptNotificationBuild
     type = "mbdb-review-request-event.accept"
 
 
+def assign_reviewers(request):
+    """Preselects everyone with the receiving role as the request's reviewers."""
+    receiver = request.receiver
+    if receiver is not None and "group" in receiver.reference_dict:
+        # shortcut: not limited to REQUESTS_REVIEWERS_MAX_NUMBER (15), raise it if a role
+        # gets more members, otherwise the list cannot be edited in the UI
+        request.reviewers = [user for user in receiver.resolve().users if user.active]
+
+
+def forward_to_reviewers(request, topic, identity, uow):
+    """The community's PI approved a member's draft (common/workflows/community.py, IfPIReview): the
+    request goes on to the method reviewers, still submitted, the draft still locked."""
+    # by the PI, while still the receiver: as a commenter the PI then gets the reviewers' comments too
+    current_events_service.create(
+        identity,
+        request.id,
+        {"payload": {"content": gettext("Approved by the PI of the community, sent to the method reviewers.")}},
+        CommentEventType,
+        uow=uow,
+    )
+    request.receiver = DynamicReviewer().reference_receivers(record=topic)[0]
+    assign_reviewers(request)
+    uow.register(NotificationOp(ReviewSubmitNotificationBuilder.build(request=request)))
+
+
 class ReviewAcceptAction(MakeTopicDraftMixin, PublishMixin, OARepoAcceptAction):
     name = _("Accept")
+
+    @override
+    def execute(self, identity, uow, *args, **kwargs):
+        receiver = self.request.receiver
+        if receiver is not None and "community_role" in receiver.reference_dict:
+            # the PI's approval, not the reviewers' acceptance: no transition, the request stays open
+            forward_to_reviewers(self.request, self.topic, identity, uow)
+            return
+        super().execute(identity, uow, *args, **kwargs)
 
     @override
     def apply(self, identity, uow, *args, **kwargs):
@@ -79,13 +117,7 @@ class ReviewSubmitMixin:
     @override
     def apply(self, identity, uow, *args, **kwargs):
         self.request["title"] = request_title(self.topic)
-        receiver = self.request.receiver
-        if receiver is not None and "group" in receiver.reference_dict:
-            # shortcut: not limited to REQUESTS_REVIEWERS_MAX_NUMBER (15), raise it if a role
-            # gets more members, otherwise the list cannot be edited in the UI
-            self.request.reviewers = [
-                user for user in receiver.resolve().users if user.active
-            ]
+        assign_reviewers(self.request)
         super().apply(identity, uow, *args, **kwargs)
         uow.register(
             NotificationOp(
