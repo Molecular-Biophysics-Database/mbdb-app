@@ -1,7 +1,7 @@
 # app_data
 
-Data loaded whenever a new instance of MBDB is set up. Currently this only includes vocabularies
-(rdm-12: `common/fixtures`).
+Data loaded whenever a new instance of MBDB is set up: the vocabularies (rdm-12: `common/fixtures`) and, for
+local development, work communities with their members (`communities/`).
 
 ## Loading
 
@@ -12,6 +12,20 @@ The vocabularies are loaded by `./run.sh services setup` (also part of `./run.sh
 ```
 
 `invenio.cfg` loads them sequentially (`MAX_VOCABULARIES_PARALLEL_WORKERS = 1`).
+
+## Communities (`communities/<slug>/`)
+
+`community.yaml` (slug, metadata, access, members), `page.html` (About), `curation_policy.html` and `logo.png`.
+Loaded by
+
+```bash
+./run.sh invenio shell scripts/setup_community.py lab59
+```
+
+after `scripts/setup_roles.py test-users`: missing member accounts get the password of `mbdb_user@email.cz`,
+the members become exactly those listed, the one with `role: owner` is the PI. Safe to run repeatedly.
+`lab59` - the Laboratory of Structure and Function of Biomolecules (IBT CAS), PI Jan Dohnálek, 9 members.
+Their emails are real: local development only (Mailpit), a server would email them.
 
 ## Configuring the loader (`vocabularies.yaml`)
 
@@ -92,4 +106,4 @@ format. `grants/convert_grants.py` looks up the funders' ROR ids on api.ror.org.
 
 ---
 
-Last updated: 2026-12-04, Tim Kadlec
+Last updated: 2026-12-05, Tim Kadlec
