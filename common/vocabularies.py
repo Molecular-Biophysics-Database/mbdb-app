@@ -7,6 +7,7 @@ marshmallow schema mixins registered in the model YAML through
 
 from __future__ import annotations
 
+import re
 from typing import TYPE_CHECKING, Any
 
 import marshmallow
@@ -84,6 +85,35 @@ def _ensure_vocabulary_item(
         service.read(system_identity, item_id)
     except (PIDDoesNotExistError, NoResultFound):
         service.create(system_identity, fetch(item_id))
+
+
+ROR_ID = re.compile(r"^0[a-z0-9]{6}[0-9]{2}$")
+UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+
+
+def organization_reference(value: dict[str, Any]) -> dict[str, Any]:
+    """Return ``{ id }`` of an ``affiliations`` vocabulary item for an organization: from ROR, an
+    existing item, or a new custom item (``common.ror.create_custom``) for a name not in ROR.
+
+    A ``name`` that is a ROR id or an item's uuid is taken as the id: invenio's community settings form
+    sends what it did not suggest itself as ``{ name }`` (ui: mbdb/communities/MetadataOrganizations).
+    """
+    from common.ror import create_custom
+
+    item_id = value.get("id")
+    name = " ".join(str(value.get("name") or "").split())
+    if not item_id and (ROR_ID.match(name) or UUID.match(name)):
+        item_id = name
+    if item_id:
+        try:
+            ensure_affiliation_id({"id": item_id})
+            return {"id": item_id}
+        except marshmallow.ValidationError:
+            if not name or name == item_id:
+                raise
+    if not name:
+        raise marshmallow.ValidationError({"organizations": ["An organization needs a name."]})
+    return {"id": create_custom("affiliations", name)["id"]}
 
 
 class AutoCreateAffiliationsMixin(marshmallow.Schema):

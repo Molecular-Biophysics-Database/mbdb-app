@@ -1,0 +1,37 @@
+{#- A user asks for a community (common/requests/community_founding.py); the administrators accept or
+    decline it here. Its topic is the user who asks, so invenio-app-rdm renders this, not a record's page. -#}
+{% extends "invenio_requests/details/index.html" %}
+
+{% set title = invenio_request.title %}
+{% set active_dashboard_menu_item = 'requests' %}
+
+{%- block request_header %}
+  {%- set p = invenio_request.payload or {} %}
+  <div class="flex wrap space-between">
+    <div class="mb-10">
+      <a href="{{ url_for('invenio_app_rdm_users.requests') }}" class="ui small button labeled icon rel-mr-1">
+        <i class="ui icon left arrow" aria-hidden="true"></i>
+        {{ _("Back to requests") }}
+      </a>
+    </div>
+    <div id="request-actions" class="flex align-items-center ml-auto mb-10">
+      {%- if request_is_accepted and p.community %}
+      <a href="{{ url_for('invenio_app_rdm_communities.communities_detail', pid_value=p.community) }}" class="ui small button">{{ _("View community") }}</a>
+      {%- endif %}
+    </div>
+  </div>
+
+  <h2 class="ui header">{{ _("Community founding") }}</h2>
+  <dl class="mbdb-name-value-list">
+    <dt>{{ _("Community") }}</dt><dd>{{ p.community_name }}</dd>
+    <dt>{{ _("Community URL") }}</dt><dd>/communities/{{ p.community or p.community_slug }}</dd>
+    <dt>{{ _("PI") }}</dt><dd>{{ p.full_name }}</dd>
+    <dt>{{ _("Research group") }}</dt><dd>{{ p.research_group }}</dd>
+    <dt>{{ _("Institution") }}</dt><dd>{{ p.institution }}</dd>
+    <dt>{{ _("Why a community") }}</dt><dd class="mbdb-pre-line">{{ p.reason }}</dd>
+  </dl>
+  {%- if not request_is_accepted %}
+  <p class="text-muted">{{ _("Accepting creates the community with the user as its PI (community owner).") }}</p>
+  {%- endif %}
+  <div class="ui divider"></div>
+{%- endblock request_header %}

@@ -1,0 +1,18 @@
+{#- To the administrators: a user asks for a community (common/requests/community_founding.py) -#}
+{% import "invenio_notifications/email/_community_founding.jinja" as cf %}
+{% set request = notification.context.request %}
+{% set payload = request.payload or {} %}
+{% set link = request.links.self_html %}
+{% set text = _("{name} asks for the community '{community}' in MBDB. If you accept, the community is created with them as its PI.").format(name=payload.full_name, community=payload.community_name) %}
+
+{%- block subject -%}
+{{ _("MBDB: {name} asks for the community '{community}'").format(name=payload.full_name, community=payload.community_name) }}
+{%- endblock subject -%}
+
+{%- block html_body -%}
+{{ cf.html(text, link, _("Accept or decline the request"), payload) }}
+{%- endblock html_body -%}
+
+{%- block plain_body -%}
+{{ cf.plain(text, link, _("Accept or decline the request"), payload) }}
+{%- endblock plain_body -%}

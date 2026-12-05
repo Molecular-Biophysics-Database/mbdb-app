@@ -1,4 +1,4 @@
-{#- MBDB copy of invenio-communities' community header (keep in sync when upgrading): "New deposition"
+{#- MBDB copy of invenio-communities' community header (keep in sync when upgrading): "New community deposition"
     to the choice of the method instead of RDM's "New upload" (/uploads/new is RDM's own form, not
     MBDB's), and oarepo-communities' "Add sub-community". A copy, not an extension: under this name it
     is found with any APP_THEME (./run.sh sets ["semantic-ui"], invenio.cfg ["mbdb-app", "oarepo", ...]). -#}
@@ -124,6 +124,7 @@
                 </div>
               {% endif %}
 
+              {#- the PI's institution: the community's organizations (ROR / affiliations vocabulary) #}
               {% if community_ui["metadata"]["organizations"] %}
                 <div class="inline-computer" id="organizations-list" data-organizations='{{ community_ui["metadata"]["organizations"] | tojson }}'></div>
               {% endif %}
@@ -147,7 +148,7 @@
           {%- if permissions.can_submit_record %}
             <a href="{{ url_for('choose_method.choose_method', community=community_ui['slug']) }}"
                class="ui button rel-mt-1 mbdb-dashboard-new">
-              {{ _("New deposition") }}
+              {{ _("New community deposition") }}
             </a>
           {%- else %}
             <div class="ui icon inline-block" data-tooltip="{{_('Only community members can add depositions.')}}">

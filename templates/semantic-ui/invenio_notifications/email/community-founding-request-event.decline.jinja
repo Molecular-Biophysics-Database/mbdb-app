@@ -1,0 +1,18 @@
+{#- To the user: their community request was declined (common/requests/community_founding.py) -#}
+{% import "invenio_notifications/email/_community_founding.jinja" as cf %}
+{% set request = notification.context.request %}
+{% set payload = request.payload or {} %}
+{% set link = request.links.self_html %}
+{% set text = _("Your request for the community '{community}' has been declined. The request page may tell you why.").format(community=payload.community_name) %}
+
+{%- block subject -%}
+{{ _("MBDB: your community request has been declined") }}
+{%- endblock subject -%}
+
+{%- block html_body -%}
+{{ cf.html(text, link, _("View request")) }}
+{%- endblock html_body -%}
+
+{%- block plain_body -%}
+{{ cf.plain(text, link, _("View request")) }}
+{%- endblock plain_body -%}

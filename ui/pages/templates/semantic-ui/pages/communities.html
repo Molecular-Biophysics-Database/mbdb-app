@@ -1,0 +1,48 @@
+{% set title = _("Communities") %}
+{% extends config.BASE_TEMPLATE %}
+
+{#- how work communities behave: common/workflows/community.py, invenio.cfg (configure_communities) #}
+{%- block page_body %}
+<div class="mbdb-page">
+  <h1>{{ title }}</h1>
+  <p>{{ _("A community is a research group preparing its depositions together. It is led by its PI (principal investigator), everyone else in it is a member.") }}</p>
+
+  <div class="mbdb-page-boxes">
+    <section>
+      <h2>{{ _("Founding a community") }}</h2>
+      <ul class="mbdb-dash-list">
+        <li>{% trans url=url_for('mbdb_pages.request_community') %}The PI of a research group asks for a community: <a href="{{ url }}">Request a community</a> with its name and URL, who you are, which research group you lead and why you want it. Once an MBDB administrator accepts the request, the community is created and you are its PI.{% endtrans %}</li>
+        <li>{{ _("The institution from the request is shown on the community page; the PI can change it in the community settings.") }}</li>
+        <li>{{ _("The PI manages the community personally, the administration can not be handed over to another member.") }}</li>
+      </ul>
+    </section>
+    <section>
+      <h2>{{ _("Members") }}</h2>
+      <ul class="mbdb-dash-list">
+        <li>{{ _("The PI invites people from the community's Members tab, or accepts their request to join. Only people with an MBDB account and a public profile can be found there (the email address stays hidden).") }}</li>
+        <li>{{ _("A person may be a member of several communities, e.g. with several affiliations.") }}</li>
+        <li>{{ _("The PI removes members from the Members tab.") }}</li>
+      </ul>
+    </section>
+  </div>
+
+  <h2>{{ _("Records in a community") }}</h2>
+  <ul class="mbdb-dash-list">
+    <li>{{ _("Start a deposition with \"New community deposition\" on the community page. Every member sees and edits the community's drafts.") }}</li>
+    <li>{{ _("The author of a draft or the PI submits it for review and publishes it once the reviewers accept it, as outside communities.") }}</li>
+    <li>{{ _("The PI has full rights over the community's records; a draft is deleted by its author or the PI.") }}</li>
+    <li>{{ _("A record made outside a community can join one: its author asks on the record's page and the PI accepts, or the PI asks and the author accepts. The author has to be a member of the community.") }}</li>
+    <li>{{ _("A record can move to another community: its author or the PI asks on the record's page, the PI of the other community accepts.") }}</li>
+    <li>{{ _("The PI can remove a record from the community on its page: its author then manages it alone again.") }}</li>
+  </ul>
+
+  <h2>{{ _("Leaving a community") }}</h2>
+  <ul class="mbdb-dash-list">
+    <li>{{ _("Who leaves keeps their published records (\"My records\"), but loses their drafts in the community and can not delete its records. The PI can invite them back to finish a draft.") }}</li>
+    <li>{{ _("Moving to another institution? Add your new email address to your account before you leave.") }}</li>
+  </ul>
+
+  <h2>{{ _("Changing the PI") }}</h2>
+  <p>{% trans contact=url_for('mbdb_pages.contact') %}A community always has a PI. When its PI leaves, the statutory representative of the institution asks us to hand the community over to a new PI, with an electronically signed letter (<a href="{{ contact }}">contact us</a>). Until then the members can deposit, but nobody can add or remove members. Communities are not deleted; if necessary, we move their records elsewhere. A community still holding records or drafts can not be deleted.{% endtrans %}</p>
+</div>
+{%- endblock page_body %}
