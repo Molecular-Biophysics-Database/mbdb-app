@@ -16,7 +16,9 @@ from invenio_i18n import lazy_gettext as _
 from invenio_rdm_records.services.generators import IfRecordDeleted, RecordOwners
 from invenio_records_permissions.generators import SameAs
 from invenio_requests.customizations import CommentEventType
+from oarepo_communities.services.permissions.generators import TargetCommunityRole
 from oarepo_config import IndividualWorkflow
+from oarepo_requests.services.permissions.generators import IfRequestedBy
 from oarepo_requests.services.permissions.generators import RequestActive
 from oarepo_workflows import (
     AutoApprove,
@@ -26,13 +28,14 @@ from oarepo_workflows import (
     WorkflowTransitions,
 )
 from oarepo_workflows.requests.events import WorkflowEvent
+from oarepo_workflows.requests.generators.record_owners import RecordOwnersForRecipients
 from oarepo_workflows.services.permissions.generators import UserWithRole
 
-from .generators import DynamicReviewer, IfHasReviewerRole
+from .generators import AnyCommunityOwner, DynamicReviewer, IfHasReviewerRole
 
 
 def extend_permissions(policy, draft_deleters=(SameAs("can_rdm_curate"),)):
-    """`draft_deleters`: who delete drafts besides administrators (the community workflow: their creator)."""
+    """`draft_deleters`: who delete drafts besides administrators (the community workflow: their creator while a member, and the PI)."""
     class IndividualWorkflowPermissions(policy):
         can_rdm_preview = (
             *policy.can_rdm_preview,
@@ -69,7 +72,8 @@ def extend_permissions(policy, draft_deleters=(SameAs("can_rdm_curate"),)):
     return IndividualWorkflowPermissions
 
 
-def publish_request(owners):
+def publish_request(owners, recipients=None):
+    """`recipients`: the method reviewers, unless given (the community workflow: maybe its PI first)."""
     return WorkflowRequest(
         requesters=[
             IfInState(
@@ -77,7 +81,7 @@ def publish_request(owners):
                 [IfHasReviewerRole(owners)],
             )
         ],
-        recipients=[DynamicReviewer()],
+        recipients=recipients or [DynamicReviewer()],
         transitions=WorkflowTransitions(
             submitted="submitted",
             accepted="approved",
@@ -92,13 +96,14 @@ def publish_request(owners):
     )
 
 
-def workflow_requests(owners):
-    """The requests of MBDB's workflows; `owners` are who submit, publish and ask to delete the record."""
+def workflow_requests(owners, review_recipients=None):
+    """The requests of MBDB's workflows; `owners` are who submit, publish and ask to delete the record,
+    `review_recipients` who get the publish requests (publish_request)."""
 
     class Requests(WorkflowRequestPolicy):
-        publish_draft = publish_request(owners)
-        publish_new_version = publish_request(owners)
-        publish_changed_metadata = publish_request(owners)
+        publish_draft = publish_request(owners, review_recipients)
+        publish_new_version = publish_request(owners, review_recipients)
+        publish_changed_metadata = publish_request(owners, review_recipients)
         publish_approved_draft = WorkflowRequest(
             requesters=[IfInState("approved", owners)],
             recipients=[AutoApprove()],
@@ -119,7 +124,28 @@ def workflow_requests(owners):
     return Requests
 
 
-IndividualWorkflowRequests = workflow_requests([RecordOwners()])
+def add_to_community_request(requesters, recipients=None):
+    """common/requests/add_to_community.py: the author asks the community's PI, a PI asks the author;
+    `recipients` replace them (the community workflow: a move, the target community's PI accepts)."""
+    return WorkflowRequest(
+        requesters=requesters,
+        recipients=recipients
+        or [
+            IfRequestedBy(
+                requesters=[RecordOwners()],
+                then_=[TargetCommunityRole("owner")],
+                else_=[RecordOwnersForRecipients()],
+            )
+        ],
+    )
+
+
+class IndividualWorkflowRequests(workflow_requests([RecordOwners()])):
+    add_to_community = add_to_community_request(
+        [IfInState(["draft", "published"], [RecordOwners(), AnyCommunityOwner()])]
+    )
+    # nobody starts it here (the record is in no community), but its accept ends in this workflow
+    remove_from_community = WorkflowRequest(requesters=[], recipients=[AutoApprove()])
 
 
 individual_workflow = IndividualWorkflow(
