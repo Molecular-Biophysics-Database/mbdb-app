@@ -31,12 +31,19 @@ See the official docs: [Customize templates](https://inveniordm.docs.cern.ch/ope
 
 - **semantic-ui/invenio_communities/frontpage.html**  
   The communities page (`/communities`) in the style of the choose method page (styles `.mbdb-communities*`
-  in `assets/less/site/globals/site.overrides`). "New community" is shown to everybody, anonymous users
-  go through the login.
+  in `assets/less/site/globals/site.overrides`). "New community" is shown to PIs (who may create communities,
+  `permissions.can_create`) and to anonymous users, who go through the login; the other users get "Request a
+  community" (`/communities-request`, `ui/pages`), which asks the administrators for one.
 
+- **semantic-ui/invenio_communities/details/settings/base.html**  
+  The community settings menu without "Submission policy": Invenio's review and submission policies
+  (curators, managers, publishing without review) do not apply in MBDB. The PI's review policy is in
+  Profile, "Review policy" (see [workflows](../common/workflows/README.md#communitypy)).
 - **semantic-ui/invenio_communities/details/header.html**, **oarepo/invenio_communities/details/header.html**  
-  The community page header: "New deposition" leads to the choice of the method with the community
-  (instead of RDM's "New upload"). See [workflows](../common/workflows/README.md#communitypy).
+  The community page header: "New community deposition" leads to the choice of the method with the community
+  (instead of RDM's "New upload"); the PI's institution is shown as RDM's organizations list (the
+  community's organizations, ROR / affiliations vocabulary items).
+  See [workflows](../common/workflows/README.md#communitypy).
   `semantic-ui/...` is a full copy of invenio-communities' header (keep in sync when upgrading): an override
   under `oarepo/` alone is not used locally, `./run.sh` (oarepo-cli) sets `INVENIO_APP_THEME=["semantic-ui"]`
   instead of invenio.cfg's `["mbdb-app", "oarepo", "semantic-ui"]`. With the latter, `oarepo/...` (it only
@@ -45,6 +52,17 @@ See the official docs: [Customize templates](https://inveniordm.docs.cern.ch/ope
 - **semantic-ui/invenio_communities/records/index.html**  
   A copy of invenio-app-rdm's community records tab (keep in sync when upgrading): the members see the
   community's drafts too. See [workflows](../common/workflows/README.md#communitypy).
+
+- **semantic-ui/invenio_requests/community_founding/index.html**  
+  The page of a request for a community (its name and URL, who asks, research group, institution, why),
+  where the administrators accept or decline it; once accepted, it links to the created community. See
+  [requests](../common/requests/README.md#community_foundingpy). Its emails:
+  `invenio_notifications/email/community-founding-request-event.*.jinja` (common part `_community_founding.jinja`).
+
+- **semantic-ui/mbdb_requests/add_to_community.html**  
+  The "Add to a community" form of the record page (included by each method's `record_detail/main.html`
+  before `mst/record_detail/publish_approved.html`, whose script sends it). See
+  [requests](../common/requests/README.md#add_to_communitypy).
 
 - **oarepo/invenio_app_rdm/users/header.html**  
   The dashboard header: "New deposition" and "Records" instead of "New upload" and "Uploads".
@@ -63,4 +81,4 @@ See the official docs: [Customize templates](https://inveniordm.docs.cern.ch/ope
 
 ---
 
-Last updated: 2026-12-04, Tim Kadlec
+Last updated: 2026-12-05, Tim Kadlec
