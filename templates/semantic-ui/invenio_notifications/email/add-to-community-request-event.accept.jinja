@@ -1,0 +1,17 @@
+{#- To who asked: the record joined the community (common/requests/add_to_community.py) -#}
+{% import "invenio_notifications/email/_community_founding.jinja" as cf %}
+{% set request = notification.context.request %}
+{% set link = request.links.self_html %}
+{% set text = _("Your request has been accepted, the record is in the community now: {title}.").format(title=request.title) %}
+
+{%- block subject -%}
+{{ _("MBDB: the record joined the community") }}
+{%- endblock subject -%}
+
+{%- block html_body -%}
+{{ cf.html(text, link, _("Open the request")) }}
+{%- endblock html_body -%}
+
+{%- block plain_body -%}
+{{ cf.plain(text, link, _("Open the request")) }}
+{%- endblock plain_body -%}

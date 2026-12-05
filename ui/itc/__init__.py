@@ -26,7 +26,7 @@ from oarepo_ui.overrides.components import UIComponentImportMode
 from oarepo_ui.proxies import current_oarepo_ui
 
 from common.requests.waiting import waiting_requests_count
-from common.ui import IncompleteDraftPreviewMixin, CitationComponent, DraftIncompleteComponent, PlainUiModelMixin, TombstoneMixin, ReviewFormMixin, ReviewOnlyFormComponent
+from common.ui import AddToCommunityComponent, IncompleteDraftPreviewMixin, CitationComponent, DraftIncompleteComponent, PlainUiModelMixin, TombstoneMixin, ReviewFormMixin, ReviewOnlyFormComponent
 from models.mst.files import FileMetadataFormComponent
 
 
@@ -53,6 +53,7 @@ class ItcUIResourceConfig(RecordsUIResourceConfig):
         DraftIncompleteComponent,
         CitationComponent,
         ReviewOnlyFormComponent,
+        AddToCommunityComponent,
     ]
 
 

@@ -8,6 +8,7 @@ from invenio_records_resources.services.errors import PermissionDeniedError
 from marshmallow import ValidationError
 
 from common.datacite import iso690_citation
+from common.requests.add_to_community import user_communities
 from common.workflows.generators import reviewer_role
 from oarepo_runtime import current_runtime
 from oarepo_runtime.typing import record_from_result
@@ -133,3 +134,24 @@ class TombstoneMixin:
             return not_found_error(error)
         # the template masks the remover and formats the date (it also serves RDM's /records/<id>)
         return render_template("invenio_app_rdm/records/tombstone.html", record={"id": record.get("id"), "tombstone": tombstone.dump(), "pids": record.get("pids") or {}}), 410
+
+
+class AddToCommunityComponent(UIResourceComponent):
+    """The communities offered by the "Add to a community" / "Move to another community" form
+    (mbdb_requests/add_to_community.html): the author's communities on their own record, the communities
+    the user leads (PI) on someone else's; never the record's own. common/requests/add_to_community.py
+    checks the choice again."""
+
+    def before_ui_detail(self, *, api_record, identity, render_kwargs, **kwargs):
+        record = record_from_result(api_record)
+        owner = record.parent.access.owned_by
+        own = owner is not None and str(owner.owner_id) == str(identity.id)
+        current = record.parent.communities.ids
+        # from the database, not the identity's (cached) needs; no deleted communities
+        communities = [
+            {"id": str(c.id), "title": (c.json or {}).get("metadata", {}).get("title") or c.slug}
+            for c in user_communities(identity.id, None if own else "owner")
+            if str(c.id) not in current
+        ] if identity.id is not None else []
+        render_kwargs["extra_context"]["in_community"] = bool(current)
+        render_kwargs["extra_context"]["add_to_communities"] = sorted(communities, key=lambda c: c["title"].lower())

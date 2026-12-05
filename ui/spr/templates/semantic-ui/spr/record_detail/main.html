@@ -3,6 +3,8 @@
 {%- set active_request = ((record.data.get("expanded") or {}).get("requests") or []) | selectattr("status", "equalto", "submitted") | first -%}
 {#- the owner of a published record asks an administrator to delete it; offered only while no such request is open #}
 {%- set delete_request = ((record.data.get("expanded") or {}).get("request_types") or []) | selectattr("type_id", "equalto", "delete_published_record") | first if not is_draft -%}
+{#- a record may be asked to join a community or move to another one (templates/semantic-ui/mbdb_requests/add_to_community.html) #}
+{%- set add_request = ((record.data.get("expanded") or {}).get("request_types") or []) | selectattr("type_id", "equalto", "add_to_community") | first -%}
 {#- In the frame of the request page: view_url links to the whole record page, request_url is left out (the request is the page around it). review_url: the reviewer of the method reviews a draft in the form, read only, at the edit page route (its edit_html link exists only for who may edit) (common.ui.ReviewOnlyFormComponent); no quotes in comments inside the tag, JinjaX parses them #}
 <RecordHeader
   d={{ d }}
@@ -22,6 +24,7 @@
   {%- if permissions.can_update_draft %} <a href="{{ record_ui["links"]["edit_html"] }}">{{ _("Continue editing") }}</a>{% endif %}</p>
 </div>
 {% endif %}
+{% include "mbdb_requests/add_to_community.html" %}
 {% include "mst/record_detail/publish_approved.html" %}
 <RecordInformation d={{ d }} citation={{ extra_context.citation }} />
 
