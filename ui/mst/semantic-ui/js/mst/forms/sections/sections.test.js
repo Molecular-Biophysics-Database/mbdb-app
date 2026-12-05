@@ -26,6 +26,10 @@ jest.mock("react-searchkit", () =>
     .requireActual("@js/mbdb/forms/building-blocks/testUtils")
     .mockReactSearchkit(() => "uid")
 );
+// Measurements' raw-data import reads the saved draft's id from the deposit store
+jest.mock("react-redux", () => ({
+  useSelector: (select) => select({ deposit: { record: { id: "draft-1" } } }),
+}));
 jest.mock("@js/mbdb/forms/shared/VocabularyFields/MbdbVocabularyField", () =>
   jest
     .requireActual("@js/mbdb/forms/building-blocks/testUtils")

@@ -23,6 +23,21 @@ the template does not touch them later.
 - `semantic-ui/js/<model>/` - the React entry points of the deposit form (`forms`) and the search (`search`)
 - `webpack.py` - registration of the JS entry points
 
+The MST Measurements section, and the Files section once a `…MSTTrace(s)RawData.xlsx` is uploaded, show "Fill from instrument files" (`mst/.../sections/RawDataImport.jsx`,
+logic in `sections/rawData.js`). It calls `/api/mst-raw-data/<draft id>` (see `models/README.md`) and
+shows the warnings, the MST traces and the dose-response charts. The depositor then picks what the
+exports cannot tell from the record's own entities, chemical environments and results, and from the
+`constants.js` lists (LED color, container). It fills the measurements, the data analyses and the
+instrument settings, replacing the existing measurements or adding to them. Don't name a file in a
+folder like a component in another case (`rawDataImport.js` beside `RawDataImport.jsx`): macOS
+resolves `./RawDataImport` to either one.
+
+The MST "Add a file" form fills the required file details it can tell from the chosen file
+(`guessFileMetadata` in `sections/fileMetadata.js`): text or binary from the extension, the creation
+date from the file itself (an xlsx's zip header, a PDF's `/CreationDate`), and for NanoTemper exports,
+recognized by name, the context, origin, software and a description. It never overwrites what the
+depositor typed and says which fields it filled.
+
 ## Shared components (`components`)
 
 `components/semantic-ui/js` is the `@js` webpack alias, used by all models:

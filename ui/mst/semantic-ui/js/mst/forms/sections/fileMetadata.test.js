@@ -1,5 +1,8 @@
 import {
   fileUiModel,
+  guessFileMetadata,
+  pdfCreationDate,
+  zipEntryDate,
   isComplete,
   toFormikErrors,
   toPayload,
@@ -13,7 +16,12 @@ it("needs every required field", () => {
     content_type: "Text",
     processing_steps: [{ name: "export", description: "to xlsx" }],
   };
-  const required = ["creation_date", "originates_from", "context", "content_type"];
+  const required = [
+    "creation_date",
+    "originates_from",
+    "context",
+    "content_type",
+  ];
   expect(isComplete(metadata, required)).toBe(true);
   expect(isComplete({ ...metadata, context: undefined }, required)).toBe(false);
   // processing steps are optional, but a step given needs name and description
@@ -72,4 +80,59 @@ it("takes processing step labels from data analysis", () => {
     child: steps.child,
   });
   expect(model.children.metadata.children.description.required).toBe(false);
+});
+
+// the first 14 bytes of a real MO.Affinity export (record 1, exported 2026-08-04)
+const XLSX_HEAD = [
+  0x50, 0x4b, 0x03, 0x04, 0x14, 0x00, 0x00, 0x00, 0x08, 0x00, 0x75, 0x92, 0x04,
+  0x5d,
+];
+const fileOf = (name, bytes) => {
+  const f = new File([new Uint8Array(bytes)], name);
+  // jsdom's File has no arrayBuffer/text
+  f.slice = (a, b) => ({
+    arrayBuffer: async () => new Uint8Array(bytes.slice(a, b)).buffer,
+  });
+  f.text = async () => String.fromCharCode(...bytes);
+  return f;
+};
+
+describe("reading a file's creation date", () => {
+  it("takes an xlsx's date from its zip header", () => {
+    expect(zipEntryDate(new Uint8Array(XLSX_HEAD).buffer)).toBe("2026-08-04");
+    expect(zipEntryDate(new Uint8Array([1, 2, 3]).buffer)).toBeUndefined();
+  });
+  it("takes a PDF's date from /CreationDate", () => {
+    expect(
+      pdfCreationDate("<< /CreationDate (D:20260804182830+02'00') >>")
+    ).toBe("2026-08-04");
+    expect(pdfCreationDate("%PDF-1.4")).toBeUndefined();
+  });
+});
+
+describe("guessFileMetadata", () => {
+  it("fills a NanoTemper export's required details", async () => {
+    const guess = await guessFileMetadata(
+      fileOf("Lys max_MSTTraceRawData.xlsx", XLSX_HEAD)
+    );
+    expect(guess).toEqual({
+      content_type: "Binary",
+      creation_date: "2026-08-04",
+      context: "Raw measurement data",
+      originates_from: "Instrument software",
+      recommended_software: "MO.Affinity Analysis",
+      description: "MST traces, exported from MO.Affinity Analysis",
+    });
+  });
+  it("tells a fit result from raw data", async () => {
+    const guess = await guessFileMetadata(
+      fileOf("x_CompareResultsRawData.xlsx", XLSX_HEAD)
+    );
+    expect(guess.context).toBe("Derived measurement data");
+  });
+  it("only guesses what it can tell about any other file", async () => {
+    expect(await guessFileMetadata(fileOf("notes.csv", [65]))).toEqual({
+      content_type: "Text",
+    });
+  });
 });
