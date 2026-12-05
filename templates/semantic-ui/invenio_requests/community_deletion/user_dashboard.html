@@ -1,0 +1,35 @@
+{#- The PI asks to delete their community (common/requests/community_deletion.py); the administrators accept
+    or decline it here. Its topic is the community, so invenio-app-rdm renders user_dashboard.html. -#}
+{% extends "invenio_requests/details/index.html" %}
+
+{% set title = invenio_request.title %}
+{% set active_dashboard_menu_item = 'requests' %}
+
+{%- block request_header %}
+  {%- set p = invenio_request.payload or {} %}
+  {%- set accepted = invenio_request.status == "accepted" %}
+  <div class="flex wrap space-between">
+    <div class="mb-10">
+      <a href="{{ url_for('invenio_app_rdm_users.requests') }}" class="ui small button labeled icon rel-mr-1">
+        <i class="ui icon left arrow" aria-hidden="true"></i>
+        {{ _("Back to requests") }}
+      </a>
+    </div>
+    <div id="request-actions" class="flex align-items-center ml-auto mb-10">
+      {%- if not accepted and p.community_slug %}
+      <a href="{{ url_for('invenio_app_rdm_communities.communities_detail', pid_value=p.community_slug) }}" class="ui small button">{{ _("View community") }}</a>
+      {%- endif %}
+    </div>
+  </div>
+
+  <h2 class="ui header">{{ _("Community deletion") }}</h2>
+  <dl class="mbdb-name-value-list">
+    <dt>{{ _("Community") }}</dt><dd>{{ p.community_name }}</dd>
+    <dt>{{ _("Community URL") }}</dt><dd>/communities/{{ p.community_slug }}</dd>
+    <dt>{{ _("Why delete it") }}</dt><dd class="mbdb-pre-line">{{ p.reason }}</dd>
+  </dl>
+  {%- if invenio_request.is_open %}
+  <p class="text-muted">{{ _("Accepting deletes the community. A community that still holds records or drafts, or has open invitations or membership requests, is not deleted: the records are moved first.") }}</p>
+  {%- endif %}
+  <div class="ui divider"></div>
+{%- endblock request_header %}

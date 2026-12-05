@@ -1,0 +1,18 @@
+{#- To the administrators: a PI asks to delete their community (common/requests/community_deletion.py) -#}
+{% import "invenio_notifications/email/_community_founding.jinja" as cf %}
+{% set request = notification.context.request %}
+{% set payload = request.payload or {} %}
+{% set link = request.links.self_html %}
+{% set text = _("The PI of the community '{community}' asks to delete it: {reason}").format(community=payload.community_name, reason=payload.reason) %}
+
+{%- block subject -%}
+{{ _("MBDB: request to delete the community '{community}'").format(community=payload.community_name) }}
+{%- endblock subject -%}
+
+{%- block html_body -%}
+{{ cf.html(text, link, _("Accept or decline the request")) }}
+{%- endblock html_body -%}
+
+{%- block plain_body -%}
+{{ cf.plain(text, link, _("Accept or decline the request")) }}
+{%- endblock plain_body -%}
