@@ -80,8 +80,8 @@ def write_tokens(users):
 
 
 def setup_test_users(password_hash, roles):
-    # two depositors without roles: user2 e.g. as the invited member of user's community
-    users = [setup_test_user(name, password_hash) for name in ("user", "user2")]
+    # depositors without roles: pi e.g. as the PI of a test community, user and user2 as its members
+    users = [setup_test_user(name, password_hash) for name in ("user", "user2", "pi")]
     users += [setup_test_user(role.name, password_hash, role) for role in roles]
     write_tokens(users)
 
