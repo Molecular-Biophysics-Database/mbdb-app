@@ -99,7 +99,8 @@ There is no ORCID login in rdm-14 yet; locally you log in with email and passwor
 | User | Role |
 |---|---|
 | `mbdb_user@email.cz` | none, a depositor |
-| `mbdb_user2@email.cz` | none, a second depositor, e.g. a member of `mbdb_user`'s community |
+| `mbdb_user2@email.cz` | none, a second depositor, e.g. a member of `mbdb_pi`'s community |
+| `mbdb_pi@email.cz` | none, e.g. the PI (owner) of a test community |
 | `mbdb_reviewer_mst@email.cz`, `mbdb_reviewer_bli@email.cz`, `mbdb_reviewer_mp@email.cz` | `reviewer_<method>` |
 | `mbdb_editor@email.cz` | `editor` |
 | `mbdb_administrator@email.cz` | `administrator` (also gets the administration pages) |
@@ -108,7 +109,9 @@ It also writes a REST token for each new test user to `~/Desktop/mbdb_localdev_t
 When a new model is added (or a test user is added to `roles.py`), the development server creates its
 reviewer role and test user on start, with the password of `mbdb_user@email.cz`
 (`common/workflows/roles.py`). In production run the script without `test-users` and add people with
-`invenio roles add <email> <role>`. What the roles may do is described in
+`invenio roles add <email> <role>`. Communities are asked for on `/communities-request` and created when an
+administrator accepts the request; an administrator changes a community's PI in its Members tab or with
+`scripts/change_pi.py`. What the roles may do is described in
 [common/workflows/README.md](common/workflows/README.md).
 
 ### DOI (DataCite)
@@ -231,4 +234,4 @@ To get drafts with realistic data use `common/samples/upload_data.py` (see [comm
 
 ---
 
-Last updated: 2026-12-04, Tim Kadlec
+Last updated: 2026-12-05, Tim Kadlec
