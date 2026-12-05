@@ -1,0 +1,36 @@
+{#- A record joins a community, moves to another one, or leaves it (common/requests/add_to_community.py).
+    add_request: set in <method>/record_detail/main.html, only while the user may ask and no such request
+    is open; the choices and in_community: common.ui.AddToCommunityComponent. remove_request: the PI
+    gives the record back to its author, at once. -#}
+{%- set communities = extra_context.add_to_communities or [] -%}
+{%- set moving = extra_context.in_community -%}
+{%- set remove_request = ((record.data.get("expanded") or {}).get("request_types") or []) | selectattr("type_id", "equalto", "remove_from_community") | first -%}
+{%- if add_request and communities %}
+<form class="ui segment form mbdb-request-form" data-create-url="{{ add_request.links.actions.create }}">
+  {%- if moving %}
+  <h2 class="ui small header">{{ _("Move to another community") }}</h2>
+  <p>{{ _("The record leaves its community for the chosen one, whose PI has to accept it. The members of the chosen community then see and edit its drafts.") }}</p>
+  {%- else %}
+  <h2 class="ui small header">{{ _("Add to a community") }}</h2>
+  <p>{{ _("The record joins the community: its members can see and edit its drafts. The community's PI, or the author when the PI asks, has to accept it. The author has to be a member of the community.") }}</p>
+  {%- endif %}
+  <div class="inline field">
+    <label for="add-to-community">{{ _("Community") }}</label>
+    <select id="add-to-community" name="community" class="ui dropdown" required>
+      {%- for community in communities %}
+      <option value="{{ community.id }}">{{ community.title }}</option>
+      {%- endfor %}
+    </select>
+  </div>
+  <div class="ui negative message" role="alert" hidden>{{ _("The request could not be sent, please try again.") }}</div>
+  <button type="submit" class="ui button">{{ _("Ask to move") if moving else _("Ask to add") }}</button>
+</form>
+{%- endif %}
+{%- if remove_request %}
+<form class="ui segment form mbdb-request-form" data-create-url="{{ remove_request.links.actions.create }}">
+  <h2 class="ui small header">{{ _("Remove from the community") }}</h2>
+  <p>{{ _("The record leaves the community: its author manages it alone again, the members no longer see its drafts.") }}</p>
+  <div class="ui negative message" role="alert" hidden>{{ _("The record could not be removed, please try again.") }}</div>
+  <button type="submit" class="ui button">{{ _("Remove from the community") }}</button>
+</form>
+{%- endif %}

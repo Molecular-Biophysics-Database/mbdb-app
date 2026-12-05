@@ -1,0 +1,17 @@
+{#- To who accepts the request: the community's PI, or the author when a PI asks (common/requests/add_to_community.py) -#}
+{% import "invenio_notifications/email/_community_founding.jinja" as cf %}
+{% set request = notification.context.request %}
+{% set link = request.links.self_html %}
+{% set text = _("You are asked to accept a record into a community: {title}. Once you accept, the members of the community see and edit its drafts.").format(title=request.title) %}
+
+{%- block subject -%}
+{{ _("MBDB: a record asks to join your community") }}
+{%- endblock subject -%}
+
+{%- block html_body -%}
+{{ cf.html(text, link, _("Accept or decline the request")) }}
+{%- endblock html_body -%}
+
+{%- block plain_body -%}
+{{ cf.plain(text, link, _("Accept or decline the request")) }}
+{%- endblock plain_body -%}
