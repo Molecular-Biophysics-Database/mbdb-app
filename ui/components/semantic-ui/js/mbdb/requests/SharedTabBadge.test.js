@@ -17,11 +17,11 @@ const badges = () =>
     b.textContent,
   ]);
 
-it("puts the Requests tab's count on Shared with me, once", () => {
+it("puts the Requests tab's count on My requests, once", () => {
   page(2);
   decorateSharedTab();
   decorateSharedTab();
-  expect(badges()).toEqual([["Shared with me 2", "2"]]);
+  expect(badges()).toEqual([["My requests 2", "2"]]);
 });
 
 it("adds nothing when nothing waits", () => {
