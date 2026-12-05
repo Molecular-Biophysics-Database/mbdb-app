@@ -1053,6 +1053,8 @@ body {
     > .image {
       padding: 1rem 1rem 0;
       background: none;
+      // invenio's frontpage gives the logo box a fixed height (16.53rem, 21.76rem, 70vw), for a big logo
+      height: auto !important;
 
       > img {
         width: 4rem;
@@ -1315,7 +1317,7 @@ body {
   margin-top: 2rem;
 
   @media all and (min-width: 1024px) {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   > section {
     padding: 1rem;
@@ -1380,5 +1382,16 @@ body {
 
   > li::before {
     content: "- ";
+  }
+}
+
+// form sections (invenio's AccordionField): the caret stays centred in the title, collapsed or open
+.ui.accordion.invenio-accordion-field .title:not(.ui) {
+  display: flex;
+  align-items: center;
+
+  .icon {
+    float: none;
+    margin: 0 0 0 auto;
   }
 }
