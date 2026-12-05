@@ -1,0 +1,45 @@
+# The work community of the Laboratory of Structure and Function of Biomolecules (IBT CAS), loaded by
+# scripts/setup_community.py; page.html (About), curation_policy.html and logo.png next to this file.
+# Sources: https://www.ibt.cas.cz/cs/vyzkumne-laboratore/laborator-struktury-a-funkce-biomolekul/
+#          https://sites.google.com/site/pragueprotein/
+slug: lab59
+access:
+  visibility: public
+  member_policy: closed
+  members_visibility: public
+metadata:
+  title: Laboratory of Structure and Function of Biomolecules
+  type:
+    id: laboratory
+  website: https://www.ibt.cas.cz/
+  description: >-
+    Research community of the Laboratory of Structure and Function of Biomolecules at the Institute of
+    Biotechnology of the Czech Academy of Sciences, focusing on structural biology, biophysics and
+    molecular mechanisms.
+  organizations:
+    # ROR: Czech Academy of Sciences, Institute of Biotechnology
+    - id: 00wzqmx94
+custom_fields:
+  workflow: community
+
+# The only members: local accounts with the password of mbdb_user@email.cz. One owner, the PI.
+members:
+  - email: jan.dohnalek@ibt.cas.cz
+    name: Ing. Jan Dohnálek, Ph.D.
+    role: owner
+  - email: kristyna.adamkova@ibt.cas.cz
+    name: Ing. Kristýna Adámková, Ph.D.
+  - email: jarmila.duskova@ibt.cas.cz
+    name: Mgr. Jarmila Dušková, Dr.
+  - email: jindrich.hasek@ibt.cas.cz
+    name: RNDr. Jindřich Hašek, DrSc.
+  - email: petr.kolenko@ibt.cas.cz
+    name: prof. Ing. Petr Kolenko, Ph.D.
+  - email: tomas.koval@ibt.cas.cz
+    name: Mgr. Tomáš Kovaľ, Ph.D.
+  - email: tereza.skalova@ibt.cas.cz
+    name: RNDr. Tereza Skálová, Ph.D.
+  - email: jiri.srogon@ibt.cas.cz
+    name: Mgr. Jiří Srogoň
+  - email: maria.trundova@ibt.cas.cz
+    name: Mgr. Mária Trundová, Ph.D.
