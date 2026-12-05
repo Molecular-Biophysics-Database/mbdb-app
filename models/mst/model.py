@@ -25,6 +25,7 @@ from ..text_search import TEXT_SEARCH_CUSTOMIZATIONS, TEXT_SEARCH_TYPES
 from ..synthetic import SYNTHETIC_METADATA_CUSTOMIZATIONS
 from .files import FileMetadataComponent, FileMetadataServiceMixin, MstFileServiceConfigMixin
 from common.internal_relations import FreshInternalRelationsComponent
+from common.requests.draft_requests import DraftRequestsComponent
 from common.workflows.community import CommunityDraftComponent
 from .serializers import DataCiteJSONSerializer, ISO690CitationSerializer
 
@@ -64,6 +65,7 @@ mst_model = model(
         AddToList("record_service_components", FileMetadataComponent),
         AddToList("record_service_components", FreshInternalRelationsComponent),
         AddToList("record_service_components", CommunityDraftComponent),
+        AddToList("record_service_components", DraftRequestsComponent),
 
         *facet_customizations(MST_FACETS),
         *TEXT_SEARCH_CUSTOMIZATIONS,
