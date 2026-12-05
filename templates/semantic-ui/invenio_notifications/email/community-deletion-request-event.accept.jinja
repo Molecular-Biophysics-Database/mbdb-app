@@ -1,0 +1,18 @@
+{#- To the PI: their community was deleted (common/requests/community_deletion.py) -#}
+{% import "invenio_notifications/email/_community_founding.jinja" as cf %}
+{% set request = notification.context.request %}
+{% set payload = request.payload or {} %}
+{% set link = request.links.self_html %}
+{% set text = _("Your request has been accepted: the community '{community}' has been deleted.").format(community=payload.community_name) %}
+
+{%- block subject -%}
+{{ _("MBDB: the community '{community}' has been deleted").format(community=payload.community_name) }}
+{%- endblock subject -%}
+
+{%- block html_body -%}
+{{ cf.html(text, link, _("View the request")) }}
+{%- endblock html_body -%}
+
+{%- block plain_body -%}
+{{ cf.plain(text, link, _("View the request")) }}
+{%- endblock plain_body -%}
