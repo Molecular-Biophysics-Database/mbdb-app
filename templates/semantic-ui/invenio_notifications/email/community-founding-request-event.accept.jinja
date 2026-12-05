@@ -1,0 +1,18 @@
+{#- To the user: their community was created, they are its PI (common/requests/community_founding.py) -#}
+{% import "invenio_notifications/email/_community_founding.jinja" as cf %}
+{% set request = notification.context.request %}
+{% set payload = request.payload or {} %}
+{% set link = invenio_url_for("invenio_app_rdm_communities.communities_detail", pid_value=payload.community) if payload.community else request.links.self_html %}
+{% set text = _("Your request has been accepted: the community '{community}' has been created and you are its PI. Invite the members of your group from its Members tab.").format(community=payload.community_name) %}
+
+{%- block subject -%}
+{{ _("MBDB: your community '{community}' is ready").format(community=payload.community_name) }}
+{%- endblock subject -%}
+
+{%- block html_body -%}
+{{ cf.html(text, link, _("Open the community")) }}
+{%- endblock html_body -%}
+
+{%- block plain_body -%}
+{{ cf.plain(text, link, _("Open the community")) }}
+{%- endblock plain_body -%}

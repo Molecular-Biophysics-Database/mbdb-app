@@ -1,6 +1,7 @@
 {#- MBDB override of invenio-communities' frontpage (/communities): in the style of the choose method
-    page, "New community" also for anonymous users (through the login). Keep the element ids and the
-    webpack entry in sync with upstream when upgrading. -#}
+    page; instead of "New community" "Request a community" (ui/pages, /communities-request, through the
+    login for anonymous users): nobody creates communities directly (invenio.cfg). Keep the element ids and the webpack
+    entry in sync with upstream when upgrading. -#}
 {% extends "invenio_communities/base.html" %}
 
 {%- set title = _("Communities") -%}
@@ -17,14 +18,23 @@
     <div>
       <h1>{{ _("Communities") }}</h1>
       <p>
-        {{ _("Prepare depositions together with your colleagues. Create a community and invite them: every member edits the community's drafts, the author of a deposition or the community owner submits it for review.") }}
+        {{ _("Prepare depositions together with your research group. The PI asks for the community and invites the group: every member edits the community's drafts, the author of a deposition or the PI submits it for review.") }}
+        <a href="{{ url_for('mbdb_pages.communities') }}">{{ _("How communities work") }}</a>
       </p>
     </div>
+    {%- set request_url = url_for('mbdb_pages.request_community') %}
     <a class="mbdb-communities-new"
-       href="{{ new_community_url if current_user.is_authenticated else url_for_security('login', next=new_community_url) }}">
-      {{ _("New community") }}
+       href="{{ request_url if current_user.is_authenticated else url_for_security('login', next=request_url) }}">
+      {{ _("Request a community") }}
     </a>
   </div>
+
+  {#- profiles made before ACCOUNTS_DEFAULT_USER_VISIBILITY was public: the PIs do not find them to invite #}
+  {%- if current_user.is_authenticated and (current_user.preferences or {}).get("visibility") == "restricted" %}
+  <div class="ui info message" role="status">
+    {% trans url=url_for('invenio_userprofiles.profile') %}Your profile is hidden, so the PI of a community can not find you to invite you. To be found, make it public in your <a href="{{ url }}">profile settings</a> (your email address stays hidden).{% endtrans %}
+  </div>
+  {%- endif %}
 
   <form class="mbdb-communities-search" action="{{ url_for('invenio_communities.communities_search') }}" role="search">
     <input type="text" name="q" placeholder="{{ _('Search communities') }}" aria-label="{{ _('Search communities') }}">

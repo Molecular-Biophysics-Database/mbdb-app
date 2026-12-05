@@ -1,0 +1,51 @@
+{% set title = _("Request a community") %}
+{% extends config.BASE_TEMPLATE %}
+
+{#- ui/pages request_community: the request goes to the MBDB administrators (common/requests/community_founding.py) #}
+{%- block page_body %}
+<div class="mbdb-page">
+  <h1>{{ title }}</h1>
+  <p>{% trans help=url_for('mbdb_pages.communities') %}A community belongs to a research group and is led by its PI (principal investigator), who asks for it here (<a href="{{ help }}">how communities work</a>). Once an MBDB administrator accepts the request, the community is created and you are its PI. You will get an email about the decision.{% endtrans %}</p>
+
+  <form method="post" class="ui form{{ ' error' if errors }}" action="{{ url_for('mbdb_pages.request_community') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+    {%- if errors %}
+    <div class="ui error message" role="alert">
+      {%- if errors.form %}{{ _("The page expired, please send the form again.") }}
+      {%- elif errors.community_slug == "taken" %}{{ _("This community URL is taken, please choose another one.") }}
+      {%- elif errors.community_slug == "invalid" %}{{ _("The community URL may contain only lowercase letters, numbers, dashes and underscores (2 to 100 characters).") }}
+      {%- else %}{{ _("Please fill in all the fields.") }}{% endif %}
+    </div>
+    {%- endif %}
+    {%- for name, label, placeholder in [
+      ("community_name", _("Name of the community"), _("e.g. Laboratory of Structural Biology")),
+      ("community_slug", _("Community URL: /communities/…"), _("e.g. lab-structural-biology")),
+      ("full_name", _("Your name"), ""),
+      ("research_group", _("Research group you lead"), _("e.g. Structural biology group, Dr. Novák")),
+    ] %}
+    <div class="required field{{ ' error' if errors[name] }}">
+      <label for="{{ name }}">{{ label }}</label>
+      <input type="text" id="{{ name }}" name="{{ name }}" value="{{ values[name] }}" placeholder="{{ placeholder }}" maxlength="300" required>
+    </div>
+    {%- endfor %}
+    {#- picked as the deposit form's affiliations, from ROR and MBDB's organizations (js/mbdb/request-community) #}
+    <div class="required field{{ ' error' if errors.institution }}">
+      <label>{{ _("Institution") }}</label>
+      <div id="institution-picker"></div>
+      <input type="hidden" id="institution" name="institution" value="{{ values.institution }}">
+      <input type="hidden" id="institution_id" name="institution_id" value="{{ values.institution_id }}">
+      <small>{{ _("Search the Research Organization Registry (ROR) with several words, e.g. \"Czech Academy biotechnology\". If your institution is not there, type its full name and choose it at the bottom of the list.") }}</small>
+    </div>
+    <div class="required field{{ ' error' if errors.reason }}">
+      <label for="reason">{{ _("Why do you want a community?") }}</label>
+      <textarea id="reason" name="reason" rows="5" maxlength="5000" required placeholder="{{ _('Who will deposit in it, which methods, ...') }}">{{ values.reason }}</textarea>
+    </div>
+    <button type="submit" class="ui primary button">{{ _("Send the request") }}</button>
+  </form>
+</div>
+{%- endblock page_body %}
+
+{%- block javascript %}
+  {{ super() }}
+  {{ webpack['request_community.js'] }}
+{%- endblock javascript %}
