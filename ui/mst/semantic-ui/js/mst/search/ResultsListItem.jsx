@@ -35,9 +35,16 @@ export const ResultsListItem = ({ result }) => {
   const contact = depositors?.principal_contact ?? {};
   const contactLine = [
     [contact.given_name, contact.family_name].filter(Boolean).join(" "),
-    (contact.affiliations ?? []).map(({ name }) => name).filter(Boolean).join(", "),
+    (contact.affiliations ?? [])
+      .map(({ name }) => name)
+      .filter(Boolean)
+      .join(", "),
   ].filter(Boolean);
-  const names = (items) => items.map(({ name }) => name).filter(Boolean).join(", ");
+  const names = (items) =>
+    items
+      .map(({ name }) => name)
+      .filter(Boolean)
+      .join(", ");
   // the work community of the record (common/workflows/community.py)
   const community = (result.parent?.communities?.entries ?? []).find(
     ({ id }) => id === result.parent?.communities?.default
@@ -54,7 +61,9 @@ export const ResultsListItem = ({ result }) => {
         </div>
       </div>
       {info.deposition_date && (
-        <div className="mbdb-result-row">{formatDate(info.deposition_date)}</div>
+        <div className="mbdb-result-row">
+          {formatDate(info.deposition_date)}
+        </div>
       )}
       {contactLine.length > 0 && (
         <div className="mbdb-result-row">{contactLine.join(" / ")}</div>
@@ -66,7 +75,10 @@ export const ResultsListItem = ({ result }) => {
       </Row>
       {community && (
         <Row label="Community">
-          <a className="mbdb-result-community" href={`/communities/${community.slug}`}>
+          <a
+            className="mbdb-result-community"
+            href={`/communities/${community.slug}`}
+          >
             {community.metadata?.title}
           </a>
         </Row>
@@ -74,6 +86,16 @@ export const ResultsListItem = ({ result }) => {
       <Row label="Method">{method}</Row>
       <Row label="Results">{names(results)}</Row>
       <Row label="Entities of interest">{names(entities)}</Row>
+      {/* a draft in a community's Records tab, not locked under review; edit_html only for who may edit */}
+      {result.is_draft &&
+        ["draft", "revision_requested"].includes(result.state) &&
+        result.links.edit_html && (
+          <div className="mbdb-result-row">
+            <a className="ui small button" href={result.links.edit_html}>
+              Edit
+            </a>
+          </div>
+        )}
     </article>
   );
 };

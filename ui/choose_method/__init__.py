@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from oarepo_workflows.services.permissions.generators import UserWithRole
 from flask import Blueprint, abort, current_app, g, render_template, request
 from flask_principal import PermissionDenied
 from invenio_communities.proxies import current_communities
@@ -26,7 +27,10 @@ def choose_method():
 
 
 def _is_member(community_id):
-    return any(n.method == "community" and n.value == str(community_id) for n in g.identity.provides)
+    """Members, and the site administrators, who manage every community without being seen in it."""
+    return any(n.method == "community" and n.value == str(community_id) for n in g.identity.provides) or bool(
+        set(UserWithRole("administrator").needs()) & g.identity.provides
+    )
 
 
 @pass_community(serialize=False)
