@@ -5,6 +5,7 @@ from copy import deepcopy
 import marshmallow as ma
 import pytest
 from flask import Flask
+from flask_babel import Babel
 
 from models.mst import mst_model
 
@@ -84,7 +85,9 @@ HEMOGLOBIN = {
 
 @pytest.fixture(scope="module")
 def entities_field():
-    with Flask(__name__).app_context():
+    app = Flask(__name__)
+    Babel(app)  # the schema's lazy messages; another test may have built them with the full app first
+    with app.app_context():
         metadata = mst_model.MetadataSchema()
         yield metadata.fields["general_parameters"].schema.fields["entities_of_interest"]
 
