@@ -16,6 +16,7 @@ import {
 } from "@js/mbdb/forms";
 import { MEASUREMENTS_PATH, MEASUREMENT_CONTAINERS } from "./constants";
 import { describeMeasurement, nextMeasurement } from "./measurement";
+import { RawDataImport } from "./RawDataImport";
 
 const MeasurementForm = ({ fieldPath }) => {
   const sample = `${fieldPath}.sample`;
@@ -81,32 +82,35 @@ const MeasurementsSectionComponent = () => {
   const { values } = useFormikContext();
   const reviewMode = useReviewMode();
   return (
-    <ModalArrayField
-      key={reviewMode ? "review" : "edit"}
-      fieldPath={MEASUREMENTS_PATH}
-      minItems={1}
-      withIds
-      navTitle="Measurements"
-      // numbered, so a long list of similar measurements stays traceable
-      navNumbered
-      itemLabel={(v) => describeMeasurement(v ?? {}) || "New measurement"}
-      newItemOptions={[
-        {
-          label: "measurement",
-          value: nextMeasurement(getIn(values, MEASUREMENTS_PATH)),
-        },
-      ]}
-      columns={[
-        { label: "Name", value: (v) => v?.name ?? "" },
-        { label: "Position", value: (v) => v?.position ?? "" },
-        { label: "Targets", value: (v) => amounts(v?.sample?.targets) },
-        { label: "Ligands", value: (v) => amounts(v?.sample?.ligands) },
-      ]}
-      detailGroups={MEASUREMENT_GROUPS}
-      detailProps={{ exclude: ["id", "name", "position"] }}
-      crumbNoun="measurement"
-      renderForm={(itemPath) => <MeasurementForm fieldPath={itemPath} />}
-    />
+    <>
+      {!reviewMode && <RawDataImport />}
+      <ModalArrayField
+        key={reviewMode ? "review" : "edit"}
+        fieldPath={MEASUREMENTS_PATH}
+        minItems={1}
+        withIds
+        navTitle="Measurements"
+        // numbered, so a long list of similar measurements stays traceable
+        navNumbered
+        itemLabel={(v) => describeMeasurement(v ?? {}) || "New measurement"}
+        newItemOptions={[
+          {
+            label: "measurement",
+            value: nextMeasurement(getIn(values, MEASUREMENTS_PATH)),
+          },
+        ]}
+        columns={[
+          { label: "Name", value: (v) => v?.name ?? "" },
+          { label: "Position", value: (v) => v?.position ?? "" },
+          { label: "Targets", value: (v) => amounts(v?.sample?.targets) },
+          { label: "Ligands", value: (v) => amounts(v?.sample?.ligands) },
+        ]}
+        detailGroups={MEASUREMENT_GROUPS}
+        detailProps={{ exclude: ["id", "name", "position"] }}
+        crumbNoun="measurement"
+        renderForm={(itemPath) => <MeasurementForm fieldPath={itemPath} />}
+      />
+    </>
   );
 };
 

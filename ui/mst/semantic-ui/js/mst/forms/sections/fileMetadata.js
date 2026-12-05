@@ -71,3 +71,70 @@ export const fileUiModel = (recordUiModel, required) => {
     node.required = required.includes(name);
   return { children: { metadata: { children: fields } } };
 };
+
+// What the add-file form can fill in itself from a chosen file, so the depositor
+// only checks it: NanoTemper (MO.Control / MO.Affinity) exports by their names,
+// text or binary by the extension, the creation date from the file's own
+// content (an xlsx is a zip whose entries carry their write time; a PDF has
+// /CreationDate). Fields it cannot tell stay empty.
+const NANOTEMPER = [
+  [/MSTTraces?RawData\.xlsx$/i, "Raw measurement data", "MST traces"],
+  [/CapillaryScanRawData\.xlsx$/i, "Raw measurement data", "Capillary scan"],
+  [/CapillaryShapeRawData\.xlsx$/i, "Raw measurement data", "Capillary shape"],
+  [
+    /CompareResultsRawData\.xlsx$/i,
+    "Derived measurement data",
+    "Dose-response and Kd fit",
+  ],
+  [/Report\.pdf$/i, "Derived measurement data", "Analysis report"],
+];
+const TEXT_FILE = /\.(csv|tsv|txt|dat|json|xml|md)$/i;
+const MAX_PDF_BYTES = 50 * 1024 * 1024;
+
+const isoDate = (y, m, d) =>
+  `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+
+// the DOS date of a zip's first entry (local file header bytes 12-13)
+export const zipEntryDate = (bytes) => {
+  const v = new DataView(bytes);
+  if (v.byteLength < 14 || v.getUint32(0, true) !== 0x04034b50)
+    return undefined;
+  const dos = v.getUint16(12, true);
+  const [y, m, d] = [1980 + (dos >> 9), (dos >> 5) & 15, dos & 31];
+  return m >= 1 && m <= 12 && d >= 1 ? isoDate(y, m, d) : undefined;
+};
+
+export const pdfCreationDate = (text) => {
+  const m = /\/CreationDate\s*\(D:(\d{4})(\d{2})(\d{2})/.exec(text);
+  return m ? isoDate(m[1], m[2], m[3]) : undefined;
+};
+
+const readCreationDate = async (file) => {
+  try {
+    if (/\.xlsx$/i.test(file.name))
+      return zipEntryDate(await file.slice(0, 30).arrayBuffer());
+    if (/\.pdf$/i.test(file.name) && file.size <= MAX_PDF_BYTES)
+      return pdfCreationDate(await file.text());
+  } catch {
+    // an unreadable file just leaves the date to the depositor
+  }
+  return undefined;
+};
+
+export const guessFileMetadata = async (file) => {
+  const [, context, description] =
+    NANOTEMPER.find(([pattern]) => pattern.test(file.name)) ?? [];
+  const guess = {
+    content_type: TEXT_FILE.test(file.name) ? "Text" : "Binary",
+    creation_date: await readCreationDate(file),
+    ...(context && {
+      context,
+      originates_from: "Instrument software",
+      recommended_software: "MO.Affinity Analysis",
+      description: `${description}, exported from MO.Affinity Analysis`,
+    }),
+  };
+  return Object.fromEntries(
+    Object.entries(guess).filter(([, value]) => value !== undefined)
+  );
+};

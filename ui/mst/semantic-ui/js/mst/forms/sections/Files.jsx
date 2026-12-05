@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { Formik, useFormikContext } from "formik";
 import { useDispatch, useSelector } from "react-redux";
@@ -43,12 +43,15 @@ import {
 } from "./DataAnalysis";
 import {
   fileUiModel,
+  guessFileMetadata,
   isComplete,
   toFormikErrors,
   toPayload,
 } from "./fileMetadata";
 import { pendingUploads } from "./newFile";
 import { startUpload } from "./uploader";
+import { isTraceExport } from "./rawData";
+import { RawDataImport } from "./RawDataImport";
 
 const FILE_GROUPS = [
   {
@@ -295,9 +298,33 @@ const AddFileModal = ({ draft, takenNames, onClose, onFailed }) => {
   const required = useRequiredFields();
   const [file, setFile] = useState(null);
   const [problem, setProblem] = useState(null);
+  // what was filled in from the chosen file: replaced when another file is
+  // chosen, unless the depositor changed it
+  const guessed = useRef({});
+  const [guessedFields, setGuessedFields] = useState([]);
   return (
     <Formik initialValues={{ metadata: {} }} onSubmit={() => {}}>
-      {({ values }) => {
+      {({ values, setFieldValue }) => {
+        const choose = async (chosen) => {
+          setFile(chosen);
+          setProblem(null);
+          if (!chosen) return;
+          const guess = await guessFileMetadata(chosen);
+          const current = values.metadata ?? {};
+          const filledIn = [];
+          for (const key of new Set([
+            ...Object.keys(guess),
+            ...Object.keys(guessed.current),
+          ])) {
+            const untouched =
+              !current[key] || current[key] === guessed.current[key];
+            if (!untouched) continue;
+            setFieldValue(`metadata.${key}`, guess[key]);
+            if (guess[key] !== undefined) filledIn.push(key);
+          }
+          guessed.current = guess;
+          setGuessedFields(filledIn);
+        };
         const upload = () => {
           if (!file) {
             setProblem("Choose a file.");
@@ -351,12 +378,16 @@ const AddFileModal = ({ draft, takenNames, onClose, onFailed }) => {
                 id="mbdb-new-file"
                 type="file"
                 hidden
-                onChange={(e) => {
-                  setFile(e.target.files?.[0] ?? null);
-                  setProblem(null);
-                }}
+                onChange={(e) => choose(e.target.files?.[0] ?? null)}
               />
             </Form.Field>
+            {guessedFields.length > 0 && (
+              <Message info visible size="small">
+                {`Filled in from the file: ${guessedFields
+                  .map((f) => f.replace(/_/g, " "))
+                  .join(", ")}. Please check them.`}
+              </Message>
+            )}
             <FileMetadataForm />
             {problem && (
               <Message negative visible>
@@ -663,6 +694,10 @@ const FilesSectionComponent = ({ record }) => {
   const uploading = Object.values(entries).filter(
     (f) => f.status === "uploading" || f.status === "pending"
   ).length;
+  // the measurements can be filled from an uploaded NanoTemper trace export
+  const hasTraces = Object.values(entries).some(
+    (f) => f.status === "finished" && isTraceExport(f.name)
+  );
 
   // leaving the page would stop the uploads
   useEffect(() => {
@@ -739,6 +774,7 @@ const FilesSectionComponent = ({ record }) => {
           <span className="mbdb-muted-text">{`${count} of ${maxFiles} files`}</span>
         </>
       )}
+      {!readOnly && hasTraces && !uploading && <RawDataImport />}
       {adding && (
         <FileDetailsProvider>
           <AddFileModal
