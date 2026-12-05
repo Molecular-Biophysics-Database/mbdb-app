@@ -31,6 +31,7 @@ from ..synthetic import SYNTHETIC_METADATA_CUSTOMIZATIONS
 # same file metadata as MST (identical schema in mbdb-app-rdm-12)
 from ..mst.files import FileMetadataComponent, FileMetadataServiceMixin, MstFileServiceConfigMixin
 from common.internal_relations import FreshInternalRelationsComponent
+from common.requests.draft_requests import DraftRequestsComponent
 from common.workflows.community import CommunityDraftComponent
 from .serializers import DataCiteJSONSerializer, ISO690CitationSerializer
 
@@ -70,6 +71,7 @@ spr_model = model(
         AddToList("record_service_components", FileMetadataComponent),
         AddToList("record_service_components", FreshInternalRelationsComponent),
         AddToList("record_service_components", CommunityDraftComponent),
+        AddToList("record_service_components", DraftRequestsComponent),
 
         *facet_customizations(SPR_FACETS),
         *TEXT_SEARCH_CUSTOMIZATIONS,
