@@ -100,6 +100,7 @@ a draft (`?preview=1`) only who may preview the draft, e.g. its owner.
   `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib`.
 - Images are read from the static folder, never over HTTP (the server would wait for itself).
 - The PDF template must not use CSS grid for the nested name/value lists: WeasyPrint takes minutes on them.
+- Tests: `tests/test_pdf_export.py` (wiring, the image fetcher's limits, the header buttons, rendering speed).
 
 ---
 
