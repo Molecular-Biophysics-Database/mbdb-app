@@ -96,7 +96,9 @@ the detailed record view (`templates/semantic-ui/MBDB/Record/RecordPdf.jinja`, w
 `record_detail/detailed.html`), rendered by WeasyPrint. Anyone who may see the record page may download it;
 a draft (`?preview=1`) only who may preview the draft, e.g. its owner.
 
-- WeasyPrint needs the Pango system library on the server. On macOS with Homebrew it is found only with
+- WeasyPrint needs the Pango system library and a font. The server image (`docker/Dockerfile.production`)
+  installs them (`libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fonts-liberation`; Liberation Sans
+  stands in for Arial). On macOS with Homebrew (`brew install pango`) it is found only with
   `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib`.
 - Images are read from the static folder, never over HTTP (the server would wait for itself).
 - The PDF template must not use CSS grid for the nested name/value lists: WeasyPrint takes minutes on them.

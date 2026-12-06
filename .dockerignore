@@ -2,3 +2,7 @@
 **/__pycache__
 **/__pypackages__
 **/node_modules
+.tools
+.invenio.private
+celerybeat-schedule*
+output.log
