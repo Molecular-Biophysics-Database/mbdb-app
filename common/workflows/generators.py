@@ -91,6 +91,32 @@ class AnyCommunityOwner(Generator):
         return dsl.Q("match_none")
 
 
+class OpenRequestReceiver(Generator):
+    """The receiver of an open request of `type_ids` on the record, e.g. the PI asked to add an author's
+    draft to their community: they decide on it, so they see it (the request page reads the draft)."""
+
+    def __init__(self, *type_ids):
+        super().__init__()
+        self.type_ids = type_ids
+
+    @override
+    def needs(self, record=None, **context):
+        if record is None or not record.get("id"):
+            return []
+        from common.requests.draft_requests import topic_requests  # common.requests imports the workflows
+
+        return [
+            need
+            for request in topic_requests(record["id"])
+            if request.type.type_id in self.type_ids and request.status == "submitted"
+            for need in request.receiver.get_needs(ctx=request.type.needs_context)
+        ]
+
+    @override
+    def query_filter(self, **context):
+        return dsl.Q("match_none")
+
+
 class NotAdministrator(Generator):
     """Denies site administrators, e.g. "Request membership": they manage every community without being
     a member, so they are never seen in one (invenio.cfg)."""

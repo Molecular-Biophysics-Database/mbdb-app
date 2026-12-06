@@ -20,7 +20,7 @@ from marshmallow import ValidationError
 import common.requests.add_to_community as add_to_community
 import common.requests.community_founding as founding
 import common.workflows.community as community
-from common.workflows.generators import AnyCommunityOwner
+from common.workflows.generators import AnyCommunityOwner, OpenRequestReceiver
 
 ADMIN_ROLE_ID = "test-administrator"
 COMMUNITY_ID = "6f1c2a8e-0000-4000-8000-000000000001"
@@ -139,6 +139,23 @@ def test_any_community_owner_is_the_logged_in_users_own_pi_roles(app):
         assert AnyCommunityOwner().needs() == [CommunityRoleNeed(COMMUNITY_ID, "owner")]
         g.identity = MEMBER
         assert AnyCommunityOwner().needs() == []
+
+
+def test_the_pi_asked_to_add_a_draft_reads_it_while_the_request_is_open(app, monkeypatch):
+    from invenio_requests.records.api import Request
+
+    def request(type_id, status):
+        return Request({"type": type_id, "status": status, "receiver": {"community_role": f"{COMMUNITY_ID}:owner"}})
+
+    monkeypatch.setattr(
+        "common.requests.draft_requests.topic_requests",
+        lambda pid: [request("add_to_community", "submitted"), request("publish_draft", "submitted")],
+    )
+    assert OpenRequestReceiver("add_to_community").needs(record={"id": "abc"}) == [CommunityRoleNeed(COMMUNITY_ID, "owner")]
+    monkeypatch.setattr(
+        "common.requests.draft_requests.topic_requests", lambda pid: [request("add_to_community", "accepted")]
+    )
+    assert OpenRequestReceiver("add_to_community").needs(record={"id": "abc"}) == []
 
 
 def test_both_workflows_know_the_community_requests(app):

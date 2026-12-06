@@ -138,7 +138,8 @@ Community roles (`configure_communities` in `invenio.cfg`): `owner` - the PI (pr
   or the PI asks, the target's PI accepts), and `remove_from_community` gives it back to its author (the PI,
   at once; `leave_community`). The forms are on the record page
   (`templates/semantic-ui/mbdb_requests/add_to_community.html`, the choices from
-  `common.ui.AddToCommunityComponent`, never the record's own community).
+  `common.ui.AddToCommunityComponent`, never the record's own community). While the request is open its
+  receiver reads the draft (`OpenRequestReceiver` in `can_rdm_preview`), the request page shows it.
 - The Records tab's draft cards have an "Edit" button (`ui/mst/.../search/ResultsListItem.jsx`) while the
   draft is not under review and the member may edit it (its `edit_html` link).
 - Users whose profile is hidden (made before `ACCOUNTS_DEFAULT_USER_VISIBILITY = "public"`) see a notice on
@@ -171,7 +172,8 @@ The custom (permission) generators: `DynamicReviewer` (the reviewers of the reco
 `reviewer_<model code>`; in rdm-12 it was taken from `metadata.resource_type`), `IfHasReviewerRole` and
 `AnyCommunityOwner` (the PI of any community, who may ask that a record outside communities joins theirs;
 in a request it takes the logged-in user's own owner needs, invenio does not pass the checked identity to
-generators, elsewhere one need per community).
+generators, elsewhere one need per community) and `OpenRequestReceiver` (the receiver of an open request
+of the given types on the record, e.g. the PI asked to add an author's draft to their community).
 
 ## policy.py
 
