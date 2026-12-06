@@ -1,6 +1,9 @@
 name: Build and test
 
-on: push
+# Paused: the CESNET GitLab package registry (gitlab.cesnet.cz) times out, so the dependency install
+# fails on every push. Run the tests by hand with the Dispatch workflow (manual.yaml); restore
+# `on: push` once the registry is reachable again.
+on: workflow_dispatch
 
 permissions:
   contents: read
