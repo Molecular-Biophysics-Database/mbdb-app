@@ -58,6 +58,10 @@ export const ChemicalPicker = ({ fieldPath, onPicked }) => {
       <MbdbVocabularyField
         fieldPath={fieldPath}
         vocabularyName="chemicals"
+        // the vocabulary's chemicals and PubChem's (common/pubchem.py); a
+        // PubChem pick is added to the vocabulary when the record is saved
+        suggestionAPIUrl="/api/pubchem/chemicals"
+        searchQueryParamName="q"
         describe={describeChemical}
         onPicked={onPicked}
         label={

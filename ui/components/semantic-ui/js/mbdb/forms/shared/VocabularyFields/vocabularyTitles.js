@@ -20,12 +20,15 @@ import axios from "axios";
 // local dump yet: when the vocabulary GET fails, the item is read from the
 // registry proxy instead (same title_l10n shape). Affiliations are ROR ids
 // (picked from /api/ror/affiliations or prefilled from ORCID), funders are ROR
-// ids too and awards are OpenAIRE projects (/api/openaire/awards); they are
-// created in the vocabulary only when the record is saved.
+// ids too, awards are OpenAIRE projects (/api/openaire/awards) and chemicals
+// may be PubChem compounds; they are created in the vocabulary only when the
+// record is saved.
 const FALLBACK_URLS = {
   affiliations: (id) => `/api/ror/affiliations/${encodeURIComponent(id)}`,
   funders: (id) => `/api/ror/funders/${encodeURIComponent(id)}`,
   awards: (id) => `/api/openaire/awards/${encodeURIComponent(id)}`,
+  // chemicals picked from PubChem (/api/pubchem/chemicals)
+  chemicals: (id) => `/api/pubchem/chemicals/${encodeURIComponent(id)}`,
 };
 
 // Invenio's built-in vocabularies have their own services and endpoints

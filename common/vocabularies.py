@@ -194,21 +194,62 @@ def manual_chemical_reference(value: dict[str, Any]) -> dict[str, Any]:
     return {"id": item.id}
 
 
-class AutoCreateChemicalMixin(marshmallow.Schema):
-    """Schema mixin for a chemical: a ``basic_information`` entered by hand becomes a ``chemicals`` item.
+def ensure_pubchem_chemical(chemical_id: str) -> None:
+    """Create a ``chemicals`` item from PubChem for an InChIKey id that is not in the vocabulary yet.
 
-    Without it the vocabulary relation can not load a value without an id, and the manual entry was
-    switched off in the form (``MANUAL_CHEMICALS_ENABLED``). A value without a title is left to the
-    relation, which reports it as before.
+    The chemical picker offers PubChem's compounds next to the vocabulary's (``common.pubchem``);
+    other ids (the vocabulary's, a manual chemical's uuid) are left to the relation.
+    """
+    from invenio_access.permissions import system_identity
+    from invenio_pidstore.errors import PIDDoesNotExistError
+    from invenio_vocabularies.proxies import current_service
+
+    from common.pubchem import INCHIKEY, PubChemError, PubChemNotFoundError, get_pubchem
+
+    if not chemical_id.startswith("inchikey:") or not INCHIKEY.match(chemical_id):
+        return
+    try:
+        current_service.read(system_identity, ("chemicals", chemical_id))
+        return
+    except PIDDoesNotExistError:
+        pass
+    try:
+        current_service.create(system_identity, get_pubchem(chemical_id))
+    except PubChemNotFoundError as e:
+        raise marshmallow.ValidationError(f"Chemical {chemical_id} is not in PubChem.") from e
+    except PubChemError as e:
+        raise marshmallow.ValidationError(f"Could not fetch chemical {chemical_id} from PubChem.") from e
+    current_service.indexer.refresh()  # the next copy of the chemical in the same record finds it
+
+
+class AutoCreateChemicalMixin(marshmallow.Schema):
+    """Schema mixin for a chemical: makes its ``basic_information`` a ``chemicals`` item.
+
+    A chemical picked from PubChem (an ``inchikey:`` id not in the vocabulary yet) is created from
+    PubChem; one entered by hand (a title, no id) is created from what was entered. Without it the
+    vocabulary relation can not load either. A value without a title is left to the relation, which
+    reports it as before. A chemical that can not be created is reported and left out, the rest of
+    the entity still loads (without ``valid_data`` marshmallow would drop it from a saved draft).
     """
 
     def load(self, data: Any, **kwargs: Any) -> Any:
+        """Create the chemical's vocabulary item before the relation loads it."""
         value = data.get("basic_information") if isinstance(data, dict) else None
-        if isinstance(value, dict) and not value.get("id") and (value.get("title") or {}).get("en", "").strip():
-            try:
+        try:
+            if isinstance(value, dict) and value.get("id"):
+                ensure_pubchem_chemical(value["id"])
+            elif isinstance(value, dict) and (value.get("title") or {}).get("en", "").strip():
                 data = {**data, "basic_information": manual_chemical_reference(value)}
-            except marshmallow.ValidationError as e:
-                raise marshmallow.ValidationError({"basic_information": e.normalized_messages()}) from e
+        except marshmallow.ValidationError as e:
+            messages = {"basic_information": e.messages}
+            rest = {key: v for key, v in data.items() if key != "basic_information"}
+            try:
+                loaded = super().load(rest, **kwargs)
+            except marshmallow.ValidationError as rest_error:
+                raise marshmallow.ValidationError(
+                    {**rest_error.normalized_messages(), **messages}, valid_data=rest_error.valid_data
+                ) from e
+            raise marshmallow.ValidationError(messages, valid_data=loaded) from e
         return super().load(data, **kwargs)
 
 

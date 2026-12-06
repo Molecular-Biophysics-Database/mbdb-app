@@ -57,6 +57,22 @@ funding field (invenio's, `mbdb/forms/sections/RecordInformation/FundingReferenc
 API: OpenAIRE Graph API<br>
 API Documentation: https://graph.openaire.eu/docs/apis/graph-api/
 
+### `pubchem.py`
+
+Live PubChem API for chemicals, API blueprint under `/api`, same pattern as `ror.py` (as rdm-12's `PubChemService`).
+The deposit form's chemical picker (`ui/.../shared/BasicInformation/ChemicalPicker.jsx`) searches
+`/api/pubchem/chemicals?q=`: the `chemicals` vocabulary first, then PubChem's compounds not in it yet, each with its
+title, formula, molecular weight (g/mol) and CID. An InChIKey query reads that compound. rdm-12's `name_type=word`
+search times out for common words ("acid"), so PubChem's autocomplete gives up to 5 names and each is read by its
+complete name, in parallel (about a second in all). `/api/pubchem/chemicals/<inchikey>` is the form's title lookup
+for a picked compound (`vocabularyTitles.js` `FALLBACK_URLS`). A down PubChem leaves the vocabulary's chemicals
+only. On save, `vocabularies.AutoCreateChemicalMixin` creates a picked compound (an `inchikey:` id not in the
+vocabulary, also one given only by its id through the API) from PubChem. Tests: `tests/test_pubchem.py`.
+
+API: PubChem PUG REST<br>
+API Documentation: https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest<br>
+Rate limit: 5 requests per second
+
 ### `vocabularies.py`
 
 - `init_vocabularies_custom_fields_mapping` - adds the vocabulary custom fields (`VOCABULARIES_CF` in
@@ -65,8 +81,10 @@ API Documentation: https://graph.openaire.eu/docs/apis/graph-api/
 - marshmallow schema mixins used by the models (registered in the model YAML through
   `marshmallow_schema_mixins`), auto-creation of picked affiliations (`AutoCreateAffiliationsMixin`) and of funders and awards
   (`AutoCreateFundingSchema`).
-- `AutoCreateChemicalMixin` (on every chemical type in `models/general_parameters-definitions-rdm.yaml`): as in
-  rdm-12, any depositor may add a chemical PubChem does not have. The form's "Enter manually" (`MANUAL_CHEMICALS_ENABLED`
+- `AutoCreateChemicalMixin` (on every chemical type in `models/general_parameters-definitions-rdm.yaml`): a chemical
+  picked from PubChem (an `inchikey:` id not in the vocabulary) is created from PubChem (`ensure_pubchem_chemical`,
+  see `pubchem.py`); one that can not be is reported and left out, the rest of the entity still loads. As in
+  rdm-12, any depositor may also add a chemical PubChem does not have. The form's "Enter manually" (`MANUAL_CHEMICALS_ENABLED`
   in `ui/.../shared/BasicInformation/chemical.js`) stores a name, formula, molecular weight and identifiers without an
   id; on save the server creates a `chemicals` vocabulary item from them (as the system, with a uuid id), or reuses
   an item with the same name and facts, and keeps only its id. Tests: `tests/test_manual_chemicals.py`.
