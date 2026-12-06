@@ -3,7 +3,8 @@
   SPDX-License-Identifier: MIT
 #}
 {#- MBDB override of invenio_app_rdm/header_login.html (RDM 14): adds the
-    "My MBDB" dashboard link and the requests waiting for the user (common/requests/waiting.py) on top of the account menu, like mbdb-app-rdm-12.
+    "My MBDB" dashboard link and the requests waiting for the user (common/requests/waiting.py) on top of the account menu, like mbdb-app-rdm-12,
+    and drops the quick-create ("plus") menu.
     Keep in sync with upstream when upgrading invenio-app-rdm. -#}
 
 
@@ -26,46 +27,7 @@
     </form>
   {%- else %}
 
-    {# Desktop Quick-create ("plus") menu #}
-    {%- set plus_menu_items = current_menu.submenu('plus').children %}
-    {%- if plus_menu_items %}
-      <div
-        id="quick-create-dropdown"
-        class="rdm-plus-menu rdm-plus-menu-responsive ui dropdown floating pr-15 computer only"
-      >
-        <a
-          id="quick-create-dropdown-btn"
-          role="button"
-          aria-controls="quick-create-menu"
-          aria-label="{{ _('Quick create') }}"
-          aria-expanded="false"
-          aria-haspopup="menu"
-        >
-          <i class="fitted plus icon inverted" aria-hidden="true"></i>
-          <i class="fitted dropdown icon inverted" aria-hidden="true"></i>
-        </a>
-
-        <div role="menu" aria-labelledby="quick-create-dropdown-btn" id="quick-create-menu" class="menu">
-          {%- for item in plus_menu_items if item.visible %}
-            <a role="menuitem" class="item" href="{{ item.url }}">{{ item.text|safe }}</a>
-          {%- endfor %}
-        </div>
-      </div>
-
-      {# Mobile/Tablet Quick create ("plus") menu #}
-      <div class="sub-menu mobile tablet only">
-        <h2 class="ui small header">{{ _("Actions") }}</h2>
-        <div role="menu">
-          {%- for item in plus_menu_items if item.visible %}
-            <a role="menuitem" class="item" href="{{ item.url }}">
-              <i class="plus icon"></i>
-              {{ item.text|safe }}
-            </a>
-          {%- endfor %}
-        </div>
-      </div>
-    {% endif %}
-
+    {#- No quick-create ("plus") menu: the header's "Start new deposition" covers it -#}
     {%- set waiting = waiting_requests_count() %}
     {# Desktop Account dropdown menu #}
     {%- if config.USERPROFILES %}

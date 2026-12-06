@@ -20,6 +20,8 @@ See the official docs: [Customize templates](https://inveniordm.docs.cern.ch/ope
 - **header.html**  
   Defines the main site header used across most repository pages.  
   Modify this to customize the navigation bar, branding, or global links.
+  On mobile and tablet the links and account menus open in a side panel from a burger button (toggled in
+  `ui/components/semantic-ui/js/custom-components.js`, styled in `assets/less/site/globals/site.overrides`).
 
 - **javascript.html**  
   Injects custom JavaScript into the rendered pages.  

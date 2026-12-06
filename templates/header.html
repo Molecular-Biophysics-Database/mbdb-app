@@ -46,22 +46,38 @@ The navbar_inner block from invenio_theme is replaced by individual blocks in in
          alt="{{ _(config.THEME_SITENAME) }} {{ _('home') }}"/>
   </a>
 
-  <nav class="mbdb-header-links" aria-label="{{ _('Main') }}">
-    <a href="https://molecular-biophysics-database.github.io/mbdb-docs/" target="_blank">{{ _("Documentation") }}</a>
-    <a href="{{ url_for('mbdb_pages.tutorial') }}">{{ _("Tutorials") }}</a>
-    <a href="/communities">{{ _("Communities") }}</a>
-  </nav>
+  <button class="mbdb-header-burger" type="button" aria-label="{{ _('Menu') }}"
+          aria-expanded="false" aria-controls="mbdb-header-menu">
+    <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+  </button>
 
-  <div class="mbdb-header-actions">
-    {%- if current_user.is_authenticated %}
-      <a class="mbdb-header-deposit" href="{{ url_for('choose_method.choose_method') }}">{{ _("Start new deposition") }}</a>
-      {%- include config.THEME_HEADER_LOGIN_TEMPLATE %}
-    {%- else %}
-      <a class="mbdb-header-signin" href="{{ url_for_security('login', next=request.path) }}">
-        <span>{{ _("sign in with") }}</span>
-        <img src="{{ url_for('static', filename='images/orcid-logo.png') }}" alt="ORCID logo"/>
-      </a>
-    {%- endif %}
+  {#- display: contents on desktop; the side panel on mobile and tablet -#}
+  <div id="mbdb-header-menu" class="mbdb-header-menu">
+    <div class="mbdb-header-menu-top">
+      <img src="{{ url_for('static', filename='images/mbdb-logo.svg') }}" alt=""/>
+      <button class="mbdb-header-close" type="button" aria-label="{{ _('Close menu') }}">
+        <i class="close icon" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav class="mbdb-header-links" aria-label="{{ _('Main') }}">
+      <a href="https://molecular-biophysics-database.github.io/mbdb-docs/" target="_blank">{{ _("Documentation") }}</a>
+      <a href="{{ url_for('mbdb_pages.tutorial') }}">{{ _("Tutorials") }}</a>
+      <a href="/communities">{{ _("Communities") }}</a>
+    </nav>
+
+    <div class="mbdb-header-actions">
+      {%- if current_user.is_authenticated %}
+        <a class="mbdb-header-deposit" href="{{ url_for('choose_method.choose_method') }}">{{ _("Start new deposition") }}</a>
+        {%- include config.THEME_HEADER_LOGIN_TEMPLATE %}
+      {%- else %}
+        <a class="mbdb-header-signin" href="{{ url_for_security('login', next=request.path) }}">
+          <span>{{ _("sign in with") }}</span>
+          <img src="{{ url_for('static', filename='images/orcid-logo.png') }}" alt="ORCID logo"/>
+        </a>
+      {%- endif %}
+    </div>
   </div>
+  <div class="mbdb-header-overlay"></div>
 </div>
 {%- endblock navbar %}
