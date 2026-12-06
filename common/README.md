@@ -88,6 +88,19 @@ UI resource components shared by the models' UI, e.g. `DraftIncompleteComponent`
 page whether a draft still fails validation. Every model's UI resource needs `IncompleteDraftPreviewMixin`
 too: without it oarepo-ui answers the preview of such a draft with 404, so the notice is never seen.
 
+### `pdf.py`
+
+PDF export of a record: `/<model>/<id>/export/pdf` (the "Download PDF" button of the record page, next to
+"Download JSON"). `PdfExportMixin` is in every model's UI resource. The PDF has the record information and
+the detailed record view (`templates/semantic-ui/MBDB/Record/RecordPdf.jinja`, which includes the model's
+`record_detail/detailed.html`), rendered by WeasyPrint. Anyone who may see the record page may download it;
+a draft (`?preview=1`) only who may preview the draft, e.g. its owner.
+
+- WeasyPrint needs the Pango system library on the server. On macOS with Homebrew it is found only with
+  `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib`.
+- Images are read from the static folder, never over HTTP (the server would wait for itself).
+- The PDF template must not use CSS grid for the nested name/value lists: WeasyPrint takes minutes on them.
+
 ---
 
-Last updated: 2026-12-05, Tim Kadlec
+Last updated: 2026-12-06, Tim Kadlec

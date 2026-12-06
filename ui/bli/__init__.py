@@ -26,6 +26,7 @@ from oarepo_ui.overrides.components import UIComponentImportMode
 from oarepo_ui.proxies import current_oarepo_ui
 
 from common.requests.waiting import waiting_requests_count
+from common.pdf import PdfExportMixin
 from common.ui import pass_requested_community, AddToCommunityComponent, IncompleteDraftPreviewMixin, CitationComponent, DraftIncompleteComponent, PlainUiModelMixin, TombstoneMixin, ReviewFormMixin, ReviewOnlyFormComponent
 from models.mst.files import FileMetadataFormComponent
 
@@ -72,7 +73,7 @@ class BliUIResourceConfig(RecordsUIResourceConfig):
     }
 
 
-class BliUIResource(TombstoneMixin, IncompleteDraftPreviewMixin, PlainUiModelMixin, ReviewFormMixin, RecordsUIResource):
+class BliUIResource(PdfExportMixin, TombstoneMixin, IncompleteDraftPreviewMixin, PlainUiModelMixin, ReviewFormMixin, RecordsUIResource):
     @login_required
     @no_cache_response
     @pass_query_args("create")

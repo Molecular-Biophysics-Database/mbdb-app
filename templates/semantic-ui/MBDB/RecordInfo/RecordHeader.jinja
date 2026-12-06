@@ -1,4 +1,4 @@
-{# def d, export_url, edit_url=None, request_url=None, delete_url=None, deletion_request=None, review_url=None, view_url=None #}
+{# def d, export_url, pdf_url=None, edit_url=None, request_url=None, delete_url=None, deletion_request=None, review_url=None, view_url=None #}
 
 {# Status, title and buttons of the record #}
 {% if ui_value(d.state) in ("draft", "submitted", "accepted") %}
@@ -14,7 +14,10 @@
     {% if request_url %}
     <a class="ui primary button" href="{{ request_url }}">{{ _("View request") }}</a>
     {% endif %}
-    <a class="ui primary button" href="{{ export_url }}">{{ _("Download") }}</a>
+    <a class="ui primary button" href="{{ export_url }}">{{ _("Download JSON") }}</a>
+    {% if pdf_url %}
+    <a class="ui primary button" href="{{ pdf_url }}">{{ _("Download PDF") }}</a>
+    {% endif %}
     {%- if delete_url %}
     <button type="button" class="ui negative button" data-open-dialog="delete-record-dialog">{{ _("Request deletion") }}</button>
     {%- endif %}
