@@ -145,7 +145,7 @@ metadata by `common/datacite.py`.
   `Dockerfile.production` (the server image, see below)
 - `i18n`, `translations`, `oarepo.yaml` - translations (`./run.sh translations`)
 - `tests` - unit tests
-- `.github/workflows` - CI: installs the dependencies and runs the unit tests on every push
+- `.github/workflows` - CI: installs the dependencies and runs the unit tests; on every push, now paused while the CESNET package registry times out (run it by hand with the Dispatch workflow)
 - `.venv` (the repository) and `.tools` (oarepo-cli) - virtual environments, do not modify them by hand
 
 Further information is in the README inside the respective folders.
