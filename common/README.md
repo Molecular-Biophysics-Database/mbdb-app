@@ -104,6 +104,17 @@ a draft (`?preview=1`) only who may preview the draft, e.g. its owner.
 - The PDF template must not use CSS grid for the nested name/value lists: WeasyPrint takes minutes on them.
 - Tests: `tests/test_pdf_export.py` (wiring, the image fetcher's limits, the header buttons, rendering speed).
 
+### RO-Crate export (administrators)
+
+`/<model>/<id>/export/rocrate-aip` (API: `Accept: application/vnd.oarepo.aip+zip`): the record as a zipped
+RO-Crate in a BagIt bag, from oarepo-formats' `AddROCrateAIPExport` in every model. Besides the metadata
+and all files (hidden ones too) it holds the versions, requests, audit log and JSON Schema of the record.
+Only holders of the `aip-access` action (and superusers) get it, everyone else a 403; the Download menu
+offers "RO-Crate (ZIP)" only to them (template global `has_aip_access`, `ui/choose_method`). It does not
+open records the holder can not read otherwise. `scripts/setup_roles.py test-users` grants `aip-access` to
+the `administrator` role; in production: `invenio access allow aip-access role administrator`.
+Tests: `tests/test_rocrate_export.py`.
+
 ---
 
 Last updated: 2026-12-06, Tim Kadlec

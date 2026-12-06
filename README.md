@@ -113,7 +113,8 @@ It also writes a REST token for each new test user to `~/Desktop/mbdb_localdev_t
 When a new model is added (or a test user is added to `roles.py`), the development server creates its
 reviewer role and test user on start, with the password of `mbdb_user@email.cz`
 (`common/workflows/roles.py`). In production run the script without `test-users` and add people with
-`invenio roles add <email> <role>`. Communities are asked for on `/communities-request` and created when an
+`invenio roles add <email> <role>`. The RO-Crate download of records is for administrators only; allow it
+in production with `invenio access allow aip-access role administrator` (`common/README.md`). Communities are asked for on `/communities-request` and created when an
 administrator accepts the request; an administrator changes a community's PI in its Members tab or with
 `scripts/change_pi.py`. What the roles may do is described in
 [common/workflows/README.md](common/workflows/README.md).

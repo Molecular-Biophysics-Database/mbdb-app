@@ -23,7 +23,8 @@ from common.workflows.roles import setup_roles, setup_test_users
 
 
 def allow_administration(role):
-    for action in ("administration-access", "administration-moderation"):
+    # aip-access: the RO-Crate archive of records (oarepo_formats rocrate-aip export)
+    for action in ("administration-access", "administration-moderation", "aip-access"):
         if not ActionRoles.query.filter_by(action=action, role_id=role.id).first():
             db.session.add(ActionRoles(action=action, role=role))
             print(f"allowed {action} to {role.name}")

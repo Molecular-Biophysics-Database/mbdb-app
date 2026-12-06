@@ -27,6 +27,7 @@ from .files import FileMetadataComponent, FileMetadataServiceMixin, MstFileServi
 from common.internal_relations import FreshInternalRelationsComponent
 from common.requests.draft_requests import DraftRequestsComponent
 from common.workflows.community import CommunityDraftComponent
+from oarepo_formats.rocrate import AddROCrateAIPExport
 from .serializers import DataCiteJSONSerializer, ISO690CitationSerializer
 
 # TODO: Consider letting users add an image/icon for the model,
@@ -87,6 +88,9 @@ mst_model = model(
             mimetype="text/x-iso-690+plain",
             serializer=ISO690CitationSerializer(),
         ),
+        # RO-Crate archive of the record (built from the datacite export), only for holders of aip-access:
+        # 403 for anyone else, offered in the record page's Download menu (has_aip_access)
+        AddROCrateAIPExport(),
     ],
     configuration={
         "ui_blueprint_name": "mst_ui"
