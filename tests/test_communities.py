@@ -113,6 +113,14 @@ def test_pi_and_administrators_manage_members_members_only_see_them(app, can):
         assert not can(action, OUTSIDER), action
 
 
+def test_everyone_updates_their_own_membership_only(app, can):
+    # e.g. makes it public: the PI's own (owner) row too, which the PI does not manage
+    assert can("members_update", PI, member=SimpleNamespace(role="owner", user_id=14))
+    assert can("members_update", MEMBER, member=SimpleNamespace(role="member", user_id=3))
+    assert not can("members_update", MEMBER, member=SimpleNamespace(role="member", user_id=5))
+    assert can("members_update", PI, member=SimpleNamespace(role="member", user_id=3))
+
+
 def test_settings_for_the_pi_and_administrators(app, can):
     assert can("update", PI)
     assert can("update", ADMIN)
@@ -359,3 +367,10 @@ def test_only_new_community_deposition_starts_a_community_deposition(app, monkey
         g.identity = MEMBER
         assert view(None) == "lab59"
     assert read == ["lab59"]
+
+
+def test_a_users_membership_starts_public():
+    user_member, group_member = SimpleNamespace(user_id=3, visible=False), SimpleNamespace(user_id=None, visible=False)
+    community.public_membership(None, None, user_member)
+    community.public_membership(None, None, group_member)
+    assert user_member.visible and not group_member.visible

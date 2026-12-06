@@ -145,6 +145,10 @@ Community roles (`configure_communities` in `invenio.cfg`): `owner` - the PI (pr
   `/communities` that PIs can not find them to invite them.
 - The community permission policy is `MbdbCommunitiesPermissionPolicy` in `community_policy.py`, set in
   `invenio.cfg`; `tests/test_communities.py` checks it (no services needed).
+- A user's membership is public from the start (`public_membership` in `community.py`; Invenio hides it):
+  added, invited, asking to join, or the PI of a new community. Everyone, the PI too, hides or shows their
+  own in the Members tab (`can_members_update` adds Invenio's `CommunitySelfMember`, which oarepo's policy
+  leaves out); the PI can hide a member, only the member makes themselves public again.
 
 How the draft belongs to the community: `join_community` (called by each method's `deposit_create`) puts
 the community in the draft's `parent.communities`, by which the community roles find it (e.g. in the
