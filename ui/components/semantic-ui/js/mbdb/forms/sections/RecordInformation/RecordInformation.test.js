@@ -1,4 +1,6 @@
 import React from "react";
+import { act, Simulate } from "react-dom/test-utils";
+import { ReviewModeProvider } from "mbdb-semantic-ui-react";
 import {
   renderInForm,
   unmountForm,
@@ -18,9 +20,11 @@ import { PERSON_GROUPS } from "./PersonForm";
 
 // buildUID lives in react-searchkit, whose d3 dependency (ESM) Jest cannot
 // load. The section is the one module that imports it, so it is mocked here.
-jest.mock("react-searchkit", () => ({
-  buildUID: (prefix, id) => `${prefix}.${id}`,
-}));
+jest.mock("react-searchkit", () =>
+  jest
+    .requireActual("@js/mbdb/forms/building-blocks/testUtils")
+    .mockReactSearchkit()
+);
 
 // The section composes vocabulary pickers (affiliations, funders, awards), so
 // the same one-fake-per-layer setup as the entity tests is needed.
@@ -342,10 +346,9 @@ describe("Depositors", () => {
   describe("ORCID prefill", () => {
     const DEPOSITOR_ORCID = "0000-0002-1825-0097";
 
-    const orcidBoxes = () =>
-      [
-        ...modal().querySelectorAll(".mbdb-orcid-box input"),
-      ];
+    const orcidBoxes = () => [
+      ...modal().querySelectorAll(".mbdb-orcid-box input"),
+    ];
     const prefillBtn = () =>
       [...modal().querySelectorAll("button")].find((b) =>
         b.textContent.includes("Prefill from ORCID")
@@ -560,65 +563,101 @@ describe("Depositors", () => {
 });
 
 describe("FundingReferences", () => {
-  it("Add funding reference opens the modal with the Funder and Award pickers", async () => {
-    setFakeVocabularyPicks({
-      funders: { id: "05k73zm37", title_l10n: "Academy of Finland" },
-      awards: { id: "05k73zm37::213912", title_l10n: "PLTP" },
-    });
-    container = render(undefined, {}, FUNDING_REFERENCES_PATH);
-    await clickOn(addTextBtn("Add funding reference"));
-    const picks = [...modal().querySelectorAll('[data-testid="pick"]')];
-    expect(picks).toHaveLength(2);
-    await clickOn(picks[0]);
-    await clickOn([...modal().querySelectorAll('[data-testid="pick"]')][1]);
-    await clickOn(modalButton("Done"));
-    expect(readProbe(container)).toEqual([
-      {
-        funder: { id: "05k73zm37" },
-        award: { id: "05k73zm37::213912" },
-      },
-    ]);
+  const funding = (...references) => ({
+    metadata: { general_parameters: { funding_references: references } },
+  });
+  const buttons = (text) =>
+    [...container.querySelectorAll("button")].filter(
+      (b) => b.textContent === text
+    );
+
+  it("a grant shows its title and number, its funder below", () => {
+    container = render(
+      funding({
+        funder: { id: "05k73zm37", name: "Academy of Finland" },
+        award: { id: "05k73zm37::213912", number: "213912", title: "PLTP" },
+      })
+    );
+    const item = container.querySelector(".deposit-drag-listitem");
+    expect(item.querySelector(".header").textContent).toContain("PLTP");
+    expect(item.querySelector(".header .label").textContent).toBe("213912");
+    expect(item.querySelector(".description").textContent).toBe(
+      "Academy of Finland"
+    );
+    expect(buttons("Edit")).toHaveLength(1);
+    expect(buttons("Remove")).toHaveLength(1);
   });
 
-  it("picking an award sets its funder", async () => {
-    setFakeVocabularyPicks({
-      awards: {
-        id: "01pv73b02::GM26-23470M",
-        title_l10n: "A project",
+  it("an award with a number only (rdm12) keeps the number under its funder", () => {
+    container = render(
+      funding({
         funder: { id: "01pv73b02", name: "Czech Science Foundation" },
-      },
+        award: { number: "GA20-12345S" },
+      })
+    );
+    const header = container.querySelector(".deposit-drag-listitem .header");
+    expect(header.textContent).toContain("Czech Science Foundation");
+    expect(header.querySelector(".label").textContent).toBe("GA20-12345S");
+  });
+
+  it("a funder stored by its id shows its name", () => {
+    setFakeVocabulary({
+      "funders/01pv73b02": { title: "Czech Science Foundation" },
+    });
+    container = render(
+      funding({ funder: { id: "01pv73b02" }, award: { number: "GA20-12345S" } })
+    );
+    expect(container.textContent).toContain("Czech Science Foundation");
+  });
+
+  it("Remove removes the grant", async () => {
+    container = render(
+      funding({
+        funder: { id: "05k73zm37", name: "Academy of Finland" },
+        award: { number: "1" },
+      }),
+      {},
+      FUNDING_REFERENCES_PATH
+    );
+    await clickOn(buttons("Remove")[0]);
+    expect(readProbe(container)).toEqual([]);
+  });
+
+  it("Add custom adds a grant with a funder from ROR and its number", async () => {
+    setFakeVocabularyPicks({
+      funders: { id: "01pv73b02", title_l10n: "Czech Science Foundation" },
     });
     container = render(undefined, {}, FUNDING_REFERENCES_PATH);
-    await clickOn(addTextBtn("Add funding reference"));
-    const picks = [...modal().querySelectorAll('[data-testid="pick"]')];
-    await clickOn(picks[picks.length - 1]);
-    await clickOn(modalButton("Done"));
+    await clickOn(buttons("Add custom")[0]);
+    // the funder picker is MBDB's (ROR and its own funders), not invenio's
+    const picker = modal().querySelector('[data-testid="picker"]');
+    expect(picker.dataset.path).toBe("selectedFunding.funder");
+    await clickOn(picker.querySelector('[data-testid="pick"]'));
+    // invenio's TextField: formik reads the input's name from the event target itself
+    const number = document.getElementById("selectedFunding.award.number");
+    number.value = "GA20-12345S";
+    await act(async () => Simulate.change(number));
+    await clickOn(modalButton("Add"));
     expect(readProbe(container)).toEqual([
-      {
-        funder: { id: "01pv73b02" },
-        award: { id: "01pv73b02::GM26-23470M" },
-      },
+      { funder: { id: "01pv73b02" }, award: { number: "GA20-12345S" } },
     ]);
   });
 
-  it("a stored funding reference shows the funder and award titles", () => {
-    setFakeVocabulary({
-      "funders/05k73zm37": { title: "Academy of Finland" },
-      "awards/05k73zm37::213912": { title: "PLTP" },
-    });
-    container = render({
-      metadata: {
-        general_parameters: {
-          funding_references: [
-            {
-              funder: { id: "05k73zm37" },
-              award: { id: "05k73zm37::213912" },
-            },
-          ],
-        },
-      },
-    });
+  it("review mode shows the grants without the buttons", () => {
+    container = renderInForm(
+      <ReviewModeProvider review>{section()}</ReviewModeProvider>,
+      {
+        initialValues: funding({
+          funder: { id: "05k73zm37", name: "Academy of Finland" },
+          award: { id: "05k73zm37::213912", number: "213912", title: "PLTP" },
+        }),
+      }
+    );
+    expect(
+      container.querySelector(".mbdb-funding-cards").textContent
+    ).toContain("PLTP");
     expect(container.textContent).toContain("Academy of Finland");
-    expect(container.textContent).toContain("PLTP");
+    expect(buttons("Add")).toHaveLength(0);
+    expect(buttons("Remove")).toHaveLength(0);
   });
 });

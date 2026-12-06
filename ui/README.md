@@ -22,7 +22,12 @@ the template does not touch them later.
 
 `components/semantic-ui/js` is the `@js` webpack alias, used by all models:
 
-- `mbdb/forms` - the MBDB deposit form (sections, entities, building blocks, serializer)
+- `mbdb/forms` - the MBDB deposit form (sections, entities, building blocks, serializer). Its funding
+  references are invenio's funding field, as in the community settings (`RecordInformation/FundingReferences.jsx`):
+  awards searched in OpenAIRE, "Add custom" with MBDB's ROR funder picker (only there, through
+  `OverridableContext`), review mode the same cards read-only. The record keeps RDM's funding shape, also of
+  the records imported from rdm12; `fundingValues.js` (in the serializer) converts a custom award's title
+  `{en}` and `url` identifier for the field.
 - `mbdb/advanced-search` - the advanced search query builder
 - `mbdb/dashboard` - the user dashboard (My MBDB): foldable facets, empty results
 - `mbdb/requests` - request labels and badges in the dashboard

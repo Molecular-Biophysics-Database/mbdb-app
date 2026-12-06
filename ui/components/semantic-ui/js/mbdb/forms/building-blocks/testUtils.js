@@ -207,6 +207,28 @@ FakeMbdbVocabularyField.propTypes = {
   onAddition: PropTypes.func,
   label: PropTypes.node,
 };
+// react-searchkit for jest.mock("react-searchkit", ...): its d3 dependency
+// (ESM) Jest cannot load. buildUID for the sections' overridable ids; the rest
+// for invenio's funding field (RecordInformation/FundingReferences.jsx), whose
+// "Add" modal searches OpenAIRE with it (not rendered by the tests).
+export const mockReactSearchkit = (
+  buildUID = (prefix, id) => `${prefix}.${id}`
+) => {
+  // eslint-disable-next-line react/prop-types -- a test stub
+  const Through = ({ children }) => children ?? null;
+  return {
+    buildUID,
+    InvenioSearchApi: class {},
+    withState: () => () => null,
+    ReactSearchKit: Through,
+    ResultsLoader: Through,
+    SearchBar: () => null,
+    EmptyResults: () => null,
+    Error: () => null,
+    Pagination: () => null,
+  };
+};
+
 export const mockVocabularyField = () => ({
   MbdbVocabularyField: FakeMbdbVocabularyField,
 });
