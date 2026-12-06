@@ -6,6 +6,7 @@ from __future__ import annotations
 from flask import Blueprint, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
 from flask_wtf.csrf import CSRFError, generate_csrf, validate_csrf
+from oarepo_runtime import current_runtime
 from wtforms import ValidationError
 
 from common.requests.community_founding import SLUG, CommunityFoundingRequestType, open_request, slug_taken
@@ -55,9 +56,19 @@ def request_community():
     return html, 400 if errors else 200
 
 
+def methods():
+    """The method models for the front page: code, English name (the model's description) and search page.
+    Sorted by code: OAREPO_MODELS follows the extensions' start-up order, not invenio.cfg."""
+    return [
+        {"code": model.code.upper(), "name": model.description.strip(), "search": f"{model.ui_blueprint_name}.search"}
+        for model in sorted(current_runtime.rdm_models, key=lambda model: model.code)
+    ]
+
+
 def create_blueprint(app):
     blueprint = Blueprint("mbdb_pages", __name__, template_folder="templates/semantic-ui")
     for name, url in PAGES.items():
         blueprint.add_url_rule(url, name, lambda name=name: render_template(f"pages/{name}.html"))
+    blueprint.add_app_template_global(methods, "mbdb_methods")
     blueprint.add_url_rule("/communities-request", "request_community", request_community, methods=["GET", "POST"])
     return blueprint

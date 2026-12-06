@@ -22,8 +22,9 @@
       {#- no name: the value is the form's target, see custom-components.js -#}
       <select aria-label="{{ _('Search in') }}">
         <option value="{{ url_for('invenio_search_ui.search') }}">{{ _("All records") }}</option>
-        <option value="{{ url_for('mst_ui.search') }}">{{ _("Only MST") }}</option>
-        <option value="{{ url_for('bli_ui.search') }}">{{ _("Only BLI") }}</option>
+        {%- for method in mbdb_methods() %}
+        <option value="{{ url_for(method.search) }}">{{ _("Only %(code)s", code=method.code) }}</option>
+        {%- endfor %}
       </select>
     </form>
 
@@ -44,17 +45,12 @@
   <section class="mbdb-landing-section mbdb-landing-methods">
     <h2>{{ _("Currently supported methods") }}</h2>
     <div class="mbdb-landing-cards">
-      {%- for code, name in [
-        ("MST", _("Microscale thermophoresis")),
-        ("BLI", _("Bio-layer interferometry")),
-        ("SPR", _("Surface plasmon resonance")),
-        ("ITC", _("Isothermal titration calorimetry")),
-        ("MP", _("Mass photometry")),
-      ] %}
-      <a href="{{ url_for('mbdb_pages.supported_methods', method=code) }}">
+      {#- the method models (mbdb_methods, ui/pages/__init__.py) -#}
+      {%- for method in mbdb_methods() %}
+      <a href="{{ url_for('mbdb_pages.supported_methods', method=method.code) }}">
         <img src="{{ url_for('static', filename='images/cornerArrow.png') }}" alt=""/>
-        <div>{{ code }}</div>
-        <div>{{ name }}</div>
+        <div>{{ method.code }}</div>
+        <div>{{ _(method.name) }}</div>
       </a>
       {%- endfor %}
     </div>
