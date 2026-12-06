@@ -151,4 +151,24 @@ describe("MbdbDepositRecordSerializer", () => {
     ).toBeUndefined();
     expect(serializer.deserialize({}).metadata).toBeUndefined();
   });
+
+  it("converts the funding for invenio's funding field and back", () => {
+    const stored = {
+      funder: { id: "01pv73b02", name: "Czech Science Foundation" },
+      award: { number: "GA20-12345S", title: { en: "Kinases" } },
+    };
+    const record = {
+      metadata: { general_parameters: { funding_references: [stored] } },
+    };
+    const form = serializer.deserialize(record);
+    expect(
+      form.metadata.general_parameters.funding_references[0].award.title
+    ).toBe("Kinases");
+    expect(
+      record.metadata.general_parameters.funding_references[0].award.title
+    ).toEqual({ en: "Kinases" });
+    expect(
+      serializer.serialize(form).metadata.general_parameters.funding_references
+    ).toEqual([stored]);
+  });
 });

@@ -1,166 +1,197 @@
-import React from "react";
+import React, { useContext } from "react";
 import PropTypes from "prop-types";
 import { getIn, useFormikContext } from "formik";
-import { ModalArrayField } from "@js/mbdb/forms/building-blocks/ModalArrayField";
+import { OverridableContext } from "react-overridable";
+import { FundingField } from "@js/invenio_vocabularies";
+import {
+  FieldHelp,
+  Form,
+  HelpLabel,
+  Label,
+  List,
+  useReviewMode,
+} from "mbdb-semantic-ui-react";
+import {
+  collectMessages,
+  mergedErrorNode,
+  useFieldErrors,
+} from "@js/mbdb/forms/building-blocks/errors";
+import { ErrorMessages } from "@js/mbdb/forms/building-blocks/ErrorMessages";
+import { useModelFieldData } from "@js/mbdb/forms/building-blocks/fieldData";
 import { VocabularyValue } from "@js/mbdb/forms/building-blocks/DetailView/values";
-import { TextField } from "@js/mbdb/forms/building-blocks/TextField";
-import { unsetFieldValue } from "@js/mbdb/forms/building-blocks/unset";
 import { MbdbVocabularyField } from "@js/mbdb/forms/shared/VocabularyFields/MbdbVocabularyField";
-import {
-  describeAffiliation,
-  describeAward,
-} from "@js/mbdb/forms/shared/VocabularyFields/describers";
-import {
-  itemLabel,
-  rememberTitle,
-} from "@js/mbdb/forms/shared/VocabularyFields/vocabularyTitles";
+import { describeAffiliation } from "@js/mbdb/forms/shared/VocabularyFields/describers";
 import { FUNDING_REFERENCES_PATH } from "./path";
 
-// The group spec of one funding reference, read by the details view (guide
-// §8). Funder and award are vocabulary references, so they declare their
-// vocabularies; the details show an award through its `award` formatter, so
-// a custom award (no id) shows its number and title too.
-export const FUNDING_REFERENCE_GROUPS = [
-  {
-    title: "Funding reference",
-    fields: [
-      { field: "funder", vocabulary: "funders" },
-      { field: "award", vocabulary: "awards" },
-    ],
+// The funding references: invenio's funding field (as in the community
+// settings): a card per grant, "Add" searches the awards in OpenAIRE
+// (/api/openaire/awards, common/openaire.py), "Add custom" enters a funder
+// and the award's number, title and link. The record keeps RDM's funding
+// shape, also of records imported from rdm12 (fundingValues.js converts a
+// custom award's title and link). Label and help come from the model.
+
+// the awards search of the "Add" modal: OpenAIRE, paged and filtered by funder
+export const SEARCH_CONFIG = {
+  searchApi: {
+    axios: {
+      url: "/api/openaire/awards",
+      headers: { Accept: "application/json" },
+      withCredentials: false,
+    },
   },
-];
+  initialQueryState: {
+    queryString: "",
+    sortBy: "bestmatch",
+    sortOrder: "asc",
+    layout: "list",
+    page: 1,
+    size: 5,
+  },
+};
+
+// an OpenAIRE hit (common/openaire.py _suggestion) as the field's award
+export const deserializeAward = (award) => ({
+  id: award.id,
+  number: award.number,
+  title: award.title_l10n,
+  ...(award.acronym && { acronym: award.acronym }),
+  funder: award.funder,
+});
+
+export const deserializeFunder = (funder) => ({
+  id: funder?.id,
+  ...(funder?.name && { name: funder.name }),
+});
+
+// a funder picked in "Add custom" is stored by its id only: its name is looked up
+const FunderName = ({ funder }) =>
+  funder?.name ?? (funder?.id ? <VocabularyValue vocabulary="funders" value={funder} /> : "");
+
+// The card of one grant: the award's title (or acronym) with its number, the
+// funder below. An award with a number only (some of rdm12's) keeps the
+// number, under the funder's name.
+export const computeFundingContents = (funding) => {
+  const award = funding?.award;
+  const funder = <FunderName funder={funding?.funder} />;
+  const title = award?.title || award?.acronym;
+  if (title) {
+    return { headerContent: title, descriptionContent: funder, awardOrFunder: "award" };
+  }
+  return {
+    headerContent: funder,
+    descriptionContent: "",
+    awardOrFunder: award?.number || award?.url ? "award" : "funder",
+  };
+};
 
 // The registries also match on what the option text does not show (a grant
 // number, "GAČR"), so the dropdown must not filter their results by its text.
 const keepAllOptions = (options) => options;
 
-// A custom award: the RDM award relation takes either an `id` from the
-// awards vocabulary or, without one, its own `number` and `title`.
-const isCustomAward = (award) =>
-  !!award && !award.id && (award.number !== undefined || award.title !== undefined);
+// "Add custom": the funder from ROR and MBDB's funders, a missing one added
+// ("Add new funder:"), as everywhere in the deposit form; invenio's searches
+// only the local funders vocabulary.
+export const CUSTOM_FUNDER_ID = "InvenioVocabularies.CustomAwardForm.RemoteSelectField.Container";
 
-// The award of one funding reference. An award is picked from the live
-// OpenAIRE search (its number and title cannot be edited) and created in the
-// vocabulary on save. One that is not there is added from the picker ("Add new award:"),
-// which stores the typed text as its number; the number and title are then
-// edited here, and "Pick from the list instead" goes back to the picker.
-const AwardField = ({ fieldPath, onPicked }) => {
-  const { values, setFieldValue } = useFormikContext();
-  const award = getIn(values, fieldPath);
+const CustomAwardFunder = ({ fieldPath }) => (
+  <MbdbVocabularyField
+    fieldPath={fieldPath}
+    vocabularyName="funders"
+    suggestionAPIUrl="/api/ror/funders"
+    searchQueryParamName="q"
+    search={keepAllOptions}
+    describe={describeAffiliation}
+    addNewUrl="/api/ror/funders"
+    additionLabel="Add new funder: "
+    label="Funder"
+    required
+  />
+);
 
-  if (isCustomAward(award)) {
-    return (
-      <>
-        <TextField
-          fieldPath={`${fieldPath}.number`}
-          label="Award number"
-          help="The number of the grant, as assigned by the funder"
-          required
+CustomAwardFunder.propTypes = {
+  fieldPath: PropTypes.string.isRequired,
+};
+
+// review mode: the same cards, without the buttons
+const FundingCards = ({ items }) => (
+  <List className="mbdb-funding-cards">
+    {items.map((funding, index) => {
+      const { headerContent, descriptionContent, awardOrFunder } =
+        computeFundingContents(funding);
+      return (
+        // eslint-disable-next-line react/no-array-index-key -- a read-only list
+        <List.Item key={index}>
+          <List.Content>
+            <List.Header>
+              <span className="mr-5">{headerContent}</span>
+              {awardOrFunder === "award" && funding?.award?.number && (
+                <Label basic size="mini">
+                  {funding.award.number}
+                </Label>
+              )}
+            </List.Header>
+            {descriptionContent && <List.Description>{descriptionContent}</List.Description>}
+          </List.Content>
+        </List.Item>
+      );
+    })}
+  </List>
+);
+
+FundingCards.propTypes = {
+  items: PropTypes.array.isRequired,
+};
+
+export const FundingReferences = () => {
+  const formik = useFormikContext();
+  const reviewMode = useReviewMode();
+  const data = useModelFieldData(FUNDING_REFERENCES_PATH, {});
+  const { hasError } = useFieldErrors(FUNDING_REFERENCES_PATH);
+  // the list's and its grants' messages (e.g. an award OpenAIRE does not know)
+  const messages = [
+    ...new Set(collectMessages(mergedErrorNode(formik, FUNDING_REFERENCES_PATH), [])),
+  ];
+  // the funder picker of "Add custom" only here: the community settings keep invenio's
+  const overrides = useContext(OverridableContext);
+  const items = getIn(formik.values, FUNDING_REFERENCES_PATH) ?? [];
+
+  let content;
+  if (reviewMode) {
+    content =
+      items.length > 0 ? (
+        <FundingCards items={items} />
+      ) : (
+        <p className="mbdb-muted-text">No items yet</p>
+      );
+  } else {
+    content = (
+      <OverridableContext.Provider
+        value={{ ...overrides, [CUSTOM_FUNDER_ID]: CustomAwardFunder }}
+      >
+        <FundingField
+          fieldPath={FUNDING_REFERENCES_PATH}
+          // the label is the model's, above (with its help)
+          label=""
+          labelIcon=""
+          searchConfig={SEARCH_CONFIG}
+          deserializeAward={deserializeAward}
+          deserializeFunder={deserializeFunder}
+          computeFundingContents={computeFundingContents}
         />
-        <TextField
-          fieldPath={`${fieldPath}.title.en`}
-          label="Award title"
-          help="The title of the funded project"
-        />
-        <button
-          type="button"
-          className="mbdb-link"
-          onClick={() => unsetFieldValue(values, setFieldValue, fieldPath)}
-        >
-          Pick the award from the list instead
-        </button>
-      </>
+      </OverridableContext.Provider>
     );
   }
 
   return (
-    <MbdbVocabularyField
-      fieldPath={fieldPath}
-      vocabularyName="awards"
-      suggestionAPIUrl="/api/openaire/awards"
-      searchQueryParamName="q"
-      search={keepAllOptions}
-      describe={describeAward}
-      onPicked={onPicked}
-      allowAdditions
-      additionPosition="bottom"
-      additionLabel="Add new award: "
-      onAddition={(text) => setFieldValue(fieldPath, { number: text })}
-    />
+    <Form.Field required={data.required} error={hasError}>
+      {data.label && (
+        <label htmlFor={FUNDING_REFERENCES_PATH}>
+          <HelpLabel label={data.label} help={data.helpText} />
+        </label>
+      )}
+      {data.helpText && <FieldHelp help={data.helpText} />}
+      {content}
+      <ErrorMessages messages={messages} />
+    </Form.Field>
   );
 };
-
-AwardField.propTypes = {
-  fieldPath: PropTypes.string.isRequired,
-  onPicked: PropTypes.func,
-};
-
-// The form of one funding reference. Funders are searched in ROR (the proxy
-// returns any organization) and the funders added by users ("Add new
-// funder:"); picking an award also sets its funder.
-const FundingReferenceForm = ({ itemPath }) => {
-  const { setFieldValue } = useFormikContext();
-  // Remounts the funder picker when the award sets its value: the dropdown
-  // reads its initial option only on mount.
-  const [funderKey, setFunderKey] = React.useState(0);
-
-  const onAwardPicked = ({ funder }) => {
-    if (!funder?.id) return;
-    rememberTitle("funders", funder.id, funder.name);
-    setFieldValue(`${itemPath}.funder`, { id: funder.id });
-    setFunderKey((key) => key + 1);
-  };
-
-  return (
-    <>
-      <MbdbVocabularyField
-        key={funderKey}
-        fieldPath={`${itemPath}.funder`}
-        vocabularyName="funders"
-        suggestionAPIUrl="/api/ror/funders"
-        searchQueryParamName="q"
-        search={keepAllOptions}
-        describe={describeAffiliation}
-        addNewUrl="/api/ror/funders"
-        additionLabel="Add new funder: "
-      />
-      <AwardField fieldPath={`${itemPath}.award`} onPicked={onAwardPicked} />
-    </>
-  );
-};
-
-FundingReferenceForm.propTypes = {
-  itemPath: PropTypes.string.isRequired,
-};
-
-// The funding references: one row per grant in a summary table, each edited
-// in a modal with the Funder picker and the award (picked, or added as a
-// custom one). Label and help come from the model.
-export const FundingReferences = () => (
-  <ModalArrayField
-    fieldPath={FUNDING_REFERENCES_PATH}
-    itemLabel={() => "Funding reference"}
-    newItemOptions={[{ label: "funding reference", value: {} }]}
-    columns={[
-      {
-        label: "Funder",
-        value: (v) =>
-          v?.funder?.id ? (
-            <VocabularyValue vocabulary="funders" value={v.funder} />
-          ) : (
-            ""
-          ),
-      },
-      {
-        label: "Award",
-        value: (v) => {
-          if (v?.award?.id)
-            return <VocabularyValue vocabulary="awards" value={v.award} />;
-          return isCustomAward(v?.award) ? itemLabel("awards", v.award) ?? "" : "";
-        },
-      },
-    ]}
-    detailGroups={FUNDING_REFERENCE_GROUPS}
-    renderForm={(itemPath) => <FundingReferenceForm itemPath={itemPath} />}
-  />
-);

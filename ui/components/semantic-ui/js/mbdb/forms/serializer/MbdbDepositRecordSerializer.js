@@ -7,6 +7,11 @@ import {
 } from "@js/oarepo_ui/api";
 import { ensureEntityIds } from "@js/mbdb/forms/building-blocks/DefaultsAndIds";
 import { ENTITIES_OF_INTEREST_PATH } from "@js/mbdb/forms/sections/EntitiesOfInterest/path";
+import { FUNDING_REFERENCES_PATH } from "@js/mbdb/forms/sections/RecordInformation/path";
+import {
+  fundingFromForm,
+  fundingToForm,
+} from "@js/mbdb/forms/sections/RecordInformation/fundingValues";
 
 // Used only for its cleanup helpers (drops "__key", null, "", [] and {}).
 const cleaner = new OARepoDepositSerializer([], ["__key"]);
@@ -19,6 +24,11 @@ const cleaner = new OARepoDepositSerializer([], ["__key"]);
 export class MbdbDepositRecordSerializer extends EmptyDepositRecordSerializer {
   serialize(record) {
     const serialized = super.serialize(record);
+    // invenio's funding field edits a custom award's title and link in its own
+    // shape (RecordInformation/fundingValues.js)
+    const funding = get(serialized, FUNDING_REFERENCES_PATH);
+    if (funding)
+      set(serialized, FUNDING_REFERENCES_PATH, fundingFromForm(funding));
     if (serialized.metadata) {
       // metadata.title is synthetic (models/synthetic.py: added to the UI JSON
       // for the administration), not a model field: sent back, it is refused
@@ -54,10 +64,13 @@ export class MbdbDepositRecordSerializer extends EmptyDepositRecordSerializer {
     const deserialized = super.deserialize(record);
     const entities = get(deserialized, ENTITIES_OF_INTEREST_PATH);
     const ensured = ensureEntityIds(entities);
-    if (ensured === entities) return deserialized;
-    // copy the path so the input record is not mutated
+    const funding = get(deserialized, FUNDING_REFERENCES_PATH);
+    if (ensured === entities && !funding) return deserialized;
+    // copy the paths so the input record is not mutated
     const next = cloneDeep(deserialized);
-    set(next, ENTITIES_OF_INTEREST_PATH, ensured);
+    if (ensured !== entities) set(next, ENTITIES_OF_INTEREST_PATH, ensured);
+    // the funding field's shape (RecordInformation/fundingValues.js)
+    if (funding) set(next, FUNDING_REFERENCES_PATH, fundingToForm(funding));
     return next;
   }
 }

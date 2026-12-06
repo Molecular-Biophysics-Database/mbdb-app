@@ -21,7 +21,11 @@ jest.mock("@js/oarepo_ui/api", () => ({
   EmptyDepositRecordSerializer: class {},
   OARepoDepositSerializer: class {},
 }));
-jest.mock("react-searchkit", () => ({ buildUID: () => "uid" }));
+jest.mock("react-searchkit", () =>
+  jest
+    .requireActual("@js/mbdb/forms/building-blocks/testUtils")
+    .mockReactSearchkit(() => "uid")
+);
 jest.mock("@js/mbdb/forms/shared/VocabularyFields/MbdbVocabularyField", () =>
   jest
     .requireActual("@js/mbdb/forms/building-blocks/testUtils")
