@@ -54,7 +54,10 @@ export const ResultsListItem = ({ result }) => {
     <article className="mbdb-result" data-testid="result-item">
       <div className="mbdb-result-header">
         <h2>
-          <a href={result.links.self_html}>{info.title || "Untitled record"}</a>
+          {/* a draft's self_html is its edit page, which only who may edit can use; the preview opens for all who see the draft */}
+          <a href={(result.is_draft && result.links.preview_html) || result.links.self_html}>
+            {info.title || "Untitled record"}
+          </a>
         </h2>
         <div className="mbdb-result-id">
           <span className="mbdb-result-label">ID</span> {result.id}

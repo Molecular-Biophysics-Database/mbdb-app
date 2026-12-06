@@ -61,9 +61,10 @@ class CitationComponent(UIResourceComponent):
 
 
 class ReviewFormMixin:
-    """The edit page shows a user who may preview a draft but not edit it (a reviewer, or anyone
-    while the draft is locked under review) the form in review mode, read-only, instead of
-    oarepo-ui's redirect to the preview. Saving stays refused by the service's permissions."""
+    """The edit page shows the method's reviewer, and the owner while the draft is locked under review,
+    the form in review mode, read-only, instead of oarepo-ui's redirect to the preview. Anyone else
+    who may only preview the draft (e.g. an administrator) gets 403: the form went blank for them.
+    Saving stays refused by the service's permissions."""
 
     @pass_route_args("view")
     @secret_link_or_login_required()
@@ -76,9 +77,16 @@ class ReviewFormMixin:
         service = self.api_service
         if service.check_permission(g.identity, "update_draft", record=record):
             return self._edit(draft, draft_files, files_locked, **kwargs)
-        if service.check_permission(g.identity, "preview", record=record):
+        if service.check_permission(g.identity, "preview", record=record) and self._reviews_in_form(record):
             return self._edit(draft, draft_files, True, review_only=True, **kwargs)
         raise PermissionDeniedError
+
+    def _reviews_in_form(self, record):
+        owner = record.parent.access.owned_by
+        if owner is not None and str(owner.owner_id) == str(g.identity.id):
+            return True
+        role = reviewer_role(current_runtime.models[self.config.model_name])
+        return any(need.method == "role" and need.value == role for need in g.identity.provides)
 
 
 class ReviewOnlyFormComponent(UIResourceComponent):

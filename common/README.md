@@ -87,6 +87,10 @@ Mapping of the OAI-PMH percolator index, which merges all the models into one in
 UI resource components shared by the models' UI, e.g. `DraftIncompleteComponent` that tells the record
 page whether a draft still fails validation. Every model's UI resource needs `IncompleteDraftPreviewMixin`
 too: without it oarepo-ui answers the preview of such a draft with 404, so the notice is never seen.
+`ReviewFormMixin`: a draft's edit page shows the method's reviewer (and the owner while the draft is locked)
+the form read-only; anyone else who may only preview it, e.g. an administrator, gets 403 (the form went
+blank for them). Search results link a draft's title to its preview (`?preview=1`), not to the edit page.
+Tests: `tests/test_review_form.py`.
 
 ### `pdf.py`
 
