@@ -19,9 +19,12 @@ jobs:
           enable-cache: true
           cache-dependency-glob: uv.lock
 
-      # gssapi (oarepo-kerberos, from oarepo-app 8) has no Linux wheel and builds against Kerberos
+      # gssapi (oarepo-kerberos, from oarepo-app 8) has no Linux wheel and builds against Kerberos;
+      # Pango for WeasyPrint, the PDF export (tests/test_pdf_export.py skips its rendering tests without it)
       - name: Install system libraries
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libkrb5-dev
+        run: >-
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends libkrb5-dev
+          libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
 
       - name: Install dependencies
         run: uv sync --frozen --python 3.14
