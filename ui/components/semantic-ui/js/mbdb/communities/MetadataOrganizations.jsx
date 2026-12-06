@@ -10,10 +10,11 @@ import { describeAffiliation } from "@js/mbdb/forms/shared/VocabularyFields/desc
 // here the picked id; common/workflows/community.py (CommunityOrganizationsComponent) turns it, or a
 // typed name, into an affiliations vocabulary item.
 export const MetadataOrganizations = ({ community }) => {
+  // in the shape of the search hits: RemoteSelectField passes these through serializeSuggestions too
+  // (a custom organization's value is its name, as in invenio's form)
   const initial = (community?.metadata?.organizations ?? []).map((org) => ({
-    key: org.id ?? org.name,
-    value: org.id ?? org.name,
-    text: org.name,
+    id: org.id ?? org.name,
+    title_l10n: org.name,
   }));
   return (
     <RemoteSelectField
