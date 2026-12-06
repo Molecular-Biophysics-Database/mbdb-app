@@ -90,8 +90,12 @@ with an rdm-12 instance or other projects. The ports are set in `variables`:
 
 ### Users and roles
 
-There is no ORCID login in rdm-14 yet; locally you log in with email and password
-(`INVENIO_ACCOUNTS_LOCAL_LOGIN_ENABLED=True`).
+Locally you log in with email and password (`INVENIO_ACCOUNTS_LOCAL_LOGIN_ENABLED=True`) or with ORCID.
+ORCID login is on only when `INVENIO_ORCID_CLIENT_ID` and `INVENIO_ORCID_CLIENT_SECRET` are set (put them in
+the gitignored `.env`; they are production ORCID public-API credentials). The redirect URI
+`https://127.0.0.1:5000/oauth/authorized/orcid/` must be registered for that client at
+https://orcid.org/developer-tools. ORCID gives no email, so the first ORCID login asks for one and sends a
+confirmation to Mailpit.
 
 `scripts/setup_roles.py` creates the roles the workflows use, and with `test-users` one user for each
 (it asks for their password, or takes `USERS_PASSWORD`):
