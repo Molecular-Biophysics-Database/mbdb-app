@@ -62,9 +62,16 @@ See the official docs: [Customize templates](https://inveniordm.docs.cern.ch/ope
   [requests](../common/requests/README.md#community_foundingpy). Its emails:
   `invenio_notifications/email/community-founding-request-event.*.jinja` (common part `_community_founding.jinja`).
 
+- **semantic-ui/mbdb_record_detail/**  
+  The record page of every method, written once: `page.html` (the frame; each method's
+  `<method>/record_detail.html` only extends it, oarepo-ui looks for that path), `main.html` (header, notices,
+  record information, the simplified and detailed views, files), `files.html` and `publish_approved.html`.
+  A method has only its own `<method>/record_detail/measurements.html` (simplified view) and `detailed.html`,
+  included by `model_name`.
+
 - **semantic-ui/mbdb_requests/add_to_community.html**  
-  The "Add to a community" form of the record page (included by each method's `record_detail/main.html`
-  before `mst/record_detail/publish_approved.html`, whose script sends it). See
+  The "Add to a community" form of the record page (included by `mbdb_record_detail/main.html`
+  before `mbdb_record_detail/publish_approved.html`, whose script sends it). See
   [requests](../common/requests/README.md#add_to_communitypy).
 
 - **oarepo/invenio_app_rdm/users/header.html**  

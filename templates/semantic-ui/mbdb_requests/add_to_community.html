@@ -1,5 +1,5 @@
 {#- A record joins a community, moves to another one, or leaves it (common/requests/add_to_community.py).
-    add_request: set in <method>/record_detail/main.html, only while the user may ask and no such request
+    add_request: set in mbdb_record_detail/main.html, only while the user may ask and no such request
     is open; the choices and in_community: common.ui.AddToCommunityComponent. remove_request: the PI
     gives the record back to its author, at once. -#}
 {%- set communities = extra_context.add_to_communities or [] -%}
