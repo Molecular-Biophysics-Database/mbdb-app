@@ -35,6 +35,9 @@ See the official docs: [Customize templates](https://inveniordm.docs.cern.ch/ope
   `permissions.can_create`) and to anonymous users, who go through the login; the other users get "Request a
   community" (`/communities-request`, `ui/pages`), which asks the administrators for one.
 
+- **semantic-ui/invenio_communities/details/about/index.html**  
+  The community's About page without the custom-field sections ("Review policy", "Workflows"):
+  they are members' settings, explained in the settings only. Every community uses the same workflow.
 - **semantic-ui/invenio_communities/details/settings/base.html**  
   The community settings menu without "Submission policy": Invenio's review and submission policies
   (curators, managers, publishing without review) do not apply in MBDB. The PI's review policy is in
@@ -81,4 +84,4 @@ See the official docs: [Customize templates](https://inveniordm.docs.cern.ch/ope
 
 ---
 
-Last updated: 2026-12-05, Tim Kadlec
+Last updated: 2026-12-06, Tim Kadlec
