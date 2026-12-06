@@ -7,9 +7,15 @@ import pytest
 from tests.test_pdf_export import MODELS, ROOT, TEMPLATES, render_header
 
 
+def test_every_method_has_the_rocrate_export():
+    # all methods are built by models/method.py
+    assert "AddROCrateAIPExport()" in (ROOT / "models/method.py").read_text()
+
+
 @pytest.mark.parametrize("model", MODELS)
-def test_every_method_has_the_rocrate_export(model):
-    assert "AddROCrateAIPExport()" in (ROOT / f"models/{model}/model.py").read_text()
+def test_every_method_is_built_by_the_shared_definition(model):
+    # the version is each method's own (its index and schema name), set in its model.py
+    assert re.search(rf'{model}_model = method_model\("{model}", .*, version="[^"]+"\)', (ROOT / f"models/{model}/model.py").read_text())
 
 
 def test_record_page_passes_the_rocrate_url_only_with_aip_access():

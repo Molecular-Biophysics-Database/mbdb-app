@@ -11,9 +11,10 @@ Registered models: `mst` (Microscale Thermophoresis), `bli` (Biolayer interferom
 
 ### `model.py`
 
-The model definition: presets (RDM, workflows, requests, communities, internal relations), the YAML types
-it is built from, and the customizations (file metadata, facets, full-text search, synthetic title,
-DataCite and ISO 690 exports, ...).
+One line: `<model-name>_model = method_model("<model-name>", "<Name>", <MODEL-NAME>_FACETS, __file__, version="1.0.0")`.
+The version is the method's own and changes with its metadata: it names the search index
+(`<model-name>-metadata-v<version>`) and the JSON Schema (`local://<model-name>-v<version>.json`).
+The definition itself is shared by all methods, in `models/method.py` (see below).
 
 ### `<model-name>-metadata.yaml`
 
@@ -32,17 +33,21 @@ positions) are plain `{id, name}` objects instead of an `internal-relation`, bec
 cannot resolve a relation in a list directly inside a list. The data are the same, but the ids are not checked
 and the names not refreshed. Switch back once oarepo supports it.
 
-### `serializers.py`
-
-The model's DataCite and ISO 690 serializers (`common/datacite.py`).
-
 ### `__init__.py`
 
 Exports the model (`<model-name>_model`); `invenio.cfg` registers it with `<model-name>_model.register()`.
 
-`mst/files.py` - metadata of the uploaded files and its validation (required fields), shared by MST and MP.
+`mst/files.py` - metadata of the uploaded files and its validation (required fields), shared by all methods.
 
 ## Shared files
+### `method.py`
+
+`method_model(code, description, facets, model_file, *, version)`: the definition of every method model - presets (RDM,
+workflows, requests, communities, internal relations), the YAML types (`general_parameters-definitions-rdm.yaml`
+and the method's two files, read from the folder of `model_file`) and the customizations (file metadata,
+facets, full-text search, synthetic title, the DataCite, ISO 690 and RO-Crate exports, ...). A change here
+applies to all methods.
+
 
 ### `general_parameters-definitions-rdm.yaml`
 
@@ -66,7 +71,7 @@ Full-text search over the fields marked with `copy_to: collected_default_search_
 ### `synthetic.py`
 
 `metadata.title` (taken from `general_parameters.record_information.title`) for code that expects the RDM
-field, e.g. the administration's Drafts list. **Every model must add `SYNTHETIC_METADATA_CUSTOMIZATIONS`.**
+field, e.g. the administration's Drafts list. Every model needs `SYNTHETIC_METADATA_CUSTOMIZATIONS`; `method_model` adds it.
 
 ## Left over from rdm-12
 
@@ -79,11 +84,9 @@ files, kept as the source of the port. They are not used by any registered model
    oarepo model template, registers the model in `invenio.cfg` and the UI in `pyproject.toml`, and
    reinstalls the repository.
 2. Put `<model-name>-metadata.yaml` and `<model-name>-definitions.yaml` (from mbdb-model) into the model's
-   folder and load them in `model.py`, together with `../general_parameters-definitions-rdm.yaml`
-   (see `mp/model.py`).
-3. Add the customizations the other models have (`mp/model.py` is a good template): file metadata,
-   `facet_customizations(...)` with the method's facets in `facets.py`, `TEXT_SEARCH_CUSTOMIZATIONS`,
-   `SYNTHETIC_METADATA_CUSTOMIZATIONS`, `FreshInternalRelationsComponent`, the DataCite and ISO 690 exports.
+   folder.
+3. Add the method's facets to `facets.py` and replace the generated `model.py` with the one line calling
+   `method_model` (see `mp/model.py`); delete the generated `serializers.py`.
 4. Add the method's reviewer role: it is created from the registered models (`./run.sh invenio shell
    scripts/setup_roles.py`; locally on the next start of the server).
 5. Create the model's database tables (`./run.sh invenio db create`: adds only the missing tables) and its
@@ -95,4 +98,4 @@ files, kept as the source of the port. They are not used by any registered model
 
 ---
 
-Last updated: 2026-12-04, Tim Kadlec
+Last updated: 2026-12-06, Tim Kadlec
