@@ -25,7 +25,7 @@
 </div>
 {% endif %}
 {% include "mbdb_requests/add_to_community.html" %}
-{% include "mst/record_detail/publish_approved.html" %}
+{% include "mbdb_record_detail/publish_approved.html" %}
 <RecordInformation d={{ d }} citation={{ extra_context.citation }} />
 
 {# raw values: FieldData hides lists and objects without UI values #}
@@ -45,7 +45,7 @@
 </Section>
 <Section title="Results"><Results results={{ gp.results or [] }} /></Section>
 <Section title="Chemical environments (buffers)"><ChemicalEnvironments environments={{ gp.chemical_environments or [] }} /></Section>
-<Section title="Measurements"><div class="mbdb-record-separated">{% include "itc/record_detail/measurements.html" %}</div></Section>
+<Section title="Measurements"><div class="mbdb-record-separated">{% include model_name ~ "/record_detail/measurements.html" %}</div></Section>
 <Section title="Instrument">
   {% set instrument = gp.instrument or {} %}
   <dl class="mbdb-name-value-list">
@@ -55,7 +55,7 @@
 </Section>
 </div>
 <div class="ui tab basic segment mbdb-record-tab active" role="tabpanel" id="detailed-view-tab-panel" data-tab="detailed-view" aria-labelledby="detailed-view-tab">
-{% include "itc/record_detail/detailed.html" %}
+{% include model_name ~ "/record_detail/detailed.html" %}
 </div>
 </div>
-{% include "mst/record_detail/files.html" %}
+{% include "mbdb_record_detail/files.html" %}

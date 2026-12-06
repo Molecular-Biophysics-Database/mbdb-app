@@ -37,6 +37,6 @@
   <button type="submit" class="ui button">{{ _("Return to draft") }}</button>
 </form>
 {%- endif %}
-{#- delete_request, add_request: set in record_detail/main.html, their forms (and remove_request's) are in RecordHeader and mbdb_requests/add_to_community.html (included before this, the script binds the forms on the page) #}
+{#- delete_request, add_request: set in mbdb_record_detail/main.html, their forms (and remove_request's) are in RecordHeader and mbdb_requests/add_to_community.html (included before this, the script binds the forms on the page) #}
 {%- set remove_request = ((record.data.get("expanded") or {}).get("request_types") or []) | selectattr("type_id", "equalto", "remove_from_community") | first -%}
 {%- if publish or return_to_draft or delete_request or remove_request or (add_request and extra_context.add_to_communities) %}{{ webpack['publish_approved.js'] }}{% endif %}
