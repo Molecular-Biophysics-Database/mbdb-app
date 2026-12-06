@@ -15,8 +15,10 @@ RDM does not publish a draft with a review, so `include_in_community` deletes it
 """
 
 from flask import redirect, url_for
+from sqlalchemy import event
 from invenio_access.permissions import system_identity
 from invenio_base.signals import app_loaded
+from invenio_communities.members.records.models import MemberModel
 from invenio_communities.errors import CommunityError, OpenRequestsForCommunityDeletionError
 from invenio_drafts_resources.services.records.uow import ParentRecordCommitOp
 from invenio_records_resources.services.uow import RecordIndexOp, unit_of_work
@@ -241,3 +243,11 @@ def no_submission_policy_page(sender, app=None, **kwargs):
         app.view_functions[endpoint] = lambda pid_value, **kwargs: redirect(
             url_for("invenio_communities.communities_settings", pid_value=pid_value)
         )
+
+
+@event.listens_for(MemberModel, "before_insert")
+def public_membership(mapper, connection, member):
+    """A user's membership is public from the start (invenio hides it until the user shows it): added, invited,
+    asking to join, or the PI of a new community. The user hides it in the community's Members tab."""
+    if member.user_id is not None:
+        member.visible = True

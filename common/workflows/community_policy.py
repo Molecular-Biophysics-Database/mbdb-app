@@ -1,7 +1,7 @@
 """Who does what with a work community (invenio.cfg sets it as COMMUNITIES_PERMISSION_POLICY); the community
 roles, owner (the PI) and member: invenio.cfg, configure_communities."""
 
-from invenio_communities.generators import CommunityMembers, CommunityOwners
+from invenio_communities.generators import CommunityMembers, CommunityOwners, CommunitySelfMember
 from invenio_records_permissions.generators import SystemProcess
 from oarepo_config.communities import DefaultCommunitiesPermissionPolicy
 from oarepo_workflows.services.permissions.generators import UserWithRole
@@ -23,7 +23,9 @@ class MbdbCommunitiesPermissionPolicy(DefaultCommunitiesPermissionPolicy):
     # previous one a member (scripts/change_pi.py does the same); the PI manages only members
     _admin = (UserWithRole("administrator"),)
     can_members_invite = (*DefaultCommunitiesPermissionPolicy.can_members_invite, *_admin)
-    can_members_update = (*DefaultCommunitiesPermissionPolicy.can_members_update, *_admin)
+    # everyone, the PI too, makes their own membership public or hidden (as in invenio; oarepo's policy leaves
+    # it out); invenio refuses a change of one's own role
+    can_members_update = (*DefaultCommunitiesPermissionPolicy.can_members_update, CommunitySelfMember(), *_admin)
     can_members_delete = (*DefaultCommunitiesPermissionPolicy.can_members_delete, *_admin)
     can_members_bulk_update = (*DefaultCommunitiesPermissionPolicy.can_members_bulk_update, *_admin)
     can_members_bulk_delete = (*DefaultCommunitiesPermissionPolicy.can_members_bulk_delete, *_admin)
