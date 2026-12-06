@@ -123,6 +123,9 @@ Community roles (`configure_communities` in `invenio.cfg`): `owner` - the PI (pr
   (`/choose-method?community=<slug>`, it names the community) and the form of the method
   (`/<method>/new?community=<slug>`). The form shows the community next to the submit button, the
   dashboard's record cards have a "Community" row.
+  Only that button starts a community deposition: the header's "Start new deposition" is the user's own,
+  also of a member of one community (`common.ui.pass_requested_community` in each method's `deposit_create`,
+  in place of oarepo's `pass_draft_community`, which takes the only community of such a user).
 - The community's "Records" tab shows its members the drafts and the published records together, as the
   dashboard (others see the published records only): `templates/semantic-ui/invenio_communities/records/index.html`
   points its search app to `/communities/<slug>/records/search` (`ui/choose_method`), which searches the
@@ -184,4 +187,4 @@ Not used: the `community` workflow is `community.py`.
 
 ---
 
-Last updated: 2026-12-05, Tim Kadlec
+Last updated: 2026-12-06, Tim Kadlec

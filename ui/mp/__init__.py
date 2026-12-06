@@ -17,7 +17,7 @@ from flask_menu import current_menu
 from flask_security import login_required
 from invenio_app_rdm.records_ui.views.decorators import no_cache_response
 from invenio_records_resources.services.errors import PermissionDeniedError
-from oarepo_ui.resources.decorators import pass_draft_community, pass_query_args
+from oarepo_ui.resources.decorators import pass_query_args
 
 from common.workflows.community import join_community
 from invenio_i18n import lazy_gettext as _
@@ -26,7 +26,7 @@ from oarepo_ui.overrides.components import UIComponentImportMode
 from oarepo_ui.proxies import current_oarepo_ui
 
 from common.requests.waiting import waiting_requests_count
-from common.ui import AddToCommunityComponent, IncompleteDraftPreviewMixin, CitationComponent, DraftIncompleteComponent, PlainUiModelMixin, TombstoneMixin, ReviewFormMixin, ReviewOnlyFormComponent
+from common.ui import pass_requested_community, AddToCommunityComponent, IncompleteDraftPreviewMixin, CitationComponent, DraftIncompleteComponent, PlainUiModelMixin, TombstoneMixin, ReviewFormMixin, ReviewOnlyFormComponent
 from models.mst.files import FileMetadataFormComponent
 
 
@@ -76,7 +76,7 @@ class MpUIResource(TombstoneMixin, IncompleteDraftPreviewMixin, PlainUiModelMixi
     @login_required
     @no_cache_response
     @pass_query_args("create")
-    @pass_draft_community
+    @pass_requested_community
     def deposit_create(self, community=None, community_ui=None, **kwargs):
         """Create an empty draft right away and redirect to its edit page,
         so the record identifier exists before the form is filled in."""
