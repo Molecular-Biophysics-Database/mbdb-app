@@ -1,7 +1,7 @@
 from collections.abc import Mapping
-from functools import cached_property
+from functools import cached_property, wraps
 
-from flask import g, render_template
+from flask import g, render_template, request
 from invenio_app_rdm.records_ui.views.records import not_found_error
 from invenio_app_rdm.records_ui.views.decorators import no_cache_response
 from invenio_records_resources.services.errors import PermissionDeniedError
@@ -155,3 +155,23 @@ class AddToCommunityComponent(UIResourceComponent):
         ] if identity.id is not None else []
         render_kwargs["extra_context"]["in_community"] = bool(current)
         render_kwargs["extra_context"]["add_to_communities"] = sorted(communities, key=lambda c: c["title"].lower())
+
+
+def pass_requested_community(f):
+    """The community of a new deposition: only the one asked for, ?community=<slug> (the community page's
+    "New community deposition", ui/choose_method). oarepo's pass_draft_community also takes the only
+    community of a user who is a member of one, so the header's "Start new deposition" started a community
+    deposition; it starts the user's own one."""
+
+    @wraps(f)
+    def view(self, **kwargs):
+        if slug := request.args.get("community"):
+            from invenio_communities.proxies import current_communities
+
+            try:
+                kwargs["community"] = current_communities.service.read(g.identity, slug)
+            except Exception:  # noqa: BLE001 -- as oarepo's: an unknown or forbidden community, no community
+                pass
+        return f(self, **kwargs)
+
+    return view

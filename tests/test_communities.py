@@ -340,3 +340,22 @@ def test_only_a_logged_in_user_reaches_the_deletion_request():
     client = create_api().test_client()
     response = client.get("/mbdb/communities/lab59/deletion-request", base_url="https://127.0.0.1")
     assert response.status_code == 401
+
+
+def test_only_new_community_deposition_starts_a_community_deposition(app, monkeypatch):
+    """The header's "Start new deposition" is the user's own, also of a member of one community (oarepo's
+    pass_draft_community would take that one); the community page's button asks for its community."""
+    from invenio_communities.proxies import current_communities
+
+    from common.ui import pass_requested_community
+
+    read = []
+    monkeypatch.setattr(current_communities.service, "read", lambda identity, slug: read.append(slug) or slug)
+    view = pass_requested_community(lambda self, **kwargs: kwargs.get("community"))
+    with app.test_request_context("/mst/_new"):
+        g.identity = MEMBER
+        assert view(None) is None
+    with app.test_request_context("/mst/_new?community=lab59"):
+        g.identity = MEMBER
+        assert view(None) == "lab59"
+    assert read == ["lab59"]
