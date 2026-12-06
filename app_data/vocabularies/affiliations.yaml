@@ -1,1000 +1,1321 @@
-- country_name: Australia
-  id: 02bfwt286
-  identifiers:
-  - identifier: 02bfwt286
-    scheme: ror
-  location_name: Melbourne
-  name: Monash University
-  status: active
-  title:
-    en: Monash University
-- country_name: Australia
-  id: 01sf06y89
-  identifiers:
-  - identifier: 01sf06y89
-    scheme: ror
-  location_name: Sydney
-  name: Macquarie University
-  status: active
-  title:
-    en: Macquarie University
-- country_name: Australia
-  id: 00jtmb277
-  identifiers:
-  - identifier: 00jtmb277
-    scheme: ror
-  location_name: Wollongong
-  name: University of Wollongong
-  status: active
-  title:
-    en: University of Wollongong
-- country_name: Australia
-  id: 01nfmeh72
-  identifiers:
-  - identifier: 01nfmeh72
-    scheme: ror
-  location_name: Hobart
-  name: University of Tasmania
-  status: active
-  title:
-    en: University of Tasmania
-- country_name: Australia
-  id: 01kpzv902
-  identifiers:
-  - identifier: 01kpzv902
-    scheme: ror
-  location_name: Adelaide
-  name: Flinders University
-  status: active
-  title:
-    en: Flinders University
-- country_name: Australia
-  id: 04ttjf776
-  identifiers:
-  - identifier: 04ttjf776
-    scheme: ror
-  location_name: Melbourne
-  name: RMIT University
-  status: active
-  title:
-    en: RMIT University
-- country_name: Australia
-  id: 01rxfrp27
-  identifiers:
-  - identifier: 01rxfrp27
-    scheme: ror
-  location_name: Melbourne
-  name: La Trobe University
-  status: active
-  title:
-    en: La Trobe University
-- country_name: Australia
-  id: 04j757h98
-  identifiers:
-  - identifier: 04j757h98
-    scheme: ror
-  location_name: Melbourne
-  name: Victoria University
-  status: active
-  title:
-    en: Victoria University
-- country_name: Australia
-  id: 04r659a56
-  identifiers:
-  - identifier: 04r659a56
-    scheme: ror
-  location_name: Armidale
-  name: University of New England
-  status: active
-  title:
-    en: University of New England
-- country_name: Australia
-  id: 02czsnj07
-  identifiers:
-  - identifier: 02czsnj07
-    scheme: ror
-  location_name: Burwood
-  name: Deakin University
-  status: active
-  title:
-    en: Deakin University
-- country_name: Australia
-  id: 02sc3r913
-  identifiers:
-  - identifier: 02sc3r913
-    scheme: ror
-  location_name: Brisbane
-  name: Griffith University
-  status: active
-  title:
-    en: Griffith University
-- country_name: Australia
-  id: 023q4bk22
-  identifiers:
-  - identifier: 023q4bk22
-    scheme: ror
-  location_name: Rockhampton
-  name: Central Queensland University
-  status: active
-  title:
-    en: Central Queensland University
-- country_name: Australia
-  id: 01p93h210
-  identifiers:
-  - identifier: 01p93h210
-    scheme: ror
-  location_name: Adelaide
-  name: University of South Australia
-  status: active
-  title:
-    en: University of South Australia
-- country_name: Australia
-  id: 031rekg67
-  identifiers:
-  - identifier: 031rekg67
-    scheme: ror
-  location_name: Melbourne
-  name: Swinburne University of Technology
-  status: active
-  title:
-    en: Swinburne University of Technology
-- country_name: Australia
-  id: 006jxzx88
-  identifiers:
-  - identifier: 006jxzx88
-    scheme: ror
-  location_name: Gold Coast
-  name: Bond University
-  status: active
-  title:
-    en: Bond University
-- country_name: Australia
-  id: 00wfvh315
-  identifiers:
-  - identifier: 00wfvh315
-    scheme: ror
-  location_name: Bathurst
-  name: Charles Sturt University
-  status: active
-  title:
-    en: Charles Sturt University
-- country_name: Australia
-  id: 04s1nv328
-  identifiers:
-  - identifier: 04s1nv328
-    scheme: ror
-  location_name: Canberra
-  name: University of Canberra
-  status: active
-  title:
-    en: University of Canberra
-- country_name: Australia
-  id: 05qbzwv83
-  identifiers:
-  - identifier: 05qbzwv83
-    scheme: ror
-  location_name: Ballarat
-  name: Federation University
-  status: active
-  title:
-    en: Federation University
-- country_name: Australia
-  id: 048zcaj52
-  identifiers:
-  - identifier: 048zcaj52
-    scheme: ror
-  location_name: Darwin
-  name: Charles Darwin University
-  status: active
-  title:
-    en: Charles Darwin University
-- country_name: Australia
-  id: 04sjbnx57
-  identifiers:
-  - identifier: 04sjbnx57
-    scheme: ror
-  location_name: Toowoomba
-  name: University of Southern Queensland
-  status: active
-  title:
-    en: University of Southern Queensland
-- country_name: Australia
-  id: 05ktbsm52
-  identifiers:
-  - identifier: 05ktbsm52
-    scheme: ror
-  location_name: Melbourne
-  name: Burnet Institute
-  status: active
-  title:
-    en: Burnet Institute
-- country_name: Australia
-  id: 03trvqr13
-  identifiers:
-  - identifier: 03trvqr13
-    scheme: ror
-  location_name: Sydney
-  name: Victor Chang Cardiac Research Institute
-  status: active
-  title:
-    en: Victor Chang Cardiac Research Institute
-- country_name: Australia
-  id: 00nx6aa03
-  identifiers:
-  - identifier: 00nx6aa03
-    scheme: ror
-  location_name: Brisbane
-  name: Mater Research
-  status: active
-  title:
-    en: Mater Research
-- country_name: Australia
-  id: 02k3cxs74
-  identifiers:
-  - identifier: 02k3cxs74
-    scheme: ror
-  location_name: Fitzroy
-  name: St Vincents Institute of Medical Research
-  status: active
-  title:
-    en: St Vincents Institute of Medical Research
-- country_name: Australia
-  id: 046fa4y88
-  identifiers:
-  - identifier: 046fa4y88
-    scheme: ror
-  location_name: Newtown
-  name: The Heart Research Institute
-  status: active
-  title:
-    en: The Heart Research Institute
-- country_name: Greece
-  id: 02d439m40
-  identifiers:
-  - identifier: 02d439m40
-    scheme: ror
-  location_name: Athens
-  name: University Mental Health Research Institute
-  status: active
-  title:
-    en: University Mental Health Research Institute
-- country_name: United States
-  id: 033yfkj90
-  identifiers:
-  - identifier: 033yfkj90
-    scheme: ror
-  location_name: Monterey
-  name: Naval Postgraduate School
-  status: active
-  title:
-    en: Naval Postgraduate School
-- country_name: United Kingdom
-  id: 04h08p482
-  identifiers:
-  - identifier: 04h08p482
-    scheme: ror
-  location_name: Derby
-  name: Rolls-Royce (United Kingdom)
-  status: active
-  title:
-    en: Rolls-Royce (United Kingdom)
-- country_name: United Kingdom
-  id: 01zctcs90
-  identifiers:
-  - identifier: 01zctcs90
-    scheme: ror
-  location_name: London
-  name: BP (United Kingdom)
-  status: active
-  title:
-    en: BP (United Kingdom)
-- country_name: United Kingdom
-  id: 05m7zw681
-  identifiers:
-  - identifier: 05m7zw681
-    scheme: ror
-  location_name: London
-  name: Rio Tinto (United Kingdom)
-  status: active
-  title:
-    en: Rio Tinto (United Kingdom)
-- country_name: Australia
-  id: 017wrhq72
-  identifiers:
-  - identifier: 017wrhq72
-    scheme: ror
-  location_name: Perth
-  name: Department of Water
-  status: active
-  title:
-    en: Department of Water
-- country_name: United Kingdom
-  id: 04p8ejq70
-  identifiers:
-  - identifier: 04p8ejq70
-    scheme: ror
-  location_name: London
-  name: BAE Systems (United Kingdom)
-  status: active
-  title:
-    en: BAE Systems (United Kingdom)
-- country_name: United States
-  id: 03awtex73
-  identifiers:
-  - identifier: 03awtex73
-    scheme: ror
-  location_name: Cambridge
-  name: Arup Group (United States)
-  status: active
-  title:
-    en: Arup Group (United States)
-- country_name: United Kingdom
-  id: 00kv9pj15
-  identifiers:
-  - identifier: 00kv9pj15
-    scheme: ror
-  location_name: London
-  name: BT Group (United Kingdom)
-  status: active
-  title:
-    en: BT Group (United Kingdom)
-- country_name: Australia
-  id: 03mjtdk61
-  identifiers:
-  - identifier: 03mjtdk61
-    scheme: ror
-  location_name: Brisbane
-  name: Mater Health Services
-  status: active
-  title:
-    en: Mater Health Services
-- country_name: United Kingdom
-  id: 04yyp8h20
-  identifiers:
-  - identifier: 04yyp8h20
-    scheme: ror
-  location_name: St Helens
-  name: Pilkington (United Kingdom)
-  status: active
-  title:
-    en: Pilkington (United Kingdom)
-- country_name: Canada
-  id: 022rkxt86
-  identifiers:
-  - identifier: 022rkxt86
-    scheme: ror
-  location_name: London
-  name: Trojan Technologies (Canada)
-  status: active
-  title:
-    en: Trojan Technologies (Canada)
-- country_name: Australia
-  id: 01wddqe20
-  identifiers:
-  - identifier: 01wddqe20
-    scheme: ror
-  location_name: Melbourne
-  name: The Alfred Hospital
-  status: active
-  title:
-    en: The Alfred Hospital
-- country_name: United States
-  id: 02x2akc96
-  identifiers:
-  - identifier: 02x2akc96
-    scheme: ror
-  location_name: Olympia
-  name: Washington State Department of Health
-  status: active
-  title:
-    en: Washington State Department of Health
-- country_name: Australia
-  id: 03kwrfk72
-  identifiers:
-  - identifier: 03kwrfk72
-    scheme: ror
-  location_name: Adelaide
-  name: Women's and Children's Hospital
-  status: active
-  title:
-    en: Women's and Children's Hospital
-- country_name: United Kingdom
-  id: 054vpsz16
-  identifiers:
-  - identifier: 054vpsz16
-    scheme: ror
-  location_name: London
-  name: Mott Macdonald (United Kingdom)
-  status: active
-  title:
-    en: Mott Macdonald (United Kingdom)
-- country_name: United Kingdom
-  id: 037mpqg03
-  identifiers:
-  - identifier: 037mpqg03
-    scheme: ror
-  location_name: London
-  name: Xstrata (United Kingdom)
-  status: active
-  title:
-    en: Xstrata (United Kingdom)
-- country_name: Australia
-  id: 05dg9bg39
-  identifiers:
-  - identifier: 05dg9bg39
-    scheme: ror
-  location_name: Nedlands
-  name: Pathwest Laboratory Medicine
-  status: active
-  title:
-    en: Pathwest Laboratory Medicine
-- country_name: Canada
-  id: 05cggb038
-  identifiers:
-  - identifier: 05cggb038
-    scheme: ror
-  location_name: Vancouver
-  name: Teck (Canada)
-  status: active
-  title:
-    en: Teck (Canada)
-- country_name: Australia
-  id: 050b31k83
-  identifiers:
-  - identifier: 050b31k83
-    scheme: ror
-  location_name: Newcastle
-  name: Hunter New England Local Health District
-  status: active
-  title:
-    en: Hunter New England Local Health District
-- country_name: Australia
-  id: 023m51b03
-  identifiers:
-  - identifier: 023m51b03
-    scheme: ror
-  location_name: Melbourne
-  name: Cancer Council Victoria
-  status: active
-  title:
-    en: Cancer Council Victoria
-- country_name: Germany
-  id: 01q8f6705
-  identifiers:
-  - identifier: 01q8f6705
-    scheme: ror
-  location_name: Ludwigshafen am Rhein
-  name: BASF (Germany)
-  status: active
-  title:
-    en: BASF (Germany)
-- country_name: United States
-  id: 03t40cz74
-  identifiers:
-  - identifier: 03t40cz74
-    scheme: ror
-  location_name: Elmsford
-  name: Hypres (United States)
-  status: active
-  title:
-    en: Hypres (United States)
-- country_name: United States
-  id: 03ebg0v16
-  identifiers:
-  - identifier: 03ebg0v16
-    scheme: ror
-  location_name: Omaha
-  name: Boys Town
-  status: active
-  title:
-    en: Boys Town
-- country_name: Australia
-  id: 041b40q78
-  identifiers:
-  - identifier: 041b40q78
-    scheme: ror
-  location_name: Sydney
-  name: Olympus (Australia)
-  status: active
-  title:
-    en: Olympus (Australia)
-- country_name: United Kingdom
-  id: 04jc0r179
-  identifiers:
-  - identifier: 04jc0r179
-    scheme: ror
-  location_name: Doncaster
-  name: UK Coal
-  status: active
-  title:
-    en: UK Coal
-- country_name: Czechia
-  id: 05gwtvp11
-  identifiers:
-  - identifier: 05gwtvp11
-    scheme: ror
-  location_name: Husinec
-  name: Nuclear Research Institute Rez (Czechia)
-  status: active
-  title:
-    en: Nuclear Research Institute Rez (Czechia)
-- country_name: Austria
-  id: 03anc3s24
-  identifiers:
-  - identifier: 03anc3s24
-    scheme: ror
-  location_name: Vienna
-  name: Austrian Academy of Sciences
-  status: active
-  title:
-    en: Austrian Academy of Sciences
-- country_name: Austria
-  id: 04knbh022
-  identifiers:
-  - identifier: 04knbh022
-    scheme: ror
-  location_name: Vienna
-  name: Austrian Institute of Technology
-  status: active
-  title:
-    en: Austrian Institute of Technology
-- country_name: China
-  id: 04rdtx186
-  identifiers:
-  - identifier: 04rdtx186
-    scheme: ror
-  location_name: Qingdao
-  name: Ocean University of China
-  status: active
-  title:
-    en: Ocean University of China
-- country_name: United Kingdom
-  id: 04zfme737
-  identifiers:
-  - identifier: 04zfme737
-    scheme: ror
-  location_name: Liverpool
-  name: Liverpool John Moores University
-  status: active
-  title:
-    en: Liverpool John Moores University
-- country_name: Greece
-  id: 02qs84g94
-  identifiers:
-  - identifier: 02qs84g94
-    scheme: ror
-  location_name: Piraeus
-  name: University of Piraeus
-  status: active
-  title:
-    en: University of Piraeus
-- country_name: Italy
-  id: 03c44v465
-  identifiers:
-  - identifier: 03c44v465
-    scheme: ror
-  location_name: Bari
-  name: Polytechnic University of Bari
-  status: active
-  title:
-    en: Polytechnic University of Bari
-- country_name: Netherlands
-  id: 03cv38k47
-  identifiers:
-  - identifier: 03cv38k47
-    scheme: ror
-  location_name: Groningen
-  name: University Medical Center Groningen
-  status: active
-  title:
-    en: University Medical Center Groningen
-- country_name: Germany
-  id: 03e8s1d88
-  identifiers:
-  - identifier: 03e8s1d88
-    scheme: ror
-  location_name: Potsdam
-  name: Potsdam Institute for Climate Impact Research
-  status: active
-  title:
-    en: Potsdam Institute for Climate Impact Research
-- country_name: Germany
-  id: 00t3r8h32
-  identifiers:
-  - identifier: 00t3r8h32
-    scheme: ror
-  location_name: Lübeck
-  name: University of Lübeck
-  status: active
-  title:
-    en: University of Lübeck
-- country_name: United Kingdom
-  id: 01ee9ar58
-  identifiers:
-  - identifier: 01ee9ar58
-    scheme: ror
-  location_name: Nottingham
-  name: University of Nottingham
-  status: active
-  title:
-    en: University of Nottingham
-- country_name: Norway
-  id: 04p2pa451
-  identifiers:
-  - identifier: 04p2pa451
-    scheme: ror
-  location_name: Oslo
-  name: Institute of Transport Economics
-  status: active
-  title:
-    en: Institute of Transport Economics
-- country_name: Poland
-  id: 02khfkr46
-  identifiers:
-  - identifier: 02khfkr46
-    scheme: ror
-  location_name: Warsaw
-  name: Institute of Electron Technology
-  status: active
-  title:
-    en: Institute of Electron Technology
-- country_name: Poland
-  id: 03fs4aq04
-  identifiers:
-  - identifier: 03fs4aq04
-    scheme: ror
-  location_name: Warsaw
-  name: Institute of Fundamental Technological Research
-  status: active
-  title:
-    en: Institute of Fundamental Technological Research
-- country_name: Italy
-  id: 01nffqt88
-  identifiers:
-  - identifier: 01nffqt88
-    scheme: ror
-  location_name: Milan
-  name: Politecnico di Milano
-  status: active
-  title:
-    en: Politecnico di Milano
-- country_name: Italy
-  id: 05290cv24
-  identifiers:
-  - identifier: 05290cv24
-    scheme: ror
-  location_name: Naples
-  name: University of Naples Federico II
-  status: active
-  title:
-    en: University of Naples Federico II
-- country_name: United Kingdom
-  id: 03ykbk197
-  identifiers:
-  - identifier: 03ykbk197
-    scheme: ror
-  location_name: Portsmouth
-  name: University of Portsmouth
-  status: active
-  title:
-    en: University of Portsmouth
-- country_name: Germany
-  id: 03mstc592
-  identifiers:
-  - identifier: 03mstc592
-    scheme: ror
-  location_name: Heidelberg
-  name: European Molecular Biology Laboratory
-  status: active
-  title:
-    en: European Molecular Biology Laboratory
-- country_name: France
-  id: 04zgvy449
-  identifiers:
-  - identifier: 04zgvy449
-    scheme: ror
-  location_name: Paris
-  name: PSA Peugeot Citroën (France)
-  status: active
-  title:
-    en: PSA Peugeot Citroën (France)
-- country_name: United Kingdom
-  id: 02vwnat91
-  identifiers:
-  - identifier: 02vwnat91
-    scheme: ror
-  location_name: London
-  name: London South Bank University
-  status: active
-  title:
-    en: London South Bank University
-- country_name: Germany
-  id: 05r3f7h03
-  identifiers:
-  - identifier: 05r3f7h03
-    scheme: ror
-  location_name: Braunschweig
-  name: Physikalisch-Technische Bundesanstalt
-  status: active
-  title:
-    en: Physikalisch-Technische Bundesanstalt
-- country_name: United Kingdom
-  id: 00hswnk62
-  identifiers:
-  - identifier: 00hswnk62
-    scheme: ror
-  location_name: Belfast
-  name: Queen's University Belfast
-  status: active
-  title:
-    en: Queen's University Belfast
-- country_name: Netherlands
-  id: 04qw24q55
-  identifiers:
-  - identifier: 04qw24q55
-    scheme: ror
-  location_name: Wageningen
-  name: Wageningen University & Research
-  status: active
-  title:
-    en: Wageningen University & Research
-- country_name: Germany
-  id: 00gzkxz88
-  identifiers:
-  - identifier: 00gzkxz88
-    scheme: ror
-  location_name: Freising
-  name: Weihenstephan-Triesdorf University of Applied Sciences
-  status: active
-  title:
-    en: Weihenstephan-Triesdorf University of Applied Sciences
-- country_name: Netherlands
-  id: 012p63287
-  identifiers:
-  - identifier: 012p63287
-    scheme: ror
-  location_name: Groningen
-  name: University of Groningen
-  status: active
-  title:
-    en: University of Groningen
-- country_name: Germany
-  id: 020268t49
-  identifiers:
-  - identifier: 020268t49
-    scheme: ror
-  location_name: Heidenau
-  name: Papiertechnische Stiftung
-  status: active
-  title:
-    en: Papiertechnische Stiftung
-- country_name: Hungary
-  id: 0249v7n71
-  identifiers:
-  - identifier: 0249v7n71
-    scheme: ror
-  location_name: Budapest
-  name: Institute for Computer Science and Control
-  status: active
-  title:
-    en: Institute for Computer Science and Control
-- country_name: United Kingdom
-  id: 03kchyj69
-  identifiers:
-  - identifier: 03kchyj69
-    scheme: ror
-  location_name: Cambridge
-  name: The Welding Institute
-  status: active
-  title:
-    en: The Welding Institute
-- country_name: United Kingdom
-  id: 037m6e306
-  identifiers:
-  - identifier: 037m6e306
-    scheme: ror
-  location_name: Melton Mowbray
-  name: Pera (United Kingdom)
-  status: active
-  title:
-    en: Pera (United Kingdom)
-- country_name: United Kingdom
-  id: 026zzn846
-  identifiers:
-  - identifier: 026zzn846
-    scheme: ror
-  location_name: London
-  name: Queen Mary University of London
-  status: active
-  title:
-    en: Queen Mary University of London
-- country_name: Croatia
-  id: 02mw21745
-  identifiers:
-  - identifier: 02mw21745
-    scheme: ror
-  location_name: Zagreb
-  name: Rudjer Boskovic Institute
-  status: active
-  title:
-    en: Rudjer Boskovic Institute
-- country_name: France
-  id: 04v98kq37
-  identifiers:
-  - identifier: 04v98kq37
-    scheme: ror
-  location_name: Boulogne-Billancourt
-  name: Renault (France)
-  status: active
-  title:
-    en: Renault (France)
-- country_name: Italy
-  id: 02edavb98
-  identifiers:
-  - identifier: 02edavb98
-    scheme: ror
-  location_name: Modena
-  name: Agenzia Regionale Prevenzione e Ambiente della Regione Emilia-Romagna
-  status: active
-  title:
-    en: Agenzia Regionale Prevenzione e Ambiente della Regione Emilia-Romagna
-- country_name: Hungary
-  id: 01j5n9f07
-  identifiers:
-  - identifier: 01j5n9f07
-    scheme: ror
-  location_name: Budapest
-  name: Institute for Atomic Energy Research
-  status: active
-  title:
-    en: Institute for Atomic Energy Research
-- country_name: Netherlands
-  id: 02jz4aj89
-  identifiers:
-  - identifier: 02jz4aj89
-    scheme: ror
-  location_name: Maastricht
-  name: Maastricht University
-  status: active
+- id: 0c3a9ddf-5afc-4c57-a929-ddef066ba1e2
+  name: AFFINImeter
   title:
-    en: Maastricht University
-- country_name: Spain
-  id: 032v7rj83
-  identifiers:
-  - identifier: 032v7rj83
-    scheme: ror
-  location_name: Zamudio
-  name: Robotiker
+    en: AFFINImeter
+  country_name: Spain
+  location_name: Santiago de Compostela
   status: active
+- id: 00f1xkb20
+  name: Robosoft (France)
   title:
-    en: Robotiker
-- country_name: France
-  id: 00f1xkb20
+    en: Robosoft (France)
   identifiers:
   - identifier: 00f1xkb20
     scheme: ror
+  country_name: France
   location_name: Bidart
-  name: Robosoft (France)
   status: active
+- id: 00f7hpc57
+  name: University of Erlangen-Nuremberg
   title:
-    en: Robosoft (France)
-- country_name: Bulgaria
-  id: 017ph0934
-  identifiers:
-  - identifier: 017ph0934
-    scheme: ror
-  location_name: Sofia
-  name: University of National and World Economy
-  status: active
-  title:
-    en: University of National and World Economy
-- country_name: Romania
-  id: 01cg9ws23
-  identifiers:
-  - identifier: 01cg9ws23
-    scheme: ror
-  location_name: Brasov
-  name: Transylvania University of Brașov
-  status: active
-  title:
-    en: Transylvania University of Brașov
-- country_name: Netherlands
-  id: 01ypwfg63
-  identifiers:
-  - identifier: 01ypwfg63
-    scheme: ror
-  location_name: Utrecht
-  name: Ecofys (Netherlands)
-  status: active
-  title:
-    en: Ecofys (Netherlands)
-- country_name: United Kingdom
-  id: 03dvm1235
-  identifiers:
-  - identifier: 03dvm1235
-    scheme: ror
-  location_name: Glasgow
-  name: Glasgow Caledonian University
-  status: active
-  title:
-    en: Glasgow Caledonian University
-- country_name: Greece
-  id: 04gnjpq42
-  identifiers:
-  - identifier: 04gnjpq42
-    scheme: ror
-  location_name: Athens
-  name: National and Kapodistrian University of Athens
-  status: active
-  title:
-    en: National and Kapodistrian University of Athens
-- country_name: Lithuania
-  id: 0052k0e03
-  identifiers:
-  - identifier: 0052k0e03
-    scheme: ror
-  location_name: Vilnius
-  name: Mykolas Romeris University
-  status: active
-  title:
-    en: Mykolas Romeris University
-- country_name: Belgium
-  id: 008x57b05
-  identifiers:
-  - identifier: 008x57b05
-    scheme: ror
-  location_name: Antwerp
-  name: University of Antwerp
-  status: active
-  title:
-    en: University of Antwerp
-- country_name: Japan
-  id: 00ntfnx83
-  identifiers:
-  - identifier: 00ntfnx83
-    scheme: ror
-  location_name: Tokyo
-  name: Waseda University
-  status: active
-  title:
-    en: Waseda University
-- country_name: Netherlands
-  id: 02e2c7k09
-  identifiers:
-  - identifier: 02e2c7k09
-    scheme: ror
-  location_name: Delft
-  name: Delft University of Technology
-  status: active
-  title:
-    en: Delft University of Technology
-- country_name: Germany
-  id: 00f7hpc57
+    en: University of Erlangen-Nuremberg
   identifiers:
   - identifier: 00f7hpc57
     scheme: ror
+  country_name: Germany
   location_name: Erlangen
-  name: University of Erlangen-Nuremberg
   status: active
+- id: 00gzkxz88
+  name: Weihenstephan-Triesdorf University of Applied Sciences
   title:
-    en: University of Erlangen-Nuremberg
-- country_name: Chile
-  id: 0460jpj73
+    en: Weihenstephan-Triesdorf University of Applied Sciences
   identifiers:
-  - identifier: 0460jpj73
+  - identifier: 00gzkxz88
     scheme: ror
-  location_name: Concepción
-  name: University of Concepción
+  country_name: Germany
+  location_name: Freising
   status: active
+- id: 00hswnk62
+  name: Queen's University Belfast
   title:
-    en: University of Concepción
-- country_name: Italy
-  id: 03ad39j10
+    en: Queen's University Belfast
+  identifiers:
+  - identifier: 00hswnk62
+    scheme: ror
+  country_name: United Kingdom
+  location_name: Belfast
+  status: active
+- id: 00jtmb277
+  name: University of Wollongong
+  title:
+    en: University of Wollongong
+  identifiers:
+  - identifier: 00jtmb277
+    scheme: ror
+  country_name: Australia
+  location_name: Wollongong
+  status: active
+- id: 00kv9pj15
+  name: BT Group (United Kingdom)
+  title:
+    en: BT Group (United Kingdom)
+  identifiers:
+  - identifier: 00kv9pj15
+    scheme: ror
+  country_name: United Kingdom
+  location_name: London
+  status: active
+- id: 00ntfnx83
+  name: Waseda University
+  title:
+    en: Waseda University
+  identifiers:
+  - identifier: 00ntfnx83
+    scheme: ror
+  country_name: Japan
+  location_name: Tokyo
+  status: active
+- id: 00nx6aa03
+  name: Mater Research
+  title:
+    en: Mater Research
+  identifiers:
+  - identifier: 00nx6aa03
+    scheme: ror
+  country_name: Australia
+  location_name: Brisbane
+  status: active
+- id: 00t3r8h32
+  name: University of Lübeck
+  title:
+    en: University of Lübeck
+  identifiers:
+  - identifier: 00t3r8h32
+    scheme: ror
+  country_name: Germany
+  location_name: Lübeck
+  status: active
+- id: 00wfvh315
+  name: Charles Sturt University
+  title:
+    en: Charles Sturt University
+  identifiers:
+  - identifier: 00wfvh315
+    scheme: ror
+  country_name: Australia
+  location_name: Bathurst
+  status: active
+- id: 00wzqmx94
+  name: Czech Academy of Sciences, Institute of Biotechnology
+  title:
+    en: Czech Academy of Sciences, Institute of Biotechnology
+  identifiers:
+  - identifier: 00wzqmx94
+    scheme: ror
+  country_name: Czechia
+  location_name: Prague
+  status: active
+- id: 01cg9ws23
+  name: Transylvania University of Brașov
+  title:
+    en: Transylvania University of Brașov
+  identifiers:
+  - identifier: 01cg9ws23
+    scheme: ror
+  country_name: Romania
+  location_name: Brasov
+  status: active
+- id: 01ee9ar58
+  name: University of Nottingham
+  title:
+    en: University of Nottingham
+  identifiers:
+  - identifier: 01ee9ar58
+    scheme: ror
+  country_name: United Kingdom
+  location_name: Nottingham
+  status: active
+- id: 01j5n9f07
+  name: Institute for Atomic Energy Research
+  title:
+    en: Institute for Atomic Energy Research
+  identifiers:
+  - identifier: 01j5n9f07
+    scheme: ror
+  country_name: Hungary
+  location_name: Budapest
+  status: active
+- id: 01j9g7106
+  name: Korea Innotech (South Korea)
+  title:
+    en: Korea Innotech (South Korea)
+  identifiers:
+  - identifier: 01j9g7106
+    scheme: ror
+  country_name: South Korea
+  location_name: Changwon
+  status: active
+- id: 01kpzv902
+  name: Flinders University
+  title:
+    en: Flinders University
+  identifiers:
+  - identifier: 01kpzv902
+    scheme: ror
+  country_name: Australia
+  location_name: Adelaide
+  status: active
+- id: 01nffqt88
+  name: Politecnico di Milano
+  title:
+    en: Politecnico di Milano
+  identifiers:
+  - identifier: 01nffqt88
+    scheme: ror
+  country_name: Italy
+  location_name: Milan
+  status: active
+- id: 01nfmeh72
+  name: University of Tasmania
+  title:
+    en: University of Tasmania
+  identifiers:
+  - identifier: 01nfmeh72
+    scheme: ror
+  country_name: Australia
+  location_name: Hobart
+  status: active
+- id: 01p93h210
+  name: University of South Australia
+  title:
+    en: University of South Australia
+  identifiers:
+  - identifier: 01p93h210
+    scheme: ror
+  country_name: Australia
+  location_name: Adelaide
+  status: active
+- id: 01q8f6705
+  name: BASF (Germany)
+  title:
+    en: BASF (Germany)
+  identifiers:
+  - identifier: 01q8f6705
+    scheme: ror
+  country_name: Germany
+  location_name: Ludwigshafen am Rhein
+  status: active
+- id: 01rxfrp27
+  name: La Trobe University
+  title:
+    en: La Trobe University
+  identifiers:
+  - identifier: 01rxfrp27
+    scheme: ror
+  country_name: Australia
+  location_name: Melbourne
+  status: active
+- id: 01sf06y89
+  name: Macquarie University
+  title:
+    en: Macquarie University
+  identifiers:
+  - identifier: 01sf06y89
+    scheme: ror
+  country_name: Australia
+  location_name: Sydney
+  status: active
+- id: 01wddqe20
+  name: The Alfred Hospital
+  title:
+    en: The Alfred Hospital
+  identifiers:
+  - identifier: 01wddqe20
+    scheme: ror
+  country_name: Australia
+  location_name: Melbourne
+  status: active
+- id: 01ypwfg63
+  name: Ecofys (Netherlands)
+  title:
+    en: Ecofys (Netherlands)
+  identifiers:
+  - identifier: 01ypwfg63
+    scheme: ror
+  country_name: Netherlands
+  location_name: Utrecht
+  status: active
+- id: 01zctcs90
+  name: BP (United Kingdom)
+  title:
+    en: BP (United Kingdom)
+  identifiers:
+  - identifier: 01zctcs90
+    scheme: ror
+  country_name: United Kingdom
+  location_name: London
+  status: active
+- id: 02bfwt286
+  name: Monash University
+  title:
+    en: Monash University
+  identifiers:
+  - identifier: 02bfwt286
+    scheme: ror
+  country_name: Australia
+  location_name: Melbourne
+  status: active
+- id: 02czsnj07
+  name: Deakin University
+  title:
+    en: Deakin University
+  identifiers:
+  - identifier: 02czsnj07
+    scheme: ror
+  country_name: Australia
+  location_name: Burwood
+  status: active
+- id: 02d439m40
+  name: University Mental Health Research Institute
+  title:
+    en: University Mental Health Research Institute
+  identifiers:
+  - identifier: 02d439m40
+    scheme: ror
+  country_name: Greece
+  location_name: Athens
+  status: active
+- id: 02e2c7k09
+  name: Delft University of Technology
+  title:
+    en: Delft University of Technology
+  identifiers:
+  - identifier: 02e2c7k09
+    scheme: ror
+  country_name: Netherlands
+  location_name: Delft
+  status: active
+- id: 02edavb98
+  name: Agenzia Regionale Prevenzione e Ambiente della Regione Emilia-Romagna
+  title:
+    en: Agenzia Regionale Prevenzione e Ambiente della Regione Emilia-Romagna
+  identifiers:
+  - identifier: 02edavb98
+    scheme: ror
+  country_name: Italy
+  location_name: Modena
+  status: active
+- id: 02hpadn98
+  name: Bielefeld University
+  title:
+    en: Bielefeld University
+  identifiers:
+  - identifier: 02hpadn98
+    scheme: ror
+  country_name: Germany
+  location_name: Bielefeld
+  status: active
+- id: 02j46qs45
+  name: MU
+  title:
+    en: MU
+  identifiers:
+  - identifier: 02j46qs45
+    scheme: ror
+  country_name: Czechia
+  location_name: Brno
+  status: active
+- id: 02jz4aj89
+  name: Maastricht University
+  title:
+    en: Maastricht University
+  identifiers:
+  - identifier: 02jz4aj89
+    scheme: ror
+  country_name: Netherlands
+  location_name: Maastricht
+  status: active
+- id: 02k3cxs74
+  name: St Vincents Institute of Medical Research
+  title:
+    en: St Vincents Institute of Medical Research
+  identifiers:
+  - identifier: 02k3cxs74
+    scheme: ror
+  country_name: Australia
+  location_name: Fitzroy
+  status: active
+- id: 02khfkr46
+  name: Institute of Electron Technology
+  title:
+    en: Institute of Electron Technology
+  identifiers:
+  - identifier: 02khfkr46
+    scheme: ror
+  country_name: Poland
+  location_name: Warsaw
+  status: active
+- id: 02kpeqv85
+  name: Kyoto University
+  title:
+    en: Kyoto University
+  identifiers:
+  - identifier: 02kpeqv85
+    scheme: ror
+  country_name: Japan
+  location_name: Kyoto
+  status: active
+- id: 02mw21745
+  name: Rudjer Boskovic Institute
+  title:
+    en: Rudjer Boskovic Institute
+  identifiers:
+  - identifier: 02mw21745
+    scheme: ror
+  country_name: Croatia
+  location_name: Zagreb
+  status: active
+- id: 02p1jz666
+  name: Czech Acad Sci, Inst Microbiol
+  title:
+    en: Czech Acad Sci, Inst Microbiol
+  identifiers:
+  - identifier: 02p1jz666
+    scheme: ror
+  country_name: Czechia
+  location_name: Prague
+  status: active
+- id: 02qs84g94
+  name: University of Piraeus
+  title:
+    en: University of Piraeus
+  identifiers:
+  - identifier: 02qs84g94
+    scheme: ror
+  country_name: Greece
+  location_name: Piraeus
+  status: active
+- id: 02sc3r913
+  name: Griffith University
+  title:
+    en: Griffith University
+  identifiers:
+  - identifier: 02sc3r913
+    scheme: ror
+  country_name: Australia
+  location_name: Brisbane
+  status: active
+- id: 02twrxy18
+  name: Cancer Research Horizons
+  title:
+    en: Cancer Research Horizons
+  identifiers:
+  - identifier: 02twrxy18
+    scheme: ror
+  country_name: United Kingdom
+  location_name: London
+  status: active
+- id: 02vwnat91
+  name: London South Bank University
+  title:
+    en: London South Bank University
+  identifiers:
+  - identifier: 02vwnat91
+    scheme: ror
+  country_name: United Kingdom
+  location_name: London
+  status: active
+- id: 02x2akc96
+  name: Washington State Department of Health
+  title:
+    en: Washington State Department of Health
+  identifiers:
+  - identifier: 02x2akc96
+    scheme: ror
+  country_name: United States
+  location_name: Olympia
+  status: active
+- id: 03ad39j10
+  name: University of Pisa
+  title:
+    en: University of Pisa
   identifiers:
   - identifier: 03ad39j10
     scheme: ror
+  country_name: Italy
   location_name: Pisa
-  name: University of Pisa
   status: active
+- id: 03anc3s24
+  name: Austrian Academy of Sciences
   title:
-    en: University of Pisa
+    en: Austrian Academy of Sciences
+  identifiers:
+  - identifier: 03anc3s24
+    scheme: ror
+  country_name: Austria
+  location_name: Vienna
+  status: active
+- id: 03awtex73
+  name: Arup Group (United States)
+  title:
+    en: Arup Group (United States)
+  identifiers:
+  - identifier: 03awtex73
+    scheme: ror
+  country_name: United States
+  location_name: Cambridge
+  status: active
+- id: 03c44v465
+  name: Polytechnic University of Bari
+  title:
+    en: Polytechnic University of Bari
+  identifiers:
+  - identifier: 03c44v465
+    scheme: ror
+  country_name: Italy
+  location_name: Bari
+  status: active
+- id: 03cv38k47
+  name: University Medical Center Groningen
+  title:
+    en: University Medical Center Groningen
+  identifiers:
+  - identifier: 03cv38k47
+    scheme: ror
+  country_name: Netherlands
+  location_name: Groningen
+  status: active
+- id: 03d5p6p20
+  name: Qiagen (Australia)
+  title:
+    en: Qiagen (Australia)
+  identifiers:
+  - identifier: 03d5p6p20
+    scheme: ror
+  country_name: Australia
+  location_name: Chadstone
+  status: active
+- id: 03dvm1235
+  name: Glasgow Caledonian University
+  title:
+    en: Glasgow Caledonian University
+  identifiers:
+  - identifier: 03dvm1235
+    scheme: ror
+  country_name: United Kingdom
+  location_name: Glasgow
+  status: active
+- id: 03e8s1d88
+  name: Potsdam Institute for Climate Impact Research
+  title:
+    en: Potsdam Institute for Climate Impact Research
+  identifiers:
+  - identifier: 03e8s1d88
+    scheme: ror
+  country_name: Germany
+  location_name: Potsdam
+  status: active
+- id: 03ebg0v16
+  name: Boys Town
+  title:
+    en: Boys Town
+  identifiers:
+  - identifier: 03ebg0v16
+    scheme: ror
+  country_name: United States
+  location_name: Omaha
+  status: active
+- id: 03fs4aq04
+  name: Institute of Fundamental Technological Research
+  title:
+    en: Institute of Fundamental Technological Research
+  identifiers:
+  - identifier: 03fs4aq04
+    scheme: ror
+  country_name: Poland
+  location_name: Warsaw
+  status: active
+- id: 03kchyj69
+  name: The Welding Institute
+  title:
+    en: The Welding Institute
+  identifiers:
+  - identifier: 03kchyj69
+    scheme: ror
+  country_name: United Kingdom
+  location_name: Cambridge
+  status: active
+- id: 03kwrfk72
+  name: Women's and Children's Hospital
+  title:
+    en: Women's and Children's Hospital
+  identifiers:
+  - identifier: 03kwrfk72
+    scheme: ror
+  country_name: Australia
+  location_name: Adelaide
+  status: active
+- id: 03mjtdk61
+  name: Mater Health Services
+  title:
+    en: Mater Health Services
+  identifiers:
+  - identifier: 03mjtdk61
+    scheme: ror
+  country_name: Australia
+  location_name: Brisbane
+  status: active
+- id: 03mnxwj46
+  name: MSU Denver
+  title:
+    en: MSU Denver
+  identifiers:
+  - identifier: 03mnxwj46
+    scheme: ror
+  country_name: United States
+  location_name: Denver
+  status: active
+- id: 03mstc592
+  name: European Molecular Biology Laboratory
+  title:
+    en: European Molecular Biology Laboratory
+  identifiers:
+  - identifier: 03mstc592
+    scheme: ror
+  country_name: Germany
+  location_name: Heidelberg
+  status: active
+- id: 03rtqkm37
+  name: Astronomical Observatory Cape Town
+  title:
+    en: Astronomical Observatory Cape Town
+  identifiers:
+  - identifier: 03rtqkm37
+    scheme: ror
+  country_name: South Africa
+  location_name: Cape Town
+  status: active
+- id: 03t40cz74
+  name: Hypres (United States)
+  title:
+    en: Hypres (United States)
+  identifiers:
+  - identifier: 03t40cz74
+    scheme: ror
+  country_name: United States
+  location_name: Elmsford
+  status: active
+- id: 03trvqr13
+  name: Victor Chang Cardiac Research Institute
+  title:
+    en: Victor Chang Cardiac Research Institute
+  identifiers:
+  - identifier: 03trvqr13
+    scheme: ror
+  country_name: Australia
+  location_name: Sydney
+  status: active
+- id: 03ykbk197
+  name: University of Portsmouth
+  title:
+    en: University of Portsmouth
+  identifiers:
+  - identifier: 03ykbk197
+    scheme: ror
+  country_name: United Kingdom
+  location_name: Portsmouth
+  status: active
+- id: 4bbbf02e-fd7b-4dd5-b811-4a4df231d7c1
+  name: National institute of chemistry
+  title:
+    en: National institute of chemistry
+  country_name: Slovenia
+  location_name: Ljubljana
+  status: active
+- id: 04fhwda97
+  name: CSSB
+  title:
+    en: CSSB
+  identifiers:
+  - identifier: 04fhwda97
+    scheme: ror
+  country_name: Germany
+  location_name: Hamburg
+  status: active
+- id: 04gnjpq42
+  name: National and Kapodistrian University of Athens
+  title:
+    en: National and Kapodistrian University of Athens
+  identifiers:
+  - identifier: 04gnjpq42
+    scheme: ror
+  country_name: Greece
+  location_name: Athens
+  status: active
+- id: 04h08p482
+  name: Rolls-Royce (United Kingdom)
+  title:
+    en: Rolls-Royce (United Kingdom)
+  identifiers:
+  - identifier: 04h08p482
+    scheme: ror
+  country_name: United Kingdom
+  location_name: Derby
+  status: active
+- id: 04j757h98
+  name: Victoria University
+  title:
+    en: Victoria University
+  identifiers:
+  - identifier: 04j757h98
+    scheme: ror
+  country_name: Australia
+  location_name: Melbourne
+  status: active
+- id: 04jc0r179
+  name: UK Coal
+  title:
+    en: UK Coal
+  identifiers:
+  - identifier: 04jc0r179
+    scheme: ror
+  country_name: United Kingdom
+  location_name: Doncaster
+  status: active
+- id: 04knbh022
+  name: Austrian Institute of Technology
+  title:
+    en: Austrian Institute of Technology
+  identifiers:
+  - identifier: 04knbh022
+    scheme: ror
+  country_name: Austria
+  location_name: Vienna
+  status: active
+- id: 04p2pa451
+  name: Institute of Transport Economics
+  title:
+    en: Institute of Transport Economics
+  identifiers:
+  - identifier: 04p2pa451
+    scheme: ror
+  country_name: Norway
+  location_name: Oslo
+  status: active
+- id: 04p8ejq70
+  name: BAE Systems (United Kingdom)
+  title:
+    en: BAE Systems (United Kingdom)
+  identifiers:
+  - identifier: 04p8ejq70
+    scheme: ror
+  country_name: United Kingdom
+  location_name: London
+  status: active
+- id: 04qw24q55
+  name: Wageningen University & Research
+  title:
+    en: Wageningen University & Research
+  identifiers:
+  - identifier: 04qw24q55
+    scheme: ror
+  country_name: Netherlands
+  location_name: Wageningen
+  status: active
+- id: 04r659a56
+  name: University of New England
+  title:
+    en: University of New England
+  identifiers:
+  - identifier: 04r659a56
+    scheme: ror
+  country_name: Australia
+  location_name: Armidale
+  status: active
+- id: 04rdtx186
+  name: Ocean University of China
+  title:
+    en: Ocean University of China
+  identifiers:
+  - identifier: 04rdtx186
+    scheme: ror
+  country_name: China
+  location_name: Qingdao
+  status: active
+- id: 04s1nv328
+  name: University of Canberra
+  title:
+    en: University of Canberra
+  identifiers:
+  - identifier: 04s1nv328
+    scheme: ror
+  country_name: Australia
+  location_name: Canberra
+  status: active
+- id: 04sjbnx57
+  name: University of Southern Queensland
+  title:
+    en: University of Southern Queensland
+  identifiers:
+  - identifier: 04sjbnx57
+    scheme: ror
+  country_name: Australia
+  location_name: Toowoomba
+  status: active
+- id: 04ttjf776
+  name: RMIT University
+  title:
+    en: RMIT University
+  identifiers:
+  - identifier: 04ttjf776
+    scheme: ror
+  country_name: Australia
+  location_name: Melbourne
+  status: active
+- id: 04v98kq37
+  name: Renault (France)
+  title:
+    en: Renault (France)
+  identifiers:
+  - identifier: 04v98kq37
+    scheme: ror
+  country_name: France
+  location_name: Boulogne-Billancourt
+  status: active
+- id: 04yyp8h20
+  name: Pilkington (United Kingdom)
+  title:
+    en: Pilkington (United Kingdom)
+  identifiers:
+  - identifier: 04yyp8h20
+    scheme: ror
+  country_name: United Kingdom
+  location_name: St Helens
+  status: active
+- id: 04zfme737
+  name: Liverpool John Moores University
+  title:
+    en: Liverpool John Moores University
+  identifiers:
+  - identifier: 04zfme737
+    scheme: ror
+  country_name: United Kingdom
+  location_name: Liverpool
+  status: active
+- id: 04zgvy449
+  name: PSA Peugeot Citroën (France)
+  title:
+    en: PSA Peugeot Citroën (France)
+  identifiers:
+  - identifier: 04zgvy449
+    scheme: ror
+  country_name: France
+  location_name: Paris
+  status: active
+- id: 05cggb038
+  name: Teck (Canada)
+  title:
+    en: Teck (Canada)
+  identifiers:
+  - identifier: 05cggb038
+    scheme: ror
+  country_name: Canada
+  location_name: Vancouver
+  status: active
+- id: 05dg9bg39
+  name: Pathwest Laboratory Medicine
+  title:
+    en: Pathwest Laboratory Medicine
+  identifiers:
+  - identifier: 05dg9bg39
+    scheme: ror
+  country_name: Australia
+  location_name: Nedlands
+  status: active
+- id: 05gq02987
+  name: Brown University
+  title:
+    en: Brown University
+  identifiers:
+  - identifier: 05gq02987
+    scheme: ror
+  country_name: United States
+  location_name: Providence
+  status: active
+- id: 05gwtvp11
+  name: Nuclear Research Institute Rez (Czechia)
+  title:
+    en: Nuclear Research Institute Rez (Czechia)
+  identifiers:
+  - identifier: 05gwtvp11
+    scheme: ror
+  country_name: Czechia
+  location_name: Husinec
+  status: active
+- id: 05ktbsm52
+  name: Burnet Institute
+  title:
+    en: Burnet Institute
+  identifiers:
+  - identifier: 05ktbsm52
+    scheme: ror
+  country_name: Australia
+  location_name: Melbourne
+  status: active
+- id: 05m7zw681
+  name: Rio Tinto (United Kingdom)
+  title:
+    en: Rio Tinto (United Kingdom)
+  identifiers:
+  - identifier: 05m7zw681
+    scheme: ror
+  country_name: United Kingdom
+  location_name: London
+  status: active
+- id: 05qbzwv83
+  name: Federation University
+  title:
+    en: Federation University
+  identifiers:
+  - identifier: 05qbzwv83
+    scheme: ror
+  country_name: Australia
+  location_name: Ballarat
+  status: active
+- id: 05r3f7h03
+  name: Physikalisch-Technische Bundesanstalt
+  title:
+    en: Physikalisch-Technische Bundesanstalt
+  identifiers:
+  - identifier: 05r3f7h03
+    scheme: ror
+  country_name: Germany
+  location_name: Braunschweig
+  status: active
+- id: 6b92c6f7-8d8a-43ea-b65a-a0583bfa7aa2
+  name: EN-FIST Centre of Excellence
+  title:
+    en: EN-FIST Centre of Excellence
+  country_name: Slovenia
+  location_name: Ljubljana
+  status: active
+- id: 006jxzx88
+  name: Bond University
+  title:
+    en: Bond University
+  identifiers:
+  - identifier: 006jxzx88
+    scheme: ror
+  country_name: Australia
+  location_name: Gold Coast
+  status: active
+- id: 008x57b05
+  name: University of Antwerp
+  title:
+    en: University of Antwerp
+  identifiers:
+  - identifier: 008x57b05
+    scheme: ror
+  country_name: Belgium
+  location_name: Antwerp
+  status: active
+- id: 012a91z28
+  name: Universidad de Zaragoza
+  title:
+    en: Universidad de Zaragoza
+  identifiers:
+  - identifier: 012a91z28
+    scheme: ror
+  country_name: Spain
+  location_name: Zaragoza
+  status: active
+- id: 012p63287
+  name: University of Groningen
+  title:
+    en: University of Groningen
+  identifiers:
+  - identifier: 012p63287
+    scheme: ror
+  country_name: Netherlands
+  location_name: Groningen
+  status: active
+- id: 017ph0934
+  name: University of National and World Economy
+  title:
+    en: University of National and World Economy
+  identifiers:
+  - identifier: 017ph0934
+    scheme: ror
+  country_name: Bulgaria
+  location_name: Sofia
+  status: active
+- id: 017wrhq72
+  name: Department of Water
+  title:
+    en: Department of Water
+  identifiers:
+  - identifier: 017wrhq72
+    scheme: ror
+  country_name: Australia
+  location_name: Perth
+  status: active
+- id: 022rkxt86
+  name: Trojan Technologies (Canada)
+  title:
+    en: Trojan Technologies (Canada)
+  identifiers:
+  - identifier: 022rkxt86
+    scheme: ror
+  country_name: Canada
+  location_name: London
+  status: active
+- id: 023m51b03
+  name: Cancer Council Victoria
+  title:
+    en: Cancer Council Victoria
+  identifiers:
+  - identifier: 023m51b03
+    scheme: ror
+  country_name: Australia
+  location_name: Melbourne
+  status: active
+- id: 023q4bk22
+  name: Central Queensland University
+  title:
+    en: Central Queensland University
+  identifiers:
+  - identifier: 023q4bk22
+    scheme: ror
+  country_name: Australia
+  location_name: Rockhampton
+  status: active
+- id: 026zzn846
+  name: Queen Mary University of London
+  title:
+    en: Queen Mary University of London
+  identifiers:
+  - identifier: 026zzn846
+    scheme: ror
+  country_name: United Kingdom
+  location_name: London
+  status: active
+- id: 029gnnp81
+  name: Universidad Internacional De La Rioja
+  title:
+    en: Universidad Internacional De La Rioja
+  identifiers:
+  - identifier: 029gnnp81
+    scheme: ror
+  country_name: Spain
+  location_name: Logroño
+  status: active
+- id: 030eybx10
+  name: Universidade de Santiago de Compostela
+  title:
+    en: Universidade de Santiago de Compostela
+  identifiers:
+  - identifier: 030eybx10
+    scheme: ror
+  country_name: Spain
+  location_name: Santiago de Compostela
+  status: active
+- id: 031rekg67
+  name: Swinburne University of Technology
+  title:
+    en: Swinburne University of Technology
+  identifiers:
+  - identifier: 031rekg67
+    scheme: ror
+  country_name: Australia
+  location_name: Melbourne
+  status: active
+- id: 032v7rj83
+  name: Robotiker
+  title:
+    en: Robotiker
+  identifiers:
+  - identifier: 032v7rj83
+    scheme: ror
+  country_name: Spain
+  location_name: Zamudio
+  status: active
+- id: 033yfkj90
+  name: Naval Postgraduate School
+  title:
+    en: Naval Postgraduate School
+  identifiers:
+  - identifier: 033yfkj90
+    scheme: ror
+  country_name: United States
+  location_name: Monterey
+  status: active
+- id: 034c6t134
+  name: Pathodiagnostik Berlin
+  title:
+    en: Pathodiagnostik Berlin
+  identifiers:
+  - identifier: 034c6t134
+    scheme: ror
+  country_name: Germany
+  location_name: Berlin
+  status: active
+- id: 037m6e306
+  name: Pera (United Kingdom)
+  title:
+    en: Pera (United Kingdom)
+  identifiers:
+  - identifier: 037m6e306
+    scheme: ror
+  country_name: United Kingdom
+  location_name: Melton Mowbray
+  status: active
+- id: 037mpqg03
+  name: Xstrata (United Kingdom)
+  title:
+    en: Xstrata (United Kingdom)
+  identifiers:
+  - identifier: 037mpqg03
+    scheme: ror
+  country_name: United Kingdom
+  location_name: London
+  status: active
+- id: 041b40q78
+  name: Olympus (Australia)
+  title:
+    en: Olympus (Australia)
+  identifiers:
+  - identifier: 041b40q78
+    scheme: ror
+  country_name: Australia
+  location_name: Sydney
+  status: active
+- id: 42df3584-41ce-4084-a079-31b7f4e0ff9e
+  name: Masaryk University
+  title:
+    en: Masaryk University
+  country_name: Czech Republic
+  location_name: Brno
+  status: active
+- id: 043mz5j54
+  name: UC San Francisco
+  title:
+    en: UC San Francisco
+  identifiers:
+  - identifier: 043mz5j54
+    scheme: ror
+  country_name: United States
+  location_name: San Francisco
+  status: active
+- id: 046fa4y88
+  name: The Heart Research Institute
+  title:
+    en: The Heart Research Institute
+  identifiers:
+  - identifier: 046fa4y88
+    scheme: ror
+  country_name: Australia
+  location_name: Newtown
+  status: active
+- id: 048zcaj52
+  name: Charles Darwin University
+  title:
+    en: Charles Darwin University
+  identifiers:
+  - identifier: 048zcaj52
+    scheme: ror
+  country_name: Australia
+  location_name: Darwin
+  status: active
+- id: 050b31k83
+  name: Hunter New England Local Health District
+  title:
+    en: Hunter New England Local Health District
+  identifiers:
+  - identifier: 050b31k83
+    scheme: ror
+  country_name: Australia
+  location_name: Newcastle
+  status: active
+- id: 052gg0110
+  name: University of Oxford
+  title:
+    en: University of Oxford
+  identifiers:
+  - identifier: 052gg0110
+    scheme: ror
+  country_name: United Kingdom
+  location_name: Oxford
+  status: active
+- id: 0052k0e03
+  name: Mykolas Romeris University
+  title:
+    en: Mykolas Romeris University
+  identifiers:
+  - identifier: 0052k0e03
+    scheme: ror
+  country_name: Lithuania
+  location_name: Vilnius
+  status: active
+- id: 054vpsz16
+  name: Mott Macdonald (United Kingdom)
+  title:
+    en: Mott Macdonald (United Kingdom)
+  identifiers:
+  - identifier: 054vpsz16
+    scheme: ror
+  country_name: United Kingdom
+  location_name: London
+  status: active
+- id: 00097mb19
+  name: JST
+  title:
+    en: JST
+  identifiers:
+  - identifier: 00097mb19
+    scheme: ror
+  country_name: Japan
+  location_name: Tokyo
+  status: active
+- id: 0249v7n71
+  name: Institute for Computer Science and Control
+  title:
+    en: Institute for Computer Science and Control
+  identifiers:
+  - identifier: 0249v7n71
+    scheme: ror
+  country_name: Hungary
+  location_name: Budapest
+  status: active
+- id: 275c3454-8eca-478d-8cab-a959817430d7
+  name: Charles University
+  title:
+    en: Charles University
+  country_name: Czech Republic
+  location_name: Prague
+  status: active
+- id: 0304hq317
+  name: Gottfried Wilhelm Leibniz Universität Hannover
+  title:
+    en: Gottfried Wilhelm Leibniz Universität Hannover
+  identifiers:
+  - identifier: 0304hq317
+    scheme: ror
+  country_name: Germany
+  location_name: Hanover
+  status: active
+- id: 0460jpj73
+  name: University of Concepción
+  title:
+    en: University of Concepción
+  identifiers:
+  - identifier: 0460jpj73
+    scheme: ror
+  country_name: Chile
+  location_name: Concepción
+  status: active
+- id: 486ee980-b52f-4c75-b0bb-01d882d8ade4
+  name: Sorbonne Université
+  title:
+    en: Sorbonne Université
+  country_name: France
+  location_name: Paris
+  status: active
+- id: 0495fxg12
+  name: Institut Pasteur
+  title:
+    en: Institut Pasteur
+  identifiers:
+  - identifier: 0495fxg12
+    scheme: ror
+  country_name: France
+  location_name: Paris
+  status: active
+- id: 00892tw58
+  name: The University of Adelaide
+  title:
+    en: The University of Adelaide
+  identifiers:
+  - identifier: 00892tw58
+    scheme: ror
+  country_name: Australia
+  location_name: Adelaide
+  status: active
+- id: 02930yz47
+  name: Korea Kacoh (South Korea)
+  title:
+    en: Korea Kacoh (South Korea)
+  identifiers:
+  - identifier: 02930yz47
+    scheme: ror
+  country_name: South Korea
+  location_name: Seoul
+  status: active
+- id: 05290cv24
+  name: University of Naples Federico II
+  title:
+    en: University of Naples Federico II
+  identifiers:
+  - identifier: 05290cv24
+    scheme: ror
+  country_name: Italy
+  location_name: Naples
+  status: active
+- id: 020268t49
+  name: Papiertechnische Stiftung
+  title:
+    en: Papiertechnische Stiftung
+  identifiers:
+  - identifier: 020268t49
+    scheme: ror
+  country_name: Germany
+  location_name: Heidenau
+  status: active
+- id: 87935ca9-c364-48d2-b623-5308ec7324b9
+  name: Czech Academy of Sciences, Institute of Photonics and Electronics
+  title:
+    en: Czech Academy of Sciences, Institute of Photonics and Electronics
+  country_name: Czech Republic
+  location_name: Prague
+  status: active
+- id: 182861a4-2088-4676-81c5-b4f07543bcf6
+  name: University of Leeds
+  title:
+    en: University of Leeds
+  country_name: UK
+  location_name: Leeds
+  status: active
+- id: 70667589-440e-440f-aa38-bd40f626b5ea
+  name: Structural Biology Programme, Spanish National Cancer Research Centre (CNIO),
+  title:
+    en: Structural Biology Programme, Spanish National Cancer Research Centre (CNIO),
+  country_name: Spain
+  location_name: Madrid
+  status: active
+- id: 85918479-5ef0-459a-8cd4-3606b48af523
+  name: Structural Biology Programme, Spanish National Cancer Research Centre (CNIO)
+  title:
+    en: Structural Biology Programme, Spanish National Cancer Research Centre (CNIO)
+  country_name: Spain
+  location_name: Madrid
+  status: active
+- id: afc70976-878f-4836-9da4-75d9696d7bdc
+  name: Institute for protein design
+  title:
+    en: Institute for protein design
+  country_name: USA
+  location_name: Seattle
+  status: active
+- id: b1307e50-cb0b-4498-adff-79595344af0d
+  name: Université Paris Cité
+  title:
+    en: Université Paris Cité
+  country_name: France
+  location_name: Paris
+  status: active
+- id: dab8f476-08d3-4527-b633-e296049ae18a
+  name: University of Ljubljana
+  title:
+    en: University of Ljubljana
+  country_name: Slovenia
+  location_name: Ljubljana
+  status: active

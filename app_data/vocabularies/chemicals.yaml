@@ -1,240 +1,712 @@
-- id: inchikey:XLYOFNOQVPJJNP-UHFFFAOYSA-N
+- id: 'inchikey:'
   title:
-    en: Water
+    en: 'Octasodium α-monolacunary undecatungstosilicate Na₈[α-SiW₁₁O₃₉]:'
   custom_fields:
-    chemical_formula: H2O
+    chemical_formula: Na₈SiW₁₁O₃₉
     molecular_weight:
+      value: 2858.2
       unit: g/mol
-      value: 18.02
-    additional_identifiers:
-    - cid:962
-- id: inchikey:LFQSCWFLJHTTHZ-UHFFFAOYSA-N
-  title:
-    en: Ethanol
-  custom_fields:
-    chemical_formula: C2H6O
-    molecular_weight:
-      unit: g/mol
-      value: 46.069
-    additional_identifiers:
-    - cid:702
-- id: inchikey:LENZDBCJOHFCAS-UHFFFAOYSA-N
-  title:
-    en: Tris(Hydroxymethyl)aminomethane (Tris base)
-  custom_fields:
-    chemical_formula: C4H11NO3
-    molecular_weight:
-      unit: g/mol
-      value: 121.14
-    additional_identifiers:
-    - cid:6503
-- id: inchikey:QKNYBSVHEMOAJP-UHFFFAOYSA-N
-  title:
-    en: Tris(Hydroxymethyl)aminomethane Chloride (Tris acid)
-  custom_fields:
-    chemical_formula: C4H12ClNO3
-    molecular_weight:
-      unit: g/mol
-      value: 157.59
-    additional_identifiers:
-    - cid:93573
-- id: inchikey:FAPWRFPIFSIZLT-UHFFFAOYSA-M
-  title:
-    en: Sodium Chloride
-  custom_fields:
-    chemical_formula: ClNa
-    molecular_weight:
-      unit: g/mol
-      value: 58.44
-    additional_identifiers:
-    - cid:5234
-- id: inchikey:VEXZGXHMUGYJMC-UHFFFAOYSA-N
-  title:
-    en: Hydrochloric Acid
-  custom_fields:
-    chemical_formula: HCl
-    molecular_weight:
-      unit: g/mol
-      value: 36.46
-    additional_identifiers:
-    - cid:313
-- id: inchikey:DBMJMQXJHONAFJ-UHFFFAOYSA-M
-  title:
-    en: Sodium dodecyl sulphate
-  custom_fields:
-    chemical_formula: C12H25NaO4S
-    molecular_weight:
-      unit: g/mol
-      value: 288.372
-    additional_identifiers:
-    - cid:3423265
-- id: inchikey:SXGZJKUKBWWHRA-UHFFFAOYSA-N
-  title:
-    en: 4-Morpholineethanesulfonic acid (MES acid)
-  custom_fields:
-    chemical_formula: C6H13NO4S
-    molecular_weight:
-      unit: g/mol
-      value: 195.24
-    additional_identifiers:
-    - cid:78165
-- id: inchikey:IRHWMYKYLWNHTL-UHFFFAOYSA-M
-  title:
-    en: 4-Morpholineethanesulfonic acid, sodium salt (MES base)
-  custom_fields:
-    chemical_formula: C6H12NNaO4S
-    molecular_weight:
-      unit: g/mol
-      value: 217.22
-    additional_identifiers:
-    - cid:23673676
 - id: inchikey:AJPJDKMHJJGVTQ-UHFFFAOYSA-M
   title:
     en: Sodium dihydrogen phosphate
   custom_fields:
     chemical_formula: H2NaO4P
     molecular_weight:
-      unit: g/mol
       value: 119.977
+      unit: g/mol
     additional_identifiers:
     - cid:23672064
-- id: inchikey:GNSKLFRGEWLPPA-UHFFFAOYSA-M
+- id: inchikey:BLYISEBTSCBMSM-FJHPKMJMSA-N
   title:
-    en: Potassium dihydrogen phosphate
+    en: methyl Lucidenate Ha
   custom_fields:
-    chemical_formula: KH2PO4
+    chemical_formula: C28H42O7
     molecular_weight:
+      value: 490.6
       unit: g/mol
-      value: 136.086
     additional_identifiers:
-    - cid:516951
+    - cid:139586676
 - id: inchikey:BNIILDVGGAEEIG-UHFFFAOYSA-L
   title:
     en: Disodium hydrogen phosphate
   custom_fields:
     chemical_formula: Na2HPO4
     molecular_weight:
-      unit: g/mol
       value: 141.959
+      unit: g/mol
     additional_identifiers:
     - cid:24203
-- id: inchikey:ZPWVASYFFYYZEW-UHFFFAOYSA-L
+- id: inchikey:BPZILUVAHZTEEE-UHFFFAOYSA-N
   title:
-    en: Dispotassium hydrogen phosphate
+    en: Dspe-peg-OH
   custom_fields:
-    chemical_formula: K2HPO4
+    chemical_formula: C44H86NO11P
     molecular_weight:
+      value: 836.1
       unit: g/mol
-      value: 174.176
     additional_identifiers:
-    - cid:24450
-- id: inchikey:JKMHFZQWWAIEOD-UHFFFAOYSA-N
+    - cid:122632359
+- id: inchikey:BSYNRYMUTXBXSQ-UHFFFAOYSA-N
   title:
-    en: 4-(2-Hydroxyethyl)-1-piperazine ethanesulfonic acid (HEPES acid)
+    en: Aspirin
   custom_fields:
-    chemical_formula: C8H18N2O4S
+    chemical_formula: C9H8O4
     molecular_weight:
+      value: 180.16
       unit: g/mol
-      value: 238.31
     additional_identifiers:
-    - cid:23831
-- id: inchikey:RDZTWEVXRGYCFV-UHFFFAOYSA-M
+    - cid:2244
+- id: inchikey:BWGNESOTFCXPMA-UHFFFAOYSA-N
   title:
-    en: 4-(2-Hydroxyethyl)-1-piperazine ethanesulfonic acid, sodium salt (HEPES base)
+    en: Hydrogen disulfide
   custom_fields:
-    chemical_formula: C8H17N2NaO4S
+    chemical_formula: H2S2
     molecular_weight:
+      value: 66.15
       unit: g/mol
-      value: 260.29
     additional_identifiers:
-    - cid:2724248
-- id: inchikey:TWRXJAOTZQYOKJ-UHFFFAOYSA-L
+    - cid:108196
+- id: inchikey:CONWISUOKHSUDR-UHFFFAOYSA-N
   title:
-    en: Magnesium Chloride
+    en: Cucurbit[8]uril
   custom_fields:
-    chemical_formula: Cl2Mg
+    chemical_formula: C48H48N32O16
     molecular_weight:
+      value: 1329.1
       unit: g/mol
-      value: 95.21
     additional_identifiers:
-    - cid:5360315
-- id: inchikey:HEMHJVSKTPXQMS-UHFFFAOYSA-M
+    - cid:16133299
+- id: inchikey:CTIQLGJVGNGFEW-UHFFFAOYSA-L
   title:
-    en: Sodium Hydroxide
+    en: Acid Yellow 1
   custom_fields:
-    chemical_formula: NaOH
+    chemical_formula: C10H4N2Na2O8S
     molecular_weight:
+      value: 358.19
       unit: g/mol
-      value: 39.997
     additional_identifiers:
-    - cid:14798
-- id: inchikey:WCUXLLCKKVVCTQ-UHFFFAOYSA-M
+    - cid:2724063
+- id: inchikey:DBMJMQXJHONAFJ-UHFFFAOYSA-M
   title:
-    en: Potassium Chloride
+    en: Sodium dodecyl sulphate
   custom_fields:
-    chemical_formula: KCl
+    chemical_formula: C12H25NaO4S
     molecular_weight:
+      value: 288.372
       unit: g/mol
-      value: 74.55
     additional_identifiers:
-    - cid:4873
+    - cid:3423265
+- id: inchikey:DEFVIWRASFVYLL-UHFFFAOYSA-N
+  title:
+    en: Egta
+  custom_fields:
+    chemical_formula: C14H24N2O10
+    molecular_weight:
+      value: 380.35
+      unit: g/mol
+    additional_identifiers:
+    - cid:6207
+- id: inchikey:DGVVWUTYPXICAM-UHFFFAOYSA-N
+  title:
+    en: 2-Mercaptoethanol
+  custom_fields:
+    chemical_formula: C2H6OS
+    molecular_weight:
+      value: 78.14
+      unit: g/mol
+    additional_identifiers:
+    - cid:1567
+- id: inchikey:DHMQDGOQFOQNFH-UHFFFAOYSA-N
+  title:
+    en: Glycine
+  custom_fields:
+    chemical_formula: C2H5NO2
+    molecular_weight:
+      value: 75.07
+      unit: g/mol
+    additional_identifiers:
+    - cid:750
 - id: inchikey:DVLFYONBTKHTER-UHFFFAOYSA-N
   title:
     en: 4-Morpholinepropanesulfonic acid (MOPS acid)
   custom_fields:
     chemical_formula: C7H15NO4S
     molecular_weight:
-      unit: g/mol
       value: 209.27
+      unit: g/mol
     additional_identifiers:
     - cid:70807
-- id: inchikey:MWEMXEWFLIDTSJ-UHFFFAOYSA-M
+- id: inchikey:FAPWRFPIFSIZLT-UHFFFAOYSA-M
   title:
-    en: 4-Morpholinepropanesulfonic acid, sodium salt (MOPS base)
+    en: Sodium Chloride
   custom_fields:
-    chemical_formula: C7H14NNaO4S
+    chemical_formula: ClNa
     molecular_weight:
+      value: 58.44
       unit: g/mol
-      value: 231.25
     additional_identifiers:
-    - cid:3859613
+    - cid:5234
+- id: inchikey:FAPWYRCQGJNNSJ-UBKPKTQASA-L
+  title:
+    en: Calcium Pantothenate
+  custom_fields:
+    chemical_formula: C18H32CaN2O10
+    molecular_weight:
+      value: 476.5
+      unit: g/mol
+    additional_identifiers:
+    - cid:443753
+- id: inchikey:FMWAXKQEIXRUTI-UHFFFAOYSA-N
+  title:
+    en: Sodium dodecyl sulfate-1-14C
+  custom_fields:
+    chemical_formula: C12H26NaO4S
+    molecular_weight:
+      value: 289.39
+      unit: g/mol
+    additional_identifiers:
+    - cid:6330930
+- id: inchikey:GNSKLFRGEWLPPA-UHFFFAOYSA-M
+  title:
+    en: Potassium dihydrogen phosphate
+  custom_fields:
+    chemical_formula: KH2PO4
+    molecular_weight:
+      value: 136.086
+      unit: g/mol
+    additional_identifiers:
+    - cid:516951
+- id: inchikey:GSYQGRODWXMUOO-GYBHJADLSA-K
+  title:
+    en: Heparin disaccharide III-S
+  custom_fields:
+    chemical_formula: C12H16NO16S2-3
+    molecular_weight:
+      value: 494.4
+      unit: g/mol
+    additional_identifiers:
+    - cid:5288504
+- id: inchikey:HEMHJVSKTPXQMS-UHFFFAOYSA-M
+  title:
+    en: Sodium Hydroxide
+  custom_fields:
+    chemical_formula: NaOH
+    molecular_weight:
+      value: 39.997
+      unit: g/mol
+    additional_identifiers:
+    - cid:14798
+- id: inchikey:HMFKFHLTUCJZJO-UHFFFAOYSA-N
+  title:
+    en: 2-(2-(3,4-Bis(2-hydroxyethoxy)tetrahydro-2-furanyl)-2-(2-hydroxyethoxy)ethoxy)ethyl
+      dodecanoate
+  custom_fields:
+    chemical_formula: C26H50O10
+    molecular_weight:
+      value: 522.7
+      unit: g/mol
+    additional_identifiers:
+    - cid:443314
+- id: inchikey:HVYWMOMLDIMFJA-DPAQBDIFSA-N
+  title:
+    en: Cholesterol
+  custom_fields:
+    chemical_formula: C27H46O
+    molecular_weight:
+      value: 386.7
+      unit: g/mol
+    additional_identifiers:
+    - cid:5997
+- id: inchikey:HZAXFHJVJLSVMW-UHFFFAOYSA-N
+  title:
+    en: Ethanolamine
+  custom_fields:
+    chemical_formula: C2H7NO
+    molecular_weight:
+      value: 61.08
+      unit: g/mol
+    additional_identifiers:
+    - cid:700
+- id: inchikey:IAZDPXIOMUYVGZ-UHFFFAOYSA-N
+  title:
+    en: Dimethyl Sulfoxide
+  custom_fields:
+    chemical_formula: C2H6OS
+    molecular_weight:
+      value: 78.14
+      unit: g/mol
+    additional_identifiers:
+    - cid:679
+- id: inchikey:IRHWMYKYLWNHTL-UHFFFAOYSA-M
+  title:
+    en: 4-Morpholineethanesulfonic acid, sodium salt (MES base)
+  custom_fields:
+    chemical_formula: C6H12NNaO4S
+    molecular_weight:
+      value: 217.22
+      unit: g/mol
+    additional_identifiers:
+    - cid:23673676
+- id: inchikey:IVRMZWNICZWHMI-UHFFFAOYSA-N
+  title:
+    en: Azide
+  custom_fields:
+    chemical_formula: N3-
+    molecular_weight:
+      value: 42.021
+      unit: g/mol
+    additional_identifiers:
+    - cid:33558
+- id: inchikey:JKMHFZQWWAIEOD-UHFFFAOYSA-N
+  title:
+    en: 4-(2-Hydroxyethyl)-1-piperazine ethanesulfonic acid (HEPES acid)
+  custom_fields:
+    chemical_formula: C8H18N2O4S
+    molecular_weight:
+      value: 238.31
+      unit: g/mol
+    additional_identifiers:
+    - cid:23831
+- id: inchikey:JOMMDNSKWDWPIA-YJTCMNCISA-L
+  title:
+    en: Glyceryl stearate SE
+  custom_fields:
+    chemical_formula: C99H196KNaO16
+    molecular_weight:
+      value: 1704.7
+      unit: g/mol
+    additional_identifiers:
+    - cid:76966745
+- id: inchikey:JQXXHWHPUNPDRT-WLSIYKJHSA-N
+  title:
+    en: Rifampicin
+  custom_fields:
+    chemical_formula: C43H58N4O12
+    molecular_weight:
+      value: 822.9
+      unit: g/mol
+    additional_identifiers:
+    - cid:135398735
 - id: inchikey:KCXVZYZYPLLWCC-UHFFFAOYSA-N
   title:
     en: Ethylenediaminetetraacetic acid (EDTA)
   custom_fields:
     chemical_formula: C10H16N2O8
     molecular_weight:
-      unit: g/mol
       value: 292.24
+      unit: g/mol
     additional_identifiers:
     - cid:6049
+- id: inchikey:KDXKERNSBIXSRK-YFKPBYRVSA-N
+  title:
+    en: L-Lysine
+  custom_fields:
+    chemical_formula: C6H14N2O2
+    molecular_weight:
+      value: 146.19
+      unit: g/mol
+    additional_identifiers:
+    - cid:5962
+- id: inchikey:KEAYESYHFKHZAL-UHFFFAOYSA-N
+  title:
+    en: Sodium
+  custom_fields:
+    chemical_formula: Na
+    molecular_weight:
+      value: 22.9897693
+      unit: g/mol
+    additional_identifiers:
+    - cid:5360545
+- id: inchikey:KMGKABOMYQLLDJ-VKHHSAQNSA-F
+  title:
+    en: Sugammadex Sodium
+  custom_fields:
+    chemical_formula: C72H104Na8O48S8
+    molecular_weight:
+      value: 2178.0
+      unit: g/mol
+    additional_identifiers:
+    - cid:6918584
+- id: inchikey:LENZDBCJOHFCAS-UHFFFAOYSA-N
+  title:
+    en: Tris(Hydroxymethyl)aminomethane (Tris base)
+  custom_fields:
+    chemical_formula: C4H11NO3
+    molecular_weight:
+      value: 121.14
+      unit: g/mol
+    additional_identifiers:
+    - cid:6503
+- id: inchikey:LFQSCWFLJHTTHZ-UHFFFAOYSA-N
+  title:
+    en: Ethanol
+  custom_fields:
+    chemical_formula: C2H6O
+    molecular_weight:
+      value: 46.069
+      unit: g/mol
+    additional_identifiers:
+    - cid:702
+- id: inchikey:LRPGJWKAYQRIAQ-GYBHJADLSA-J
+  title:
+    en: Heparin disaccharide I-S
+  custom_fields:
+    chemical_formula: C12H15NO19S3-4
+    molecular_weight:
+      value: 573.4
+      unit: g/mol
+    additional_identifiers:
+    - cid:5288499
+- id: inchikey:MWEMXEWFLIDTSJ-UHFFFAOYSA-M
+  title:
+    en: 4-Morpholinepropanesulfonic acid, sodium salt (MOPS base)
+  custom_fields:
+    chemical_formula: C7H14NNaO4S
+    molecular_weight:
+      value: 231.25
+      unit: g/mol
+    additional_identifiers:
+    - cid:3859613
+- id: inchikey:NGKQUOVJEFUNDW-WLHGVMLRSA-N
+  title:
+    en: Afd 21
+  custom_fields:
+    chemical_formula: C28H39NO5
+    molecular_weight:
+      value: 469.6
+      unit: g/mol
+    additional_identifiers:
+    - cid:6438837
+- id: inchikey:NQTADLQHYWFPDB-UHFFFAOYSA-N
+  title:
+    en: N-Hydroxysuccinimide
+  custom_fields:
+    chemical_formula: C4H5NO3
+    molecular_weight:
+      value: 115.09
+      unit: g/mol
+    additional_identifiers:
+    - cid:80170
+- id: inchikey:NRJAVPSFFCBXDT-UHFFFAOYSA-N
+  title:
+    en: Distearoylphosphatidylcholine
+  custom_fields:
+    chemical_formula: C44H88NO8P
+    molecular_weight:
+      value: 790.1
+      unit: g/mol
+    additional_identifiers:
+    - cid:65146
+- id: inchikey:ODLHGICHYURWBS-LKONHMLTSA-N
+  title:
+    en: 2-Hydroxypropyl-Beta-Cyclodextrin
+  custom_fields:
+    chemical_formula: C63H112O42
+    molecular_weight:
+      value: 1541.5
+      unit: g/mol
+    additional_identifiers:
+    - cid:14049689
+- id: inchikey:OQNWUUGFAWNUME-UHFFFAOYSA-N
+  title:
+    en: Pluronic F-127
+  custom_fields:
+    chemical_formula: (C3H6O.C2H4O)x
+    molecular_weight:
+      value: 164.2
+      unit: g/mol
+- id: inchikey:OVRNDRQMDRJTHS-RTRLPJTCSA-N
+  title:
+    en: N-Acetyl-D-Glucosamine
+  custom_fields:
+    chemical_formula: C8H15NO6
+    molecular_weight:
+      value: 221.21
+      unit: g/mol
+    additional_identifiers:
+    - cid:439174
+- id: inchikey:OYPRJOBELJOOCE-UHFFFAOYSA-N
+  title:
+    en: Calcium
+  custom_fields:
+    chemical_formula: Ca
+    molecular_weight:
+      value: 40.08
+      unit: g/mol
+    additional_identifiers:
+    - cid:5460341
+- id: inchikey:OYTJKRAYGYRUJK-FMCCZJBLSA-M
+  title:
+    en: Rocuronium Bromide
+  custom_fields:
+    chemical_formula: C32H53BrN2O4
+    molecular_weight:
+      value: 609.7
+      unit: g/mol
+    additional_identifiers:
+    - cid:441351
+- id: inchikey:PEDCQBHIVMGVHV-UHFFFAOYSA-N
+  title:
+    en: Glycerol
+  custom_fields:
+    chemical_formula: C3H8O3
+    molecular_weight:
+      value: 92.0938
+      unit: g/mol
+- id: inchikey:PGIBXNLSUXQITJ-UHFFFAOYSA-N
+  title:
+    en: (3-(Dimethylamino)propyl)ethylcarbodiimide hydrochloride
+  custom_fields:
+    chemical_formula: C8H20ClN3
+    molecular_weight:
+      value: 193.72
+      unit: g/mol
+    additional_identifiers:
+    - cid:3014536
+- id: inchikey:PXIPVTKHYLBLMZ-UHFFFAOYSA-N
+  title:
+    en: Sodium Azide
+  custom_fields:
+    chemical_formula: N3Na
+    molecular_weight:
+      value: 65.01
+      unit: g/mol
+    additional_identifiers:
+    - cid:33557
+- id: inchikey:PZBFGYYEXUXCOF-UHFFFAOYSA-N
+  title:
+    en: tris(2-carboxyethyl)phosphine
+  custom_fields:
+    chemical_formula: C9H15O6P
+    molecular_weight:
+      unit: '250.19'
+- id: inchikey:QKNYBSVHEMOAJP-UHFFFAOYSA-N
+  title:
+    en: Tris(Hydroxymethyl)aminomethane Chloride (Tris acid)
+  custom_fields:
+    chemical_formula: C4H12ClNO3
+    molecular_weight:
+      value: 157.59
+      unit: g/mol
+    additional_identifiers:
+    - cid:93573
+- id: inchikey:RDZTWEVXRGYCFV-UHFFFAOYSA-M
+  title:
+    en: 4-(2-Hydroxyethyl)-1-piperazine ethanesulfonic acid, sodium salt (HEPES base)
+  custom_fields:
+    chemical_formula: C8H17N2NaO4S
+    molecular_weight:
+      value: 260.29
+      unit: g/mol
+    additional_identifiers:
+    - cid:2724248
+- id: inchikey:RFKXKZJSLAFLCE-UHFFFAOYSA-N
+  title:
+    en: Sodium silicotungstate
+  custom_fields:
+    chemical_formula: H4Na4O40SiW12
+    molecular_weight:
+      value: 2970.1
+      unit: g/mol
+    additional_identifiers:
+    - cid:25113564
+- id: inchikey:RMJPDRUNCDRUQC-MCDZGGTQSA-M
+  title:
+    en: Sodium ATP
+  custom_fields:
+    chemical_formula: C10H15N5NaO13P3
+    molecular_weight:
+      value: 529.16
+      unit: g/mol
+    additional_identifiers:
+    - cid:23675355
+- id: inchikey:RQFCJASXJCIDSX-UUOKFMHZSA-N
+  title:
+    en: Guanosine Monophosphate
+  custom_fields:
+    chemical_formula: C10H14N5O8P
+    molecular_weight:
+      value: 363.22
+      unit: g/mol
+    additional_identifiers:
+    - cid:135398631
+- id: inchikey:SXGZJKUKBWWHRA-UHFFFAOYSA-N
+  title:
+    en: 4-Morpholineethanesulfonic acid (MES acid)
+  custom_fields:
+    chemical_formula: C6H13NO4S
+    molecular_weight:
+      value: 195.24
+      unit: g/mol
+    additional_identifiers:
+    - cid:78165
+- id: inchikey:TWRXJAOTZQYOKJ-UHFFFAOYSA-L
+  title:
+    en: Magnesium Chloride
+  custom_fields:
+    chemical_formula: Cl2Mg
+    molecular_weight:
+      value: 95.21
+      unit: g/mol
+    additional_identifiers:
+    - cid:5360315
+- id: inchikey:UDMBCSSLTHHNCD-KQYNXXCUSA-N
+  title:
+    en: Adenosine Monophosphate
+  custom_fields:
+    chemical_formula: C10H14N5O7P
+    molecular_weight:
+      value: 347.22
+      unit: g/mol
+    additional_identifiers:
+    - cid:6083
+- id: inchikey:UHBYWPGGCSDKFX-VKHMYHEASA-N
+  title:
+    en: gamma-Carboxyglutamic acid
+  custom_fields:
+    chemical_formula: C6H9NO6
+    molecular_weight:
+      value: 191.14
+      unit: g/mol
+    additional_identifiers:
+    - cid:104625
+- id: inchikey:UNZMRJQLCPZUKT-UHFFFAOYSA-N
+  title:
+    en: Samarium vanadium tetraoxide
+  custom_fields:
+    chemical_formula: O4SmV-5
+    molecular_weight:
+      value: 265.3
+      unit: g/mol
+    additional_identifiers:
+    - cid:44149374
+- id: inchikey:USFZMSVCRYTOJT-UHFFFAOYSA-N
+  title:
+    en: Ammonia acetate
+  custom_fields:
+    chemical_formula: C2H7NO2
+    molecular_weight:
+      value: 77.08
+      unit: g/mol
+    additional_identifiers:
+    - cid:12432
 - id: inchikey:UXVMQQNJUSDDNG-UHFFFAOYSA-L
   title:
     en: Calcium Chloride
   custom_fields:
     chemical_formula: CaCl2
     molecular_weight:
-      unit: g/mol
       value: 110.98
+      unit: g/mol
     additional_identifiers:
     - cid:5284359
-- id: inchikey:ZKHQWZAMYRWXGA-KQYNXXCUSA-N
+- id: inchikey:UZHSEJADLWPNLE-GRGSLBFTSA-N
   title:
-    en: Adenosine-5'-triphosphate
+    en: Naloxone
   custom_fields:
-    chemical_formula: C10H16N5O13P3
+    chemical_formula: C19H21NO4
     molecular_weight:
+      value: 327.4
       unit: g/mol
-      value: 507.18
     additional_identifiers:
-    - cid:5957
+    - cid:5284596
+- id: inchikey:VEXZGXHMUGYJMC-UHFFFAOYSA-N
+  title:
+    en: Hydrochloric Acid
+  custom_fields:
+    chemical_formula: HCl
+    molecular_weight:
+      value: 36.46
+      unit: g/mol
+    additional_identifiers:
+    - cid:313
+- id: inchikey:VHJLVAABSRFDPM-IMJSIDKUSA-N
+  title:
+    en: Dithiothreitol
+  custom_fields:
+    chemical_formula: C4H10O2S2
+    molecular_weight:
+      value: 154.3
+      unit: g/mol
+    additional_identifiers:
+    - cid:439196
+- id: inchikey:VHJLVAABSRFDPM-QWWZWVQMSA-N
+  title:
+    en: D-1,4-Dithiothreitol
+  custom_fields:
+    chemical_formula: C4H10O2S2
+    molecular_weight:
+      value: 154.3
+      unit: g/mol
+    additional_identifiers:
+    - cid:446094
+- id: inchikey:WCUXLLCKKVVCTQ-UHFFFAOYSA-M
+  title:
+    en: Potassium Chloride
+  custom_fields:
+    chemical_formula: KCl
+    molecular_weight:
+      value: 74.55
+      unit: g/mol
+    additional_identifiers:
+    - cid:4873
 - id: inchikey:WQZGKKKJIJFFOK-GASJEMHNSA-N
   title:
     en: D-Glucose
   custom_fields:
     chemical_formula: C6H12O6
     molecular_weight:
-      unit: g/mol
       value: 180.16
+      unit: g/mol
     additional_identifiers:
     - cid:5793
+- id: inchikey:XCTFOFPZPRZOFV-UHFFFAOYSA-M
+  title:
+    en: Sodium mercaptoethanesulfonate
+  custom_fields:
+    chemical_formula: C2H5NaO3S2
+    molecular_weight:
+      value: 164.18
+      unit: g/mol
+    additional_identifiers:
+    - cid:23690786
+- id: inchikey:XLYOFNOQVPJJNP-UHFFFAOYSA-N
+  title:
+    en: Water
+  custom_fields:
+    chemical_formula: H2O
+    molecular_weight:
+      value: 18.02
+      unit: g/mol
+    additional_identifiers:
+    - cid:962
+- id: inchikey:ZGTMUACCHSMWAC-UHFFFAOYSA-L
+  title:
+    en: Ethylenediaminetetraacetic acid disodium salt
+  custom_fields:
+    chemical_formula: C10H14N2Na2O8
+    molecular_weight:
+      value: 336.21
+      unit: g/mol
+    additional_identifiers:
+    - cid:8759
+- id: inchikey:ZKHQWZAMYRWXGA-KQYNXXCUSA-N
+  title:
+    en: Adenosine-5'-triphosphate
+  custom_fields:
+    chemical_formula: C10H16N5O13P3
+    molecular_weight:
+      value: 507.18
+      unit: g/mol
+    additional_identifiers:
+    - cid:5957
+- id: inchikey:ZPWVASYFFYYZEW-UHFFFAOYSA-L
+  title:
+    en: Dispotassium hydrogen phosphate
+  custom_fields:
+    chemical_formula: K2HPO4
+    molecular_weight:
+      value: 174.176
+      unit: g/mol
+    additional_identifiers:
+    - cid:24450
