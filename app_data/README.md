@@ -86,7 +86,7 @@ of a complex field). `additional_identifiers` has no input there.
 
 ## External searching
 
-Affiliations and awards are searched live in the deposit form (ROR and OpenAIRE, see
+Affiliations, awards and chemicals are searched live in the deposit form (ROR, OpenAIRE and PubChem, see
 [common/README.md](../common/README.md)); a picked item is created in the local vocabulary when the record is
 saved, so the local files hold only a small starting set.
 
