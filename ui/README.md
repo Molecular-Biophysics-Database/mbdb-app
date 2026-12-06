@@ -43,7 +43,7 @@ Components replacing the InvenioRDM ones are wired in `invenio.cfg` (`OAREPO_UI_
 ## Custom pages
 
 - `choose_method` - `/choose-method`, the start of a new deposition (pick a method)
-- `pages` - static information pages linked from the header, footer and front page: `/tutorial`, `/supported-methods` (the landing page's method cards open it with `?method=MST`, and `custom-components.js` scrolls smoothly to that method), `/developers-team`, `/contact` (ported from rdm-12), `/communities-help` (how communities work, linked from the footer and the communities page), and `/communities-request` (the form to ask the administrators for a community, `common/requests/community_founding.py`)
+- `pages` - static information pages linked from the header, footer and front page: `/tutorial`, `/supported-methods` (the landing page's method cards open it with `?method=MST`, and `custom-components.js` scrolls smoothly to that method), `/developers-team`, `/contact` (ported from rdm-12), `/communities-help` (how communities work, linked from the footer and the communities page), and `/communities-request` (the form to ask the administrators for a community, `common/requests/community_founding.py`). The blueprint also gives templates `mbdb_methods()`: the method models (code, name from the model's description, search page), sorted by code, which the front page lists in its "Search in" select and method cards
 - `advanced_search` - the advanced search page
 - `vocabulary_admin` - opens a vocabulary from the administration's Vocabulary Types list
 
