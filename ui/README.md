@@ -13,7 +13,11 @@ Created by `./run.sh model create <model-name>` together with the model; the sou
 the template does not touch them later.
 
 - `__init__.py` - the UI resource (record detail, search, deposit create/edit, tombstone) and its
-  components, blueprint and `finalize_app`
+  components, blueprint and `finalize_app`; a new record starts with the values the
+  form does not edit: the shared ones (open access, publisher, ...) from `APP_RDM_DEPOSIT_FORM_DEFAULTS` in
+  `invenio.cfg` (`DepositFormDefaultsComponent`), the method's own from `MethodValuesComponent`
+  (`common/fixed_record_values.py`); without `access_rights` the server drops the whole record
+  information, title included
 - `templates/semantic-ui/<model>/` - the Jinja templates of the pages
 - `semantic-ui/js/<model>/` - the React entry points of the deposit form (`forms`) and the search (`search`)
 - `webpack.py` - registration of the JS entry points

@@ -86,7 +86,9 @@ files, kept as the source of the port. They are not used by any registered model
 2. Put `<model-name>-metadata.yaml` and `<model-name>-definitions.yaml` (from mbdb-model) into the model's
    folder.
 3. Add the method's facets to `facets.py` and replace the generated `model.py` with the one line calling
-   `method_model` (see `mp/model.py`); delete the generated `serializers.py`.
+   `method_model` (see `mp/model.py`); delete the generated `serializers.py`. Add the method's name to
+   `METHODS` in `common/fixed_record_values.py` and `DepositFormDefaultsComponent` and
+   `MethodValuesComponent` to its UI resource.
 4. Add the method's reviewer role: it is created from the registered models (`./run.sh invenio shell
    scripts/setup_roles.py`; locally on the next start of the server).
 5. Create the model's database tables (`./run.sh invenio db create`: adds only the missing tables) and its
