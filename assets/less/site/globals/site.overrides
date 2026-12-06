@@ -519,10 +519,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 170px;
-  height: 40px;
+  // the same box as the Semantic account button next to it
+  padding: 0.78571429em 1.5em;
+  line-height: 1em;
   white-space: nowrap;
-  font-size: 1.125rem;
+  font-size: 1rem;
   color: @white;
   background-color: @mbdbDark;
   border-radius: 0.28571429rem;
@@ -532,10 +533,6 @@ body {
     color: @white;
     background-color: fade(@mbdbDark, 75%);
   }
-}
-/* the quick-create "+" menu: not in the old header, and its icons are white */
-.mbdb-header #quick-create-dropdown {
-  display: none !important;
 }
 .mbdb-header-signin {
   display: flex;
@@ -565,15 +562,117 @@ body {
     width: calc(1440px - 6rem);
   }
 }
+// three dark lines, no button chrome
+.mbdb-header .mbdb-header-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 2rem;
+  height: 1.5rem;
+  padding: 0;
+  margin: 0;
+  border: none;
+  box-shadow: none;
+  background: none;
+  cursor: pointer;
+
+  span {
+    display: block;
+    height: 3px;
+    border-radius: 2px;
+    background: @mbdbDark;
+  }
+}
+.mbdb-header-menu {
+  display: contents;
+}
+.mbdb-header-menu-top,
+.mbdb-header-overlay {
+  display: none;
+}
+// Mobile and tablet: the menu is a side panel sliding in from the left, over a dimmed page
 @media all and (max-width: @largestTabletScreen) {
   .mbdb-header {
     padding: 1rem;
   }
-  .mbdb-header-links {
-    order: 3;
+  .mbdb-header .mbdb-header-burger {
+    display: flex;
+  }
+  .mbdb-header-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: min(360px, calc(100vw - 24px));
+    height: 100dvh;
+    padding: 1.25rem 1rem;
+    overflow-y: auto;
+    background: @white;
+    box-shadow: 0 0 2rem rgba(0, 0, 0, 0.2);
+    transform: translateX(-100%);
+    // hidden also takes the closed panel out of the tab order
+    visibility: hidden;
+    transition: transform 300ms, visibility 0s 300ms;
+  }
+  .mbdb-header.open .mbdb-header-menu {
+    transform: none;
+    visibility: visible;
+    transition: transform 300ms;
+  }
+  .mbdb-header-menu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid fade(@mbdbDark, 15%);
+
+    img {
+      width: 5rem;
+    }
+  }
+  .mbdb-header .mbdb-header-close {
+    padding: 0.5rem;
+    border: none;
+    background: none;
+    color: @mbdbDark;
+    font-size: 1.25rem;
+    cursor: pointer;
+  }
+  .mbdb-header.open .mbdb-header-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.4);
+  }
+  .mbdb-header-links,
+  .mbdb-header-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+  .mbdb-header-actions {
+    padding-top: 1.5rem;
+    border-top: 1px solid fade(@mbdbDark, 15%);
+
+    // the account menu's mobile copy (header_login.html)
+    .sub-menu [role="menu"] {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+  }
+  .mbdb-header .mbdb-header-deposit {
     width: 100%;
-    justify-content: center;
-    gap: 2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mbdb-header-menu {
+    transition: none !important;
   }
 }
 
