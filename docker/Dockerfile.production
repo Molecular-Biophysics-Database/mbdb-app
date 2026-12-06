@@ -1,0 +1,63 @@
+ARG OAREPO_DEVELOPMENT_IMAGE=oarepo/oarepo-base-development:14
+ARG OAREPO_PRODUCTION_IMAGE=oarepo/oarepo-base-production:14
+ARG BUILDPLATFORM=linux/amd64
+
+FROM --platform=$BUILDPLATFORM $OAREPO_DEVELOPMENT_IMAGE AS production-build
+
+# oarepo packages and the patched invenio-cli live in the CESNET registry (see run.sh)
+ENV UV_EXTRA_INDEX_URL=https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple \
+    PIP_EXTRA_INDEX_URL=https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple \
+    OAREPO_VENV_PATH=/invenio/venv \
+    INVENIO_INSTANCE_PATH=/invenio/instance
+
+# gssapi (oarepo-kerberos) has no Linux wheel and builds against Kerberos (as in .github/workflows/build.yaml)
+RUN apt-get update && apt-get install -y --no-install-recommends libkrb5-dev && rm -rf /var/lib/apt/lists/*
+
+COPY . /repository
+WORKDIR /repository
+
+# the same install as locally (./run.sh install): Python packages, translations, JS/CSS assets
+RUN ./run.sh install
+
+# cleanup
+RUN rm -rf .tools .venv node_modules && find . -name "__pycache__" -type d -exec rm -rf {} +
+
+
+FROM --platform=$BUILDPLATFORM ${OAREPO_PRODUCTION_IMAGE} AS production
+
+ARG REPOSITORY_SITE_ORGANIZATION
+ARG REPOSITORY_SITE_NAME
+ARG REPOSITORY_IMAGE_URL
+ARG REPOSITORY_AUTHOR
+ARG REPOSITORY_GITHUB_URL
+ARG REPOSITORY_URL
+ARG REPOSITORY_DOCUMENTATION
+
+LABEL maintainer="${REPOSITORY_SITE_ORGANIZATION}" \
+    org.opencontainers.image.authors="${REPOSITORY_AUTHOR}" \
+    org.opencontainers.image.title="MBDB production image" \
+    org.opencontainers.image.url="${REPOSITORY_IMAGE_URL}" \
+    org.opencontainers.image.source="${REPOSITORY_GITHUB_URL}" \
+    org.opencontainers.image.documentation="${REPOSITORY_DOCUMENTATION}"
+
+# PDF export of records (common/pdf.py): WeasyPrint needs Pango and a font. The base image has them today;
+# listed here so the image keeps working if the base changes. Liberation Sans stands in for Arial.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fonts-liberation \
+    && rm -rf /var/lib/apt/lists/*
+
+# just the final directories of the build, not the whole build environment
+COPY --from=production-build /invenio /invenio
+COPY --from=production-build /repository /repository
+
+# uwsgi.ini at the path invenio uses
+RUN mkdir -p /opt/invenio/src/uwsgi/
+COPY ./docker/development.crt /development.crt
+COPY ./docker/development.key /development.key
+COPY ./docker/uwsgi.ini /opt/invenio/src/uwsgi/uwsgi.ini
+
+ENV PATH=/invenio/venv/bin:${PATH}
+
+RUN uv pip install --python /invenio/venv/bin/python --no-cache uwsgi uwsgi-tools
+
+ENTRYPOINT [ "sh", "-c" ]

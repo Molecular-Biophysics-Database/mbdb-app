@@ -136,7 +136,8 @@ metadata by `common/datacite.py`.
 - `assets`, `static` - Semantic-UI theme and static images
 - `app_data` - vocabularies loaded on setup, see [app_data/README.md](app_data/README.md)
 - `scripts` - administration scripts (`setup_roles.py`)
-- `docker` - docker-compose of the local services, development certificate, uwsgi config
+- `docker` - docker-compose of the local services, development certificate, uwsgi config,
+  `Dockerfile.production` (the server image, see below)
 - `i18n`, `translations`, `oarepo.yaml` - translations (`./run.sh translations`)
 - `tests` - unit tests
 - `.github/workflows` - CI: installs the dependencies and runs the unit tests on every push
@@ -172,6 +173,17 @@ Further information is in the README inside the respective folders.
 
 removes `.venv`, `uv.lock` and the uv cache and installs the newest versions allowed by `pyproject.toml`.
 Run the tests and commit the new `uv.lock`.
+
+## Server image
+
+```bash
+docker build --platform linux/amd64 -f docker/Dockerfile.production -t mbdb-app .
+```
+
+builds on oarepo's base images (`oarepo/oarepo-base-development:14` for the build,
+`oarepo/oarepo-base-production:14` for the result, both amd64 only) with the same `./run.sh install` as
+locally, into `/invenio/venv`. It also installs Pango and fonts for the PDF export of records
+(see [common/README.md](common/README.md)).
 
 ## Testing
 
@@ -234,4 +246,4 @@ To get drafts with realistic data use `common/samples/upload_data.py` (see [comm
 
 ---
 
-Last updated: 2026-12-05, Tim Kadlec
+Last updated: 2026-12-06, Tim Kadlec
