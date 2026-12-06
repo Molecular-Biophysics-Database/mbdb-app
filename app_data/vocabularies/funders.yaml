@@ -1,8 +1,88 @@
-- country: FI
-  id: 05k73zm37
+- id: 05528ey35
+  name: Instruct-ERIC
+  title:
+    en: Instruct-ERIC
+  identifiers:
+  - identifier: 05528ey35
+    scheme: ror
+  country: GB
+- id: 037n8p820
+  name: Ministry of Education Youth and Sports
+  title:
+    en: Ministry of Education Youth and Sports
+  identifiers:
+  - identifier: 037n8p820
+    scheme: ror
+  country: CZ
+- id: 00k4n6c32
+  name: European Commission
+  title:
+    en: European Commission
+  identifiers:
+  - identifier: 00k4n6c32
+    scheme: ror
+  country: BE
+- id: 03wnrjx87
+  name: Royal Society
+  title:
+    en: Royal Society
+  identifiers:
+  - identifier: 03wnrjx87
+    scheme: ror
+  country: GB
+- id: 01pv73b02
+  name: Czech Science Foundation
+  title:
+    en: Czech Science Foundation
+  identifiers:
+  - identifier: 01pv73b02
+    scheme: ror
+  country: CZ
+- id: 05k73zm37
+  name: Research Council of Finland
+  title:
+    en: Research Council of Finland
   identifiers:
   - identifier: 05k73zm37
     scheme: ror
-  name: Academy of Finland
+  country: FI
+- id: 05mmh0f86
+  name: Australian Research Council
   title:
-    en: Academy of Finland
+    en: Australian Research Council
+  identifiers:
+  - identifier: 05mmh0f86
+    scheme: ror
+  country: AU
+- id: 059bp8k51
+  name: The Slovenian Research and Innovation Agency
+  title:
+    en: The Slovenian Research and Innovation Agency
+  identifiers:
+  - identifier: 059bp8k51
+    scheme: ror
+  country: SI
+- id: 01cwqze88
+  name: National Institutes of Health
+  title:
+    en: National Institutes of Health
+  identifiers:
+  - identifier: 01cwqze88
+    scheme: ror
+  country: US
+- id: 021nxhr62
+  name: U.S. National Science Foundation
+  title:
+    en: U.S. National Science Foundation
+  identifiers:
+  - identifier: 021nxhr62
+    scheme: ror
+  country: US
+- id: 001aqnf71
+  name: UK Research and Innovation
+  title:
+    en: UK Research and Innovation
+  identifiers:
+  - identifier: 001aqnf71
+    scheme: ror
+  country: GB

@@ -37,7 +37,17 @@ KNOWN_FUNDERS = {
         "Ministry of Education Youth and Sports",
     ),
     "MEYS CR": ("037n8p820", "Ministry of Education Youth and Sports"),
+    "Ministry of Education, Youth and Sports of the Czech Republic (MEYS)": (
+        "037n8p820",
+        "Ministry of Education Youth and Sports",
+    ),
     "Czech Science Foundation (GACR)": ("01pv73b02", "Czech Science Foundation"),
+    # an EU programme, not an organisation: administered by the European Commission
+    "Horizon Europe": ("00k4n6c32", "European Commission"),
+    "Australian Research Council (ARC)": ("05mmh0f86", "Australian Research Council"),
+    "The Royal Society": ("03wnrjx87", "Royal Society"),
+    # the exact name search finds Malaysia's NIH first
+    "National Institutes of Health": ("01cwqze88", "National Institutes of Health"),
 }
 
 _ror_cache = dict(KNOWN_FUNDERS)

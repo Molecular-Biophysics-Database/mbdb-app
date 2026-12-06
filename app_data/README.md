@@ -88,7 +88,7 @@ of a complex field). `additional_identifiers` has no input there.
 
 Affiliations, awards and chemicals are searched live in the deposit form (ROR, OpenAIRE and PubChem, see
 [common/README.md](../common/README.md)); a picked item is created in the local vocabulary when the record is
-saved, so the local files hold only a small starting set.
+saved; the local files hold the items production had.
 
 ## Community types (`vocabularies/community_types.yaml`)
 
@@ -103,10 +103,19 @@ from invenio_vocabularies.proxies import current_service
 current_service.create(system_identity, {"id": "laboratory", "type": "communitytypes", "title": {"en": "Laboratory", "cs": "Laboratoř"}})
 ```
 
-## Convertors (`vocabularies/convertors`)
+## Port from production (`vocabularies/convertors/convert_production.py`)
 
-One-off scripts that converted the rdm-12 vocabularies (affiliations, chemicals, grants) to the rdm-14
-format. `grants/convert_grants.py` looks up the funders' ROR ids on api.ror.org.
+The vocabularies are those of production MBDB (rdm-12, mbdb-data.org/api/vocabularies), ported by
+
+```bash
+.venv/bin/python app_data/vocabularies/convertors/convert_production.py
+```
+
+It overwrites the files in `vocabularies/` (except community types) with the current production items. Ids
+are the ones `common/samples/convert_production.py` gives migrated records: spaced ids normalized
+(`inchikey: X` -> `inchikey:X`), affiliations without `ror:` (made-up `ror:<uuid>` ones keep the uuid, without a
+ROR identifier), grants split into funders (ROR, looked up by name, `KNOWN_FUNDERS` there) and awards
+`<funder ROR id>::<grant number>`. Grants that become the same award are kept once (printed as `WARNING`).
 
 ---
 

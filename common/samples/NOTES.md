@@ -106,6 +106,8 @@ What the parser has to do (at least):
    kept with the uuid as id, but without a ROR identifier. Better: find the real ROR id and map it in the parser.
 8. **Missing vocabulary items** (affiliations, funders, awards, chemicals, organisms) must exist before the record
    is created: created from the embedded data (as `upload_data.py` does) or added to `app_data/vocabularies`.
+   The vocabularies of production are there already (`app_data/vocabularies/convertors/convert_production.py`,
+   same ids as this parser makes, using its `KNOWN_FUNDERS`).
 
 Open points:
 
@@ -118,4 +120,4 @@ Open points:
 
 ---
 
-Last updated: 2026-12-04, Tim Kadlec
+Last updated: 2026-12-06, Tim Kadlec
