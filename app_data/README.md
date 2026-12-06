@@ -80,6 +80,10 @@ Custom fields are added to **all** vocabularies, so use them sparingly and avoid
 be made mandatory, as that would make them required in all vocabularies. After changing them, run
 `./run.sh invenio oarepo cf init`.
 
+The vocabulary editor (`/vocabularies/chemicals/...`) shows the chemicals' formula and molecular weight as set
+in `VOCABULARIES_CF_UI` (per vocabulary type; a dotted `field` such as `molecular_weight.value` edits a part
+of a complex field). `additional_identifiers` has no input there.
+
 ## External searching
 
 Affiliations and awards are searched live in the deposit form (ROR and OpenAIRE, see
@@ -106,4 +110,4 @@ format. `grants/convert_grants.py` looks up the funders' ROR ids on api.ror.org.
 
 ---
 
-Last updated: 2026-12-05, Tim Kadlec
+Last updated: 2026-12-06, Tim Kadlec

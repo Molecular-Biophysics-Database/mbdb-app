@@ -85,6 +85,18 @@ See the official docs: [Customize templates](https://inveniordm.docs.cern.ch/ope
   common part in `_community_invitation.jinja`) replace invenio-communities' unstyled ones. Notification
   templates are not autoescaped: escape user text (`| e`).
 
+- **semantic-ui/oarepo_vocabularies_ui/VocabularyExtraInfo/**  
+  Extra rows of a vocabulary item's detail page (`/vocabularies/<type>/<id>`), one file per type, picked by
+  oarepo-vocabularies' `VocabulariesMain.jinja` (the `001-` prefix gives them priority). `001-chemicals.jinja`
+  shows a chemical's identifiers (`custom_fields.additional_identifiers`), the CID linked to PubChem; its formula
+  and molecular weight show in the page's "Chemical information" section (`VOCABULARIES_CF_UI`).
+  `001-awards.jinja` is a temporary fix of oarepo's awards rows.
+
+- **semantic-ui/001-ICustomFields.jinja**  
+  oarepo_ui's custom fields section (the vocabulary detail page's `VOCABULARIES_CF_UI` sections) with dotted field
+  names, e.g. `molecular_weight.value`: oarepo's looks the whole name up and shows "Not set". Keep in sync with
+  oarepo_ui on upgrades.
+
 ## Notes
 
 - All templates are written in Jinja2 (with optional use of JinjaX), following the Invenio theming system.  
