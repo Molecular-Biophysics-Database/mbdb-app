@@ -123,6 +123,23 @@ def get_award(award_id: str) -> dict[str, Any]:
     return _award(_find_project(award_id))
 
 
+def search_page(hits: list[dict[str, Any]], args: Any) -> dict[str, Any]:
+    """The hits as an Invenio search result: the funding field's modal (react-searchkit) pages them
+    (?page=&size=), filters them by funder (?funders=, its dropdown lists the funders of the hits) and
+    needs the total; the dropdown (no size) gets them all."""
+    funders = {h["funder"]["id"]: h["funder"].get("name") or h["funder"]["id"] for h in hits}
+    if funder := args.get("funders"):
+        hits = [h for h in hits if h["funder"]["id"] == funder]
+    total = len(hits)
+    if size := args.get("size", type=int):
+        page = max(args.get("page", default=1, type=int), 1)
+        hits = hits[(page - 1) * size : page * size]
+    return {
+        "hits": {"hits": hits, "total": total},
+        "aggregations": {"funders": {"buckets": [{"key": k, "label": v} for k, v in funders.items()]}},
+    }
+
+
 def create_blueprint(
     app: Flask,  # noqa: ARG001 -- part of the entry-point signature, the route needs no app state
 ) -> Blueprint:
@@ -138,7 +155,7 @@ def create_blueprint(
             # A down OpenAIRE must not break the form: awards can be entered manually.
             current_app.logger.exception("OpenAIRE award suggest failed")
             hits = []
-        return jsonify({"hits": {"hits": hits}})
+        return jsonify(search_page(hits, request.args))
 
     # path: grant numbers can contain slashes
     @blueprint.get("/openaire/awards/<path:award_id>")

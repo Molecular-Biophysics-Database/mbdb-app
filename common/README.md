@@ -49,7 +49,10 @@ Rate limit: 2000 per 5 minutes
 Live OpenAIRE Graph API for awards (grants), API blueprint under `/api`, same pattern as `ror.py`.
 Award ids are Invenio's `<funder ROR id>::<grant number>`. `CZECH_FUNDERS` adds the Czech funders to
 `VOCABULARIES_AWARDS_OPENAIRE_FUNDERS`; projects of funders without a known ROR id are left out and the
-depositor enters them manually.
+depositor enters them manually. `/api/openaire/awards?q=` answers as an Invenio search: the deposit form's
+funding field (invenio's, `mbdb/forms/sections/RecordInformation/FundingReferences.jsx`) pages the hits
+(`page`, `size`), filters them by funder (`funders`, its dropdown lists the hits' funders from the
+`aggregations`) and reads the `total` (`search_page`).
 
 API: OpenAIRE Graph API<br>
 API Documentation: https://graph.openaire.eu/docs/apis/graph-api/
@@ -87,4 +90,4 @@ too: without it oarepo-ui answers the preview of such a draft with 404, so the n
 
 ---
 
-Last updated: 2026-12-04, Tim Kadlec
+Last updated: 2026-12-05, Tim Kadlec
