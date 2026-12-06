@@ -1,4 +1,4 @@
-{# def d, export_url, pdf_url=None, edit_url=None, request_url=None, delete_url=None, deletion_request=None, review_url=None, view_url=None #}
+{# def d, export_url, pdf_url=None, rocrate_url=None, edit_url=None, request_url=None, delete_url=None, deletion_request=None, review_url=None, view_url=None #}
 
 {# Status, title and buttons of the record #}
 {% if ui_value(d.state) in ("draft", "submitted", "accepted") %}
@@ -23,6 +23,9 @@
         <a class="item" role="menuitem" href="{{ export_url }}">JSON</a>
         {%- if pdf_url %}
         <a class="item" role="menuitem" href="{{ pdf_url }}">PDF</a>
+        {%- endif %}
+        {%- if rocrate_url %}
+        <a class="item" role="menuitem" href="{{ rocrate_url }}">RO-Crate (ZIP)</a>
         {%- endif %}
       </div>
     </div>

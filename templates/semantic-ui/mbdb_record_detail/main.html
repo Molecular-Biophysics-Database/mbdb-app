@@ -10,6 +10,7 @@
   d={{ d }}
   export_url={{ model.ui_url(view_name="record_export", pid_value=record_ui["id"], export_format="json", preview=1 if is_preview else 0) }}
   pdf_url={{ model.ui_url(view_name="record_export", pid_value=record_ui["id"], export_format="pdf", preview=1 if is_preview else 0) }}
+  rocrate_url={{ model.ui_url(view_name="record_export", pid_value=record_ui["id"], export_format="rocrate-aip", preview=1 if is_preview else 0) if has_aip_access() else None }}
   {#- no editing of published records until versions are worked out #}
   edit_url={{ record_ui["links"]["edit_html"] if permissions.can_update_draft and is_draft else None }}
   request_url={{ active_request["links"]["self_html"] if active_request and not embedded else None }}

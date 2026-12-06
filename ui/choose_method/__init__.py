@@ -11,6 +11,7 @@ from invenio_communities.views.ui import not_found_error, record_permission_deni
 from invenio_pidstore.errors import PIDDoesNotExistError
 from invenio_rdm_records.proxies import current_rdm_records_service
 from invenio_records_resources.services.errors import PermissionDeniedError
+from oarepo_formats.rocrate.permissions import has_aip_access
 from oarepo_rdm.resources.records.response_handlers import get_response_handlers
 
 
@@ -59,6 +60,8 @@ def create_blueprint(app):
     blueprint.add_url_rule("/communities/<pid_value>/records/search", view_func=community_records_search)
     # invenio_communities/records/index.html: the members' records tab searches there
     blueprint.add_app_template_global(_is_member, "is_community_member")
+    # the record page offers the RO-Crate archive (rocrate-aip export) only to who may download it
+    blueprint.add_app_template_global(lambda: has_aip_access(g.identity), "has_aip_access")
     # as the community pages: anonymous to the login, other users a 403
     blueprint.register_error_handler(PermissionDenied, record_permission_denied_error)
     blueprint.register_error_handler(PIDDoesNotExistError, not_found_error)
