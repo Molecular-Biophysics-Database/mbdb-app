@@ -64,6 +64,11 @@ See the official docs: [Customize templates](https://inveniordm.docs.cern.ch/ope
   [requests](../common/requests/README.md#community_foundingpy). Its emails:
   `invenio_notifications/email/community-founding-request-event.*.jinja` (common part `_community_founding.jinja`).
 
+- **semantic-ui/invenio_requests/<type>/index.html** (publish_*, delete_published_record, add_to_community,
+  remove_from_community, return_approved_draft)  
+  The page of a request on a record, `/me/requests/<id>`: `review_base.html` with the type's name as heading.
+  invenio-app-rdm renders `invenio_requests/<type>/index.html`, so every record request type needs one.
+
 - **semantic-ui/mbdb_record_detail/**  
   The record page of every method, written once: `page.html` (the frame; each method's
   `<method>/record_detail.html` only extends it, oarepo-ui looks for that path), `main.html` (header, notices,

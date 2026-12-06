@@ -31,7 +31,7 @@ from oarepo_workflows.requests.events import WorkflowEvent
 from oarepo_workflows.requests.generators.record_owners import RecordOwnersForRecipients
 from oarepo_workflows.services.permissions.generators import UserWithRole
 
-from .generators import AnyCommunityOwner, DynamicReviewer, IfHasReviewerRole
+from .generators import AnyCommunityOwner, DynamicReviewer, IfHasReviewerRole, OpenRequestReceiver
 
 
 def extend_permissions(policy, draft_deleters=(SameAs("can_rdm_curate"),)):
@@ -42,6 +42,7 @@ def extend_permissions(policy, draft_deleters=(SameAs("can_rdm_curate"),)):
             UserWithRole("editor"),
             UserWithRole("administrator"),
             DynamicReviewer(),
+            OpenRequestReceiver("add_to_community"),
         )
         can_rdm_review = (*policy.can_rdm_review, UserWithRole("editor"))
         can_update = (
