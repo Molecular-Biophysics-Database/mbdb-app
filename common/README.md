@@ -65,6 +65,11 @@ API Documentation: https://graph.openaire.eu/docs/apis/graph-api/
 - marshmallow schema mixins used by the models (registered in the model YAML through
   `marshmallow_schema_mixins`), auto-creation of picked affiliations (`AutoCreateAffiliationsMixin`) and of funders and awards
   (`AutoCreateFundingSchema`).
+- `AutoCreateChemicalMixin` (on every chemical type in `models/general_parameters-definitions-rdm.yaml`): as in
+  rdm-12, any depositor may add a chemical PubChem does not have. The form's "Enter manually" (`MANUAL_CHEMICALS_ENABLED`
+  in `ui/.../shared/BasicInformation/chemical.js`) stores a name, formula, molecular weight and identifiers without an
+  id; on save the server creates a `chemicals` vocabulary item from them (as the system, with a uuid id), or reuses
+  an item with the same name and facts, and keeps only its id. Tests: `tests/test_manual_chemicals.py`.
 
 ### `oarepo_vocabularies_fixes.py`
 

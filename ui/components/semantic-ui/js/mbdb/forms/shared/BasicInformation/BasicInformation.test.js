@@ -148,11 +148,11 @@ describe("BasicInformation", () => {
     expect(manualShown()).toBe(false);
   });
 
-  it("a manual { title } value keeps the picker (manual entry disabled)", () => {
-    expect(MANUAL_CHEMICALS_ENABLED).toBe(false);
+  it("a manual { title } value renders the manual form (manual entry enabled)", () => {
+    expect(MANUAL_CHEMICALS_ENABLED).toBe(true);
     render({ title: { en: "my custom lipid mix" } });
-    expect(pickerShown()).toBe(true);
-    expect(manualShown()).toBe(false);
+    expect(pickerShown()).toBe(false);
+    expect(manualShown()).toBe(true);
   });
 
   it("a picked chemical shows the facts · id meta line and the label-slot links", async () => {
@@ -209,8 +209,8 @@ describe("BasicInformation", () => {
     expect(occurrences).toBe(1);
   });
 
-  // The server drops manual chemicals on save (chemical.js), so these run
-  // only once MANUAL_CHEMICALS_ENABLED flips on.
+  // On save the server turns a manual chemical into a vocabulary item
+  // (AutoCreateChemicalMixin); these run while MANUAL_CHEMICALS_ENABLED is on.
   (MANUAL_CHEMICALS_ENABLED ? describe : describe.skip)("manual mode", () => {
     it("picking Enter manually writes { title: { en } } and shows the manual form", async () => {
       render(undefined);

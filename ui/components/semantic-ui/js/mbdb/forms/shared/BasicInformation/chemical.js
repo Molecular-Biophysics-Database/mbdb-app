@@ -3,9 +3,9 @@ import { valueUnitText } from "@js/mbdb/forms/building-blocks/DetailView/values"
 
 // Pure helpers of the chemical basic-information field.
 
-// Manual entry is off: the models have no AutoCreateChemicalMixin, so the server
-// cannot resolve a chemical without an id. Turn on together with that mixin.
-export const MANUAL_CHEMICALS_ENABLED = false;
+// Manual entry, as in rdm-12: on save the server turns a chemical without an id
+// into a chemicals vocabulary item (common/vocabularies.py AutoCreateChemicalMixin).
+export const MANUAL_CHEMICALS_ENABLED = true;
 
 // A manual chemical is told apart from a picked vocabulary term by having
 // data but no id (the stored manual shape starts with { title: { en } }).

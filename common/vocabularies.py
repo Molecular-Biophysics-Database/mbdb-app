@@ -8,6 +8,7 @@ marshmallow schema mixins registered in the model YAML through
 from __future__ import annotations
 
 import re
+import uuid
 from typing import TYPE_CHECKING, Any
 
 import marshmallow
@@ -161,6 +162,54 @@ class AutoCreateAffiliationsMixin(marshmallow.Schema):
         if errors:
             raise marshmallow.ValidationError({"affiliations": errors}, valid_data=loaded)
         return loaded
+
+
+CHEMICAL_FACTS = ("chemical_formula", "molecular_weight", "additional_identifiers")
+
+
+def manual_chemical_reference(value: dict[str, Any]) -> dict[str, Any]:
+    """Return ``{ id }`` of a ``chemicals`` item for a chemical entered by hand (a title, no id).
+
+    The deposit form's "Enter manually" writes ``{ title: { en }, chemical_formula, molecular_weight,
+    additional_identifiers }`` for a chemical PubChem does not have. As in rdm-12 any depositor may add
+    a chemical: the item is created (as the system) with the facts in its custom_fields, or an existing
+    item with the same title and facts is reused, so a chemical copied within a record is created once.
+    """
+    from invenio_access.permissions import system_identity
+    from invenio_vocabularies.proxies import current_service
+
+    title = " ".join(str((value.get("title") or {}).get("en") or "").split())
+    custom_fields = {key: value[key] for key in CHEMICAL_FACTS if value.get(key) not in (None, "", [], {})}
+    hits = current_service.search(
+        system_identity, type="chemicals", params={"q": f'title.en:"{title}"', "size": 100}
+    ).hits
+    for hit in hits:
+        if hit["title"].get("en", "").casefold() == title.casefold() and (hit.get("custom_fields") or {}) == custom_fields:
+            return {"id": hit["id"]}
+    item = current_service.create(
+        system_identity,
+        {"id": str(uuid.uuid4()), "type": "chemicals", "title": {"en": title}, "custom_fields": custom_fields},
+    )
+    current_service.indexer.refresh()  # the next copy of the chemical in the same record finds it
+    return {"id": item.id}
+
+
+class AutoCreateChemicalMixin(marshmallow.Schema):
+    """Schema mixin for a chemical: a ``basic_information`` entered by hand becomes a ``chemicals`` item.
+
+    Without it the vocabulary relation can not load a value without an id, and the manual entry was
+    switched off in the form (``MANUAL_CHEMICALS_ENABLED``). A value without a title is left to the
+    relation, which reports it as before.
+    """
+
+    def load(self, data: Any, **kwargs: Any) -> Any:
+        value = data.get("basic_information") if isinstance(data, dict) else None
+        if isinstance(value, dict) and not value.get("id") and (value.get("title") or {}).get("en", "").strip():
+            try:
+                data = {**data, "basic_information": manual_chemical_reference(value)}
+            except marshmallow.ValidationError as e:
+                raise marshmallow.ValidationError({"basic_information": e.normalized_messages()}) from e
+        return super().load(data, **kwargs)
 
 
 def _affiliation_reference(value: dict[str, Any]) -> dict[str, Any]:
