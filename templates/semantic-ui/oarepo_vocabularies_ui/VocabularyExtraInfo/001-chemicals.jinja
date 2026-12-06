@@ -1,0 +1,14 @@
+{# A chemical's identifiers (custom_fields.additional_identifiers) on its vocabulary detail page, the PubChem CID
+   linked; its formula and molecular weight show in the "Chemical information" section (VOCABULARIES_CF_UI). #}
+{#def record, d, extra_context, hierarchical=False #}
+{% set identifiers = (record.custom_fields or {}).additional_identifiers %}
+{% if identifiers %}
+<dt>{{ _("Additional identifiers") }}</dt>
+<dd>
+  {% for identifier in identifiers %}
+    {% if identifier.startswith("cid:") %}
+      <a href="https://pubchem.ncbi.nlm.nih.gov/compound/{{ identifier[4:] }}" target="_blank" rel="noopener noreferrer">{{ identifier }}</a>
+    {%- else %}{{ identifier }}{% endif %}{% if not loop.last %}, {% endif %}
+  {% endfor %}
+</dd>
+{% endif %}

@@ -1,0 +1,29 @@
+{# Override of oarepo_ui's ICustomFields.jinja: a dotted field name (VOCABULARIES_CF_UI in invenio.cfg, e.g. the
+   chemicals' "molecular_weight.value", which the vocabulary editor needs) reaches into the custom field,
+   where oarepo's d[cf.field] finds nothing and shows "Not set". Otherwise the same; keep in sync on upgrades. #}
+{# def custom_fields_config, d #}
+
+{% if custom_fields_config %}
+<div class="icustom-field">
+    {% for cf_section in custom_fields_config %}
+        <ISection title={{cf_section.section}} title_hidden={{cf_section.hidden}}>
+            <IValueList>
+                {% for cf in cf_section.fields %}
+                    {% set ns = namespace(val=d) %}
+                    {% for part in cf.field.split(".") %}
+                        {% set ns.val = ns.val[part] %}
+                    {% endfor %}
+                    {% set val=ns.val %}
+                    <IField d={{val}} label={{cf.props.label}} placeholder={{_("Not set")}}>
+                        {% if cf.props.landing_page_component %}
+                            {{ catalog.irender(cf.props.landing_page_component, d=val) }}
+                        {% else %}
+                            <IValue value={{ui_value(val)}} />
+                        {% endif %}
+                    </IField>
+                {% endfor %}
+            </IValueList>
+        </ISection>
+    {% endfor %}
+</div>
+{% endif %}
