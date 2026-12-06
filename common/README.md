@@ -90,8 +90,8 @@ too: without it oarepo-ui answers the preview of such a draft with 404, so the n
 
 ### `pdf.py`
 
-PDF export of a record: `/<model>/<id>/export/pdf` (the "Download PDF" button of the record page, next to
-"Download JSON"). `PdfExportMixin` is in every model's UI resource. The PDF has the record information and
+PDF export of a record: `/<model>/<id>/export/pdf` (PDF in the menu of the record page's Download button,
+next to JSON). `PdfExportMixin` is in every model's UI resource. The PDF has the record information and
 the detailed record view (`templates/semantic-ui/MBDB/Record/RecordPdf.jinja`, which includes the model's
 `record_detail/detailed.html`), rendered by WeasyPrint. Anyone who may see the record page may download it;
 a draft (`?preview=1`) only who may preview the draft, e.g. its owner.

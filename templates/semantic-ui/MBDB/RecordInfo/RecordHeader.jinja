@@ -14,10 +14,18 @@
     {% if request_url %}
     <a class="ui primary button" href="{{ request_url }}">{{ _("View request") }}</a>
     {% endif %}
-    <a class="ui primary button" href="{{ export_url }}">{{ _("Download JSON") }}</a>
-    {% if pdf_url %}
-    <a class="ui primary button" href="{{ pdf_url }}">{{ _("Download PDF") }}</a>
-    {% endif %}
+    {#- one Download button, the formats in its menu: invenio-theme's theme.js makes every .ui.dropdown a Semantic
+        dropdown; the label is not a .text element, so choosing a format does not replace it #}
+    <div class="ui primary floating dropdown button" role="button" tabindex="0" aria-haspopup="menu" aria-expanded="false" aria-label="{{ _('Download') }}">
+      <span>{{ _("Download") }}</span>
+      <i class="dropdown icon" aria-hidden="true"></i>
+      <div class="menu" role="menu">
+        <a class="item" role="menuitem" href="{{ export_url }}">JSON</a>
+        {%- if pdf_url %}
+        <a class="item" role="menuitem" href="{{ pdf_url }}">PDF</a>
+        {%- endif %}
+      </div>
+    </div>
     {%- if delete_url %}
     <button type="button" class="ui negative button" data-open-dialog="delete-record-dialog">{{ _("Request deletion") }}</button>
     {%- endif %}
