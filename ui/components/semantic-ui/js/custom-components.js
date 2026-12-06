@@ -20,3 +20,17 @@ header?.querySelector(".mbdb-header-overlay").addEventListener("click", () => se
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && header?.classList.contains("open")) setMenuOpen(false);
 });
+
+// Supported methods page opened from a landing page card (?method=MST): start at the top, then glide
+// to the method. Not a #MST link: the browser would jump there before any script could animate it.
+const methodSection = document.getElementById(
+  new URLSearchParams(window.location.search).get("method")
+);
+if (methodSection?.parentElement.matches(".mbdb-supported-methods")) {
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  window.addEventListener("load", () =>
+    methodSection.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" })
+  );
+}
