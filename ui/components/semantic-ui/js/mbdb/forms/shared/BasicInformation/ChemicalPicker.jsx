@@ -32,8 +32,8 @@ ChemicalLinks.propTypes = {
 
 // The PubChem-backed dropdown mode of BasicInformation. Only the dropdown
 // carries the object-level error (MbdbVocabularyField already shows it, so
-// there is no second error block here). "Enter manually" is hidden while
-// the server drops manual chemicals (chemical.js).
+// there is no second error block here). "Enter manually" switches to the
+// manual form (chemical.js MANUAL_CHEMICALS_ENABLED).
 export const ChemicalPicker = ({ fieldPath, onPicked }) => {
   const { values, setFieldValue } = useFormikContext();
   const value = getIn(values, fieldPath);

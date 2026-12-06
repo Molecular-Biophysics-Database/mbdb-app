@@ -610,6 +610,9 @@ Polymer_modifications:
   label:
     en: Polymer modifications
 Chemical:
+  # a chemical entered by hand becomes a chemicals vocabulary item
+  marshmallow_schema_mixins:
+    - common.vocabularies.AutoCreateChemicalMixin
   properties:
     basic_information:
       help:
@@ -3370,6 +3373,9 @@ HomogeneityEmpty_objectPolymorphic:
   label:
     en: Empty object
 EntityChemicalPolymorphic:
+  # a chemical entered by hand becomes a chemicals vocabulary item
+  marshmallow_schema_mixins:
+    - common.vocabularies.AutoCreateChemicalMixin
   properties:
     basic_information:
       help:
@@ -3722,6 +3728,9 @@ Assembly_componentPolymerPolymorphic:
   label:
     en: Polymer
 Assembly_componentChemicalPolymorphic:
+  # a chemical entered by hand becomes a chemicals vocabulary item
+  marshmallow_schema_mixins:
+    - common.vocabularies.AutoCreateChemicalMixin
   properties:
     basic_information:
       help:
@@ -4728,6 +4737,9 @@ EntityComplex_substance_of_industrial_originPolymorphic:
   label:
     en: Complex substance of industrial origin
 Chemical_constituentChemicalPolymorphic:
+  # a chemical entered by hand becomes a chemicals vocabulary item
+  marshmallow_schema_mixins:
+    - common.vocabularies.AutoCreateChemicalMixin
   properties:
     basic_information:
       help:
@@ -4969,6 +4981,9 @@ ConstituentPolymerPolymorphic:
   label:
     en: Polymer
 ConstituentChemicalPolymorphic:
+  # a chemical entered by hand becomes a chemicals vocabulary item
+  marshmallow_schema_mixins:
+    - common.vocabularies.AutoCreateChemicalMixin
   properties:
     basic_information:
       help:
