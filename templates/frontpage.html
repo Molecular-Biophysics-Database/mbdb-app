@@ -51,7 +51,7 @@
         ("ITC", _("Isothermal titration calorimetry")),
         ("MP", _("Mass photometry")),
       ] %}
-      <a href="{{ url_for('mbdb_pages.supported_methods', _anchor=code) }}">
+      <a href="{{ url_for('mbdb_pages.supported_methods', method=code) }}">
         <img src="{{ url_for('static', filename='images/cornerArrow.png') }}" alt=""/>
         <div>{{ code }}</div>
         <div>{{ name }}</div>
