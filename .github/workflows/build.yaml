@@ -30,5 +30,8 @@ jobs:
         run: uv sync --frozen --python 3.14
 
       # unit tests only: they need no database, search or network
+      # locally invenio-cli links invenio.cfg into .venv/var/instance; here the repo is the instance
       - name: Run tests
         run: uv run --frozen pytest -q tests
+        env:
+          INVENIO_INSTANCE_PATH: ${{ github.workspace }}

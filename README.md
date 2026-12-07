@@ -197,7 +197,9 @@ locally, into `/invenio/venv`. It also installs Pango and fonts for the PDF expo
 ```
 
 The tests in `tests` are unit tests: they need no database, search or network, so they also run in CI
-(`.github/workflows/build.yaml`, `uv run pytest -q tests`).
+(`.github/workflows/build.yaml`, `uv run pytest -q tests`). The tests that create the app read `invenio.cfg`
+from the instance folder: `.venv/var/instance` after `invenio-cli install`, the repository itself in CI
+(`INVENIO_INSTANCE_PATH`).
 
 ## Useful commands
 
@@ -251,4 +253,4 @@ To get drafts with realistic data use `common/samples/upload_data.py` (see [comm
 
 ---
 
-Last updated: 2026-12-06, Tim Kadlec
+Last updated: 2026-12-07, Tim Kadlec

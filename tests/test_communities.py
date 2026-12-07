@@ -362,7 +362,7 @@ def test_the_pi_asks_the_administrators_to_delete_the_community(app):
 def test_only_a_logged_in_user_reaches_the_deletion_request():
     from invenio_app.factory import create_api
 
-    client = create_api().test_client()
+    client = create_api(RATELIMIT_ENABLED=False).test_client()  # the limiter would need Redis
     response = client.get("/mbdb/communities/lab59/deletion-request", base_url="https://127.0.0.1")
     assert response.status_code == 401
 
