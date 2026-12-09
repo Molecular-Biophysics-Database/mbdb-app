@@ -7,6 +7,7 @@ import {
 import React, { useState } from "react";
 // not in @js/mbdb/forms: it loads the deposit state, which the section tests do not have
 import { PublishButton } from "@js/mbdb/forms/building-blocks/PublishButton";
+import { ErrorSummary } from "@js/mbdb/forms/building-blocks/ErrorSummary/ErrorSummary";
 import { CommunityLabel } from "@js/mbdb/forms/building-blocks/CommunityLabel";
 import PropTypes from "prop-types";
 import ReactDOM from "react-dom";
@@ -160,6 +161,9 @@ const componentOverrides = {
   ),
   // moved above the form
   [`${config.overridableIdPrefix}.TabForm.actions`]: () => null,
+  // errors named by where they are; a click opens the modals on the way
+  [`${config.overridableIdPrefix}.TabForm.TabContent.FormFeedbackPanel`]:
+    ErrorSummary,
 };
 
 // The review state lives above DepositFormApp (so Formik is never remounted);
