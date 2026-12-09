@@ -1,2 +1,2 @@
-export { EditModal } from "./EditModal";
+export { EditModal, toNavNodes } from "./EditModal";
 export { useEditSession } from "./useEditSession";

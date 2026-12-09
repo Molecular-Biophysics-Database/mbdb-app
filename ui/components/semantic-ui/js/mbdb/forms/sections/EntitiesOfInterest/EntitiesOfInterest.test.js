@@ -390,9 +390,9 @@ describe("the side list as a tree of entities and their components", () => {
       ...modals()[0].querySelectorAll(".mbdb-modal-nav-child"),
     ].map((b) => b.textContent);
     expect(children).toEqual([
-      "Componentalpha",
-      "Componentbeta",
-      "Componentgamma",
+      "alpha",
+      "beta",
+      "gamma",
     ]);
   });
 
@@ -434,7 +434,7 @@ describe("the side list as a tree of entities and their components", () => {
     let inner = modals()[1];
     expect(
       inner.querySelector(".mbdb-modal-nav [aria-current]").textContent
-    ).toBe("Componentbeta");
+    ).toBe("beta");
     expect(navButton(inner, "Ribosome")).toBeTruthy();
     // a sibling component: same nested modal
     await clickOn(navButton(inner, "alpha"));

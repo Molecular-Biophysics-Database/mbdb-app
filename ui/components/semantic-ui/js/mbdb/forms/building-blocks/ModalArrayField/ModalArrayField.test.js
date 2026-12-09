@@ -4,6 +4,7 @@ import { act, Simulate } from "react-dom/test-utils";
 import { useFormikContext, getIn } from "formik";
 import { Input, ReviewModeProvider } from "mbdb-semantic-ui-react";
 import { ModalArrayField } from "./ModalArrayField";
+import { requestOpenField } from "@js/mbdb/forms/building-blocks/openFieldRequest";
 import {
   renderInForm,
   unmountForm,
@@ -38,6 +39,8 @@ const NameForm = ({ itemPath, ariaLabel = "Entity name" }) => {
   const { values, setFieldValue } = useFormikContext();
   return (
     <Input
+      // fields render their input with id = its path (focusField finds it)
+      id={`${itemPath}.name`}
       aria-label={ariaLabel}
       value={getIn(values, `${itemPath}.name`) ?? ""}
       onChange={(e) => setFieldValue(`${itemPath}.name`, e.target.value)}
@@ -48,6 +51,23 @@ NameForm.propTypes = {
   itemPath: PropTypes.string.isRequired,
   ariaLabel: PropTypes.string,
 };
+
+// an entity form with a component list only for an assembly
+const AssemblyOnly = ({ itemPath }) => {
+  const { values } = useFormikContext();
+  return getIn(values, `${itemPath}.type`) === "Assembly" ? (
+    <ModalArrayField
+      fieldPath={`${itemPath}.components`}
+      itemLabel={(v) => `component: ${v?.name ?? "new"}`}
+      columns={[{ label: "Name", value: (v) => v.name }]}
+      navTitle="Components"
+      renderForm={(p) => <NameForm ariaLabel="Component name" itemPath={p} />}
+    />
+  ) : (
+    <NameForm itemPath={itemPath} />
+  );
+};
+AssemblyOnly.propTypes = { itemPath: PropTypes.string.isRequired };
 
 const mount = (ui, opts = {}) => {
   container = renderInForm(ui, opts);
@@ -655,6 +675,249 @@ describe("ModalArrayField", () => {
     expect(probe()[0].components[0].name).toBe("H2O");
   });
 
+  it("a child's side list has both Adds, labelled; the parent's closes the child and adds a parent item", async () => {
+    mount(
+      <>
+        <ModalArrayField
+          fieldPath={ENTITIES}
+          itemLabel={(v) => `entity: ${v?.name ?? "new"}`}
+          columns={COLUMNS}
+          navTitle="Entities"
+          navChildren={{ components: "Component" }}
+          newItemOptions={[
+            { label: "Polymer", value: { type: "Polymer" } },
+            { label: "Chemical", value: { type: "Chemical" } },
+          ]}
+          addNoun="entity"
+          renderForm={(itemPath) => (
+            <ModalArrayField
+              fieldPath={`${itemPath}.components`}
+              itemLabel={(v) => `component: ${v?.name ?? "new"}`}
+              columns={[{ label: "Name", value: (v) => v.name }]}
+              navTitle="Components"
+              addNoun="component"
+              renderForm={(p) => (
+                <NameForm ariaLabel="Component name" itemPath={p} />
+              )}
+            />
+          )}
+        />
+        <ValueProbe path={ENTITIES} />
+      </>,
+      {
+        initialValues: {
+          entities: [
+            { type: "Polymer", name: "Lyso", components: [{ name: "w" }] },
+          ],
+        },
+      }
+    );
+    // the main table's Add says what it adds
+    expect(container.textContent).toContain("Add entity");
+    await click(
+      [...container.querySelectorAll("button")].find(
+        (b) => b.textContent === "Edit"
+      )
+    );
+    await click(modalButton("Edit"));
+    const inner = modals().find((m) =>
+      m.textContent.includes("Edit component: w")
+    );
+    const side = inner.querySelector(".mbdb-modal-nav-add");
+    expect(side.textContent).toContain("Add component");
+    expect(side.textContent).toContain("Add entity");
+    // the parent's Add: a new entity, in its own modal, the component closed
+    const items = [...side.querySelectorAll(".item")];
+    await click(items.find((i) => i.textContent === "Chemical"));
+    expect(probe()).toHaveLength(2);
+    expect(probe()[1].type).toBe("Chemical");
+    expect(modals()).toHaveLength(1);
+    expect(modal().textContent).toContain("Edit entity: new");
+    // the parent is shown again (its child list unmounted while open)
+    expect(modal().className).not.toContain("covered");
+  });
+
+  it("the parent's Add from a child, of an item without children, shows the parent modal", async () => {
+    mount(
+      <ModalArrayField
+        fieldPath={ENTITIES}
+        itemLabel={(v) => `entity: ${v?.name ?? "new"}`}
+        columns={COLUMNS}
+        navTitle="Entities"
+        navChildren={{ components: "Component" }}
+        newItemOptions={[
+          { label: "Polymer", value: { type: "Polymer" } },
+          { label: "Assembly", value: { type: "Assembly" } },
+        ]}
+        addNoun="entity"
+        renderForm={(itemPath) => <AssemblyOnly itemPath={itemPath} />}
+      />,
+      {
+        initialValues: {
+          entities: [
+            { type: "Assembly", name: "A", components: [{ name: "w" }] },
+          ],
+        },
+      }
+    );
+    await click(
+      [...container.querySelectorAll("button")].find(
+        (b) => b.textContent === "Edit"
+      )
+    );
+    await click(modalButton("Edit"));
+    const side = modals()[1].querySelector(".mbdb-modal-nav-add");
+    await click(
+      [...side.querySelectorAll(".item")].find(
+        (i) => i.textContent === "Polymer"
+      )
+    );
+    expect(modals()).toHaveLength(1);
+    expect(modal().textContent).toContain("Edit entity: new");
+    expect(modal().className).not.toContain("covered");
+    expect(document.body.className).toContain("dimmed");
+  });
+
+  it("an error clicked in the summary opens the modals on its way (an entity, then its component)", async () => {
+    mount(
+      <ModalArrayField
+        fieldPath={ENTITIES}
+        itemLabel={(v) => `entity: ${v?.name ?? "new"}`}
+        columns={COLUMNS}
+        navTitle="Entities"
+        navChildren={{ components: "Component" }}
+        initialValue={{}}
+        renderForm={(itemPath) => <AssemblyOnly itemPath={itemPath} />}
+      />,
+      {
+        initialValues: {
+          entities: [
+            { type: "Polymer", name: "P" },
+            { type: "Assembly", name: "A", components: [{ name: "w" }] },
+          ],
+        },
+      }
+    );
+    expect(modals()).toHaveLength(0);
+    await act(async () => {
+      requestOpenField("entities.1.components.0.name");
+    });
+    expect(modals()).toHaveLength(2);
+    expect(modals()[1].textContent).toContain("Edit component: w");
+    // the cursor in the field
+    expect(document.activeElement).toBe(
+      modals()[1].querySelector('input[aria-label="Component name"]')
+    );
+    // a path outside every list opens nothing new
+    await act(async () => {
+      requestOpenField("title");
+    });
+    expect(modals()).toHaveLength(2);
+  });
+
+  it("each item's own Add in the tree adds to that item and opens the new child", async () => {
+    mount(
+      <>
+        <ModalArrayField
+          fieldPath={ENTITIES}
+          itemLabel={(v) => `entity: ${v?.name ?? "new"}`}
+          columns={COLUMNS}
+          navTitle="Entities"
+          navChildren={{ components: "Component" }}
+          navChildAdd={(v) =>
+            v?.type === "Assembly"
+              ? [
+                  {
+                    key: "components",
+                    label: "component",
+                    options: [
+                      { label: "Polymer", value: { type: "Polymer" } },
+                      { label: "Chemical", value: { type: "Chemical" } },
+                    ],
+                  },
+                ]
+              : []
+          }
+          initialValue={{}}
+          renderForm={(itemPath) => <AssemblyOnly itemPath={itemPath} />}
+        />
+        <ValueProbe path={ENTITIES} />
+      </>,
+      {
+        initialValues: {
+          entities: [
+            { type: "Assembly", name: "A", components: [{ name: "a1" }] },
+            { type: "Polymer", name: "P" },
+            { type: "Assembly", name: "B" },
+          ],
+        },
+      }
+    );
+    await click(
+      [...container.querySelectorAll("button")].find(
+        (b) => b.textContent === "Edit"
+      )
+    );
+    await click(modalButton("Edit"));
+    // in A's component: one "Add component" per assembly, none for P
+    const adds = () => [
+      ...modals()[modals().length - 1].querySelectorAll(
+        ".mbdb-modal-nav-child-add button"
+      ),
+    ];
+    expect(adds()).toHaveLength(2);
+    // B's: a menu of the types; Chemical adds one to B, opens it
+    await click(adds()[1]);
+    const chemical = [
+      ...document.querySelectorAll(".mbdb-child-add-menu .item"),
+    ].find((i) => i.textContent === "Chemical");
+    await click(chemical);
+    expect(probe()[2].components).toEqual([{ type: "Chemical" }]);
+    expect(probe()[0].components).toHaveLength(1);
+    expect(modals()).toHaveLength(2);
+    expect(modals()[1].textContent).toContain("Edit component: new");
+    expect(modals()[0].className).toContain("covered");
+  });
+
+  it("jumping from a child to an item without children shows the parent modal again", async () => {
+    mount(
+      <ModalArrayField
+        fieldPath={ENTITIES}
+        itemLabel={(v) => `entity: ${v?.name ?? "new"}`}
+        columns={COLUMNS}
+        navTitle="Entities"
+        navChildren={{ components: "Component" }}
+        initialValue={{}}
+        // only an assembly has a component list
+        renderForm={(itemPath) => <AssemblyOnly itemPath={itemPath} />}
+      />,
+      {
+        initialValues: {
+          entities: [
+            { type: "Assembly", name: "A", components: [{ name: "w" }] },
+            { type: "Polymer", name: "P" },
+          ],
+        },
+      }
+    );
+    await click(
+      [...container.querySelectorAll("button")].find(
+        (b) => b.textContent === "Edit"
+      )
+    );
+    await click(modalButton("Edit"));
+    expect(modals()).toHaveLength(2);
+    const nav = modals()[1].querySelector(".mbdb-modal-nav");
+    await click(
+      [...nav.querySelectorAll("button")].find((b) =>
+        b.textContent.includes("P")
+      )
+    );
+    expect(modals()).toHaveLength(1);
+    expect(modal().textContent).toContain("Edit entity: P");
+    expect(modal().className).not.toContain("covered");
+  });
+
   // NOTE: an "Escape closes only the inner modal" case was attempted but
   // dropped: Simulate.keyDown(document, Escape) breaks this jest
   // version's expect internals (_jestGetType error) before any assertion —
@@ -682,5 +945,142 @@ describe("ModalArrayField review mode", () => {
         b.textContent.startsWith("Add")
       )
     ).toBeUndefined();
+  });
+});
+
+// three levels: environment › constituent › component (an assembly
+// constituent's components)
+const ConstituentForm = ({ itemPath }) => {
+  const { values } = useFormikContext();
+  return (
+    <>
+      <NameForm ariaLabel="Constituent name" itemPath={itemPath} />
+      {getIn(values, `${itemPath}.type`) === "Assembly" && (
+        <ModalArrayField
+          fieldPath={`${itemPath}.components`}
+          itemLabel={(v) => `component: ${v?.name ?? "new"}`}
+          columns={[{ label: "Name", value: (v) => v.name }]}
+          navTitle="Components"
+          renderForm={(q) => (
+            <NameForm ariaLabel="Component name" itemPath={q} />
+          )}
+        />
+      )}
+    </>
+  );
+};
+ConstituentForm.propTypes = { itemPath: PropTypes.string.isRequired };
+
+const environments = () => (
+  <>
+    <ModalArrayField
+      fieldPath="envs"
+      itemLabel={(v) => `env: ${v?.name ?? "new"}`}
+      columns={[{ label: "Name", value: (v) => v.name }]}
+      navTitle="Environments"
+      navChildren={{
+        constituents: {
+          kind: "Constituent",
+          children: { components: "Component" },
+          add: (c) =>
+            c?.type === "Assembly"
+              ? [
+                  {
+                    key: "components",
+                    label: "component",
+                    options: [{ label: "Polymer", value: { type: "Polymer" } }],
+                  },
+                ]
+              : [],
+        },
+        solvent: "Solvent",
+      }}
+      renderForm={(itemPath) => (
+        <ModalArrayField
+          fieldPath={`${itemPath}.constituents`}
+          itemLabel={(v) => `constituent: ${v?.name ?? "new"}`}
+          columns={[{ label: "Name", value: (v) => v.name }]}
+          navTitle="Constituents"
+          renderForm={(p) => <ConstituentForm itemPath={p} />}
+        />
+      )}
+    />
+    <ValueProbe path="envs" />
+  </>
+);
+const ENVS = {
+  envs: [
+    {
+      name: "E1",
+      constituents: [
+        { type: "Assembly", name: "Hb", components: [{ name: "alpha" }] },
+      ],
+    },
+    { name: "E2", constituents: [{ type: "Chemical", name: "NaCl" }] },
+  ],
+};
+const top = () => modals()[modals().length - 1];
+const navRow = (text) =>
+  [...top().querySelectorAll(".mbdb-modal-nav > button")].find((b) =>
+    b.textContent.includes(text)
+  );
+
+describe("ModalArrayField three-level tree", () => {
+  it("shows the components of an assembly constituent as a third level and opens them", async () => {
+    mount(environments(), { initialValues: ENVS });
+    await click(
+      [...container.querySelectorAll("button")].find(
+        (b) => b.textContent === "Edit"
+      )
+    );
+    await click(navRow("alpha"));
+    // environment › constituent › component: three modals, the two outer
+    // ones covered
+    expect(modals()).toHaveLength(3);
+    expect(top().textContent).toContain("Edit component: alpha");
+    expect(modals()[0].className).toContain("covered");
+    expect(modals()[1].className).toContain("covered");
+    const row = navRow("alpha");
+    expect(row.getAttribute("aria-current")).toBe("true");
+    expect(row.style.getPropertyValue("--mbdb-nav-depth")).toBe("2");
+    // its constituent is the highlighted branch
+    expect(navRow("Hb").className).toContain("mbdb-modal-nav-branch");
+  });
+
+  it("jumps from a component to another environment's constituent", async () => {
+    mount(environments(), { initialValues: ENVS });
+    await act(async () => {
+      requestOpenField("envs.0.constituents.0.components.0.name");
+    });
+    expect(modals()).toHaveLength(3);
+    expect(document.activeElement).toBe(
+      top().querySelector('input[aria-label="Component name"]')
+    );
+    await click(navRow("NaCl"));
+    expect(modals()).toHaveLength(2);
+    expect(top().textContent).toContain("Edit constituent: NaCl");
+    expect(modals()[0].className).toContain("covered");
+    expect(modals()[1].className).not.toContain("covered");
+  });
+
+  it("an assembly constituent's own Add adds a component to it and opens it", async () => {
+    mount(environments(), { initialValues: ENVS });
+    await click(
+      [...container.querySelectorAll("button")].find(
+        (b) => b.textContent === "Edit"
+      )
+    );
+    const adds = [
+      ...top().querySelectorAll(".mbdb-modal-nav-child-add button"),
+    ];
+    // only the assembly constituent has one
+    expect(adds).toHaveLength(1);
+    await click(adds[0]);
+    expect(probe()[0].constituents[0].components).toEqual([
+      { name: "alpha" },
+      { type: "Polymer" },
+    ]);
+    expect(modals()).toHaveLength(3);
+    expect(top().textContent).toContain("Edit component: new");
   });
 });

@@ -1,4 +1,5 @@
 import React, { useContext, useEffect, useRef } from "react";
+import { focusField } from "@js/mbdb/forms/building-blocks/focusField";
 import PropTypes from "prop-types";
 import { Button, Form, Modal } from "mbdb-semantic-ui-react";
 
@@ -57,26 +58,40 @@ export const EditModal = ({
     []
   );
 
-  // Opened from an error badge: scroll the first errored field into view.
+  // Opened from an error badge: scroll the first errored field into view; from
+  // the error summary (`scrollToError` is a field path): that field, or the
+  // nearest enclosing one found here.
   // DOM access is scoped to the modal's own contentRef (lead decision, guide
   // §8): no document.querySelector, no jQuery — a scoped querySelector on our
   // own element plus the native scrollIntoView (React 16.14 suffices).
   useEffect(() => {
     if (!open || !scrollToError) return;
-    const el = contentRef.current?.querySelector(".field.error, .error.field");
+    const box = contentRef.current;
+    // a path: its field, scrolled to and focused (the cursor in it)
+    if (typeof scrollToError === "string" && focusField(scrollToError, box))
+      return;
+    const el = box?.querySelector(".field.error, .error.field");
     el?.scrollIntoView({ block: "center" });
   }, [open, scrollToError]);
 
   // a switched item starts at its top, not where the previous one was scrolled
-  const activeItem = nav?.active;
-  const activeChild = nav?.activeChild;
+  // the side list as a tree: `nav.tree` (nodes, `current` the edited one's
+  // address), or the two-level `items`/`children` form (the files' modal)
+  const navTree = nav && (nav.tree ?? toNavNodes(nav));
+  const current =
+    nav &&
+    (nav.current ??
+      (nav.activeChild != null ? [nav.active, nav.activeChild] : [nav.active]));
+  const onSelect =
+    nav && (nav.tree ? nav.onSelect : (addr) => nav.onSelect(...addr));
+  const currentKey = current?.join(".");
   const activeItemRef = useRef(null);
   useEffect(() => {
     // a long list (measurements) may have the edited item out of view
     activeItemRef.current?.scrollIntoView?.({ block: "nearest" });
     const box = contentRef.current?.closest(".scrolling.content");
     if (box && !scrollToError) box.scrollTop = 0;
-  }, [activeItem, activeChild, scrollToError]);
+  }, [currentKey, scrollToError]);
 
   // A Semantic Modal is a portal on document.body, so nothing inside it has a
   // `.ui.form` ancestor — and every Semantic form rule needs one: field/label
@@ -86,7 +101,7 @@ export const EditModal = ({
   const form = (
     <Form as="div">
       {/* keyed: a form's local state must not leak into the switched item */}
-      <div ref={contentRef} key={activeChild ?? activeItem}>
+      <div ref={contentRef} key={currentKey}>
         {children}
       </div>
     </Form>
@@ -134,48 +149,10 @@ export const EditModal = ({
               <div className="mbdb-modal-side">
                 <nav className="mbdb-modal-nav" aria-label={nav.title}>
                   <div className="mbdb-modal-nav-title">{nav.title}</div>
-                  {nav.items.map((label, index) => {
-                    // at depth 2 the parent of the edited child is the active
-                    // branch, not the current item
-                    const current = index === activeItem && activeChild == null;
-                    return (
-                      // rows can be neither reordered nor removed while open
-                      // eslint-disable-next-line react/no-array-index-key
-                      <React.Fragment key={index}>
-                        <button
-                          type="button"
-                          className={
-                            index === activeItem && !current
-                              ? "mbdb-modal-nav-branch"
-                              : undefined
-                          }
-                          ref={current ? activeItemRef : undefined}
-                          aria-current={current ? "true" : undefined}
-                          onClick={() => !current && nav.onSelect(index)}
-                        >
-                          {label}
-                        </button>
-                        {nav.children?.[index]?.map((child, childIndex) => {
-                          const childCurrent =
-                            index === activeItem && childIndex === activeChild;
-                          return (
-                            <button
-                              // eslint-disable-next-line react/no-array-index-key
-                              key={childIndex}
-                              type="button"
-                              className="mbdb-modal-nav-child"
-                              ref={childCurrent ? activeItemRef : undefined}
-                              aria-current={childCurrent ? "true" : undefined}
-                              onClick={() =>
-                                !childCurrent && nav.onSelect(index, childIndex)
-                              }
-                            >
-                              {child}
-                            </button>
-                          );
-                        })}
-                      </React.Fragment>
-                    );
+                  {renderNavNodes(navTree, [], {
+                    current,
+                    onSelect,
+                    activeItemRef,
                   })}
                 </nav>
                 {/* outside the scrolling list, so its menu is not clipped */}
@@ -215,23 +192,79 @@ EditModal.propTypes = {
   onDone: PropTypes.func.isRequired,
   children: PropTypes.node.isRequired,
   size: PropTypes.oneOf(["small", "large", "fullscreen"]),
-  scrollToError: PropTypes.bool,
+  // true: the first errored field; a field path: that field
+  scrollToError: PropTypes.oneOfType([PropTypes.bool, PropTypes.string]),
   // hidden while a nested level's modal is open in its place
   covered: PropTypes.bool,
   // the Done button's text, when the action is more than closing (Upload)
   doneLabel: PropTypes.string,
-  // the sibling items, listed on the left to switch between them. As a tree:
-  // `children[i]` lists item i's children under it, `activeChild` marks the
-  // edited child of `active` (a nested modal), and `onSelect(i, childIndex)`
-  // gets the child's index when one is clicked.
+  // the sibling items, listed on the left to switch between them, as a tree:
+  // `tree` holds nodes { content, children: [nodes], add: (onSelect) =>
+  // node (the node's own Add, under its children) }, `current` the edited
+  // node's address ([item, child, ...]) and `onSelect(addr)` gets a clicked
+  // one's. Or two levels as `items`, `children[i]` (item i's children),
+  // `active`, `activeChild` and `onSelect(i, childIndex)`.
   nav: PropTypes.shape({
     title: PropTypes.string.isRequired,
-    items: PropTypes.arrayOf(PropTypes.node).isRequired,
+    tree: PropTypes.arrayOf(PropTypes.object),
+    current: PropTypes.arrayOf(PropTypes.number),
+    items: PropTypes.arrayOf(PropTypes.node),
     children: PropTypes.arrayOf(PropTypes.arrayOf(PropTypes.node)),
-    active: PropTypes.number.isRequired,
+    active: PropTypes.number,
     activeChild: PropTypes.number,
     onSelect: PropTypes.func.isRequired,
     // the list's Add button or menu, under the list
     add: PropTypes.node,
   }),
 };
+
+// the two-level nav (`items`, `children`) as tree nodes
+export const toNavNodes = ({ items = [], children }) =>
+  items.map((content, i) => ({
+    content,
+    children: (children?.[i] ?? []).map((child) => ({ content: child })),
+  }));
+
+const sameAddr = (a, b) =>
+  a.length === b.length && a.every((v, i) => v === b[i]);
+const isAncestor = (addr, of) =>
+  addr.length < of.length && addr.every((v, i) => v === of[i]);
+
+// the tree's rows, depth-first: an item, its children (indented by depth),
+// then its own Add. The current node is marked; its ancestors are the
+// highlighted branch.
+const renderNavNodes = (nodes, prefix, ctx) =>
+  nodes.map((node, i) => {
+    const addr = [...prefix, i];
+    const depth = prefix.length;
+    const isCurrent = sameAddr(addr, ctx.current);
+    const classes = [
+      depth > 0 && "mbdb-modal-nav-child",
+      isAncestor(addr, ctx.current) && "mbdb-modal-nav-branch",
+    ].filter(Boolean);
+    return (
+      // rows can be neither reordered nor removed while open
+      // eslint-disable-next-line react/no-array-index-key
+      <React.Fragment key={i}>
+        <button
+          type="button"
+          className={classes.length ? classes.join(" ") : undefined}
+          style={depth > 0 ? { "--mbdb-nav-depth": depth } : undefined}
+          ref={isCurrent ? ctx.activeItemRef : undefined}
+          aria-current={isCurrent ? "true" : undefined}
+          onClick={() => !isCurrent && ctx.onSelect(addr)}
+        >
+          {node.content}
+        </button>
+        {renderNavNodes(node.children ?? [], addr, ctx)}
+        {node.add && (
+          <div
+            className="mbdb-modal-nav-child-add"
+            style={{ "--mbdb-nav-depth": depth + 1 }}
+          >
+            {node.add(ctx.onSelect)}
+          </div>
+        )}
+      </React.Fragment>
+    );
+  });
