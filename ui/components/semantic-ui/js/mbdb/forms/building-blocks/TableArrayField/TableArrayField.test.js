@@ -246,6 +246,13 @@ describe("TableArrayField", () => {
     expect(probe()).toEqual([{ description: "b" }]);
   });
 
+  it("an empty table is not shown until the first Add", async () => {
+    mount(protocol({ minItems: 0 }));
+    expect(container.querySelector("table")).toBeNull();
+    await click(buttons().find((b) => b.textContent.includes("Add step")));
+    expect(container.querySelector("table")).not.toBeNull();
+  });
+
   it("adds a row with the Add button and removes rows with remove", async () => {
     mount(protocol({ minItems: 0 }));
     const add = buttons().find((b) => b.textContent.includes("Add step"));
