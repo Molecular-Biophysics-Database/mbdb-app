@@ -206,7 +206,7 @@ describe("Components", () => {
       expect.arrayContaining([
         "RNA polymerase alpha subunit",
         "Polymer",
-        "2",
+        "2.0",
         // the identity: the entity summary reused for the component
         "polypeptide(L), 34.8 kDa",
       ])
@@ -413,5 +413,19 @@ describe("Components", () => {
     const text = modal().textContent;
     expect(text).toContain("given to the assembly component");
     expect(text).not.toContain("Short descriptive name (id) of the entity");
+  });
+});
+
+describe("copyNumberText", () => {
+  it("shows a decimal copy number, a whole one as 1.0 and -1 as unknown", () => {
+    // eslint-disable-next-line global-require
+    const { copyNumberText } = require("./columns");
+    expect([1, 1.5, 2, -1, undefined].map(copyNumberText)).toEqual([
+      "1.0",
+      "1.5",
+      "2.0",
+      "unknown",
+      "",
+    ]);
   });
 });

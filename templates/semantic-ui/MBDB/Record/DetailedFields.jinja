@@ -6,17 +6,26 @@
 {% if data.type == "Polymer" %}
 {% set leading = leading + ["polymer_type", "expression_source_type", "sequence", "variant", "source_organism", "expression_organism", "external_databases", "additional_specifications", "molecular_weight", "modifications", "quality_controls"] %}
 {% endif %}
+{# an assembly's (molecular, lipid) components come after all its own fields, which the model puts after them #}
+{% set trailing = ["components"] %}
+{# a measurement's sample: its own fields (chemical environment, container, preparation protocol) above its targets and ligands #}
+{% if "targets" in data %}{% set trailing = ["targets", "ligands"] + trailing %}{% endif %}
+{# a chemical environment: name, pH and its other fields above its constituents and solvent #}
+{% if "constituents" in data %}{% set trailing = ["constituents", "solvent"] + trailing %}{% endif %}
 {% set labels = {"ph": "pH", "ir_mst_laser_power": "IR MST laser power", "excitation_led_color": "Excitation LED color", "excitation_led_power": "Excitation LED power", "entities_involved": "Entity involved", "expression_source_type": "Expression source", "basic_information": "PubChem title"} %}
 {% set hidden = ["id", "schema_version"] + (["unit"] if "value" in data else []) + (skip | list) %}
 <dl class="mbdb-name-value-list">
-  {% for key in (leading | select("in", data) | list) + (data | reject("in", leading) | list) if key not in hidden and data[key] not in ([], {}) %}
+  {% for key in (leading | select("in", data) | list) + (data | reject("in", leading + trailing) | list) + (trailing | select("in", data) | reject("in", leading) | list) if key not in hidden and data[key] not in ([], {}) %}
   {% set v = data[key] %}
   {% set label = labels.get(key) or (key | replace("_", " ") | capitalize) %}
   {% if v is mapping %}
     {% if v.title is mapping %}
-    <Field label={{ label }} v={{ v.title.en }} />
       {% if (v.id or "").startswith("inchikey:") %}
-      <Field label="InChI key" v={{ v.id.removeprefix("inchikey:") }} />
+      {# a PubChem chemical: its title and InChI key link to PubChem #}
+      <Field label={{ label }}><ExternalDatabase ref={{ "pubchem:" ~ v.title.en }} text={{ v.title.en }} /></Field>
+      <Field label="InChI key"><ExternalDatabase ref={{ v.id }} text={{ v.id.removeprefix("inchikey:") }} /></Field>
+      {% else %}
+      <Field label={{ label }} v={{ v.title.en }} />
       {% endif %}
       {% if v.custom_fields %}
       <dd class="mbdb-detailed-nested"><DetailedFields data={{ v.custom_fields }} /></dd>
@@ -25,12 +34,9 @@
     <Field label={{ label }}><ValueUnit v={{ v }} /></Field>
     {% elif not (v | reject("in", ["id", "name"]) | list) %}
     <Field label={{ label }} v={{ v.name }} />
-    {% elif depth == 0 %}
-    {# a top-level object sits beside its label, deeper ones under a title, as in mbdb-app-rdm-12 #}
-    <Field label={{ label }}><DetailedFields data={{ v }} depth={{ 1 }} /></Field>
     {% else %}
-    <dt class="mbdb-detailed-title">{{ label }}</dt>
-    <dd class="mbdb-detailed-nested"><DetailedFields data={{ v }} depth={{ depth + 1 }} /></dd>
+    {# an object sits beside its label, at any depth (Sample → its fields) #}
+    <Field label={{ label }}><DetailedFields data={{ v }} depth={{ depth + 1 }} /></Field>
     {% endif %}
   {% elif v is sequence and v is not string %}
     {% if v[0] is mapping and "name" in v[0] and not (v[0] | reject("in", ["id", "name"]) | list) %}
@@ -38,14 +44,18 @@
     {% elif v[0] is mapping %}
       {% set titled %}
       {% for item in v %}
-      <dt class="mbdb-detailed-title">{{ label.removesuffix("s") }} {{ loop.index }}</dt>
+      {# a named item says its name in its title: "Constituent 1 / KH₂PO₄" #}
+      <dt class="mbdb-detailed-title">{{ label.removesuffix("s") }} {{ loop.index }}{{ " / " ~ item.name if item.name is string and item.name }}</dt>
       <dd class="mbdb-detailed-nested"><DetailedFields data={{ item }} depth={{ depth + 1 }} /></dd>
       {% endfor %}
       {% endset %}
-      {% if depth == 0 %}<Field label={{ label }}><dl class="mbdb-name-value-list">{{ titled }}</dl></Field>{% else %}{{ titled }}{% endif %}
+      {# a list of objects sits beside its label, its numbered items titled in it (Targets → Target 1), at any depth #}
+      <Field label={{ label }}><dl class="mbdb-name-value-list">{{ titled }}</dl></Field>
     {% elif v[0] is sequence and v[0] is not string %}
     {# lists of references, e.g. SPR's flow path: a line per parallel flow, its serially connected positions in order #}
     <Field label={{ label }}>{% for items in v %}<div>{{ items | map(attribute="name") | join(" → ") }}</div>{% endfor %}</Field>
+    {% elif key in ("external_databases", "additional_identifiers") %}
+    <Field label={{ label }}>{% for item in v %}<div><ExternalDatabase ref={{ item }} /></div>{% endfor %}</Field>
     {% else %}
     <Field label={{ label }}>{% for item in v %}<div>{{ item }}</div>{% endfor %}</Field>
     {% endif %}
@@ -56,7 +66,7 @@
   {% elif key == "sequence" and v %}
   <Field label={{ label }}>{% for line in v | batch(50) %}<div>{% for chunk in line | batch(10) %}{{ chunk | join }} {% endfor %}</div>{% endfor %}</Field>
   {% elif key == "copy_number" and v is number %}
-  <Field label={{ label }} v={{ v | int if v == v | int else v }} />
+  <Field label={{ label }}><CopyNumber v={{ v }} /></Field>
   {% else %}
   <Field label={{ label }} v={{ v }} />
   {% endif %}

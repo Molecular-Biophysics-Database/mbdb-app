@@ -7,8 +7,13 @@ import {
   summaryChemical,
 } from "@js/mbdb/forms/entities/Chemical";
 
-// -1 is "unknown" in a table only; the modal input keeps -1.
-export const copyNumberText = (n) => (n === -1 ? "unknown" : n ?? "");
+// -1 is "unknown" in a table only; the modal input keeps -1. A copy number
+// is a decimal: a whole one shows as "1.0" (as the record page).
+export const copyNumberText = (n) => {
+  if (n === -1) return "unknown";
+  if (typeof n !== "number") return "";
+  return Number.isInteger(n) ? n.toFixed(1) : String(n);
+};
 
 // A component's variant is the entity field set, so the entity's summary
 // describes the row too: the Details column shows what the component is

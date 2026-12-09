@@ -1,0 +1,15 @@
+{# def ref, text=None #}
+
+{# a stored "prefix:id" reference, shown as `text` or itself; a known prefix links out (new tab, external icon):
+   pdb and uniprot as the deposit form's details (ExternalDatabases/refs.js, DetailView/formatters.js), a PubChem cid
+   as the chemicals vocabulary page, inchikey and pubchem (a title) as a PubChem search like the form's chemical picker
+   (BasicInformation/chemical.js) #}
+{% set parts = (ref | string).partition(":") %}
+{% set base = {
+  "pdb": "https://www.rcsb.org/structure/",
+  "uniprot": "https://www.uniprot.org/uniprotkb/",
+  "cid": "https://pubchem.ncbi.nlm.nih.gov/compound/",
+  "inchikey": "https://pubchem.ncbi.nlm.nih.gov/#query=",
+  "pubchem": "https://pubchem.ncbi.nlm.nih.gov/#query=",
+}.get(parts[0] | lower) %}
+{% if base and parts[2] %}<a class="mbdb-link" href="{{ base ~ (parts[2] | urlencode) }}" target="_blank" rel="noopener noreferrer">{{ text or ref }} <i class="external alternate fitted icon" aria-hidden="true"></i></a>{% else %}{{ text or ref }}{% endif %}
