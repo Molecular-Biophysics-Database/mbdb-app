@@ -174,9 +174,9 @@ describe("MolecularAssemblyFields", () => {
       [...container.querySelectorAll(".ui.pointing.prompt.label")].map(
         (l) => l.textContent
       );
-    expect(messages()).toContain("Missing data for required field.");
+    expect(messages()).toContain("Add at least one component.");
     await editUnrelatedField(container);
-    expect(messages()).toContain("Missing data for required field.");
+    expect(messages()).toContain("Add at least one component.");
   });
 
   it("Add → Polymer writes { type: 'Polymer' } (no id) at the entity path", async () => {

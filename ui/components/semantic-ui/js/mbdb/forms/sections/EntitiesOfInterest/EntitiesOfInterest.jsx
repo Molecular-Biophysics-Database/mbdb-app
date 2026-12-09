@@ -6,6 +6,7 @@ import { buildUID } from "react-searchkit";
 import { Label, useReviewMode } from "mbdb-semantic-ui-react";
 import { ModalArrayField } from "@js/mbdb/forms/building-blocks/ModalArrayField";
 import { ENTITY_SEEDS } from "@js/mbdb/forms/entities/seeds";
+import { COMPONENT_TYPES } from "@js/mbdb/forms/shared/Components/constants";
 import { ENTITY_TYPES, ENTITY_TYPE_ORDER } from "./entityTypes";
 import { EntityForm } from "./EntityForm";
 import { duplicateNames } from "./duplicateNames";
@@ -51,9 +52,26 @@ export const EntitiesOfInterestSectionComponent = ({ formConfig }) => {
           minItems={1}
           withIds
           navTitle="Entities of interest"
+          addNoun="entity of interest"
           // the side list is a tree: each assembly's components under it,
           // here and in a component's modal
           navChildren={{ components: "Component" }}
+          // each assembly's own "Add component" (a menu of its types) under
+          // its components
+          navChildAdd={(v) =>
+            v?.type === "Molecular assembly"
+              ? [
+                  {
+                    key: "components",
+                    label: "component",
+                    options: COMPONENT_TYPES.map((type) => ({
+                      label: type,
+                      value: { type },
+                    })),
+                  },
+                ]
+              : []
+          }
           itemLabel={(v) => `${v?.type ?? "Entity"}: ${v?.name || "new"}`}
           newItemOptions={ENTITY_TYPE_ORDER.map((type) => ({
             label: type,

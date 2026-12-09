@@ -33,7 +33,10 @@ import {
   SummaryItem,
   TextField,
 } from "@js/mbdb/forms";
-import { EditModal } from "@js/mbdb/forms/building-blocks/EditModal";
+import {
+  EditModal,
+  toNavNodes,
+} from "@js/mbdb/forms/building-blocks/EditModal";
 import { NavTree } from "@js/mbdb/forms/building-blocks/ModalArrayField";
 import { FILE_CONTENT_TYPES, FILE_CONTEXTS, FILE_ORIGINS } from "./constants";
 import {
@@ -222,11 +225,15 @@ export const EditFileModal = ({
             <NavTree.Provider
               value={{
                 childOffsets: { "metadata.processing_steps": 0 },
-                nav,
-                select,
-                pendingChild: pendingStep,
+                addr: [active],
+                tree: toNavNodes(nav),
+                title: nav.title,
+                select: (addr) => select(addr[0], addr[1]),
+                pending: pendingStep != null ? [pendingStep] : null,
                 clearPending: () => setPendingStep(null),
                 setChildOpen: setStepOpen,
+                closeChain: () => {},
+                hasNodeAdds: false,
               }}
             >
               <div className="mbdb-file-actions">

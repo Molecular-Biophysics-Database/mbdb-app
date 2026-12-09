@@ -16,6 +16,7 @@ import {
 import { ValueUnitField } from "@js/mbdb/forms/building-blocks/ValueUnitField";
 import { valueUnitText } from "@js/mbdb/forms/building-blocks/DetailView/values";
 import { ENTITY_SEEDS } from "@js/mbdb/forms/entities/seeds";
+import { COMPONENT_TYPES } from "@js/mbdb/forms/shared/Components/constants";
 import {
   ENTITY_TYPES,
   ENTITY_TYPE_ORDER,
@@ -90,6 +91,7 @@ const ConstituentList = ({ fieldPath, types, minItems, noun, navTitle }) => {
       fieldPath={fieldPath}
       minItems={minItems}
       navTitle={navTitle}
+      addNoun={noun}
       itemLabel={(v) => v?.name || `New ${noun}`}
       newItemOptions={types.map((type) => ({
         label: types.length > 1 ? type : noun,
@@ -180,7 +182,50 @@ export const ChemicalEnvironmentsSectionComponent = ({ formConfig }) => {
           navTitle="Chemical environments"
           // the side list is a tree: each environment's constituents and
           // solvent under it, here and in their modals
-          navChildren={{ constituents: "Constituent", solvent: "Solvent" }}
+          // a constituent that is an assembly has its components under it
+          // (a third level), with its own "Add component"
+          navChildren={{
+            constituents: {
+              kind: "Constituent",
+              children: { components: "Component" },
+              add: (c) =>
+                c?.type === "Molecular assembly"
+                  ? [
+                      {
+                        key: "components",
+                        label: "component",
+                        options: COMPONENT_TYPES.map((type) => ({
+                          label: type,
+                          value: { type },
+                        })),
+                      },
+                    ]
+                  : [],
+            },
+            solvent: "Solvent",
+          }}
+          // each environment's own "Add constituent" (a menu of the entity
+          // types) and "Add solvent" (a chemical) under its children
+          navChildAdd={() => [
+            {
+              key: "constituents",
+              label: "constituent",
+              options: ENTITY_TYPE_ORDER.map((type) => ({
+                label: type,
+                value: { type, ...ENTITY_SEEDS[type] },
+              })),
+            },
+            {
+              key: "solvent",
+              label: "solvent",
+              options: [
+                {
+                  label: "Chemical",
+                  value: { type: "Chemical", ...ENTITY_SEEDS.Chemical },
+                },
+              ],
+            },
+          ]}
           itemLabel={(v) => v?.name || "New chemical environment"}
           newItemOptions={[{ label: "chemical environment", value: {} }]}
           columns={[
