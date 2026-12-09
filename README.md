@@ -163,7 +163,7 @@ Further information is in the README inside the respective folders.
 | `./run.sh lint`, `./run.sh format`, `./run.sh check` | ruff and type checks / format / check without changes |
 | `./run.sh jslint`, `./run.sh jstest` | ESLint + Prettier / Jest |
 | `./run.sh translations` | extract, merge and compile translations |
-| `./run.sh index rebuild` | recreate and reindex the search indices |
+| `./run.sh index rebuild` | recreate and reindex the search indices (records and drafts; Celery must run to finish it) |
 | `./run.sh alembic revision\|apply\|check` | database migrations (`common/alembic`) |
 | `./run.sh local add <path>` | use a local checkout of a library (editable, `[tool.uv.sources]`) |
 | `./run.sh upgrade` | remove `.venv` and `uv.lock` and reinstall with the newest allowed versions |
@@ -253,4 +253,4 @@ To get drafts with realistic data use `common/samples/upload_data.py` (see [comm
 
 ---
 
-Last updated: 2026-12-07, Tim Kadlec
+Last updated: 2026-12-09, Tim Kadlec
