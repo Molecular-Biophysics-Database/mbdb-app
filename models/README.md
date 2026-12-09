@@ -48,6 +48,15 @@ It needs `openpyxl` and `pypdf` (without pypdf, the `pdftotext` CLI; with neithe
 with a warning). It only knows the MO.Affinity v2.2.4 layouts of two real depositions; tests are in
 `tests/test_mst_raw_data.py`.
 
+`mst/raw_data.py` and `mst/raw_data_api.py` - the MST raw-data import. `GET /api/mst-raw-data/<draft id>`
+reads the draft's uploaded NanoTemper MO.Affinity exports (`…MSTTrace(s)RawData.xlsx`, plus
+`…CompareResultsRawData.xlsx` or `…FullReport.pdf`) through the draft files service, so the user's
+permissions apply. It returns the proposed measurements, data analyses (F cold/hot, fit, Kd, outliers),
+instrument settings, chart data and warnings. It writes nothing: the deposit form applies the proposal.
+It needs `openpyxl` and `pypdf` (without pypdf, the `pdftotext` CLI; with neither, the PDF is skipped
+with a warning). It only knows the MO.Affinity v2.2.4 layouts of two real depositions; tests are in
+`tests/test_mst_raw_data.py`.
+
 ## Shared files
 ### `method.py`
 
