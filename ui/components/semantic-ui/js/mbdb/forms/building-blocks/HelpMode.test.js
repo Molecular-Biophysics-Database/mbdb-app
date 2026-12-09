@@ -129,9 +129,24 @@ describe("HelpIcon", () => {
     const icon = container.querySelector('[aria-label^="Help"]');
     expect(icon).not.toBeNull();
     act(() => {
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab" }));
       Simulate.focus(icon);
     });
     expect(document.querySelector(".ui.popup")).not.toBeNull();
     expect(document.body.textContent).toContain("Focus help content");
+  });
+
+  it("does not open on a focus that is not from the keyboard (the form focusing a tab's first field)", () => {
+    render(
+      <HelpModeProvider mode="popup">
+        <HelpIcon help="Unasked help" label="Name" />
+      </HelpModeProvider>
+    );
+    const icon = container.querySelector('[aria-label^="Help"]');
+    act(() => {
+      document.dispatchEvent(new MouseEvent("mousedown"));
+      Simulate.focus(icon);
+    });
+    expect(document.body.textContent).not.toContain("Unasked help");
   });
 });

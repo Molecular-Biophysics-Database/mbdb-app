@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import PropTypes from "prop-types";
 import { Button, Popup } from "semantic-ui-react";
 
@@ -65,12 +65,26 @@ export const HelpModeToggle = () => {
   );
 };
 
+// whether the last input was a key (Tab), not the mouse: a focus then is the
+// user's, while the form's own focus of a tab's first element (often a "?")
+// on open is not and must not show the help unasked
+let keyboardInput = false;
+if (typeof document !== "undefined") {
+  document.addEventListener("keydown", () => (keyboardInput = true), true);
+  document.addEventListener("mousedown", () => (keyboardInput = false), true);
+}
+
 export const HelpIcon = ({ help, label }) => {
+  const [open, setOpen] = useState(false);
   if (!help) return null;
   return (
     <Popup
       content={help}
-      on={["hover", "focus"]}
+      // focus opens it only from the keyboard (handlers on the button)
+      on={["hover", "click"]}
+      open={open}
+      onOpen={() => setOpen(true)}
+      onClose={() => setOpen(false)}
       position="top center"
       size="small"
       wide
@@ -82,6 +96,8 @@ export const HelpIcon = ({ help, label }) => {
           // the icon usually sits inside <label htmlFor=…>, and a click on
           // a label moves focus to the input, closing the popup at once
           onClick={(e) => e.preventDefault()}
+          onFocus={() => keyboardInput && setOpen(true)}
+          onBlur={() => setOpen(false)}
         >
           ?
         </button>
