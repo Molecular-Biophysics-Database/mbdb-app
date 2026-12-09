@@ -190,7 +190,8 @@ export const FundingReferences = () => {
         </label>
       )}
       {data.helpText && <FieldHelp help={data.helpText} />}
-      {content}
+      {/* mbdb-funding-field: gap between invenio's Add / Add custom buttons */}
+      <div className="mbdb-funding-field">{content}</div>
       <ErrorMessages messages={messages} />
     </Form.Field>
   );

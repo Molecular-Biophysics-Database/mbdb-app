@@ -283,17 +283,32 @@ label.helptext.mbdb-field-help-under-label {
 
 // PersonForm (Depositor, Principal contact, a contributor): the name row stacked three bottom margins (help, row, oarepo's
 // `!important` 2rem on every tab-form field) into a big gap before the
-// Identifiers; keep only a 1rem gap under the name help texts. The field rule
-// needs `!important` (and a longer selector) to beat oarepo's
-// `.tab-form .tab-content .field`.
+// Identifiers; keep one 1.5rem gap between the name row (or its help texts)
+// and the Affiliations. The field rule needs `!important` (and a longer
+// selector) to beat oarepo's `.tab-form .tab-content .field`.
 .ui.form .mbdb-person > .fields {
-  margin-bottom: 0;
+  margin-bottom: 1.5rem;
 }
 .ui.form .mbdb-person > .fields > .field {
   margin-bottom: 0 !important;
 }
 .ui.form .mbdb-person > .fields label.helptext.mbdb-field-help {
-  margin-bottom: 1rem;
+  margin-bottom: 0;
+}
+
+// Funding references: invenio's FundingField renders Add and Add custom
+// back to back with no gap (FundingReferences.jsx).
+.ui.form .mbdb-funding-field .ui.labeled.icon.button {
+  margin-right: 0.5rem;
+}
+
+// The unit picker of ValueUnitField is a plain (label) dropdown, which Semantic
+// gives no max-height: a long unit list ran off the modal. Scroll it like a
+// selection dropdown.
+.ui.labeled.input > .ui.dropdown > .menu {
+  max-height: 16rem;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 // DetailView steps formatting (numbered protocol lines) and expanded
