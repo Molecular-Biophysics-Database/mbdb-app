@@ -17,7 +17,8 @@ the template does not touch them later.
   form does not edit: the shared ones (open access, publisher, ...) from `APP_RDM_DEPOSIT_FORM_DEFAULTS` in
   `invenio.cfg` (`DepositFormDefaultsComponent`), the method's own from `MethodValuesComponent`
   (`common/fixed_record_values.py`); without `access_rights` the server drops the whole record
-  information, title included
+  information, title included. `deposit_create` pre-creates the draft empty, so `_edit` fills the
+  values a draft lacks (`fill_missing_values`) and the form's first save stores them
 - `templates/semantic-ui/<model>/` - the Jinja templates of the pages
 - `semantic-ui/js/<model>/` - the React entry points of the deposit form (`forms`) and the search (`search`)
 - `webpack.py` - registration of the JS entry points
@@ -60,4 +61,4 @@ is not implemented). Jest resolves the `@js/...` aliases from the webpack projec
 
 ---
 
-Last updated: 2026-12-06, Tim Kadlec
+Last updated: 2026-12-09, Tim Kadlec

@@ -28,7 +28,7 @@ from oarepo_ui.proxies import current_oarepo_ui
 from invenio_administration.permissions import administration_permission
 from common.requests.waiting import waiting_requests_count
 from common.pdf import PdfExportMixin
-from common.fixed_record_values import MethodValuesComponent
+from common.fixed_record_values import MethodValuesComponent, fill_missing_values
 from common.ui import pass_requested_community, AddToCommunityComponent, IncompleteDraftPreviewMixin, CitationComponent, DraftIncompleteComponent, PlainUiModelMixin, TombstoneMixin, ReviewFormMixin, ReviewOnlyFormComponent
 from models.mst.files import FileMetadataFormComponent
 
@@ -99,6 +99,7 @@ class MstUIResource(PdfExportMixin, TombstoneMixin, IncompleteDraftPreviewMixin,
         # by an actual save are still shown.
         if not draft.data.get("metadata"):
             draft._errors = None
+        fill_missing_values(draft, self.config.model_name)
         return super()._edit(draft, *args, **kwargs)
 
 def ui_overrides(app):

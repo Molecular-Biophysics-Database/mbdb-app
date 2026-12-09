@@ -10,7 +10,7 @@ from flask import Flask
 from flask_babel import Babel
 from oarepo_rdm.ui.components import DepositFormDefaultsComponent
 
-from common.fixed_record_values import METHODS, MethodValuesComponent
+from common.fixed_record_values import METHODS, MethodValuesComponent, fill_missing_values
 from models.mst import mst_model
 
 DEFAULTS = runpy.run_path(str(Path(__file__).parent.parent / "invenio.cfg"))["APP_RDM_DEPOSIT_FORM_DEFAULTS"]
@@ -54,3 +54,23 @@ def test_new_record_keeps_its_title(app, general_parameters, code):
     assert record["metadata"]["method_specific_parameters"]["schema_version"]
     gp["record_information"]["title"] = "X"
     assert general_parameters.load(gp, partial=True)["record_information"]["title"] == "X"
+
+
+def test_fill_missing_values_repairs_a_pre_created_draft(app):
+    """deposit_create's {"metadata": {}} draft: the fixed values are filled, stored ones kept, stale errors dropped."""
+    draft = SimpleNamespace(
+        data={"metadata": {"general_parameters": {"record_information": None, "method": "kept"}}},
+        _errors=[
+            {"field": "metadata.general_parameters.schema_version", "messages": ["Missing"]},
+            {"field": "metadata.general_parameters.record_information", "messages": ["Missing"]},
+            {"field": "metadata.general_parameters.depositors", "messages": ["Missing"]},
+        ],
+    )
+    fill_missing_values(draft, "mst")
+    gp = draft.data["metadata"]["general_parameters"]
+    assert gp["schema_version"]
+    assert gp["method"] == "kept"
+    assert gp["record_information"]["access_rights"] == "open"
+    assert gp["record_information"]["resource_type"] == "MST"
+    assert draft.data["metadata"]["method_specific_parameters"]["schema_version"]
+    assert [e["field"] for e in draft._errors] == ["metadata.general_parameters.depositors"]
