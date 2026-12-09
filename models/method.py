@@ -55,6 +55,15 @@ def method_model(code, description, facets, model_file, *, version):
             PrependMixin("FileServiceConfig", MstFileServiceConfigMixin),
             PrependMixin("DraftFileServiceConfig", MstFileServiceConfigMixin),
             PrependMixin("RecordService", FileMetadataServiceMixin),
+            # oarepo-model leaves drafts on RDM's shared "records-drafts" queue, whose consumer resolves ids
+            # against RDM's draft table, so a bulk reindex (`run.sh index rebuild`) dropped every method draft
+            PrependMixin(
+                "RecordServiceConfig", type("DraftQueue", (), {"draft_indexer_queue_name": f"{code}_draft_indexer"})
+            ),
+            AddToList(
+                "indexers_registry_list",
+                (lambda ext: ext.records_service.draft_indexer, lambda _ext: f"{code}-drafts"),
+            ),
             AddToList("record_service_components", FileMetadataComponent),
             AddToList("record_service_components", FreshInternalRelationsComponent),
             AddToList("record_service_components", CommunityDraftComponent),

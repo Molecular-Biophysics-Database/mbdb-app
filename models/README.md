@@ -48,6 +48,11 @@ and the method's two files, read from the folder of `model_file`) and the custom
 facets, full-text search, synthetic title, the DataCite, ISO 690 and RO-Crate exports, ...). A change here
 applies to all methods.
 
+Each method's drafts have their own bulk indexing queue `<model-name>-drafts` (registered in the indexer
+registry like the records' queue). oarepo-model leaves drafts on RDM's shared `records-drafts` queue, whose
+consumer looks the ids up in RDM's draft table, so `./run.sh index rebuild` used to empty every method's
+draft index. After a rebuild the drafts are indexed by Celery (`./run.sh run`), like the records.
+
 
 ### `general_parameters-definitions-rdm.yaml`
 
@@ -100,4 +105,4 @@ files, kept as the source of the port. They are not used by any registered model
 
 ---
 
-Last updated: 2026-12-06, Tim Kadlec
+Last updated: 2026-12-09, Tim Kadlec
