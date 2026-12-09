@@ -25,6 +25,7 @@ import {
   useEditSession,
 } from "@js/mbdb/forms/building-blocks/EditModal";
 import { useUnsetField } from "@js/mbdb/forms/building-blocks/unset";
+import { useOpenFieldRequest } from "@js/mbdb/forms/building-blocks/openFieldRequest";
 
 // One optional object too big for inline display (design/building-blocks/
 // ModalObjectField.md). Same Cancel/Done semantics as ModalArrayField.
@@ -75,6 +76,11 @@ export const ModalObjectField = ({
     openNewSession(fieldPath);
   };
   const openEdit = () => openExisting(fieldPath);
+  // an error clicked in the summary, inside this object: open it there
+  useOpenFieldRequest((path) => {
+    if (present && session === null && path.startsWith(`${fieldPath}.`))
+      openExisting(fieldPath, { scrollToError: path });
+  });
   // Done-if-empty behaves as absent: a Done on an object that still holds no
   // data is treated like Cancel (lead decision) so no `{}` is left behind.
   const done = () => {
@@ -163,6 +169,7 @@ export const ModalObjectField = ({
             noun: typeof text === "string" ? text.toLowerCase() : undefined,
           }}
           header={`Edit ${text}`}
+          scrollToError={session.scrollToError}
         >
           {renderForm(fieldPath)}
         </EditModal>
