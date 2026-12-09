@@ -1,0 +1,4 @@
+{# def v=None #}
+
+{# a copy number is a decimal: a whole one shows as "1.0", -1 is unknown (as the deposit form) #}
+{% if v == -1 %}unknown{% elif v is number %}{{ "%.1f" % v if v == v | int else v }}{% endif %}

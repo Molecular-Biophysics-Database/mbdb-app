@@ -6,6 +6,7 @@ import { ValueUnitField } from "@js/mbdb/forms/building-blocks/ValueUnitField";
 import { ENTITIES_OF_INTEREST_PATH } from "@js/mbdb/forms/sections/EntitiesOfInterest/path";
 import { CONCENTRATION_UNITS } from "@js/mbdb/forms/shared/units";
 import { valueUnitText } from "@js/mbdb/forms/building-blocks/DetailView/values";
+import { copyNumberText } from "@js/mbdb/forms/shared/Components/columns";
 
 const entityColumn = (fieldPath) => ({
   field: "entity",
@@ -70,7 +71,8 @@ export const EntityCopiesTable = ({ fieldPath }) => (
     addButtonLabel="Add entity"
     columns={[
       entityColumn(fieldPath),
-      { field: "copy_number", type: "number", width: 4 },
+      // a decimal (1.5 copies): without step="any" the browser refuses it
+      { field: "copy_number", type: "number", step: "any", width: 4 },
     ]}
   />
 );
@@ -101,8 +103,7 @@ export const ENTITY_COPIES_ITEM_SPEC = {
     {
       field: "copy_number",
       label: "Copy number",
-      value: (v) =>
-        v?.copy_number === -1 ? "unknown" : v?.copy_number ?? "",
+      value: (v) => copyNumberText(v?.copy_number),
     },
   ],
 };

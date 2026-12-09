@@ -6,14 +6,14 @@
 <SubSection title={{ "Result " ~ loop.index }}>
   <dl class="mbdb-name-value-list">
     <Field label="Name" v={{ (result.name or "") | truncate(100) }} />
-    <Field label="Value"><ValueUnit v={{ result }} />{% set e = result.value_error %}{% if e %} (+{{ e.upper }} -{{ e.lower }}){{ " %" if e.is_relative }}{% endif %}</Field>
-    <Field label="Result type" v={{ result.type }} />
+    {# the result type with its value under it, one row (no separate Value) #}
+    <Field label="Type">{% if result.type %}<div>{{ result.type }}</div>{% endif %}<div><ValueUnit v={{ result }} />{% set e = result.value_error %}{% if e %} (+{{ e.upper }} -{{ e.lower }}){{ " %" if e.is_relative }}{% endif %}</div></Field>
   </dl>
   {% for involved in result.entities_involved or [] %}
   <SubSection title={{ "Entity " ~ loop.index }}>
     <dl class="mbdb-name-value-list">
       <Field label="Name" v={{ (involved.entity or {}).name }} />
-      <Field label={{ _("copy number") }} v={{ involved.copy_number }} />
+      <Field label={{ _("copy number") }}><CopyNumber v={{ involved.copy_number }} /></Field>
     </dl>
   </SubSection>
   {% endfor %}

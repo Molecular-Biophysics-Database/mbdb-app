@@ -13,12 +13,15 @@
   <Field label="Type" v={{ entity.type }} />
   {% if entity.type == "Chemical" %}
   {% set info = entity.basic_information or {} %}
-  <Field label="Pubchem Title" v={{ (info.title or {}).en }} />
-  {# the PubChem facts are copied from the chemicals vocabulary item under custom_fields #}
+  {# the PubChem facts are copied from the chemicals vocabulary item under custom_fields; title and InChI key link to PubChem #}
   {% if (info.id or "").startswith("inchikey:") %}
+  <Field label="Pubchem Title">{% if (info.title or {}).en %}<ExternalDatabase ref={{ "pubchem:" ~ info.title.en }} text={{ info.title.en }} />{% endif %}</Field>
   <Field label="Molecular weight"><ValueUnit v={{ (info.custom_fields or {}).molecular_weight }} /></Field>
+  <Field label="InChI key"><ExternalDatabase ref={{ info.id }} text={{ info.id.removeprefix("inchikey:") }} /></Field>
+  {% else %}
+  <Field label="Pubchem Title" v={{ (info.title or {}).en }} />
+  <Field label="InChI key" v={{ (info.id or "") or None }} />
   {% endif %}
-  <Field label="InChI key" v={{ (info.id or "").removeprefix("inchikey:") }} />
   {% else %}
   <Field label="Molecular weight"><ValueUnit v={{ entity.molecular_weight }} /></Field>
   <Field label="Class" v={{ entity["class"] }} />
@@ -31,7 +34,7 @@
   {{ modifications("Biological postprocessing", mods.biological_postprocessing) }}
   {{ modifications("Chemical modifications", mods.chemical) }}
   {% endif %}
-  <Field label="Copy number" v={{ copy_number | int if copy_number else None }} />
+  <Field label="Copy number"><CopyNumber v={{ copy_number }} /></Field>
 </dl>
 {% for component in entity.components or [] if entity.type == "Molecular assembly" %}
 <SubSection title={{ "Component " ~ loop.index }}><Entity entity={{ component }} copy_number={{ component.copy_number }} /></SubSection>

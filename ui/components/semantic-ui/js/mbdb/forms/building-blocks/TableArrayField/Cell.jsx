@@ -26,6 +26,7 @@ export const Cell = ({ column, row, label, onChange, error }) => {
     return (
       <Input
         type="number"
+        step={column.step}
         {...common}
         onChange={(e) => onChange(parseNumberInput(e.target.value))}
       />
