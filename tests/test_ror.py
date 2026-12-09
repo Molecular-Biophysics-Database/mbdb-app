@@ -168,6 +168,23 @@ def test_suggest_endpoint_has_no_hits_when_ror_is_down(ror_api, client):
     assert (response.status_code, response.json) == (200, {"hits": {"hits": []}})
 
 
+def test_match_takes_only_the_chosen_hit(ror_api):
+    calls = ror_api(
+        {"items": [{"chosen": False, "organization": {}}, {"chosen": True, "organization": organization()}]}
+    )
+    assert ror.match_ror("STMicro UK") == SUGGESTION
+    assert calls == [(ror.ROR_SEARCH_URL, {"affiliation": "STMicro UK"})]
+    ror_api({"items": [{"chosen": False, "organization": organization()}]})
+    assert ror.match_ror("Department of Chemistry") is None
+
+
+@pytest.mark.parametrize(("chosen", "status", "expected"), [(True, 200, 200), (False, 200, 404), (True, 500, 502)])
+def test_match_endpoint(ror_api, client, chosen, status, expected):
+    ror_api({"items": [{"chosen": chosen, "organization": organization()}]}, status=status)
+    assert client.get("/ror/match?affiliation=st").status_code == expected
+    assert client.get("/ror/match?affiliation=").status_code == 404
+
+
 @pytest.mark.parametrize(("status", "expected"), [(200, 200), (404, 404), (500, 502)])
 def test_read_endpoint(ror_api, client, status, expected):
     ror_api(organization(), status=status)

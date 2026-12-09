@@ -6,6 +6,7 @@ import { FieldShell } from "@js/mbdb/forms/building-blocks/FieldShell";
 import { OrcidInput } from "@js/mbdb/forms/building-blocks/OrcidInput";
 import { useFieldBinding } from "@js/mbdb/forms/building-blocks/fieldData";
 import { unsetFieldValue } from "@js/mbdb/forms/building-blocks/unset";
+import { rememberItem } from "@js/mbdb/forms/shared/VocabularyFields/vocabularyTitles";
 
 const ORCID_API = "https://pub.orcid.org/v3.0";
 const ORCID_PREFIX = "orcid:";
@@ -33,9 +34,52 @@ export const storedOrcidBoxes = (identifiers) => {
 export const orcidDigits = (boxes) =>
   boxes.every((digit) => digit !== "") ? boxes.join("") : "";
 
+// The current employments (no end date) of an ORCID record: { id: <ROR id>,
+// name } when ORCID ties the organization to ROR, else just { name } (GRID,
+// Ringgold or a typed-in name) for the prefill to match against ROR.
+export const orcidAffiliations = (data) =>
+  (data?.["activities-summary"]?.employments?.["affiliation-group"] ?? [])
+    .flatMap((group) => group?.summaries ?? [])
+    .map((summary) => summary?.["employment-summary"])
+    .filter((employment) => employment && !employment["end-date"])
+    .map((employment) => {
+      const name = employment.organization?.name;
+      const org = employment.organization?.["disambiguated-organization"];
+      const id =
+        org?.["disambiguation-source"] === "ROR"
+          ? org["disambiguated-organization-identifier"]
+              ?.replace(/\/+$/, "")
+              .split("/")
+              .pop()
+          : undefined;
+      return id ? { id, name } : name ? { name } : undefined;
+    })
+    .filter(Boolean);
+
+// An unlinked employment's ROR organization: the server asks ROR's affiliation
+// matching (common/ror.py), which answers only when it is sure; otherwise (or
+// on any error) the employment is left out and the user adds it by hand.
+const matchRor = async ({ id, name }) => {
+  if (id) return { id, name };
+  try {
+    const response = await fetch(
+      `/api/ror/match?affiliation=${encodeURIComponent(name)}`,
+      { headers: { Accept: "application/json" } }
+    );
+    if (!response.ok) return undefined;
+    const item = await response.json();
+    return item?.id
+      ? { id: item.id, name: item.title_l10n ?? name }
+      : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
 // The ORCID lookup of one person (depositor, principal contact, contributor):
 // the digit boxes plus a Prefill button that fetches the public ORCID API and
-// fills in the person's names and identifier — what mbdb-app-rdm-12's Contact
+// fills in the person's names, identifier and current affiliations matched to
+// ROR (added to the ones already there) — what mbdb-app-rdm-12's Contact
 // did. The stored shape is unchanged (identifiers: ["orcid:0000-…"]), so the
 // details views and old records keep working. A failed lookup keeps the
 // digits (the message says what happened); Remove clears the prefill.
@@ -78,6 +122,27 @@ export const OrcidField = ({ fieldPath }) => {
       if (givenName) setFieldValue(`${fieldPath}.given_name`, givenName);
       if (familyName) setFieldValue(`${fieldPath}.family_name`, familyName);
       setFieldValue(identifiersPath, [`${ORCID_PREFIX}${prefillOrcid}`]);
+      const affiliationsPath = `${fieldPath}.affiliations`;
+      const current = getIn(values, affiliationsPath) ?? [];
+      const matched = await Promise.all(orcidAffiliations(data).map(matchRor));
+      const added = matched
+        .filter(Boolean)
+        .filter(
+          (a, i, all) =>
+            !current.some((c) => c?.id === a.id) &&
+            all.findIndex((b) => b.id === a.id) === i
+        );
+      if (added.length > 0) {
+        // the vocabulary item is created on save; the cached title shows
+        // the name until then
+        added.forEach((a) =>
+          rememberItem("affiliations", a.id, { title: a.name })
+        );
+        setFieldValue(affiliationsPath, [
+          ...current,
+          ...added.map(({ id }) => ({ id })),
+        ]);
+      }
     } catch (e) {
       setError(e.message);
     } finally {

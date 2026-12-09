@@ -411,6 +411,57 @@ describe("Depositors", () => {
       });
     });
 
+    it("Prefill adds the current employments matched to ROR as affiliations", async () => {
+      const employment = (name, org, endDate = null) => ({
+        "employment-summary": {
+          "end-date": endDate,
+          organization: { name, "disambiguated-organization": org },
+        },
+      });
+      const ror = (id) => ({
+        "disambiguated-organization-identifier": `https://ror.org/${id}`,
+        "disambiguation-source": "ROR",
+      });
+      const record = {
+        ...carberry,
+        "activities-summary": {
+          employments: {
+            "affiliation-group": [
+              { summaries: [employment("Brown", ror("05dxps055"))] },
+              // a duplicate and a past job are skipped
+              { summaries: [employment("Brown", ror("05dxps055"))] },
+              { summaries: [employment("Old", ror("0old0"), { year: {} })] },
+              // unlinked: asked of ROR matching; only a sure match is added
+              { summaries: [employment("Typed In Institute")] },
+              { summaries: [employment("Department of Chemistry")] },
+            ],
+          },
+        },
+      };
+      global.fetch = jest.fn((url) => {
+        if (url.startsWith("https://pub.orcid.org"))
+          return Promise.resolve(orcidResponse(record));
+        return Promise.resolve(
+          url.includes("Typed%20In")
+            ? orcidResponse({ id: "0typed", title_l10n: "Typed In (ROR)" })
+            : orcidResponse({}, false, 404)
+        );
+      });
+      container = render(undefined, {}, `${DEPOSITORS_PATH}.depositor`);
+      await clickOn(addTextBtn("Add Depositor"));
+      await typeOrcid(DEPOSITOR_ORCID.replace(/-/g, ""));
+      await clickOn(prefillBtn());
+      expect(global.fetch).toHaveBeenCalledWith(
+        "/api/ror/match?affiliation=Typed%20In%20Institute",
+        { headers: { Accept: "application/json" } }
+      );
+      expect(readProbe(container).affiliations).toEqual([
+        { id: "05dxps055" },
+        { id: "0typed" },
+      ]);
+      expect(modal().textContent).toContain("Typed In (ROR)");
+    });
+
     it("a failed lookup shows the error and writes nothing", async () => {
       global.fetch = jest.fn().mockResolvedValue(orcidResponse({}, false, 404));
       container = render(undefined, {}, `${DEPOSITORS_PATH}.depositor`);
