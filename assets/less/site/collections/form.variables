@@ -1,0 +1,8 @@
+/*******************************
+         Form (site)
+*******************************/
+
+/* A denser deposition form: the space under each field, in tabs and edit
+   modals (oarepo's theme sets 2rem and enforces it with !important, so the
+   variable is the place to change it). */
+@fieldMarginBottom: 1rem;
