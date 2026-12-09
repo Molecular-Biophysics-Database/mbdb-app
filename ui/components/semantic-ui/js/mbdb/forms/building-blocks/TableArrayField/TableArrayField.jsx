@@ -238,47 +238,56 @@ const TableArrayFieldInner = ({
 
   return (
     <>
-      <Table compact celled>
-        <HeaderRow
-          fieldPath={fieldPath}
-          columns={columns}
-          renderExpanded={renderExpanded}
-          showIndex={showIndex}
-        />
-        <Table.Body>
-          {Array.from({ length: rowCount }, (_, index) => {
-            const key = keysRef.current[index];
-            return (
-              <Row
-                key={key}
-                fieldPath={fieldPath}
-                itemPath={`${fieldPath}.${index}`}
-                index={index}
-                storedItem={
-                  index < items.length ? items[index] : defaultNewValue
-                }
-                columns={columns}
-                deserialize={deserialize}
-                expanded={toggles[key]}
-                onToggleExpand={(current) => toggleExpand(key, current)}
-                onRowChange={(newRow) => setRow(index, newRow)}
-                // every stored row is removable, also the last ones: a list
-                // under minItems is the required-field error, not a hidden
-                // button; a VIRTUAL row has nothing to remove
-                onRemove={
-                  index < items.length ? () => removeRow(index) : undefined
-                }
-                renderExpanded={renderExpanded}
-                expandToggle={expandToggle}
-                rowHint={rowHint}
-                showIndex={showIndex}
-                colSpan={colSpan}
-              />
-            );
-          })}
-        </Table.Body>
-      </Table>
-      <ErrorMessages messages={listMessages} />
+      {/* an empty table (no rows, not even required ones) is not shown: its
+          header appears with the first Add */}
+      {rowCount > 0 && (
+        <Table compact celled>
+          <HeaderRow
+            fieldPath={fieldPath}
+            columns={columns}
+            renderExpanded={renderExpanded}
+            showIndex={showIndex}
+          />
+          <Table.Body>
+            {Array.from({ length: rowCount }, (_, index) => {
+              const key = keysRef.current[index];
+              return (
+                <Row
+                  key={key}
+                  fieldPath={fieldPath}
+                  itemPath={`${fieldPath}.${index}`}
+                  index={index}
+                  storedItem={
+                    index < items.length ? items[index] : defaultNewValue
+                  }
+                  columns={columns}
+                  deserialize={deserialize}
+                  expanded={toggles[key]}
+                  onToggleExpand={(current) => toggleExpand(key, current)}
+                  onRowChange={(newRow) => setRow(index, newRow)}
+                  // every stored row is removable, also the last ones: a list
+                  // under minItems is the required-field error, not a hidden
+                  // button; a VIRTUAL row has nothing to remove
+                  onRemove={
+                    index < items.length ? () => removeRow(index) : undefined
+                  }
+                  renderExpanded={renderExpanded}
+                  expandToggle={expandToggle}
+                  rowHint={rowHint}
+                  showIndex={showIndex}
+                  colSpan={colSpan}
+                />
+              );
+            })}
+          </Table.Body>
+        </Table>
+      )}
+      {/* on its own line, pointing at the list, not beside the Add */}
+      {listMessages.length > 0 && (
+        <div className="mbdb-list-error">
+          <ErrorMessages messages={listMessages} />
+        </div>
+      )}
       <Button
         type="button"
         icon
