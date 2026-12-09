@@ -28,7 +28,7 @@ from oarepo_ui.proxies import current_oarepo_ui
 from common.requests.waiting import waiting_requests_count
 from common.pdf import PdfExportMixin
 from common.fixed_record_values import MethodValuesComponent, fill_missing_values
-from common.ui import pass_requested_community, AddToCommunityComponent, IncompleteDraftPreviewMixin, CitationComponent, DraftIncompleteComponent, PlainUiModelMixin, TombstoneMixin, ReviewFormMixin, ReviewOnlyFormComponent
+from common.ui import pass_requested_community, DuplicateMixin, AddToCommunityComponent, IncompleteDraftPreviewMixin, CitationComponent, DraftIncompleteComponent, PlainUiModelMixin, TombstoneMixin, ReviewFormMixin, ReviewOnlyFormComponent
 from models.mst.files import FileMetadataFormComponent
 
 
@@ -68,6 +68,7 @@ class MpUIResourceConfig(RecordsUIResourceConfig):
         "search": "",
         "deposit_create": "/new",
         "deposit_edit": "/<pid_value>/edit",
+        "deposit_duplicate": "/<pid_value>/duplicate",
         "record_detail": "/<pid_value>",
         "record_latest": "/<pid_value>/latest",
         "record_export": "/<pid_value>/export/<export_format>",
@@ -76,7 +77,7 @@ class MpUIResourceConfig(RecordsUIResourceConfig):
     }
 
 
-class MpUIResource(PdfExportMixin, TombstoneMixin, IncompleteDraftPreviewMixin, PlainUiModelMixin, ReviewFormMixin, RecordsUIResource):
+class MpUIResource(DuplicateMixin, PdfExportMixin, TombstoneMixin, IncompleteDraftPreviewMixin, PlainUiModelMixin, ReviewFormMixin, RecordsUIResource):
     @login_required
     @no_cache_response
     @pass_query_args("create")

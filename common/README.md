@@ -116,6 +116,10 @@ too: without it oarepo-ui answers the preview of such a draft with 404, so the n
 the form read-only; anyone else who may only preview it, e.g. an administrator, gets 403 (the form went
 blank for them). Search results link a draft's title to its preview (`?preview=1`), not to the edit page.
 Tests: `tests/test_review_form.py`.
+`DuplicateMixin` (`/<method>/<id>/duplicate`, the record page's "Duplicate", as in rdm-12): a new draft with
+the record's metadata only (no files, requests or reviews), deposited today, without the DOI and the date
+available; in the record's community if the user is a member of it; opens in the form. Shown to who may
+create records. Tests: `tests/test_duplicate.py`.
 
 ### `pdf.py`
 

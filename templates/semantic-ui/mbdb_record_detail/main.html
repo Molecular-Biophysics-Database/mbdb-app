@@ -13,6 +13,7 @@
   rocrate_url={{ model.ui_url(view_name="record_export", pid_value=record_ui["id"], export_format="rocrate-aip", preview=1 if is_preview else 0) if has_aip_access() else None }}
   {#- no editing of published records until versions are worked out #}
   edit_url={{ record_ui["links"]["edit_html"] if permissions.can_update_draft and is_draft else None }}
+  duplicate_url={{ model.ui_url(view_name="deposit_duplicate", pid_value=record_ui["id"]) if permissions.can_create and not embedded else None }}
   request_url={{ active_request["links"]["self_html"] if active_request and not embedded else None }}
   delete_url={{ delete_request.links.actions.create if delete_request else None }}
   deletion_request={{ active_request if active_request and active_request.type == "delete_published_record" else None }}
