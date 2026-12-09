@@ -4,9 +4,10 @@
 // from the record's own entities and the form's own option lists.
 import { EXCITATION_LED_COLORS, MEASUREMENT_CONTAINERS } from "./constants";
 
-// the trace export the import needs (models/mst/raw_data.py TRACES)
+// the traces the import needs: an export or the MO.Control project
+// (models/mst/raw_data.py TRACES, NTP)
 export const isTraceExport = (fileName) =>
-  /MSTTraces?RawData\.xlsx$/i.test(fileName ?? "");
+  /MSTTraces?RawData\.xlsx$|\.ntp$/i.test(fileName ?? "");
 
 export const rawDataUrl = (draftId) =>
   `/api/mst-raw-data/${encodeURIComponent(draftId)}`;
@@ -48,8 +49,19 @@ export const REQUIRED_CHOICES = [
   ["unit", "concentration unit"],
 ];
 
-export const missingChoices = (choices) =>
-  REQUIRED_CHOICES.filter(([key]) => !choices?.[key]).map(([, label]) => label);
+// files without the target concentration (an MO.Control project): the
+// depositor gives it once, it is the same in every capillary
+export const needsTargetConcentration = (proposal) =>
+  (proposal?.measurements ?? []).some((m) => m.target_concentration == null);
+
+export const missingChoices = (choices, proposal) => [
+  ...REQUIRED_CHOICES.filter(([key]) => !choices?.[key]).map(
+    ([, label]) => label
+  ),
+  ...(needsTargetConcentration(proposal) && !(choices?.targetConcentration > 0)
+    ? ["target concentration"]
+    : []),
+];
 
 // Returns the values to set: method-level settings, measurements, data analyses.
 // `existing` holds the current measurements / data_analysis; with `replace`
@@ -61,23 +73,26 @@ export const buildImport = (
   existing = {},
   replace = true
 ) => {
-  const concentration = (value) => ({ value, unit: choices.unit });
+  const concentration = (value) =>
+    value == null ? undefined : { value, unit: choices.unit };
   const measurements = proposal.measurements.map((m) => ({
     id: newId(),
     name: m.name,
     position: m.position,
     sample: compact({
       targets: [
-        {
+        compact({
           entity: ref(choices.target),
-          concentration: concentration(m.target_concentration),
-        },
+          concentration: concentration(
+            m.target_concentration ?? choices.targetConcentration
+          ),
+        }),
       ],
       ligands: [
-        {
+        compact({
           entity: ref(choices.ligand),
           concentration: concentration(m.ligand_concentration),
-        },
+        }),
       ],
       chemical_environment: ref(choices.chemicalEnvironment),
       measurement_container: choices.container,

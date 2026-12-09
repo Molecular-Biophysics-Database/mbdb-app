@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import PropTypes from "prop-types";
 import { getIn, useFormikContext } from "formik";
-import { useReviewMode } from "mbdb-semantic-ui-react";
+import { Button, Confirm, useReviewMode } from "mbdb-semantic-ui-react";
+import { useFormConfig } from "@js/oarepo_ui/forms";
 import {
   CHEMICAL_ENVIRONMENTS_PATH,
   ENTITY_CONCENTRATION_ITEM_SPEC,
@@ -14,9 +15,13 @@ import {
   SelectField,
   TextField,
 } from "@js/mbdb/forms";
-import { MEASUREMENTS_PATH, MEASUREMENT_CONTAINERS } from "./constants";
+import {
+  DATA_ANALYSIS_PATH,
+  MEASUREMENTS_PATH,
+  MEASUREMENT_CONTAINERS,
+} from "./constants";
 import { describeMeasurement, nextMeasurement } from "./measurement";
-import { RawDataImport } from "./RawDataImport";
+import { RawDataImport, RawDataPreview } from "./RawDataImport";
 
 const MeasurementForm = ({ fieldPath }) => {
   const sample = `${fieldPath}.sample`;
@@ -78,12 +83,55 @@ const amounts = (items) =>
     </div>
   ));
 
+// Local development only (form config `development`, common.ui.DevelopmentFormComponent):
+// clears the measurements, e.g. between imports of the same files. The data
+// analyses stay, without their links to the removed measurements.
+export const RemoveAllMeasurements = () => {
+  const { values, setFieldValue } = useFormikContext();
+  const { config } = useFormConfig();
+  const [confirming, setConfirming] = useState(false);
+  const count = (getIn(values, MEASUREMENTS_PATH) ?? []).length;
+  if (!config?.development || !count) return null;
+  const remove = () => {
+    setConfirming(false);
+    setFieldValue(MEASUREMENTS_PATH, undefined);
+    const analyses = getIn(values, DATA_ANALYSIS_PATH);
+    if (analyses?.length)
+      setFieldValue(
+        DATA_ANALYSIS_PATH,
+        analyses.map(({ measurements, ...rest }) => rest)
+      );
+  };
+  return (
+    <>
+      <Button
+        type="button"
+        basic
+        negative
+        size="small"
+        icon="trash alternate outline"
+        content={`Remove all ${count} measurements (development)`}
+        onClick={() => setConfirming(true)}
+      />
+      <Confirm
+        open={confirming}
+        header={`Remove all ${count} measurements?`}
+        content="The data analyses stay, without their links to the measurements. Nothing is saved until you save the draft."
+        confirmButton="Remove all"
+        onCancel={() => setConfirming(false)}
+        onConfirm={remove}
+      />
+    </>
+  );
+};
+
 const MeasurementsSectionComponent = () => {
   const { values } = useFormikContext();
   const reviewMode = useReviewMode();
   return (
     <>
-      {!reviewMode && <RawDataImport />}
+      {reviewMode ? <RawDataPreview /> : <RawDataImport />}
+      {!reviewMode && <RemoveAllMeasurements />}
       <ModalArrayField
         key={reviewMode ? "review" : "edit"}
         fieldPath={MEASUREMENTS_PATH}

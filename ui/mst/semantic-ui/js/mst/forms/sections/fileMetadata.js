@@ -88,6 +88,8 @@ const NANOTEMPER = [
   ],
   [/Report\.pdf$/i, "Derived measurement data", "Analysis report"],
 ];
+// the instrument's own project file, as MO.Control saves it
+const MO_CONTROL_PROJECT = /\.ntp$/i;
 const TEXT_FILE = /\.(csv|tsv|txt|dat|json|xml|md)$/i;
 const MAX_PDF_BYTES = 50 * 1024 * 1024;
 
@@ -132,6 +134,13 @@ export const guessFileMetadata = async (file) => {
       originates_from: "Instrument software",
       recommended_software: "MO.Affinity Analysis",
       description: `${description}, exported from MO.Affinity Analysis`,
+    }),
+    ...(MO_CONTROL_PROJECT.test(file.name) && {
+      context: "Raw measurement data",
+      originates_from: "Instrument software",
+      recommended_software: "MO.Control",
+      description:
+        "MST project (all runs and capillaries), saved by MO.Control",
     }),
   };
   return Object.fromEntries(

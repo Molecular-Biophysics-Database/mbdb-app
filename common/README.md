@@ -116,6 +116,8 @@ too: without it oarepo-ui answers the preview of such a draft with 404, so the n
 the form read-only; anyone else who may only preview it, e.g. an administrator, gets 403 (the form went
 blank for them). Search results link a draft's title to its preview (`?preview=1`), not to the edit page.
 Tests: `tests/test_review_form.py`.
+`DevelopmentFormComponent`: form config `development` (Flask's debug, `run.sh run` sets `FLASK_DEBUG`) for
+the form's development-only tools.
 
 ### `pdf.py`
 

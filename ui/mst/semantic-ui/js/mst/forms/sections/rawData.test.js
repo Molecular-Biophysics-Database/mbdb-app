@@ -85,6 +85,10 @@ describe("isTraceExport", () => {
     expect(isTraceExport("T1_CapillaryScanRawData.xlsx")).toBe(false);
     expect(isTraceExport("report.pdf")).toBe(false);
   });
+  it("knows the MO.Control project", () => {
+    expect(isTraceExport("RNAP_EfTu2026.ntp")).toBe(true);
+    expect(isTraceExport("RNAP.NTP")).toBe(true);
+  });
 });
 
 describe("ledOptions", () => {
@@ -118,6 +122,21 @@ describe("missingChoices", () => {
     expect(
       missingChoices({ ...choices, ligand: undefined, ledColor: undefined })
     ).toEqual(["ligand entity", "excitation LED color"]);
+  });
+  it("asks for the target concentration only when the files lack it", () => {
+    const noTarget = {
+      measurements: [
+        { ...proposal.measurements[0], target_concentration: null },
+      ],
+    };
+    expect(missingChoices(choices, proposal)).toEqual([]);
+    expect(missingChoices(choices, noTarget)).toEqual(["target concentration"]);
+    expect(
+      missingChoices({ ...choices, targetConcentration: 0 }, noTarget)
+    ).toEqual(["target concentration"]);
+    expect(
+      missingChoices({ ...choices, targetConcentration: 50 }, noTarget)
+    ).toEqual([]);
   });
 });
 
@@ -167,6 +186,39 @@ describe("buildImport", () => {
       excitation_led_power: 80,
       ir_mst_laser_power: 60,
     });
+  });
+
+  it("leaves a concentration the files do not have to the depositor", () => {
+    const noTarget = {
+      ...proposal,
+      measurements: [
+        { ...proposal.measurements[0], target_concentration: null },
+      ],
+    };
+    const [m] = buildImport(noTarget, choices, newId).measurements;
+    expect(m.sample.targets[0]).not.toHaveProperty("concentration");
+    expect(m.sample.ligands[0].concentration).toEqual({
+      value: 25000,
+      unit: "nM",
+    });
+  });
+
+  it("puts the target concentration given once in every capillary", () => {
+    const noTarget = {
+      ...proposal,
+      measurements: proposal.measurements.map((m) => ({
+        ...m,
+        target_concentration: null,
+      })),
+    };
+    const out = buildImport(
+      noTarget,
+      { ...choices, targetConcentration: 50 },
+      newId
+    );
+    expect(
+      out.measurements.map((m) => m.sample.targets[0].concentration)
+    ).toEqual(Array(3).fill({ value: 50, unit: "nM" }));
   });
 
   it("replaces or appends to what the form has", () => {

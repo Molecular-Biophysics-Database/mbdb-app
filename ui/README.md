@@ -23,11 +23,18 @@ the template does not touch them later.
 - `semantic-ui/js/<model>/` - the React entry points of the deposit form (`forms`) and the search (`search`)
 - `webpack.py` - registration of the JS entry points
 
-The MST Measurements section, and the Files section once a `…MSTTrace(s)RawData.xlsx` is uploaded, show "Fill from instrument files" (`mst/.../sections/RawDataImport.jsx`,
+The MST Measurements section, and the Files section once a `…MSTTrace(s)RawData.xlsx` or an MO.Control `.ntp` project is uploaded, show "Fill from instrument files" (`mst/.../sections/RawDataImport.jsx`,
 logic in `sections/rawData.js`). It calls `/api/mst-raw-data/<draft id>` (see `models/README.md`) and
 shows the warnings, the MST traces and the dose-response charts. The depositor then picks what the
 exports cannot tell from the record's own entities, chemical environments and results, and from the
-`constants.js` lists (LED color, container). It fills the measurements, the data analyses and the
+`constants.js` lists (LED color, container); when the files lack the target concentration (an MO.Control
+`.ntp`), it is entered there once, for every capillary. The traces chart names how many lines it draws
+(the first replicate's capillaries) and how many measurements there are in all. In local development
+(`FLASK_DEBUG`, form config `development` from `common.ui.DevelopmentFormComponent`) the Measurements section
+also offers "Remove all measurements" (after a confirmation; the data analyses stay, unlinked).
+In review mode (the reviewer's read-only form) the Measurements section shows "Instrument data" instead
+(`RawDataPreview`): the same summary and charts, read only, loaded on request from the same endpoint (the
+method's reviewers may read the draft's files), to check the measurements against the raw data. It fills the measurements, the data analyses and the
 instrument settings, replacing the existing measurements or adding to them. Don't name a file in a
 folder like a component in another case (`rawDataImport.js` beside `RawDataImport.jsx`): macOS
 resolves `./RawDataImport` to either one.

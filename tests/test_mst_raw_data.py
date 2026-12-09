@@ -7,6 +7,7 @@ with every run + Compare Results (style B).
 
 import datetime
 import io
+import struct
 from types import SimpleNamespace
 
 import openpyxl
@@ -222,3 +223,67 @@ def test_api_errors(client):
     res = client(FakeFiles({"a.txt": b""})).get("/mst-raw-data/abc")
     assert res.status_code == 400
     assert "Upload the NanoTemper exports" in res.json["message"]
+
+
+def ntp_project(experiments):
+    """An MO.Control project in the layout of a real one (models/mst/raw_data.py read_ntp).
+    experiments: (name, [(led %, mst %, [(position, ligand nM, drop)])]) per experiment."""
+    ticks = (datetime.datetime(2026, 12, 8, 16, 34, 22) - datetime.datetime(1, 1, 1)) // datetime.timedelta(
+        microseconds=1) * 10
+    out = bytearray(b"\xbc\x1a\x87\xa1\x00\x00\x00\x00\x05\x00\x10N71NANOMST, True")
+    for name, runs in experiments:
+        out += b"\x0aEXPERIMENT" + struct.pack("<Qi", ticks, 1) + bytes(10)
+        out += bytes([len(name)]) + name.encode() + struct.pack("<dHHHii", 25.0, 625, 625, 1480, 25, 2) + b"\xff" * 8
+        for led, mst, caps in runs:
+            out += b"\x03RUN" + struct.pack("<5i", led, mst, 5, 25, 5) + b"\xff" * 4 + struct.pack("<i", 25) + bytes(16)
+            for position, ligand, drop in caps:
+                times = [5.44 + t for t in TIMES]
+                points = [v for t, y in zip(times, trace(drop)) for v in (t, 300 * y)]
+                out += b"\x09TIMETRACE" + struct.pack("<Q", ticks) + bytes(4) + struct.pack("<d", ligand)
+                out += bytes([position, 0, 0, 1, 0, 1]) + struct.pack("<3di", 2099.0, 5.44, 30.44, len(times))
+                out += struct.pack(f"<{len(points)}d", *points)
+    return bytes(out)
+
+
+def test_mo_control_project():
+    project = ntp_project([
+        ("GDPNP", [(60, 60, [(1, 200, 0.1), (2, 100, 0.05)]), (60, 80, [(1, 200, 0.1), (2, 100, 0.05)])]),
+        ("GDP", [(60, 80, [(1, 50, 0.02)])]),
+    ])
+    out = propose([("RNAP.ntp", project)])
+    assert [m["name"] for m in out["measurements"]] == [
+        "GDP rep1 cap1", "GDPNP rep1 cap1", "GDPNP rep1 cap2", "GDPNP rep2 cap1", "GDPNP rep2 cap2"]
+    m = out["measurements"][1]
+    assert m["ligand_concentration"] == 200.0
+    assert m["target_concentration"] is None
+    assert m["measured_at"] == "2026-12-08T16:34:22"
+    assert out["settings"]["excitation_led_power"] == 60.0
+    assert out["settings"]["excitation_type"] == "Red"
+    assert out["settings"]["temperature"] == {"value": 25.0, "unit": "°C"}
+    # 60 % in one run, 80 % in the others: the depositor decides
+    assert out["settings"]["ir_mst_laser_power"] is None
+    assert any("mst power differs" in w for w in out["warnings"])
+    assert any("target concentration is not in the files" in w for w in out["warnings"])
+    assert out["analyses"] == [] and any("No fit results" in w for w in out["warnings"])
+    assert not any("no fit result matches" in w for w in out["warnings"])
+    # time from laser on, fluorescence normalised to the cold part, as in the exports
+    points = out["traces"]["capillaries"][0]["points"]
+    assert out["traces"]["series"] == "GDP"
+    assert points[0] == [-2.0, 1.0] and points[-1] == [3.0, 0.98]
+
+
+def test_mo_control_project_one_power():
+    out = propose([("RNAP.ntp", ntp_project([("GDP", [(40, 80, [(1, 50, 0.02)])])]))])
+    assert (out["settings"]["ir_mst_laser_power"], out["settings"]["mst_power_label"]) == (80.0, None)
+
+
+def test_mo_control_project_beside_the_exports_is_not_read_twice():
+    out = propose([("RNAP.ntp", ntp_project([("GDP", [(60, 80, [(1, 50, 0.02)])])])),
+                   ("x_MSTTraceRawData.xlsx", traces_xlsx([(1, 10, 0.1)]))])
+    assert len(out["measurements"]) == 1 and out["files"] == ["x_MSTTraceRawData.xlsx"]
+    assert any("RNAP.ntp: not read" in w for w in out["warnings"])
+
+
+def test_not_a_mo_control_project():
+    with pytest.raises(RawDataError, match="No MST traces"):
+        propose([("random.ntp", b"\x00" * 100)])

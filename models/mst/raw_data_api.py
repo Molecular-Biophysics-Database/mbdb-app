@@ -45,7 +45,8 @@ def create_blueprint(
             return jsonify({"message": "No such draft."}), 404
         if not contents:
             return jsonify({"message": "Upload the NanoTemper exports (…MSTTraceRawData.xlsx, and the "
-                                       "…CompareResultsRawData.xlsx or the …FullReport.pdf) in Files first."}), 400
+                                       "…CompareResultsRawData.xlsx or the …FullReport.pdf) or the MO.Control "
+                                       "project (.ntp) in Files first."}), 400
         try:
             return jsonify(propose(contents))
         except RawDataError as e:

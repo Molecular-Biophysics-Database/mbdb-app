@@ -1,7 +1,7 @@
 from collections.abc import Mapping
 from functools import cached_property, wraps
 
-from flask import g, render_template, request
+from flask import current_app, g, render_template, request
 from invenio_app_rdm.records_ui.views.records import not_found_error
 from invenio_app_rdm.records_ui.views.decorators import no_cache_response
 from invenio_records_resources.services.errors import PermissionDeniedError
@@ -87,6 +87,14 @@ class ReviewFormMixin:
             return True
         role = reviewer_role(current_runtime.models[self.config.model_name])
         return any(need.method == "role" and need.value == role for need in g.identity.provides)
+
+
+class DevelopmentFormComponent(UIResourceComponent):
+    """Tell the form it runs in local development (`run.sh run` sets FLASK_DEBUG), for its development-only
+    tools, e.g. removing all MST measurements at once."""
+
+    def form_config(self, *, form_config, **kwargs):
+        form_config["development"] = current_app.debug
 
 
 class ReviewOnlyFormComponent(UIResourceComponent):

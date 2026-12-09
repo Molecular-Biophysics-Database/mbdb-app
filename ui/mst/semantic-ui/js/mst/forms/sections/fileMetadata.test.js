@@ -130,6 +130,18 @@ describe("guessFileMetadata", () => {
     );
     expect(guess.context).toBe("Derived measurement data");
   });
+  it("fills an MO.Control project's details, all but its date", async () => {
+    expect(
+      await guessFileMetadata(fileOf("RNAP_EfTu2026.ntp", [0xbc]))
+    ).toEqual({
+      content_type: "Binary",
+      context: "Raw measurement data",
+      originates_from: "Instrument software",
+      recommended_software: "MO.Control",
+      description:
+        "MST project (all runs and capillaries), saved by MO.Control",
+    });
+  });
   it("only guesses what it can tell about any other file", async () => {
     expect(await guessFileMetadata(fileOf("notes.csv", [65]))).toEqual({
       content_type: "Text",

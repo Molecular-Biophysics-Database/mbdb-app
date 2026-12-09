@@ -31,6 +31,7 @@ import {
   containerDefault,
   ledOptions,
   missingChoices,
+  needsTargetConcentration,
   rawDataUrl,
 } from "./rawData";
 
@@ -41,11 +42,30 @@ const sx = (v, a, b) => PAD.l + ((v - a) / (b - a || 1)) * (W - PAD.l - PAD.r);
 const sy = (v, a, b) =>
   H - PAD.b - ((v - a) / (b - a || 1)) * (H - PAD.t - PAD.b);
 const FIGURE = { margin: 0, flex: "1 1 360px", minWidth: 0 };
+const PICKER = {
+  display: "flex",
+  flexWrap: "wrap",
+  gap: "4px 0",
+  marginTop: 6,
+};
+const SHOWN = { margin: "4px 0 0", fontWeight: 600 };
 const fmt = (v) => Number(v.toPrecision(3)).toLocaleString("en-US");
+const pickClass = (on) => `ui mini compact ${on ? "primary" : "basic"} button`;
+const GRID = "rgba(0,0,0,0.07)";
+// every `step` from a to b, for the light grid
+const ticks = (a, b, step) => {
+  const out = [];
+  for (let v = Math.ceil(a / step) * step; v <= b; v += step) out.push(v);
+  return out;
+};
 
 // Normalized fluorescence over time, one line per capillary of the first run;
-// darker = more ligand. The F cold / F hot windows are shaded.
-export const TracesChart = ({ traces }) => {
+// darker = more ligand. The F cold / F hot windows are shaded. One capillary at
+// a time is picked below the chart (hovering previews it): its line is drawn
+// on top, the others faded.
+export const TracesChart = ({ traces, total, unit }) => {
+  const [selected, setSelected] = useState(null);
+  const [hovered, setHovered] = useState(null);
   const caps = traces?.capillaries ?? [];
   const pts = caps.flatMap((c) => c.points);
   if (!pts.length) return null;
@@ -60,6 +80,19 @@ export const TracesChart = ({ traces }) => {
   const logs = caps.map((c) => Math.log10(c.concentration || 1));
   const [l0, l1] = [Math.min(...logs), Math.max(...logs)];
   const w = traces.f_cold_and_hot;
+  const shown = hovered ?? selected;
+  const step = (d) =>
+    setSelected((i) =>
+      i === null
+        ? d > 0
+          ? 0
+          : caps.length - 1
+        : (i + d + caps.length) % caps.length
+    );
+  // the picked line last, so it is drawn on top
+  const order = caps
+    .map((c, i) => i)
+    .sort((a, b) => (a === shown) - (b === shown));
   const band = (a, b, fill) => (
     <rect
       x={sx(a, x0, x1)}
@@ -71,7 +104,19 @@ export const TracesChart = ({ traces }) => {
   );
   return (
     <figure className="mbdb-raw-chart" style={FIGURE}>
-      <figcaption>MST traces · {traces.series}, first replicate</figcaption>
+      <figcaption>
+        MST traces · {traces.series}, first replicate: {caps.length}{" "}
+        {caps.length === 1 ? "line" : "lines"}, one per capillary (darker:
+        higher ligand concentration)
+        {total > caps.length && ` · ${total} measurements in all`}
+      </figcaption>
+      <p aria-live="polite" className="mbdb-raw-chart-shown" style={SHOWN}>
+        {shown === null
+          ? "All capillaries"
+          : `Capillary ${caps[shown].position} · ligand ${fmt(
+              caps[shown].concentration
+            )} ${unit ?? ""}`}
+      </p>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
@@ -79,19 +124,41 @@ export const TracesChart = ({ traces }) => {
       >
         {w && band(w.f_cold_start, w.f_cold_end, "rgba(11,94,134,0.10)")}
         {w && band(w.f_hot_start, w.f_hot_end, "rgba(194,65,12,0.12)")}
-        {[y0, (y0 + y1) / 2, y1].map((v) => (
-          <text
+        {[0, 0.25, 0.5, 0.75, 1].map((f) => {
+          const v = y0 + f * (y1 - y0);
+          return (
+            <g key={f}>
+              <line
+                x1={PAD.l}
+                x2={W - PAD.r}
+                y1={sy(v, y0, y1)}
+                y2={sy(v, y0, y1)}
+                stroke={GRID}
+              />
+              <text
+                x={PAD.l - 6}
+                y={sy(v, y0, y1)}
+                fontSize="11"
+                textAnchor="end"
+                dominantBaseline="middle"
+              >
+                {v.toFixed(3)}
+              </text>
+            </g>
+          );
+        })}
+        {ticks(x0, x1, 5).map((v) => (
+          <line
             key={v}
-            x={PAD.l - 6}
-            y={sy(v, y0, y1)}
-            fontSize="11"
-            textAnchor="end"
-            dominantBaseline="middle"
-          >
-            {v.toFixed(2)}
-          </text>
+            x1={sx(v, x0, x1)}
+            x2={sx(v, x0, x1)}
+            y1={PAD.t}
+            y2={H - PAD.b}
+            stroke={v === 0 ? "rgba(0,0,0,0.25)" : GRID}
+            strokeDasharray={v === 0 ? "3 3" : undefined}
+          />
         ))}
-        {[x0, 0, x1].map((v) => (
+        {ticks(x0, x1, 5).map((v) => (
           <text
             key={v}
             x={sx(v, x0, x1)}
@@ -99,17 +166,24 @@ export const TracesChart = ({ traces }) => {
             fontSize="11"
             textAnchor="middle"
           >
-            {Math.round(v)}
+            {v}
           </text>
         ))}
-        {caps.map((c, i) => {
+        {order.map((i) => {
+          const c = caps[i];
           const k = (logs[i] - l0) / (l1 - l0 || 1);
+          const picked = i === shown;
           return (
             <polyline
               key={c.position}
               fill="none"
-              strokeWidth="1.2"
-              stroke={`hsl(200 ${55 + 25 * k}% ${78 - 52 * k}%)`}
+              strokeWidth={picked ? 2.5 : 1.2}
+              strokeOpacity={shown === null || picked ? 1 : 0.15}
+              stroke={
+                picked
+                  ? "hsl(200 90% 22%)"
+                  : `hsl(200 ${55 + 25 * k}% ${78 - 52 * k}%)`
+              }
               points={c.points
                 .map(
                   ([x, y]) =>
@@ -123,10 +197,65 @@ export const TracesChart = ({ traces }) => {
           Time (s)
         </text>
       </svg>
+      <div
+        className="mbdb-raw-chart-picker"
+        style={PICKER}
+        role="group"
+        aria-label="Show one capillary"
+        onMouseLeave={() => setHovered(null)}
+      >
+        <Button
+          type="button"
+          size="mini"
+          compact
+          icon="chevron left"
+          aria-label="Previous capillary"
+          onClick={() => step(-1)}
+        />
+        {/* plain buttons with Semantic's classes: its Button sets aria-pressed only as a (green) toggle */}
+        <button
+          type="button"
+          className={pickClass(selected === null)}
+          aria-pressed={selected === null}
+          onClick={() => setSelected(null)}
+        >
+          All
+        </button>
+        {caps.map((c, i) => (
+          <button
+            key={c.position}
+            type="button"
+            className={pickClass(selected === i)}
+            aria-pressed={selected === i}
+            title={`ligand ${fmt(c.concentration)} ${unit ?? ""}`}
+            aria-label={`Capillary ${c.position}, ligand ${fmt(
+              c.concentration
+            )} ${unit ?? ""}`}
+            onClick={() => setSelected(i === selected ? null : i)}
+            onMouseEnter={() => setHovered(i)}
+            onFocus={() => setHovered(i)}
+            onBlur={() => setHovered(null)}
+          >
+            {c.position}
+          </button>
+        ))}
+        <Button
+          type="button"
+          size="mini"
+          compact
+          icon="chevron right"
+          aria-label="Next capillary"
+          onClick={() => step(1)}
+        />
+      </div>
     </figure>
   );
 };
-TracesChart.propTypes = { traces: PropTypes.object };
+TracesChart.propTypes = {
+  traces: PropTypes.object,
+  total: PropTypes.number,
+  unit: PropTypes.string,
+};
 
 // Fnorm (F hot ÷ F cold × 1000) per ligand concentration, mean ± SD of the
 // replicates, log x; hollow = outlier excluded from the fit; dashed = Kd.
@@ -253,6 +382,111 @@ Pick.propTypes = {
 const toChoiceOptions = (list) =>
   list.map((v) => ({ key: v, value: v, text: v }));
 
+// What was read from the files: counts and the instrument settings.
+const ProposalSummary = ({ proposal }) => {
+  const s = proposal.settings ?? {};
+  return (
+    <p>
+      Read {proposal.files.length} files: {proposal.measurements.length}{" "}
+      measurements in {proposal.analyses.length} data analyses. Excitation power{" "}
+      {s.excitation_led_power ?? "?"} %, IR laser {s.ir_mst_laser_power ?? "?"}{" "}
+      %{s.mst_power_label ? ` (${s.mst_power_label})` : ""}, temperature{" "}
+      {s.temperature
+        ? `${s.temperature.value} ${s.temperature.unit}`
+        : "not in the files"}
+      .
+    </p>
+  );
+};
+ProposalSummary.propTypes = { proposal: PropTypes.object.isRequired };
+
+// The traces and dose-response charts of the files, in the import and for the reviewer.
+const RawDataCharts = ({ proposal, unit }) => (
+  <div
+    className="mbdb-raw-charts"
+    style={{
+      display: "flex",
+      flexWrap: "wrap",
+      gap: "1em",
+      marginBottom: "1em",
+    }}
+  >
+    <TracesChart
+      traces={proposal.traces}
+      total={proposal.measurements.length}
+      unit={unit}
+    />
+    {proposal.analyses.map((a) => (
+      <DoseResponseChart key={a.key} analysis={a} unit={unit} />
+    ))}
+  </div>
+);
+RawDataCharts.propTypes = {
+  proposal: PropTypes.object.isRequired,
+  unit: PropTypes.string,
+};
+
+// The reviewer's view of the draft's instrument files (the form in review
+// mode): the same charts as the import, read only, so the filled-in
+// measurements can be checked against the raw data. Loaded on request: it
+// reads the files (GET /api/mst-raw-data/<id>, which writes nothing).
+export const RawDataPreview = () => {
+  const draftId = useSelector((state) => state.deposit?.record?.id);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [proposal, setProposal] = useState(null);
+  const load = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const { data } = await httpApplicationJson.get(rawDataUrl(draftId));
+      setProposal(data);
+    } catch (e) {
+      // 400: no instrument files, or none the reader understands
+      setError(
+        e?.response?.status === 400
+          ? "No instrument data could be read from this draft's files."
+          : e?.response?.data?.message ?? "The files could not be read."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+  return (
+    <Message info className="mbdb-raw-import">
+      <Message.Header>Instrument data</Message.Header>
+      {!proposal && (
+        <>
+          <p>
+            The MST traces and fits in the draft&apos;s instrument files, to
+            compare with the measurements.
+          </p>
+          <Button
+            type="button"
+            primary
+            onClick={load}
+            loading={loading}
+            disabled={!draftId || loading}
+          >
+            <Icon name="chart line" />
+            Show instrument data
+          </Button>
+        </>
+      )}
+      {error && <Message negative>{error}</Message>}
+      {proposal && (
+        <>
+          <ProposalSummary proposal={proposal} />
+          <RawDataCharts
+            proposal={proposal}
+            unit={proposal.concentration_unit}
+          />
+        </>
+      )}
+    </Message>
+  );
+};
+
 export const RawDataImport = () => {
   const { values, setFieldValue } = useFormikContext();
   const draftId = useSelector((state) => state.deposit?.record?.id);
@@ -307,7 +541,7 @@ export const RawDataImport = () => {
       ])
     ),
   };
-  const missing = proposal ? missingChoices(resolved) : [];
+  const missing = proposal ? missingChoices(resolved, proposal) : [];
 
   const apply = () => {
     const out = buildImport(proposal, resolved, randomUUID, existing, replace);
@@ -332,7 +566,8 @@ export const RawDataImport = () => {
         <p>
           Fill every capillary, replicate and data analysis from the uploaded
           NanoTemper exports (…MSTTraceRawData.xlsx, plus the
-          …CompareResultsRawData.xlsx or the …FullReport.pdf).
+          …CompareResultsRawData.xlsx or the …FullReport.pdf), or from the
+          MO.Control project (.ntp: measurements only, it has no fit).
         </p>
         <Button type="button" primary onClick={load} disabled={!draftId}>
           <Icon name="file excel outline" />
@@ -366,41 +601,14 @@ export const RawDataImport = () => {
         {error && <Message negative>{error}</Message>}
         {proposal && !loading && (
           <>
-            <p>
-              Read {proposal.files.length} files: {count} measurements in{" "}
-              {proposal.analyses.length} data analyses. Excitation power{" "}
-              {s.excitation_led_power ?? "?"} %, IR laser{" "}
-              {s.ir_mst_laser_power ?? "?"} % ({s.mst_power_label ?? "?"}),
-              temperature{" "}
-              {s.temperature
-                ? `${s.temperature.value} ${s.temperature.unit}`
-                : "not in the files"}
-              .
-            </p>
+            <ProposalSummary proposal={proposal} />
             {proposal.warnings.length > 0 && (
               <Message warning>
                 <Message.Header>Check before adding</Message.Header>
                 <List bulleted items={proposal.warnings} />
               </Message>
             )}
-            <div
-              className="mbdb-raw-charts"
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "1em",
-                marginBottom: "1em",
-              }}
-            >
-              <TracesChart traces={proposal.traces} />
-              {proposal.analyses.map((a) => (
-                <DoseResponseChart
-                  key={a.key}
-                  analysis={a}
-                  unit={choices.unit}
-                />
-              ))}
-            </div>
+            <RawDataCharts proposal={proposal} unit={choices.unit} />
             <Form.Group widths="equal">
               <Pick
                 id="raw-target"
@@ -452,6 +660,34 @@ export const RawDataImport = () => {
                 onChange={set("unit")}
               />
             </Form.Group>
+            {needsTargetConcentration(proposal) && (
+              <Form.Group widths="equal">
+                <Form.Field required>
+                  <label htmlFor="raw-target-concentration">
+                    Target concentration ({choices.unit ?? "unit above"})
+                  </label>
+                  <input
+                    id="raw-target-concentration"
+                    type="number"
+                    min="0"
+                    step="any"
+                    value={choices.targetConcentration ?? ""}
+                    onChange={(e) =>
+                      set("targetConcentration")(
+                        e.target.value === ""
+                          ? undefined
+                          : Number(e.target.value)
+                      )
+                    }
+                    aria-describedby="raw-target-concentration-help"
+                  />
+                  <small id="raw-target-concentration-help">
+                    Not in the files; the same in every capillary.
+                  </small>
+                </Form.Field>
+                <Form.Field />
+              </Form.Group>
+            )}
             {proposal.analyses.map((a) => (
               <Form.Field key={a.key}>
                 <label htmlFor={`raw-result-${a.key}`}>

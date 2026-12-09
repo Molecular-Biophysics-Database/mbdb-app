@@ -5,6 +5,7 @@ Two export styles are seen in real MBDB depositions:
      (``Titration<N>_<1st|2nd|3rd>Measurement``) plus a ``*FullReport.pdf`` with the fits;
   B) one ``*MSTTrace(s)RawData.xlsx`` holding every replicate, told apart by "Run Name",
      plus a ``*CompareResultsRawData.xlsx`` with the fit, linked by "Merge-Set Name".
+Or the MO.Control project itself (``*.ntp``, read_ntp): the traces and settings, no fit.
 
 ``propose(files)`` returns plain data for the deposit form, which turns it into
 measurements and data analyses once the depositor picks the entities, chemical
@@ -16,10 +17,12 @@ and report wording; other software versions need their own samples before they a
 
 from __future__ import annotations
 
+import datetime
 import io
 import re
 import shutil
 import statistics
+import struct
 import subprocess
 from collections.abc import Iterable
 
@@ -34,6 +37,7 @@ TRACE_POINTS = 120  # per capillary, enough for a preview chart
 TRACES = re.compile(r"MSTTraces?RawData\.xlsx$", re.I)
 COMPARE = re.compile(r"CompareResultsRawData\.xlsx$", re.I)
 REPORT = re.compile(r"Report\.pdf$", re.I)
+NTP = re.compile(r"\.ntp$", re.I)
 
 
 class RawDataError(ValueError):
@@ -41,7 +45,7 @@ class RawDataError(ValueError):
 
 
 def is_raw_data(key: str) -> bool:
-    return bool(TRACES.search(key) or COMPARE.search(key) or REPORT.search(key))
+    return bool(TRACES.search(key) or COMPARE.search(key) or REPORT.search(key) or NTP.search(key))
 
 
 def _close(a: float, b: float) -> bool:
@@ -115,6 +119,96 @@ def read_traces(name: str, content: bytes) -> tuple[list[dict], dict | None, dic
         })
     software = next((k for k in h if k.startswith("MO.")), None)
     return caps, _cold_hot(h), _software(software)
+
+
+# MO.Control project (.ntp): .NET BinaryWriter records, each a length-prefixed tag. Decoded from
+# RNAP_EfTu2026.ntp (MO.Control, Monolith NT.115, 2026); no specification is published.
+# shortcut: one sample file; the order of the RUN record's two powers is inferred (the second changes
+# between runs, as the MST power does), check both against MO.Control once a matching export exists.
+NTP_EXPERIMENT, NTP_RUN, NTP_TRACE = b"\x0aEXPERIMENT", b"\x03RUN", b"\x09TIMETRACE"
+NET_EPOCH = datetime.datetime(1, 1, 1)
+
+
+def _ntp_time(ticks: int) -> str:
+    """A .NET DateTime (100 ns ticks; the top two bits are its Kind) as an ISO string."""
+    t = NET_EPOCH + datetime.timedelta(microseconds=(ticks & 0x3FFFFFFFFFFFFFFF) // 10)
+    return t.isoformat(timespec="seconds")
+
+
+def _led_color(nm: int) -> str | None:
+    return "Red" if 600 <= nm <= 650 else "Green" if 500 <= nm <= 560 else "Blue" if 440 <= nm <= 500 else None
+
+
+def read_ntp(name: str, content: bytes) -> list[dict]:
+    """One dict per capillary and run, as read_traces gives them.
+
+    EXPERIMENT: name, temperature setpoint (double), LED wavelengths (uint16, nm), IR laser wavelength.
+    RUN: excitation (LED) power %, MST (IR laser) power %, seconds before / with / after the laser.
+    TIMETRACE: measured at (.NET ticks), ligand concentration (double), capillary position (byte),
+    laser on and off (seconds, doubles), point count, then (time s, raw fluorescence) pairs.
+    """
+    b = content
+    if NTP_TRACE not in b:
+        raise RawDataError(f"{name}: no MST runs in this file, not an MO.Control project")
+    caps, experiment, run, runs_of, pos = [], None, None, {}, 0
+    while True:
+        found = [(at, tag) for tag in (NTP_EXPERIMENT, NTP_RUN, NTP_TRACE) if (at := b.find(tag, pos)) >= 0]
+        if not found:
+            break
+        at, tag = min(found)
+        if tag == NTP_EXPERIMENT:
+            n = b[at + 33]
+            p = at + 34 + n
+            temperature, led, _led2, ir = struct.unpack_from("<dHHH", b, p)
+            experiment = {"name": b[at + 34:p].decode("utf-8", "replace"), "temperature": temperature,
+                          "led": led, "ir": ir}
+            pos = p + 14
+        elif tag == NTP_RUN:
+            if experiment is None:
+                raise RawDataError(f"{name}: a run before any experiment, not a project this reader knows")
+            led_power, mst_power, _before, on, _after = struct.unpack_from("<5i", b, at + 4)
+            runs_of[experiment["name"]] = runs_of.get(experiment["name"], 0) + 1
+            run = {"name": f"Run #{runs_of[experiment['name']]}", "led_power": led_power,
+                   "mst_power": mst_power, "on": on}
+            pos = at + 24
+        else:
+            h = at + len(NTP_TRACE)
+            ticks, = struct.unpack_from("<Q", b, h)
+            ligand, = struct.unpack_from("<d", b, h + 12)
+            position = b[h + 20]
+            laser_on, laser_off = struct.unpack_from("<2d", b, h + 34)
+            n, = struct.unpack_from("<i", b, h + 50)
+            end = h + 54 + 16 * n
+            if run is None or not 0 < n < 100_000 or end > len(b):
+                raise RawDataError(f"{name}: a capillary trace this reader does not understand")
+            if not _close(laser_off - laser_on, run["on"]):
+                raise RawDataError(f"{name}: laser times do not match the run's settings, unknown layout")
+            values = struct.unpack_from(f"<{2 * n}d", b, h + 54)
+            # time from laser on, fluorescence over its mean before it, as MO.Affinity exports them
+            points = [(values[k] - laser_on, values[k + 1]) for k in range(0, 2 * n, 2)]
+            cold = [y for x, y in points if x < 0]
+            base = statistics.mean(cold) if cold else 1.0
+            caps.append({
+                "file": name,
+                "run": f"{experiment['name']} {run['name']}",
+                "merge_set": experiment["name"],
+                "position": str(position),
+                "measured_at": _ntp_time(ticks),
+                "ligand_label": "Ligand",
+                "ligand_conc": ligand,
+                "target_label": "Target",
+                "target_conc": None,  # not in the project file
+                "mst_power": float(run["mst_power"]),
+                "excitation_power": float(run["led_power"]),
+                "excitation_type": _led_color(experiment["led"]),
+                "temperature": experiment["temperature"],
+                "capillary_type": None,
+                "trace": [(x, y / base) for x, y in points],
+            })
+            pos = end
+    if not caps:
+        raise RawDataError(f"{name}: no capillary traces in this MO.Control project")
+    return caps
 
 
 def read_compare_results(name: str, content: bytes) -> dict:
@@ -285,9 +379,18 @@ def propose(files: Iterable[tuple[str, bytes]]) -> dict:  # noqa: C901, PLR0912,
     analyses: dict = {}
     caps: list[dict] = []
     trace_windows, software, used = [], {}, []
+    files = list(files)
+    exported = any(TRACES.search(name) for name, _ in files)
     for name, content in files:
         try:
-            if TRACES.search(name):
+            if NTP.search(name) and exported:
+                # the same runs as the trace exports, which also name the samples
+                warnings.append(f"{name}: not read, the trace exports are used instead")
+                continue
+            if NTP.search(name):
+                caps += read_ntp(name, content)
+                software = software or {"software_name": "MO.Control"}
+            elif TRACES.search(name):
                 got, window, sw = read_traces(name, content)
                 caps += got
                 trace_windows.append(window)
@@ -311,7 +414,8 @@ def propose(files: Iterable[tuple[str, bytes]]) -> dict:  # noqa: C901, PLR0912,
         except Exception as e:  # noqa: BLE001 -- one unreadable file must not hide the others
             warnings.append(f"{name}: could not be read ({type(e).__name__})")
     if not caps:
-        raise RawDataError("No MST trace export (…MSTTraceRawData.xlsx) could be read in the uploaded files.")
+        raise RawDataError("No MST traces (…MSTTraceRawData.xlsx or an MO.Control .ntp project) could be read "
+                           "in the uploaded files.")
 
     # a replicate is one instrument run: a file (style A) or a Run Name inside a file (style B)
     runs: dict[tuple, list] = {}
@@ -340,12 +444,20 @@ def propose(files: Iterable[tuple[str, bytes]]) -> dict:  # noqa: C901, PLR0912,
                 "outlier": outlier,
             })
             if a is None:
-                warnings.append(f"{measurements[-1]['name']}: no fit result matches it")
-            elif analyses[a]["target_conc"] is not None and not _close(c["target_conc"], analyses[a]["target_conc"]):
+                if analyses:  # without any fit results one warning below says so
+                    warnings.append(f"{measurements[-1]['name']}: no fit result matches it")
+            elif None not in (c["target_conc"], analyses[a]["target_conc"]) and not _close(
+                    c["target_conc"], analyses[a]["target_conc"]):
                 msg = (f"{a}: target concentration {c['target_conc']:g} in the trace export, "
                        f"{analyses[a]['target_conc']:g} in the fit results")
                 if msg not in warnings:
                     warnings.append(msg)
+
+    if not analyses:
+        warnings.append("No fit results (…CompareResultsRawData.xlsx or …FullReport.pdf): "
+                        "measurements only, without data analyses.")
+    if any(c["target_conc"] is None for c in caps):
+        warnings.append("The target concentration is not in the files: enter it below, once for every capillary.")
 
     measurements.sort(key=lambda m: (m["series"], str(m["replicate"]),
                                      int(m["position"]) if m["position"].isdigit() else 0))
@@ -410,8 +522,9 @@ def propose(files: Iterable[tuple[str, bytes]]) -> dict:  # noqa: C901, PLR0912,
         "files": used,
         "settings": {
             "excitation_led_power": uniform("excitation_power"),
-            "ir_mst_laser_power": MST_POWER.get(mst_power),
-            "mst_power_label": mst_power,
+            # exports name the power (High...), an MO.Control project gives the percentage
+            "ir_mst_laser_power": mst_power if isinstance(mst_power, float) else MST_POWER.get(mst_power),
+            "mst_power_label": None if isinstance(mst_power, float) else mst_power,
             "excitation_type": uniform("excitation_type"),
             "temperature": {"value": temperature, "unit": "°C"} if temperature is not None else None,
             "capillary_type": uniform("capillary_type"),
