@@ -1,4 +1,4 @@
-{# def d, export_url, pdf_url=None, rocrate_url=None, edit_url=None, request_url=None, delete_url=None, deletion_request=None, review_url=None, view_url=None #}
+{# def d, export_url, pdf_url=None, rocrate_url=None, edit_url=None, duplicate_url=None, request_url=None, delete_url=None, deletion_request=None, review_url=None, view_url=None #}
 
 {# Status, title and buttons of the record #}
 {% if ui_value(d.state) in ("draft", "submitted", "accepted") %}
@@ -32,6 +32,10 @@
     {%- if delete_url %}
     <button type="button" class="ui negative button" data-open-dialog="delete-record-dialog">{{ _("Request deletion") }}</button>
     {%- endif %}
+    {#- a new draft with this record's metadata, opened in the form (common.ui.DuplicateMixin) #}
+    {% if duplicate_url %}
+    <a class="ui button" href="{{ duplicate_url }}">{{ _("Duplicate") }}</a>
+    {% endif %}
     {% if edit_url %}
     <a class="ui primary button" href="{{ edit_url }}">{{ _("Edit") }}</a>
     {% endif %}

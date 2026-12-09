@@ -1,14 +1,19 @@
 from collections.abc import Mapping
+from copy import deepcopy
+from datetime import date
 from functools import cached_property, wraps
 
-from flask import g, render_template, request
+from flask import g, redirect, render_template, request, url_for
+from flask_security import login_required
 from invenio_app_rdm.records_ui.views.records import not_found_error
 from invenio_app_rdm.records_ui.views.decorators import no_cache_response
+from invenio_drafts_resources.resources.records.errors import DraftNotCreatedError
 from invenio_records_resources.services.errors import PermissionDeniedError
 from marshmallow import ValidationError
 
 from common.datacite import iso690_citation
 from common.requests.add_to_community import user_communities
+from common.workflows.community import join_community
 from common.workflows.generators import reviewer_role
 from oarepo_runtime import current_runtime
 from oarepo_runtime.typing import record_from_result
@@ -183,3 +188,36 @@ def pass_requested_community(f):
         return f(self, **kwargs)
 
     return view
+
+
+def duplicate_metadata(metadata, today):
+    """The metadata of a copy of a record (rdm-12's Duplicate): deposited today, without the DOI and the date
+    the original became available, which the copy gets on its own publishing."""
+    copy = deepcopy(metadata or {})
+    info = copy.setdefault("general_parameters", {}).setdefault("record_information", {})
+    info["deposition_date"] = today.isoformat()
+    info.pop("date_available", None)
+    info.pop("external_identifier", None)
+    return copy
+
+
+class DuplicateMixin:
+    """The record page's "Duplicate": a new draft of the same method with the record's metadata (no files,
+    requests or reviews), in the record's community if the user is a member of it, opened in the form."""
+
+    @login_required
+    @no_cache_response
+    @pass_route_args("view")
+    def deposit_duplicate(self, pid_value, **kwargs):
+        if not self.has_deposit_permissions(g.identity):
+            raise PermissionDeniedError
+        service = self.api_service
+        try:
+            source = service.read_draft(g.identity, pid_value)
+        except DraftNotCreatedError:  # a published record without a draft
+            source = service.read(g.identity, pid_value)
+        draft = service.create(g.identity, {"metadata": duplicate_metadata(source.data.get("metadata"), date.today())})
+        community = record_from_result(source).parent.communities.default
+        if community is not None and str(community.id) in {str(c.id) for c in user_communities(g.identity.id)}:
+            join_community(service, g.identity, draft.id, str(community.id))
+        return redirect(url_for(f"{self.config.blueprint_name}.deposit_edit", pid_value=draft.id))
