@@ -109,6 +109,19 @@ def search_ror(query: str) -> list[dict[str, Any]]:
     return [hit for record in data.get("items") or [] if (hit := _ror_suggestion(record))]
 
 
+def match_ror(name: str) -> dict[str, Any] | None:
+    """Match a free-text organization name to ROR, as a suggestion; None unless ROR is confident.
+
+    ROR's affiliation matching marks one hit ``chosen`` only when it is sure, so an ambiguous
+    name ("Department of Chemistry") matches nothing rather than a wrong organization.
+    """
+    data = _ror_request(ROR_SEARCH_URL, params={"affiliation": name})
+    for item in data.get("items") or []:
+        if item.get("chosen"):
+            return _ror_suggestion(item.get("organization") or {})
+    return None
+
+
 def read_ror(ror_id: str) -> dict[str, Any] | None:
     """Fetch one organization by its bare id, as a serialized vocabulary suggestion."""
     return _ror_suggestion(_ror_request(f"{ROR_SEARCH_URL}/{ror_id}"))
@@ -199,6 +212,19 @@ def create_blueprint(
             current_app.logger.exception("ROR affiliation suggest failed")
             hits = []
         return jsonify({"hits": {"hits": custom + hits}})
+
+    @blueprint.get("/ror/match")
+    def match() -> Any:
+        """Return the ROR organization a free-text ?affiliation= name surely is (ORCID prefill), else 404."""
+        name = (request.args.get("affiliation") or "").strip()
+        try:
+            item = match_ror(name) if name else None
+        except RORError:
+            current_app.logger.exception("ROR affiliation match failed")
+            return jsonify({"message": "ROR is unavailable"}), 502
+        if item is None:
+            return jsonify({"message": "No confident ROR match"}), ROR_NOT_FOUND
+        return jsonify(item)
 
     @blueprint.post("/ror/<any(affiliations, funders):vocabulary>")
     def create(vocabulary: str) -> Any:

@@ -38,7 +38,9 @@ published records and tombstones.
 Live ROR (Research Organization Registry) API for affiliations, API blueprint under `/api`.
 The deposit form's affiliation picker searches the live ROR API through it (as in rdm-12); a picked
 affiliation is created in the local vocabulary when the record is saved
-(`vocabularies.AutoCreateAffiliationsMixin`).
+(`vocabularies.AutoCreateAffiliationsMixin`). The ORCID prefill matches employments ORCID has not
+linked to ROR through `/api/ror/match?affiliation=<name>` (ROR's affiliation matching; only a `chosen`,
+i.e. confident, hit is returned, else 404).
 
 API: ROR REST API v2<br>
 API Documentation: https://ror.readme.io/docs/rest-api<br>
@@ -144,4 +146,4 @@ Tests: `tests/test_rocrate_export.py`.
 
 ---
 
-Last updated: 2026-12-06, Tim Kadlec
+Last updated: 2026-12-09, Tim Kadlec
