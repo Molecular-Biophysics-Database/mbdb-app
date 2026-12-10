@@ -5,7 +5,7 @@ import { SelectField } from "@js/mbdb/forms/building-blocks/SelectField";
 import { ButtonGroupField } from "@js/mbdb/forms/building-blocks/ButtonGroupField";
 import { PURITY_METHODS, PURITY_PERCENTAGES } from "./constants";
 
-// Shown under the Purity row of QualityControls when "Yes" is selected.
+// The Purity box's fields when "Yes" is selected: one row.
 // Labels/help/required come from the model (the variant-aware lookup picks
 // the Yes variant once `assessed` is Yes).
 export const PurityFields = ({ fieldPath }) => (
