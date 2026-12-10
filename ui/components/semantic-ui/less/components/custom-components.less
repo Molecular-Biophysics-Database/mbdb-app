@@ -433,6 +433,11 @@ button.mbdb-link.mbdb-error-text {
 .mbdb-list-error {
   margin-bottom: 0.75rem;
 }
+// an empty optional list is only its Add button; neighbouring ones share a row
+.ui.form .field.mbdb-collapsed-list {
+  display: inline-block;
+  margin-right: 0.5rem;
+}
 // an item's own Add in the tree (an assembly's "Add component"): indented
 // like the children it adds
 .mbdb-modal-nav > .mbdb-modal-nav-child-add {

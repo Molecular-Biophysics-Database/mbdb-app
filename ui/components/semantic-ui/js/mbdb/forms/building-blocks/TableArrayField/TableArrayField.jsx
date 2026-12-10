@@ -169,6 +169,7 @@ const TableArrayFieldInner = ({
   expandToggle,
   rowHint,
   showIndex,
+  collapsed,
 }) => {
   const { values, setFieldValue } = useFormikContext();
   const unset = useUnsetField();
@@ -299,7 +300,8 @@ const TableArrayFieldInner = ({
         onClick={addRow}
       >
         <Icon name="add" />
-        {addButtonLabel}
+        {/* collapsed, the button is all there is, so it names the list */}
+        {collapsed ? addButtonAriaLabel ?? addButtonLabel : addButtonLabel}
       </Button>
     </>
   );
@@ -319,6 +321,7 @@ TableArrayFieldInner.propTypes = {
   rowHint: PropTypes.func,
   // false hides the leading `#` column (default true)
   showIndex: PropTypes.bool,
+  collapsed: PropTypes.bool,
 };
 
 export const TableArrayField = ({
@@ -346,22 +349,26 @@ export const TableArrayField = ({
         label={label}
         help={help}
         required={required}
+        minItems={minItems}
       >
-        <TableArrayFieldInner
-          fieldPath={fieldPath}
-          arrayHelpers={arrayHelpers}
-          columns={columns}
-          minItems={minItems}
-          addButtonLabel={addButtonLabel}
-          addButtonAriaLabel={addButtonAriaLabel}
-          defaultNewValue={defaultNewValue}
-          serialize={serialize}
-          deserialize={deserialize}
-          renderExpanded={renderExpanded}
-          expandToggle={expandToggle}
-          rowHint={rowHint}
-          showIndex={showIndex}
-        />
+        {(collapsed) => (
+          <TableArrayFieldInner
+            fieldPath={fieldPath}
+            arrayHelpers={arrayHelpers}
+            columns={columns}
+            minItems={minItems}
+            addButtonLabel={addButtonLabel}
+            addButtonAriaLabel={addButtonAriaLabel}
+            defaultNewValue={defaultNewValue}
+            serialize={serialize}
+            deserialize={deserialize}
+            renderExpanded={renderExpanded}
+            expandToggle={expandToggle}
+            rowHint={rowHint}
+            showIndex={showIndex}
+            collapsed={collapsed}
+          />
+        )}
       </FieldBox>
     )}
   />
@@ -369,18 +376,31 @@ export const TableArrayField = ({
 
 // Form.Field wrapper with the model's label/help (explicit props win) and an
 // error header when anything under fieldPath has an error.
-const FieldBox = ({ fieldPath, label, help, required, children }) => {
+// An empty optional list without errors is collapsed to its Add button (no
+// label or help), and collapsed lists in a row sit side by side, as in rdm-12.
+const FieldBox = ({ fieldPath, label, help, required, minItems, children }) => {
+  const { values } = useFormikContext();
   const { hasError } = useFieldErrors(fieldPath);
   const data = useModelFieldData(fieldPath, {
     label,
     helpText: help,
     required,
   });
+  const collapsed =
+    minItems === 0 &&
+    !data.required &&
+    !hasError &&
+    !getIn(values, fieldPath)?.length;
   // NO error prop on Form.Field: .field.error would colour EVERY input of the
   // table red (cells mark themselves). The header label carries the state.
+  // One tree for both states, so the table is not remounted on the first Add
+  // (it keeps its rows' keys and focus).
   return (
-    <Form.Field required={data.required}>
-      {data.label && (
+    <Form.Field
+      required={data.required}
+      className={collapsed ? "mbdb-collapsed-list" : undefined}
+    >
+      {!collapsed && data.label && (
         // htmlFor points at the field path for OARepo error scrolling; the
         // table rows below are the labelled controls (cell aria-labels).
         <label
@@ -390,8 +410,10 @@ const FieldBox = ({ fieldPath, label, help, required, children }) => {
           <HelpLabel label={data.label} help={data.helpText} />
         </label>
       )}
-      {data.helpText && <FieldHelp help={data.helpText} placement="label" />}
-      {children}
+      {!collapsed && data.helpText && (
+        <FieldHelp help={data.helpText} placement="label" />
+      )}
+      {children(collapsed)}
     </Form.Field>
   );
 };
@@ -400,7 +422,9 @@ FieldBox.propTypes = {
   label: PropTypes.string,
   help: PropTypes.string,
   required: PropTypes.bool,
-  children: PropTypes.node.isRequired,
+  minItems: PropTypes.number.isRequired,
+  // (collapsed) => the table
+  children: PropTypes.func.isRequired,
 };
 
 TableArrayField.propTypes = {
