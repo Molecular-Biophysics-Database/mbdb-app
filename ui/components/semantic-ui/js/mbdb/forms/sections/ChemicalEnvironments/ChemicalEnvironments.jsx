@@ -128,6 +128,11 @@ const EnvironmentForm = ({ fieldPath }) => (
       <TextField fieldPath={`${fieldPath}.name`} />
       <NumberField fieldPath={`${fieldPath}.ph`} label="pH" />
     </FieldRow>
+    <StringTableField
+      fieldPath={`${fieldPath}.additional_specifications`}
+      columnLabel="Specification"
+      addButtonLabel="Add specification"
+    />
     <ConstituentList
       fieldPath={`${fieldPath}.constituents`}
       types={ENTITY_TYPE_ORDER}
@@ -141,16 +146,13 @@ const EnvironmentForm = ({ fieldPath }) => (
       noun="solvent"
       navTitle="Solvent"
     />
-    <StringTableField
-      fieldPath={`${fieldPath}.additional_specifications`}
-      columnLabel="Specification"
-      addButtonLabel="Add specification"
-    />
   </>
 );
 EnvironmentForm.propTypes = { fieldPath: PropTypes.string.isRequired };
 
+// additional specifications right under name and pH, as in the form
 export const CHEMICAL_ENVIRONMENT_GROUPS = [
+  { title: "Additional specifications", fields: ["additional_specifications"] },
   {
     title: "Constituents",
     fields: [{ field: "constituents", ...CONSTITUENT_ITEM_SPEC }],
@@ -159,7 +161,6 @@ export const CHEMICAL_ENVIRONMENT_GROUPS = [
     title: "Solvent",
     fields: [{ field: "solvent", ...CONSTITUENT_ITEM_SPEC }],
   },
-  { title: "Additional specifications", fields: ["additional_specifications"] },
 ];
 
 const names = (items) =>
