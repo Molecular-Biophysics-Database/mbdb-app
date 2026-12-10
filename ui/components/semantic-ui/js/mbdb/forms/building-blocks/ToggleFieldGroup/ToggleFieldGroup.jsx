@@ -3,11 +3,12 @@ import PropTypes from "prop-types";
 import { getIn, useFormikContext } from "formik";
 import cloneDeep from "lodash/cloneDeep";
 import {
-  Checkbox,
+  Button,
   Confirm,
   FieldHelp,
   Form,
   HelpLabel,
+  Icon,
   Segment,
 } from "mbdb-semantic-ui-react";
 import {
@@ -19,8 +20,10 @@ import { ErrorMessages } from "@js/mbdb/forms/building-blocks/ErrorMessages";
 import { useModelFieldData } from "@js/mbdb/forms/building-blocks/fieldData";
 import { useUnsetField } from "@js/mbdb/forms/building-blocks/unset";
 
-// A small optional object toggled by a checkbox in the header
-// (design/building-blocks/ToggleFieldGroup.md).
+// A small optional object (design/building-blocks/ToggleFieldGroup.md), as in
+// rdm-12: absent, it is a "+ label" button (neighbouring ones share a row, as
+// the empty lists do); open, its title with a trash on the right that removes
+// it, and its fields under it.
 export const ToggleFieldGroup = ({
   fieldPath,
   label,
@@ -42,9 +45,10 @@ export const ToggleFieldGroup = ({
   const objectMessages = useOwnErrorMessages(fieldPath);
 
   const value = getIn(values, fieldPath);
-  const checked = value !== undefined || open;
+  // an error at the object keeps it open, so the message is not hidden
+  const checked = value !== undefined || open || hasError;
 
-  const onToggle = (e, { checked: next }) => {
+  const onToggle = (next) => {
     if (next) {
       // only write initialValue when it actually holds data; with `{}` write
       // nothing — the open flag alone keeps the body visible (guide §7)
@@ -59,6 +63,22 @@ export const ToggleFieldGroup = ({
     }
   };
 
+  if (!checked)
+    return (
+      <Form.Field id={fieldPath} className="mbdb-collapsed-list">
+        <Button
+          type="button"
+          icon
+          labelPosition="left"
+          size="small"
+          onClick={() => onToggle(true)}
+        >
+          <Icon name="add" />
+          {text}
+        </Button>
+      </Form.Field>
+    );
+
   return (
     <>
       {/* No `error` on this Form.Field: Semantic's error rules are descendant
@@ -66,33 +86,34 @@ export const ToggleFieldGroup = ({
           and label of the group (guide §8). The header label carries the
           state instead; the children live in a sibling, outside the field. */}
       <Form.Field id={fieldPath}>
-        <Checkbox
-          // semantic-ui-react drops its own <label> element when `label` is a
-          // React node (createHTMLLabel returns the children raw), which hides
-          // the checkbox square (it is drawn from `label:before`). Wrap the
-          // HelpLabel in an explicit <label> so the box keeps rendering.
-          label={
-            // htmlFor points at the field path (also the Form.Field id) so
-            // OARepo error scrolling finds it; the checkbox input inside is
-            // the labelled control, as with the other blocks' dropdowns.
-            <label
-              htmlFor={fieldPath}
-              className={hasError ? "mbdb-error-text" : undefined}
-            >
-              <HelpLabel label={text} help={data.helpText} />
-            </label>
-          }
-          checked={checked}
-          onChange={onToggle}
-        />
+        {/* on the right, as in rdm-12 */}
+        <Button
+          basic
+          icon
+          size="small"
+          floated="right"
+          type="button"
+          className="mbdb-toggle-group-remove"
+          aria-label={`Remove ${text}`}
+          title="Remove"
+          onClick={() => onToggle(false)}
+        >
+          <Icon name="trash alternate outline" />
+        </Button>
+        {/* htmlFor points at the field path (also the Form.Field id) so
+            OARepo error scrolling finds it */}
+        <label
+          htmlFor={fieldPath}
+          className={hasError ? "mbdb-error-text" : undefined}
+        >
+          <HelpLabel label={text} help={data.helpText} />
+        </label>
         {data.helpText && <FieldHelp help={data.helpText} />}
         <ErrorMessages messages={objectMessages} />
       </Form.Field>
-      {checked && (
-        <Segment basic className="mbdb-indent">
-          {children}
-        </Segment>
-      )}
+      <Segment basic className="mbdb-indent">
+        {children}
+      </Segment>
       <Confirm
         open={confirming}
         header={`Remove ${text}?`}

@@ -48,14 +48,15 @@ const fields = () => (
 const probe = () => readProbe(container);
 const HINT = "Select at least one method, or choose No.";
 
-// SUI Checkbox reads the native checked flag on change
-const toggleCheckbox = async (label) => {
-  const input = [...container.querySelectorAll(".ui.checkbox")]
-    .find((c) => c.textContent.includes(label))
-    .querySelector('input[type="checkbox"]');
-  input.checked = !input.checked;
+// a method's "+ label" button when absent, its "Remove label" × when open
+const toggleMethod = async (label) => {
+  const button = [...container.querySelectorAll("button")].find(
+    (b) =>
+      b.textContent === label ||
+      b.getAttribute("aria-label") === `Remove ${label}`
+  );
   await act(async () => {
-    Simulate.change(input);
+    Simulate.click(button);
     await new Promise((r) => setTimeout(r, 0));
   });
 };
@@ -80,7 +81,7 @@ describe("IdentityFields", () => {
       initialValues: { [PATH]: { assessed: "Yes" } },
     });
     expect(container.textContent).toContain(HINT);
-    await toggleCheckbox("By sequencing");
+    await toggleMethod("By sequencing");
     await pickDropdown(`${PATH}.by_sequencing.method`, "Sanger sequencing");
     expect(container.textContent).not.toContain(HINT);
   });
@@ -89,7 +90,7 @@ describe("IdentityFields", () => {
     container = renderInForm(fields(), {
       initialValues: { [PATH]: { assessed: "Yes" } },
     });
-    await toggleCheckbox("By fingerprinting");
+    await toggleMethod("By fingerprinting");
     // the open toggle is local state until something is entered
     expect(probe()).toEqual({ assessed: "Yes" });
     await pickDropdown(
