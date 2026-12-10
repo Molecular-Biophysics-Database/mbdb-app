@@ -1,0 +1,52 @@
+# One-off import of an rdm-12 migration bundle (see scripts/migration/README.md).
+# The bundle (records + manifest, personal data) is not in the repository or the image: it lies in S3,
+# the init container copies it into the pod, the app image imports it and the pod's disk is thrown away.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: mbdb-import-rdm12
+spec:
+  backoffLimit: 0                    # a failed run is looked at, not retried blindly (the import is re-runnable by hand)
+  ttlSecondsAfterFinished: 604800    # keep the pod and its log (the import report) for a week
+  template:
+    spec:
+      restartPolicy: Never
+      volumes:
+        - name: migration
+          emptyDir:
+            sizeLimit: 1Gi
+      initContainers:
+        - name: fetch-bundle
+          image: amazon/aws-cli:2.22.35
+          command: ["sh", "-c", 'aws s3 cp "$BUNDLE_URL" /migration/bundle.tar.gz --endpoint-url "$S3_ENDPOINT_URL"']
+          # AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, S3_ENDPOINT_URL, BUNDLE_URL (s3://<bucket>/<bundle>.tar.gz)
+          envFrom:
+            - secretRef:
+                name: mbdb-migration-s3
+          volumeMounts:
+            - name: migration
+              mountPath: /migration
+      containers:
+        - name: import
+          image: mbdb-app   # set by the overlay: the image the app runs
+          workingDir: /repository
+          command:
+            - sh
+            - -c
+            - >-
+              tar xzf /migration/bundle.tar.gz -C /migration &&
+              invenio shell scripts/migration/import_bundle.py /migration/bundle &&
+              invenio shell scripts/migration/verify_import.py /migration/bundle
+          # the same configuration as the app's Deployment (database, search, S3, DataCite, ...);
+          # stage adds DOI_PREFIX (its DataCite test prefix), production RDM12_SECRET_KEY (API tokens)
+          envFrom:
+            - configMapRef:
+                name: mbdb-app-config
+            - secretRef:
+                name: mbdb-app-secrets
+          volumeMounts:
+            - name: migration
+              mountPath: /migration
+          resources:
+            requests: {cpu: 500m, memory: 1Gi}
+            limits: {memory: 2Gi}

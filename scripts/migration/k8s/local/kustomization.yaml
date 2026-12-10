@@ -1,0 +1,21 @@
+# Local simulation on OrbStack's Kubernetes (see ../../README.md): the Job of ../base, run against
+# the docker-compose services on this Mac (reached from the pod as host.orb.internal).
+namespace: mbdb-migration
+resources:
+  - namespace.yaml
+  - ../base
+images:
+  - name: mbdb-app
+    newName: mbdb-app
+    newTag: migration-sim   # built locally by simulate.sh, never pulled
+configMapGenerator:
+  - name: mbdb-app-config
+    envs: [app.env]
+secretGenerator:
+  # local development values from `variables`, not secrets
+  - name: mbdb-app-secrets
+    envs: [app-secrets.env]
+  - name: mbdb-migration-s3
+    envs: [s3.env]
+generatorOptions:
+  disableNameSuffixHash: true
