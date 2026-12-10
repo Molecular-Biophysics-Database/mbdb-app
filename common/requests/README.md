@@ -63,7 +63,7 @@ templates in `templates/semantic-ui/invenio_notifications/email/`, the layout of
 `remove_from_community` - the PI gives a record (a draft or published record) back to its author: it
 leaves the community and returns to the individual workflow (`leave_community`: for an unpublished draft
 also deletes its community-submission). Auto-approved; listed in the individual workflow with no requesters,
-as its accept ends there.
+as its accept ends there. Submitting sets the request title to the record and the community it leaves.
 
 ### community_deletion.py
 
@@ -109,4 +109,4 @@ time (the page redirects to it).
 
 ---
 
-Last updated: 2026-12-05, Tim Kadlec
+Last updated: 2026-12-10, Tim Kadlec
