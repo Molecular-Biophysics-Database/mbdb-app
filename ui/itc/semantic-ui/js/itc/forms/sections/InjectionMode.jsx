@@ -44,6 +44,7 @@ export const InjectionModeFields = () => {
             fieldPath={injectionParameters}
             minItems={0}
             addButtonLabel="Add injections"
+            rowLabel="Injection parameter"
             defaultNewValue={{}}
             columns={[
               { field: "n_injections", type: "number", width: 4 },

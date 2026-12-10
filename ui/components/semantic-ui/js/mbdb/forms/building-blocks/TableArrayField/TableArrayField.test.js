@@ -273,6 +273,15 @@ describe("TableArrayField", () => {
     expect(buttons().at(-1).textContent).toBe("Add database");
   });
 
+  it("rowLabel names the row number for a phone (stacked table)", () => {
+    mount(protocol({ rowLabel: "Step" }), {
+      initialValues: { steps: [{ name: "a", description: "b" }] },
+    });
+    const cell = container.querySelector("tbody td");
+    expect(cell.querySelector(".mbdb-mobile-only").textContent).toBe("Step ");
+    expect(cell.textContent).toBe("Step 1");
+  });
+
   it("a required empty list is not collapsed", () => {
     mount(protocol({ minItems: 0 }));
     expect(container.querySelector(".mbdb-collapsed-list")).toBeNull();
