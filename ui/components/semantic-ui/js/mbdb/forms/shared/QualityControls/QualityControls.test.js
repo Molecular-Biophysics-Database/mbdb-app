@@ -70,6 +70,10 @@ const controls = () => (
 
 const probe = () => readProbe(container);
 const buttons = () => [...container.querySelectorAll(".ui.buttons button")];
+const trash = (check) =>
+  container.querySelector(`button[aria-label="Remove ${check}"]`);
+// the "+ check" buttons of the checks not specified yet
+const addButtons = () => [...container.querySelectorAll(".mbdb-qc-add button")];
 
 describe("QualityControls constants", () => {
   it("ASSESSED equals every base enum", () => {
@@ -91,29 +95,42 @@ describe("QualityControls constants", () => {
 });
 
 describe("QualityControls", () => {
-  it("labels the rows from the model, without a required marker", () => {
+  it("a check not specified is a '+ check' button named from the model", () => {
     container = renderInForm(controls(), { initialValues: polymer(undefined) });
-    for (const check of ["Purity", "Identity", "Homogeneity"]) {
-      const label = [...container.querySelectorAll("label")].find(
-        (l) => l.textContent === check
-      );
-      expect(label).toBeDefined();
-      // no required asterisk on a check whose value may stay absent
-      expect(label.closest(".field.required")).toBeNull();
-    }
+    expect(addButtons().map((b) => b.textContent)).toEqual([
+      "Purity",
+      "Identity",
+      "Homogeneity",
+    ]);
+    expect(container.querySelector(".mbdb-qc-card")).toBeNull();
   });
 
-  it("keeps the Purity row label and help in every state", () => {
+  it("a specified check is a box titled by the check, without a required marker", () => {
+    container = renderInForm(controls(), {
+      initialValues: polymer({ identity: { assessed: "No" } }),
+    });
+    const card = container.querySelector(".mbdb-qc-card");
+    const title = card.querySelector(".ui.header");
+    expect(title.textContent).toContain("Identity");
+    // no required asterisk on a check whose value may stay absent
+    expect(title.querySelector(".mbdb-required")).toBeNull();
+    // the others stay buttons
+    expect(addButtons().map((b) => b.textContent)).toEqual([
+      "Purity",
+      "Homogeneity",
+    ]);
+  });
+
+  it("keeps the Purity box title and help in Yes and No", () => {
     // with the real model the variant entries carry the type's own texts
-    // ("Yes purity" / "Empty object"); they must not reach the row
-    for (const assessed of [undefined, "Yes", "No"]) {
+    // ("Yes purity" / "Empty object"); they must not reach the title
+    for (const assessed of ["Yes", "No"]) {
       const c = renderInForm(controls(), {
-        initialValues: polymer(assessed ? { purity: { assessed } } : undefined),
+        initialValues: polymer({ purity: { assessed } }),
       });
-      const label = [...c.querySelectorAll("label")].find(
-        (l) => l.textContent === "Purity"
-      );
-      expect(label).toBeDefined();
+      const title = c.querySelector(".mbdb-qc-card .ui.header");
+      expect(title.textContent).toContain("Purity");
+      expect(title.textContent).not.toContain("Yes purity");
       expect(c.textContent).toContain(
         "Information about if and how purity was assessed"
       );
@@ -121,24 +138,29 @@ describe("QualityControls", () => {
     }
   });
 
-  it('Empty → Yes on Purity writes { purity: { assessed: "Yes" } } and shows the Purity fields', async () => {
+  it('+ Purity writes { purity: { assessed: "Yes" } } and shows the Purity fields', async () => {
     container = renderInForm(controls(), { initialValues: polymer(undefined) });
-    await clickOn(buttons().find((b) => b.textContent === "Yes"));
+    await clickOn(addButtons().find((b) => b.textContent === "Purity"));
     expect(probe()).toEqual({ purity: { assessed: "Yes" } });
     expect(container.textContent).toContain("Method");
     expect(container.textContent).toContain("Purity percentage");
+    // the choice sits on the title's line; method and percentage share a row
+    expect(container.querySelector(".mbdb-qc-head .ui.buttons")).not.toBeNull();
+    expect(
+      container.querySelector(".mbdb-qc-card .fields").children
+    ).toHaveLength(2);
   });
 
   it("selecting a Purity method writes it as a string", async () => {
     container = renderInForm(controls(), { initialValues: polymer(undefined) });
-    await clickOn(buttons().find((b) => b.textContent === "Yes"));
+    await clickOn(addButtons().find((b) => b.textContent === "Purity"));
     await pickDropdown(`${QC}.purity.method`, "SDS-PAGE");
     expect(probe()).toEqual({
       purity: { assessed: "Yes", method: "SDS-PAGE" },
     });
   });
 
-  it("Filled → Not specified on Purity (confirmed) removes purity only", async () => {
+  it("the trash of a filled Purity (confirmed) removes purity only", async () => {
     container = renderInForm(controls(), {
       initialValues: polymer({
         purity: {
@@ -150,8 +172,7 @@ describe("QualityControls", () => {
         homogeneity: { assessed: "No" },
       }),
     });
-    // the first row's "Not specified" button
-    await clickOn(buttons().find((b) => b.textContent === "Not specified"));
+    await clickOn(trash("Purity"));
     // confirm the data loss
     const remove = [...document.querySelectorAll(".ui.modal button")].find(
       (b) => b.textContent === "Remove"
@@ -164,11 +185,11 @@ describe("QualityControls", () => {
     });
   });
 
-  it('{ purity: { assessed: "No" } } only → Not specified leaves quality_controls absent', async () => {
+  it('the trash of { purity: { assessed: "No" } } only leaves quality_controls absent', async () => {
     container = renderInForm(controls(), {
       initialValues: polymer({ purity: { assessed: "No" } }),
     });
-    await clickOn(buttons().find((b) => b.textContent === "Not specified"));
+    await clickOn(trash("Purity"));
     // only the answer is lost (no data besides the discriminator), so no
     // confirmation is asked
     const remove = [...document.querySelectorAll(".ui.modal button")].find(
