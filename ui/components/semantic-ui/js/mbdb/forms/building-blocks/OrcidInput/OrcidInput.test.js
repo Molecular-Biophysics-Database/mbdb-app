@@ -75,6 +75,24 @@ describe("OrcidInput", () => {
     expect(readDigits()[0]).toBe("");
   });
 
+  it("accepts X (either case) only in the last, checksum box", () => {
+    render();
+    type(boxes()[0], "X");
+    expect(readDigits()[0]).toBe("");
+    type(boxes()[15], "x");
+    expect(readDigits()[15]).toBe("X");
+  });
+
+  it("paste keeps a trailing X checksum", () => {
+    render();
+    act(() => {
+      Simulate.paste(boxes()[0], {
+        clipboardData: { getData: () => "0000-0002-0953-491x" },
+      });
+    });
+    expect(readDigits().join("")).toBe("000000020953491X");
+  });
+
   it("initializes the boxes from the stored value", () => {
     render("000000021825009");
     expect(boxes().map((b) => b.value)).toEqual(
