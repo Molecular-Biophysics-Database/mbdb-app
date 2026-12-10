@@ -28,11 +28,13 @@ afterEach(() => {
 });
 
 const probe = () => readProbe(container);
-const checkbox = () => container.querySelector('input[type="checkbox"]');
-// SUI Checkbox reads the native checked flag on change
+const addButton = () => container.querySelector(".mbdb-collapsed-list button");
+const removeButton = () =>
+  container.querySelector("button.mbdb-toggle-group-remove");
+const isOpen = () => removeButton() !== null;
+// "+ label" when closed, its × when open
 const toggle = () => {
-  checkbox().checked = !checkbox().checked;
-  act(() => Simulate.change(checkbox()));
+  act(() => Simulate.click(addButton() ?? removeButton()));
 };
 // A Formik-connected input for an unrelated field, so Simulate.change drives
 // Formik's setFieldValue (and its async errors reset) — used by the errors-after-edit test.
@@ -63,29 +65,31 @@ const group = (props = {}, { withUnrelated = false } = {}) => (
 );
 
 describe("ToggleFieldGroup", () => {
-  it("is unchecked when the value is undefined and hides the body", () => {
+  it("is a '+ label' button when the value is undefined, and hides the body", () => {
     mount(group());
-    expect(checkbox().checked).toBe(false);
+    expect(isOpen()).toBe(false);
     expect(container.querySelector('[data-testid="body"]')).toBeNull();
-    expect(container.textContent).toContain("By intact mass");
+    expect(addButton().textContent).toBe("By intact mass");
   });
 
-  it("keeps a <label> element inside the .ui.checkbox (the box is drawn from label:before)", () => {
-    // Regression: passing a React node as Checkbox `label` makes semantic-ui-react
-    // skip its own <label> (createHTMLLabel), so the checkbox square vanished.
-    mount(group());
-    expect(container.querySelector(".ui.checkbox > label")).not.toBeNull();
+  it("an error at the object keeps it open, so the message shows", () => {
+    mount(group(), {
+      initialErrors: { identity: { by_intact_mass: "Required." } },
+    });
+    expect(isOpen()).toBe(true);
+    expect(container.textContent).toContain("Required.");
   });
 
-  it("popup mode: no helptext under the checkbox, one help icon in its label", () => {
+  it("popup mode: no helptext under the open title, one help icon in it", () => {
     mount(group({ help: "Measured by intact mass spectrometry" }), {
       helpMode: "popup",
+      initialValues: { identity: { by_intact_mass: {} } },
     });
     expect(container.querySelector("label.helptext")).toBeNull();
     expect(container.querySelectorAll('[aria-label^="Help"]').length).toBe(1);
   });
 
-  it("checking writes initialValue and shows the indented body", () => {
+  it("+ writes initialValue and shows the indented body", () => {
     mount(group());
     toggle();
     expect(probe()).toEqual({
@@ -96,24 +100,24 @@ describe("ToggleFieldGroup", () => {
     expect(body.closest(".mbdb-indent")).not.toBeNull();
   });
 
-  it("checking with an empty initialValue writes nothing but still opens (F2)", () => {
+  it("+ with an empty initialValue writes nothing but still opens (F2)", () => {
     mount(group({ initialValue: {} }));
     toggle();
-    // checked (via local open state) and body visible, but no `{}` written
-    expect(checkbox().checked).toBe(true);
+    // open (via local open state) and body visible, but no `{}` written
+    expect(isOpen()).toBe(true);
     expect(container.querySelector('[data-testid="body"]')).not.toBeNull();
     expect(probe()).toBeNull(); // identity is not even created
   });
 
-  it("is checked when a value exists", () => {
+  it("is open when a value exists", () => {
     mount(group(), {
       initialValues: { identity: { by_intact_mass: { deviation: "0.5" } } },
     });
-    expect(checkbox().checked).toBe(true);
+    expect(isOpen()).toBe(true);
     expect(container.querySelector('[data-testid="body"]')).not.toBeNull();
   });
 
-  it("unchecking an empty object removes it without confirmation, and empty parents are pruned", () => {
+  it("× on an empty object removes it without confirmation, and empty parents are pruned", () => {
     mount(group(), { initialValues: { identity: { by_intact_mass: {} } } });
     toggle();
     // pruning unset: `by_intact_mass` was `identity`'s only key — the object
@@ -122,7 +126,7 @@ describe("ToggleFieldGroup", () => {
     expect(document.body.querySelector(".ui.modal")).toBeNull();
   });
 
-  it("unchecking with data asks for confirmation, then removes", () => {
+  it("× with data asks for confirmation, then removes", () => {
     mount(group(), {
       initialValues: { identity: { by_intact_mass: { deviation: "0.5" } } },
     });
