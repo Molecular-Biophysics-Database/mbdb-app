@@ -253,6 +253,31 @@ describe("TableArrayField", () => {
     expect(container.querySelector("table")).not.toBeNull();
   });
 
+  it("an empty optional list is only its Add button, named by the aria-label; it opens on Add", async () => {
+    mount(
+      databases({
+        addButtonLabel: "Add database",
+        addButtonAriaLabel: "Add external database",
+      })
+    );
+    const field = container.querySelector(".field");
+    expect(field.classList.contains("mbdb-collapsed-list")).toBe(true);
+    expect(field.querySelector("label")).toBeNull();
+    expect(buttons()[0].textContent).toBe("Add external database");
+    await click(buttons()[0]);
+    const opened = container.querySelector(".field");
+    expect(opened.classList.contains("mbdb-collapsed-list")).toBe(false);
+    expect(opened.querySelector("label").textContent).toContain(
+      "External databases"
+    );
+    expect(buttons().at(-1).textContent).toBe("Add database");
+  });
+
+  it("a required empty list is not collapsed", () => {
+    mount(protocol({ minItems: 0 }));
+    expect(container.querySelector(".mbdb-collapsed-list")).toBeNull();
+  });
+
   it("adds a row with the Add button and removes rows with remove", async () => {
     mount(protocol({ minItems: 0 }));
     const add = buttons().find((b) => b.textContent.includes("Add step"));
