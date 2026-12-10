@@ -151,6 +151,16 @@ class AddToCommunityRequestType(SecondaryCommunitySubmissionRequestType):
             raise ValidationError(_("Only the PI of the community can ask to add someone else's record."))
 
 
+class RemoveFromCommunitySubmitAction(OARepoSubmitAction):
+    @override
+    def apply(self, identity, uow, *args, **kwargs):
+        # the request lists name the record and the community it leaves
+        community = self.topic.parent.communities.default
+        leaving = f" ← {community.metadata['title']}" if community else ""
+        self.request["title"] = f"{request_title(self.topic)}{leaving}"
+        super().apply(identity, uow, *args, **kwargs)
+
+
 class RemoveFromCommunityAcceptAction(OARepoAcceptAction):
     @override
     def apply(self, identity, uow, *args, **kwargs):
@@ -167,7 +177,11 @@ class RemoveFromCommunityRequestType(NonDuplicableOARepoRecordRequestType):
     @classproperty
     @override
     def available_actions(cls):
-        return {**super().available_actions, "accept": RemoveFromCommunityAcceptAction}
+        return {
+            **super().available_actions,
+            "submit": RemoveFromCommunitySubmitAction,
+            "accept": RemoveFromCommunityAcceptAction,
+        }
 
     @override
     def stateful_name(self, identity, **kwargs):

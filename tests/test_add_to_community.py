@@ -64,3 +64,21 @@ def test_remove_form_only_with_the_request(app):
     html = render(app, add_request=None, request_types=[REMOVE_REQUEST])
     assert f'data-create-url="{REMOVE_REQUEST["links"]["actions"]["create"]}"' in html
     assert "Remove from the community" in html
+
+
+@pytest.mark.parametrize(
+    ("community", "expected"), [("Lab of A", "MST: T (abc) ← Lab of A"), (None, "MST: T (abc)")]
+)
+def test_remove_from_community_names_the_record_and_the_community(monkeypatch, community, expected):
+    from oarepo_requests.actions.generic import OARepoSubmitAction
+
+    from common.requests import add_to_community
+
+    monkeypatch.setattr(add_to_community, "request_title", lambda topic: "MST: T (abc)")
+    monkeypatch.setattr(OARepoSubmitAction, "apply", lambda *args, **kwargs: None)
+    default = SimpleNamespace(metadata={"title": community}) if community else None
+    action = add_to_community.RemoveFromCommunitySubmitAction.__new__(add_to_community.RemoveFromCommunitySubmitAction)
+    action.request = {}
+    action.topic = SimpleNamespace(parent=SimpleNamespace(communities=SimpleNamespace(default=default)))
+    action.apply(None, None)
+    assert action.request["title"] == expected

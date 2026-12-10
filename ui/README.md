@@ -35,7 +35,9 @@ the template does not touch them later.
   `{en}` and `url` identifier for the field.
 - `mbdb/advanced-search` - the advanced search query builder
 - `mbdb/dashboard` - the user dashboard (My MBDB): foldable facets, empty results
-- `mbdb/requests` - request labels and badges in the dashboard
+- `mbdb/requests` - request labels and badges in the dashboard; the labels and icons of MBDB's own request
+  types (`PublishApprovedType.jsx`, registered in `invenio.cfg` on every page that shows requests), without
+  which a list shows the bare type id and a "+"
 - `mbdb/vocabularies` - vocabulary list items
 - `mbdb/communities` - the Members tab of a community for its members (the table header matching the rows),
   the settings' organizations, review policy (`ReviewPolicy`) and workflow explanation (`WorkflowInfo`)
@@ -61,4 +63,4 @@ is not implemented). Jest resolves the `@js/...` aliases from the webpack projec
 
 ---
 
-Last updated: 2026-12-09, Tim Kadlec
+Last updated: 2026-12-10, Tim Kadlec
