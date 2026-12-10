@@ -300,6 +300,40 @@ label.helptext.mbdb-field-help-under-label {
 // back to back with no gap (FundingReferences.jsx).
 .ui.form .mbdb-funding-field .ui.labeled.icon.button {
   margin-right: 0.5rem;
+  // the size of the other Add buttons ("Add contributor")
+  font-size: 0.92857143rem;
+}
+// The grants dressed like the summary tables above them (persons,
+// publication): one bordered box, a line between grants, Edit then a basic
+// Remove, as the tables' Edit and ×.
+.ui.form .mbdb-funding-field .ui.list:not(:empty) {
+  margin: 0 0 1em;
+  padding: 0;
+  border: 1px solid rgba(34, 36, 38, 0.15);
+  border-radius: 0.28571429rem;
+}
+.ui.form .mbdb-funding-field .ui.list > .item {
+  padding: 0.6em 0.8em;
+}
+.ui.form .mbdb-funding-field .ui.list > .item + .item {
+  border-top: 1px solid rgba(34, 36, 38, 0.1);
+}
+.ui.form .mbdb-funding-field .ui.list > .item > .right.floated.content {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 0.25em;
+}
+.ui.form .mbdb-funding-field .ui.list > .item .ui.button {
+  margin: 0;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.6);
+  font-weight: normal;
+  box-shadow: 0 0 0 1px rgba(34, 36, 38, 0.15) inset;
+}
+.ui.form .mbdb-funding-field .ui.list > .item .ui.button:hover {
+  background: #fff;
+  color: rgba(0, 0, 0, 0.8);
+  box-shadow: 0 0 0 1px rgba(34, 36, 38, 0.35) inset;
 }
 
 // The unit picker of ValueUnitField is a plain (label) dropdown, which Semantic

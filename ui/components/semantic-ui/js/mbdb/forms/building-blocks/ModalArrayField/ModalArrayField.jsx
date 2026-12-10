@@ -86,6 +86,7 @@ export const ModalArrayField = ({
   duplicate,
   initialValue = {},
   withIds = false,
+  showHeader = true,
   renderForm,
   detailGroups,
   detailProps,
@@ -401,17 +402,19 @@ export const ModalArrayField = ({
           <p className="mbdb-muted-text">No items yet</p>
         ) : (
           <Table compact>
-            <Table.Header>
-              <Table.Row>
-                <Table.HeaderCell />
-                {columns.map((column) => (
-                  <Table.HeaderCell key={column.label}>
-                    {column.label}
-                  </Table.HeaderCell>
-                ))}
-                <Table.HeaderCell />
-              </Table.Row>
-            </Table.Header>
+            {showHeader && (
+              <Table.Header>
+                <Table.Row>
+                  <Table.HeaderCell />
+                  {columns.map((column) => (
+                    <Table.HeaderCell key={column.label}>
+                      {column.label}
+                    </Table.HeaderCell>
+                  ))}
+                  <Table.HeaderCell />
+                </Table.Row>
+              </Table.Header>
+            )}
             <Table.Body>
               {items.map((value, index) => {
                 const itemPath = `${fieldPath}.${index}`;
@@ -579,6 +582,8 @@ ModalArrayField.propTypes = {
   duplicate: PropTypes.func,
   initialValue: PropTypes.object,
   withIds: PropTypes.bool,
+  // false drops the column headers (rows that read by themselves, e.g. names)
+  showHeader: PropTypes.bool,
   renderForm: PropTypes.func.isRequired,
   detailGroups: PropTypes.oneOfType([
     PropTypes.arrayOf(
