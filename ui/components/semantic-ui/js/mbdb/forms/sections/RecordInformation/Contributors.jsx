@@ -18,6 +18,8 @@ export const Contributors = () => (
       { label: "Given name", value: (v) => v?.given_name ?? "" },
       { label: "Family name", value: (v) => v?.family_name ?? "" },
     ]}
+    // names read by themselves, like the Depositor and Principal contact rows
+    showHeader={false}
     detailGroups={PERSON_GROUPS}
     renderForm={(itemPath) => <PersonForm fieldPath={itemPath} />}
   />
