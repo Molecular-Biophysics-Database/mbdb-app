@@ -6,3 +6,4 @@
 .invenio.private
 celerybeat-schedule*
 output.log
+.env
