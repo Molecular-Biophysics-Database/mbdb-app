@@ -84,7 +84,8 @@ python3 common/samples/convert_production.py <production export.json> [output.js
 
 It needs internet (funder ROR ids are looked up on api.ror.org). Read the `WARNING:` lines; if a funder name has
 no exact ROR match, the script stops: find the funder on https://ror.org and add it to `KNOWN_FUNDERS`.
-Do not commit production exports here.
+Do not commit production exports here. The bulk migration (a whole rdm-12 database, with DOIs, owners and files)
+uses this parser through `scripts/migration`, see [scripts/migration/README.md](../../scripts/migration/README.md).
 
 What the parser has to do (at least):
 
@@ -120,4 +121,4 @@ Open points:
 
 ---
 
-Last updated: 2026-12-06, Tim Kadlec
+Last updated: 2026-12-09, Tim Kadlec

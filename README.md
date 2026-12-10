@@ -140,7 +140,8 @@ metadata by `common/datacite.py`.
 - `templates` - overrides of the InvenioRDM templates, see [templates/README.md](templates/README.md)
 - `assets`, `static` - Semantic-UI theme and static images
 - `app_data` - vocabularies loaded on setup, see [app_data/README.md](app_data/README.md)
-- `scripts` - administration scripts (`setup_roles.py`)
+- `scripts` - administration scripts (`setup_roles.py`); `scripts/migration` - import of rdm-12 data (database dump
+  -> bundle in S3 -> Kubernetes Job), see [scripts/migration/README.md](scripts/migration/README.md)
 - `docker` - docker-compose of the local services, development certificate, uwsgi config,
   `Dockerfile.production` (the server image, see below)
 - `i18n`, `translations`, `oarepo.yaml` - translations (`./run.sh translations`)
