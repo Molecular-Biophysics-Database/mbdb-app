@@ -41,6 +41,7 @@ const Row = ({
   expandToggle,
   rowHint,
   showIndex,
+  rowLabel,
   colSpan,
 }) => {
   const row = deserialize(storedItem);
@@ -77,7 +78,13 @@ const Row = ({
   return (
     <>
       <Table.Row className={openClass}>
-        {showIndex && <Table.Cell collapsing>{index + 1}</Table.Cell>}
+        {showIndex && (
+          <Table.Cell collapsing>
+            {/* stacked on a phone the bare number says nothing: name it */}
+            {rowLabel && <span className="mbdb-mobile-only">{rowLabel} </span>}
+            {index + 1}
+          </Table.Cell>
+        )}
         {columns.map((column) => (
           <Table.Cell key={column.field}>
             {column.render ? (
@@ -152,6 +159,7 @@ Row.propTypes = {
   expandToggle: PropTypes.func,
   rowHint: PropTypes.func,
   showIndex: PropTypes.bool,
+  rowLabel: PropTypes.string,
   colSpan: PropTypes.number.isRequired,
 };
 
@@ -169,6 +177,7 @@ const TableArrayFieldInner = ({
   expandToggle,
   rowHint,
   showIndex,
+  rowLabel,
   collapsed,
 }) => {
   const { values, setFieldValue } = useFormikContext();
@@ -276,6 +285,7 @@ const TableArrayFieldInner = ({
                   expandToggle={expandToggle}
                   rowHint={rowHint}
                   showIndex={showIndex}
+                  rowLabel={rowLabel}
                   colSpan={colSpan}
                 />
               );
@@ -321,6 +331,7 @@ TableArrayFieldInner.propTypes = {
   rowHint: PropTypes.func,
   // false hides the leading `#` column (default true)
   showIndex: PropTypes.bool,
+  rowLabel: PropTypes.string,
   collapsed: PropTypes.bool,
 };
 
@@ -340,6 +351,7 @@ export const TableArrayField = ({
   expandToggle,
   rowHint,
   showIndex = true,
+  rowLabel,
 }) => (
   <FieldArray
     name={fieldPath}
@@ -366,6 +378,7 @@ export const TableArrayField = ({
             expandToggle={expandToggle}
             rowHint={rowHint}
             showIndex={showIndex}
+            rowLabel={rowLabel}
             collapsed={collapsed}
           />
         )}
@@ -457,4 +470,6 @@ TableArrayField.propTypes = {
   // false hides the leading `#` column (default true); a plain list is never
   // referred to by number (e.g. StringTableField)
   showIndex: PropTypes.bool,
+  // a phone shows it before the row number ("Injection parameter 1")
+  rowLabel: PropTypes.string,
 };
