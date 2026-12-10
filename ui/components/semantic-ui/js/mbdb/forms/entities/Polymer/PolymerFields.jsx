@@ -35,7 +35,11 @@ export const PolymerFields = ({ fieldPath }) => (
           options={EXPRESSION_SOURCE_TYPES}
         />
       </FieldRow>
-      <TextField fieldPath={`${fieldPath}.variant`} />
+      {/* paired to save a row */}
+      <FieldRow widths="equal">
+        <TextField fieldPath={`${fieldPath}.variant`} />
+        <MolecularWeight fieldPath={`${fieldPath}.molecular_weight`} />
+      </FieldRow>
     </FieldGroup>
     <Sequence fieldPath={`${fieldPath}.sequence`} />
     <FieldGroup title="Origin">
@@ -44,7 +48,6 @@ export const PolymerFields = ({ fieldPath }) => (
         <OrganismField fieldPath={`${fieldPath}.expression_organism`} />
       </Form.Group>
     </FieldGroup>
-    <MolecularWeight fieldPath={`${fieldPath}.molecular_weight`} />
     <ExternalDatabases fieldPath={`${fieldPath}.external_databases`} />
     <StringTableField
       fieldPath={`${fieldPath}.additional_specifications`}
