@@ -21,7 +21,10 @@ export const storedOrcidBoxes = (identifiers) => {
       )
     : undefined;
   const digits = stored
-    ? stored.slice(ORCID_PREFIX.length).replace(/[^0-9]/g, "")
+    ? stored
+        .slice(ORCID_PREFIX.length)
+        .toUpperCase()
+        .replace(/[^0-9X]/g, "")
     : "";
   return Array.from(
     { length: ORCID_LENGTH },

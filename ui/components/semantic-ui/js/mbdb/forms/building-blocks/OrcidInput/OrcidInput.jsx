@@ -8,7 +8,8 @@ import { Input } from "mbdb-semantic-ui-react";
 // digit typed into a middle box keeps its position. Typing, pasting and
 // keyboard navigation (arrows, backspace) behave like one input. On paste
 // anything but digits is dropped, so pasting a full "https://orcid.org/
-// 0000-…-0007" URL fills the boxes too. The styles are one LESS block
+// 0000-…-0007" URL fills the boxes too. The last box is the ISO 7064
+// checksum, which can also be "X" (0000-0002-0953-491X). The styles are one LESS block
 // (custom-components.less, .mbdb-orcid). Ported from mbdb-app-rdm-12's
 // OrcidInput: each group is one joined segment of boxes, as there.
 export const OrcidInput = ({ value, onChange, length = 16, groupSize = 4 }) => {
@@ -17,10 +18,11 @@ export const OrcidInput = ({ value, onChange, length = 16, groupSize = 4 }) => {
   const digits = Array.from({ length }, (_, index) => value?.[index] ?? "");
 
   const handleChange = (input, index) => {
-    // One digit at a time; anything else (letters, a second digit) is ignored
-    if (!/^\d?$/.test(input)) return;
+    // One digit at a time (the checksum box also takes X); anything else is ignored
+    const char = input.toUpperCase();
+    if (!(index === length - 1 ? /^[\dX]?$/ : /^\d?$/).test(char)) return;
     const next = [...digits];
-    next[index] = input;
+    next[index] = char;
     onChange(next);
     if (input !== "" && index < length - 1)
       inputRefs.current[index + 1]?.focus();
@@ -44,7 +46,10 @@ export const OrcidInput = ({ value, onChange, length = 16, groupSize = 4 }) => {
   const handlePaste = (e) => {
     e.preventDefault();
     const pasted = (e.clipboardData.getData("text") ?? "")
-      .replace(/[^0-9]/g, "")
+      .toUpperCase()
+      .replace(/[^0-9X]/g, "")
+      // X only as the final checksum character
+      .replace(/X(?=.)/g, "")
       .slice(0, length);
     const next = Array.from({ length }, (_, index) => pasted[index] ?? "");
     onChange(next);
@@ -67,7 +72,9 @@ export const OrcidInput = ({ value, onChange, length = 16, groupSize = 4 }) => {
                     className="mbdb-orcid-box"
                     type="text"
                     maxLength={1}
-                    inputMode="numeric"
+                    inputMode={
+                      overallIndex === length - 1 ? "text" : "numeric"
+                    }
                     value={digits[overallIndex]}
                     onChange={(e, { value: input }) =>
                       handleChange(input, overallIndex)
