@@ -2,6 +2,7 @@ import React from "react";
 import { getIn, useFormikContext } from "formik";
 import {
   DiscriminatorField,
+  FieldGroup,
   NumberField,
   TableArrayField,
   ValueUnitField,
@@ -15,11 +16,12 @@ import {
 const injectionParameters = `${INJECTION_MODE_PATH}.injection_parameters`;
 
 // Single injection or titration: the type decides which fields follow (a polymorphic Injection_mode).
-const InjectionModeSectionComponent = () => {
+// Part of the Instrument tab, as in rdm-12 (method specific parameters).
+export const InjectionModeFields = () => {
   const { values } = useFormikContext();
   const type = getIn(values, `${INJECTION_MODE_PATH}.type`);
   return (
-    <>
+    <FieldGroup fieldPath={INJECTION_MODE_PATH} divided>
       <DiscriminatorField
         objectPath={INJECTION_MODE_PATH}
         field="type"
@@ -64,13 +66,6 @@ const InjectionModeSectionComponent = () => {
           />
         </>
       )}
-    </>
+    </FieldGroup>
   );
-};
-
-export const InjectionModeSection = {
-  key: "injection-mode",
-  label: "Injection mode",
-  component: InjectionModeSectionComponent,
-  includesPaths: [INJECTION_MODE_PATH],
 };

@@ -37,7 +37,6 @@ import { MstFileApiClient } from "@js/mst/forms/sections/newFile";
 import { dataAnalysisSection } from "@js/mst/forms/sections/DataAnalysis";
 import { InstrumentSection } from "./sections/Instrument";
 import { ANALYSIS_TYPES } from "./sections/constants";
-import { InjectionModeSection } from "./sections/InjectionMode";
 import { MeasurementsSection } from "./sections/Measurements";
 
 const { rootEl, config, ...rest } = parseFormAppConfig();
@@ -77,7 +76,6 @@ const sections = [
   ChemicalEnvironmentsSection,
   FilesSection,
   InstrumentSection,
-  InjectionModeSection,
   MeasurementsSection,
   ResultsSection,
   dataAnalysisSection({ withTimeWindow: false, analysisTypes: ANALYSIS_TYPES }),
