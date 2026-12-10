@@ -438,6 +438,27 @@ button.mbdb-link.mbdb-error-text {
   display: inline-block;
   margin-right: 0.5rem;
 }
+// a row (or a whole table) the user just added eases in instead of popping up
+@keyframes mbdb-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ui.table tr.mbdb-row-added,
+.ui.table.mbdb-table-added {
+  animation: mbdb-slide-in 0.2s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui.table tr.mbdb-row-added,
+  .ui.table.mbdb-table-added {
+    animation: none;
+  }
+}
 // text only a phone shows (a stacked table's row name before its number)
 .mbdb-mobile-only {
   display: none;

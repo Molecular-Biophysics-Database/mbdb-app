@@ -43,6 +43,7 @@ const Row = ({
   showIndex,
   rowLabel,
   colSpan,
+  added,
 }) => {
   const row = deserialize(storedItem);
   // The open state is derived on every render — an explicit user toggle
@@ -71,13 +72,17 @@ const Row = ({
   // row (2026-10-04, lead's request: a two-tone pair stays readable when every
   // pair is open).
   const openClass = isOpen ? "mbdb-row-open" : undefined;
+  // a row the user just added slides in (rows there on open do not)
+  const rowClass =
+    [openClass, added && "mbdb-row-added"].filter(Boolean).join(" ") ||
+    undefined;
 
   const setCell = (column, cellValue) =>
     onRowChange({ ...row, [column.field]: cellValue });
 
   return (
     <>
-      <Table.Row className={openClass}>
+      <Table.Row className={rowClass}>
         {showIndex && (
           <Table.Cell collapsing>
             {/* stacked on a phone the bare number says nothing: name it */}
@@ -161,6 +166,7 @@ Row.propTypes = {
   showIndex: PropTypes.bool,
   rowLabel: PropTypes.string,
   colSpan: PropTypes.number.isRequired,
+  added: PropTypes.bool,
 };
 
 const TableArrayFieldInner = ({
@@ -200,6 +206,8 @@ const TableArrayFieldInner = ({
   // serve VIRTUAL minItems rows (rowCount > items.length), and the hook's
   // shrink-to-items truncation would drop those virtual-row keys.
   const keysRef = useRef([]);
+  // keys of the rows added by Add in this mount (for their entry animation)
+  const addedRef = useRef(new Set());
   while (keysRef.current.length < rowCount) keysRef.current.push(randomUUID());
   // Only the user's explicit toggles are state; errors decide the rest
   const [toggles, setToggles] = useState({});
@@ -236,7 +244,9 @@ const TableArrayFieldInner = ({
   // push it unchanged — deserialize() maps it to the row shape at render
   const addRow = () => {
     arrayHelpers.push(defaultNewValue);
-    keysRef.current.push(randomUUID());
+    const key = randomUUID();
+    keysRef.current.push(key);
+    addedRef.current.add(key);
   };
 
   const toggleExpand = (key, current) =>
@@ -251,7 +261,16 @@ const TableArrayFieldInner = ({
       {/* an empty table (no rows, not even required ones) is not shown: its
           header appears with the first Add */}
       {rowCount > 0 && (
-        <Table compact celled>
+        <Table
+          compact
+          celled
+          // a table that appears with its first added row slides in whole
+          className={
+            addedRef.current.has(keysRef.current[0])
+              ? "mbdb-table-added"
+              : undefined
+          }
+        >
           <HeaderRow
             fieldPath={fieldPath}
             columns={columns}
@@ -287,6 +306,7 @@ const TableArrayFieldInner = ({
                   showIndex={showIndex}
                   rowLabel={rowLabel}
                   colSpan={colSpan}
+                  added={addedRef.current.has(key)}
                 />
               );
             })}
@@ -407,7 +427,7 @@ const FieldBox = ({ fieldPath, label, help, required, minItems, children }) => {
   // NO error prop on Form.Field: .field.error would colour EVERY input of the
   // table red (cells mark themselves). The header label carries the state.
   // One tree for both states, so the table is not remounted on the first Add
-  // (it keeps its rows' keys and focus).
+  // (it keeps its rows' keys, and so the row's entry animation, and focus).
   return (
     <Form.Field
       required={data.required}
