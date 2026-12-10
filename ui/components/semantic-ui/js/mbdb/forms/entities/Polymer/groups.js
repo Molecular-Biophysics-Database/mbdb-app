@@ -12,7 +12,12 @@ import { MODIFICATION_ITEM_SPEC } from "@js/mbdb/forms/shared/Modifications";
 export const POLYMER_GROUPS = [
   {
     title: "Identification",
-    fields: ["polymer_type", "expression_source_type", "variant"],
+    fields: [
+      "polymer_type",
+      "expression_source_type",
+      "variant",
+      "molecular_weight",
+    ],
   },
   { title: "Sequence", fields: ["sequence"] },
   {
@@ -22,7 +27,6 @@ export const POLYMER_GROUPS = [
       { field: "expression_organism", vocabulary: "organisms" },
     ],
   },
-  { title: "Molecular weight", fields: ["molecular_weight"] },
   { title: "External databases", fields: ["external_databases"] },
   { title: "Additional specifications", fields: ["additional_specifications"] },
   {
