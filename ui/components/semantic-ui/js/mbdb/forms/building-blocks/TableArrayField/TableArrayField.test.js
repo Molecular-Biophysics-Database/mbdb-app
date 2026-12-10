@@ -282,6 +282,22 @@ describe("TableArrayField", () => {
     expect(cell.textContent).toBe("Step 1");
   });
 
+  it("only rows added by Add (and a table they open) get the entry animation", async () => {
+    mount(protocol({ minItems: 0, required: false }));
+    await click(buttons().find((b) => b.textContent.includes("Add step")));
+    expect(container.querySelector("table.mbdb-table-added")).not.toBeNull();
+    expect(container.querySelectorAll("tr.mbdb-row-added")).toHaveLength(1);
+    // rows already there when the form opens do not animate
+    ReactDOM.unmountComponentAtNode(container);
+    render(
+      tree(protocol(), {
+        initialValues: { steps: [{ name: "a", description: "b" }] },
+      })
+    );
+    expect(container.querySelector(".mbdb-table-added")).toBeNull();
+    expect(container.querySelector(".mbdb-row-added")).toBeNull();
+  });
+
   it("a required empty list is not collapsed", () => {
     mount(protocol({ minItems: 0 }));
     expect(container.querySelector(".mbdb-collapsed-list")).toBeNull();
