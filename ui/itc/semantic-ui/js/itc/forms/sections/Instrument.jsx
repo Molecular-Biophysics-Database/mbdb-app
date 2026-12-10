@@ -6,6 +6,7 @@ import {
   TEMPERATURE_UNITS,
   ValueUnitField,
 } from "@js/mbdb/forms";
+import { InjectionModeFields } from "./InjectionMode";
 import {
   FEEDBACK_MODES,
   INSTRUMENT_PATH,
@@ -25,6 +26,7 @@ const SETTINGS = [
   "reference_power",
   "stirring_speed",
   "feedback_mode",
+  "injection_mode",
 ].map((field) => `${METHOD_PATH}.${field}`);
 
 const InstrumentSectionComponent = () => (
@@ -60,6 +62,7 @@ const InstrumentSectionComponent = () => (
         options={FEEDBACK_MODES}
       />
     </FieldRow>
+    <InjectionModeFields />
   </>
 );
 

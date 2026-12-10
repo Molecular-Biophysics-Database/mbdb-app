@@ -9,7 +9,7 @@ import {
 } from "@js/mbdb/forms/building-blocks/testUtils";
 import { dataAnalysisSection } from "@js/mst/forms/sections/DataAnalysis";
 import { ANALYSIS_TYPES } from "./constants";
-import { InjectionModeSection } from "./InjectionMode";
+import { InjectionModeFields } from "./InjectionMode";
 import { InstrumentSection, isItcInstrument } from "./Instrument";
 import { MeasurementsSection } from "./Measurements";
 
@@ -108,21 +108,21 @@ const values = () =>
   [...container.querySelectorAll("input")].map((e) => e.value);
 
 it("Injection mode shows the titration, not the single injection volume", () => {
-  const Section = InjectionModeSection.component;
-  container = renderInForm(<Section />, { initialValues: record() });
+  container = renderInForm(<InjectionModeFields />, {
+    initialValues: record(),
+  });
   expect(input("number_injections").value).toBe("25");
   // 1 x 0.4 ml, then 24 x 0.5 ml
   expect(values()).toEqual(["25", "1", "0.4", "24", "0.5"]);
 });
 
 it("Injection mode shows the volume of a single injection", () => {
-  const Section = InjectionModeSection.component;
   const single = record();
   single.metadata.method_specific_parameters.injection_mode = {
     type: "Single injection",
     volume: { value: 2, unit: "µl" },
   };
-  container = renderInForm(<Section />, { initialValues: single });
+  container = renderInForm(<InjectionModeFields />, { initialValues: single });
   expect(input("number_injections")).toBeNull();
   expect(values()).toEqual(["2"]);
 });
@@ -132,6 +132,7 @@ it("Instrument renders the cell settings", () => {
   container = renderInForm(<Section />, { initialValues: record() });
   expect(container.textContent).toContain("Reference power");
   expect(container.textContent).toContain("Feedback mode");
+  expect(container.textContent).toContain("Injection mode");
 });
 
 it("offers ITC instruments and those without a technique", () => {
