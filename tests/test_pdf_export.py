@@ -13,7 +13,7 @@ import pytest
 from flask import Flask, request
 from jinja2 import Environment, FileSystemLoader
 
-from common.pdf import PdfExportMixin, static_file_fetcher
+from common.pdf import PdfExportMixin, downloaded_json, static_file_fetcher
 from ui.bli import BliUIResource
 from ui.itc import ItcUIResource
 from ui.mp import MpUIResource
@@ -66,15 +66,34 @@ class Resource(PdfExportMixin, Base):
     def record_pdf(self):  # stands for the decorated PDF view
         return "pdf"
 
+    def record_json(self):  # stands for the decorated JSON view
+        return "json"
+
 
 @pytest.mark.parametrize(
     ("export_format", "expected"),
-    [("pdf", "pdf"), ("PDF", "pdf"), ("json", "oarepo-ui export"), ("datacite", "oarepo-ui export")],
+    [("pdf", "pdf"), ("PDF", "pdf"), ("json", "json"), ("datacite", "oarepo-ui export")],
 )
 def test_pdf_goes_to_the_pdf_view_other_formats_to_oarepo_ui(export_format, expected):
     with Flask(__name__).test_request_context(f"/mst/abc/export/{export_format}"):
         request.view_args = {"pid_value": "abc", "export_format": export_format}
         assert Resource().record_export() == expected
+
+
+def test_downloaded_json_keeps_the_depositors_file_metadata_only():
+    entry = {
+        "id": "71a3", "checksum": "md5:20af", "ext": "png", "size": 778002, "mimetype": "image/png",
+        "storage_class": "L", "key": "a.png", "access": {"hidden": False},
+        "metadata": {"width": 1919, "height": 1125, "context": "Raw measurement data", "description": "x"},
+    }
+    record = {"id": "abc", "files": {"enabled": True, "order": [], "count": 2, "total_bytes": 778003, "entries": {
+        "a.png": entry, "h.txt": {"size": 1, "access": {"hidden": True}},
+    }}}
+    assert downloaded_json(record)["files"] == {"count": 2, "total_bytes": 778003, "entries": {"a.png": {
+        "checksum": "md5:20af", "size": 778002, "mimetype": "image/png",
+        "metadata": {"context": "Raw measurement data", "description": "x"},
+    }}}
+    assert downloaded_json({"id": "abc"}) == {"id": "abc"}
 
 
 # --- the record header's buttons ----------------------------------------------------------------------------

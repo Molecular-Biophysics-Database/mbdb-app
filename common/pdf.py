@@ -12,6 +12,7 @@ from flask import Response, current_app, request, url_for
 from oarepo_ui.proxies import current_oarepo_ui
 from oarepo_ui.resources.decorators import pass_query_args, pass_record_or_draft, pass_route_args
 from oarepo_ui.templating.data import FieldData
+from oarepo_runtime.api import ExportEngine, ExportRepresentation
 
 from common.datacite import iso690_citation
 
@@ -37,13 +38,54 @@ def static_file_fetcher():
     return StaticFileFetcher(allowed_protocols={"data", "file"})
 
 
+# written by Invenio's image and zip processors, not by the depositor
+INVENIO_FILE_METADATA = ("width", "height", "zip_toc_position")
+
+
+def downloaded_json(record):
+    """The record as the record page's "JSON" download: each file with its checksum, size, mimetype and the
+    depositor's metadata, without Invenio's internals (ids, storage class, order...). Hidden files are left out.
+    The REST API's application/json stays complete (the same serializer serves it, and RO-Crate reads its entries)."""
+    files = record.get("files")
+    if files:
+        record["files"] = {
+            "count": files.get("count"),
+            "total_bytes": files.get("total_bytes"),
+            "entries": {
+                key: {
+                    **{name: entry[name] for name in ("checksum", "size", "mimetype") if name in entry},
+                    "metadata": {
+                        k: v for k, v in (entry.get("metadata") or {}).items() if k not in INVENIO_FILE_METADATA
+                    },
+                }
+                for key, entry in (files.get("entries") or {}).items()
+                if not (entry.get("access") or {}).get("hidden")
+            },
+        }
+    return record
+
+
 class PdfExportMixin:
-    """/<model>/<id>/export/pdf: the record as a PDF; other formats stay oarepo-ui's exports."""
+    """/<model>/<id>/export/pdf: the record as a PDF; /export/json: downloaded_json; other formats stay
+    oarepo-ui's exports."""
 
     def record_export(self, *args, **kwargs):
-        if (request.view_args or {}).get("export_format", "").lower() == "pdf":
+        export_format = (request.view_args or {}).get("export_format", "").lower()
+        if export_format == "pdf":
             return self.record_pdf()
+        if export_format == "json":
+            return self.record_json()
         return super().record_export(*args, **kwargs)
+
+    @pass_route_args("view", "record_export")
+    @pass_query_args("record_detail")
+    @pass_record_or_draft(expand=True)
+    def record_json(self, record, **kwargs):
+        return ExportEngine.export(
+            record_dict=downloaded_json(record.to_dict()),
+            representation=ExportRepresentation.RESPONSE,
+            export_code="json",
+        )
 
     @pass_route_args("view", "record_export")
     @pass_query_args("record_detail")
