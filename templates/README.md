@@ -72,7 +72,8 @@ See the official docs: [Customize templates](https://inveniordm.docs.cern.ch/ope
 - **semantic-ui/mbdb_record_detail/**  
   The record page of every method, written once: `page.html` (the frame; each method's
   `<method>/record_detail.html` only extends it, oarepo-ui looks for that path), `main.html` (header, notices,
-  record information, the simplified and detailed views, files), `files.html` and `publish_approved.html`.
+  record information, the simplified and detailed views, files), `files.html` (each file titled by its context, with
+  all its other metadata and a download button) and `publish_approved.html`.
   A method has only its own `<method>/record_detail/measurements.html` (simplified view) and `detailed.html`,
   included by `model_name`.
 
@@ -110,4 +111,4 @@ See the official docs: [Customize templates](https://inveniordm.docs.cern.ch/ope
 
 ---
 
-Last updated: 2026-12-06, Tim Kadlec
+Last updated: 2026-12-16, Tim Kadlec

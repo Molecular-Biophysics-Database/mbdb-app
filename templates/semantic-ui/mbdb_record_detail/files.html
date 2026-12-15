@@ -1,4 +1,4 @@
-{# the files as in mbdb-app-rdm-12: a download button per file under its context and description #}
+{# the files as in mbdb-app-rdm-12: a download button per file under its context and all its other metadata #}
 {%- set completed = files | order_entries | selectattr("status", "equalto", "completed") | list if files else [] %}
 <Section title={{ ("File (%d)" if completed | length == 1 else "Files (%d)") | format(completed | length) }}>
   {% if completed %}
@@ -10,8 +10,9 @@
     {% for file in completed %}
     {% set url = url_for("invenio_app_rdm_records.record_file_download", pid_value=record_ui["id"], filename=file.key, download=1, preview=1 if is_preview else None) %}
     <SubSection title={{ (file.metadata or {}).context or file.key }}>
-      {% if (file.metadata or {}).description %}<p class="mbdb-file-description">{{ file.metadata.description }}</p>{% endif %}
-      <a role="button" class="ui button" href="{{ url }}">{{ _("Download") }} {{ file.key }}</a>
+      {# context is the title; width, height and zip_toc_position are written by Invenio's processors #}
+      <DetailedFields data={{ file.metadata or {} }} skip={{ ["context", "width", "height", "zip_toc_position"] }} />
+      <a role="button" class="ui button mbdb-file-download" href="{{ url }}">{{ _("Download") }} {{ file.key }}</a>
     </SubSection>
     {% endfor %}
   </div>
