@@ -25,7 +25,12 @@ from common.requests.draft_requests import DraftRequestsComponent
 from common.workflows.community import CommunityDraftComponent
 
 from .facets import facet_customizations
-from .mst.files import FileMetadataComponent, FileMetadataServiceMixin, MstFileServiceConfigMixin
+from .mst.files import (
+    FileMetadataComponent,
+    FileMetadataServiceMixin,
+    MstFileServiceConfigMixin,
+    RecordFilesSchemaMixin,
+)
 from .synthetic import SYNTHETIC_METADATA_CUSTOMIZATIONS
 from .text_search import TEXT_SEARCH_CUSTOMIZATIONS, TEXT_SEARCH_TYPES
 
@@ -55,6 +60,7 @@ def method_model(code, description, facets, model_file, *, version):
             PrependMixin("FileServiceConfig", MstFileServiceConfigMixin),
             PrependMixin("DraftFileServiceConfig", MstFileServiceConfigMixin),
             PrependMixin("RecordService", FileMetadataServiceMixin),
+            PrependMixin("RecordSchema", RecordFilesSchemaMixin),
             # oarepo-model leaves drafts on RDM's shared "records-drafts" queue, whose consumer resolves ids
             # against RDM's draft table, so a bulk reindex (`run.sh index rebuild`) dropped every method draft
             PrependMixin(

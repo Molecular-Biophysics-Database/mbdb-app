@@ -135,7 +135,12 @@ a draft (`?preview=1`) only who may preview the draft, e.g. its owner.
   `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib`.
 - Images are read from the static folder, never over HTTP (the server would wait for itself).
 - The PDF template must not use CSS grid for the nested name/value lists: WeasyPrint takes minutes on them.
-- Tests: `tests/test_pdf_export.py` (wiring, the image fetcher's limits, the header buttons, rendering speed).
+- The same mixin serves the JSON download (`/export/json`, `downloaded_json`): each file only with its checksum,
+  size, mimetype and the depositor's metadata (context, description...), without Invenio's internals (ids,
+  storage class, order, width/height) and hidden files. The REST API's `application/json` is the same
+  serializer and stays complete (RO-Crate reads its file entries).
+- Tests: `tests/test_pdf_export.py` (wiring, the image fetcher's limits, the header buttons, rendering speed,
+  the JSON download's files).
 
 ### RO-Crate export (administrators)
 
@@ -150,4 +155,4 @@ Tests: `tests/test_rocrate_export.py`.
 
 ---
 
-Last updated: 2026-12-09, Tim Kadlec
+Last updated: 2026-12-16, Tim Kadlec

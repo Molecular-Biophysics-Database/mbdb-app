@@ -38,6 +38,8 @@ and the names not refreshed. Switch back once oarepo supports it.
 Exports the model (`<model-name>_model`); `invenio.cfg` registers it with `<model-name>_model.register()`.
 
 `mst/files.py` - metadata of the uploaded files and its validation (required fields), shared by all methods.
+`RecordFilesSchemaMixin` puts all of a file's metadata into the serialized record's `files.entries` (RDM's
+schema kept only width, height, page...).
 
 ## Shared files
 ### `method.py`
@@ -105,4 +107,4 @@ files, kept as the source of the port. They are not used by any registered model
 
 ---
 
-Last updated: 2026-12-09, Tim Kadlec
+Last updated: 2026-12-16, Tim Kadlec

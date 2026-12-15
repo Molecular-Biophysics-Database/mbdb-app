@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import marshmallow as ma
 from invenio_i18n import gettext as _
+from invenio_rdm_records.services.schemas.files import FileSchema as RDMFileSchema
+from invenio_rdm_records.services.schemas.files import FilesSchema as RDMFilesSchema
 from invenio_records_resources.services.files.components import FileServiceComponent
 from invenio_records_resources.services.files.schema import FileSchema
 from invenio_records_resources.services.uow import RecordIndexOp
@@ -16,6 +18,7 @@ from invenio_records_resources.services.records.components import ServiceCompone
 from oarepo_ui.resources.components import UIResourceComponent
 from marshmallow import fields as ma_fields
 from marshmallow.validate import OneOf
+from marshmallow_utils.fields import NestedAttribute, SanitizedUnicode
 from oarepo_runtime import current_runtime
 
 
@@ -75,6 +78,21 @@ class FileMetadataFormComponent(UIResourceComponent):
 class MstFileSchema(FileSchema):
     # sent by the deposit form together with the file
     metadata = ma_fields.Nested(MstFileMetadataSchema, required=True)
+
+
+class _RecordFileSchema(RDMFileSchema):
+    # RDM's keeps only width, height, page...: the user's context, description... were missing from the record
+    metadata = ma_fields.Dict()
+
+
+class _RecordFilesSchema(RDMFilesSchema):
+    entries = ma_fields.Dict(keys=SanitizedUnicode(), values=NestedAttribute(_RecordFileSchema), dump_only=True)
+
+
+class RecordFilesSchemaMixin(ma.Schema):
+    """`files.entries` of the serialized record (API, JSON export) with all of each file's metadata."""
+
+    files = NestedAttribute(_RecordFilesSchema)
 
 
 class ReindexOnFileChangeComponent(FileServiceComponent):
