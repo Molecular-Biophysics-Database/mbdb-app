@@ -8,7 +8,6 @@ import {
   Form,
   HelpLabel,
   Icon,
-  Label,
   Table,
   useReviewMode,
 } from "mbdb-semantic-ui-react";
@@ -106,13 +105,8 @@ export const ModalObjectField = ({
         {data.helpText && <FieldHelp help={data.helpText} />}
         {!present ? (
           <>
-            {data.required && (
-              <div>
-                <Label color="red" size="small">
-                  Not filled in
-                </Label>
-              </div>
-            )}
+            {/* muted, as ModalArrayField's "No items yet"; the asterisk marks it required */}
+            {data.required && <p className="mbdb-muted-text">Not filled in</p>}
             {!reviewMode && (
               <Button
                 type="button"
