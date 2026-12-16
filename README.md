@@ -4,7 +4,7 @@ Molecular Biophysics Database (MBDB) collects raw data produced in experiments w
 biological material or other material, using molecular biophysics methods, such as Microscale Thermophoresis (MST),
 Biolayer interferometry (BLI), Mass photometry (MP) and others.
 
-This branch (`rdm-14`) is MBDB on InvenioRDM 14 / OARepo 14 (`oarepo[s3,rdm]>=14`, `oarepo-app>=8`).
+This branch (`rdm-14`) is MBDB on InvenioRDM 14 / OARepo 14 (`oarepo[s3,rdm]>=14`, `oarepo-app>=8.3.3`, the release that drops the vulnerable `orjson`).
 The previous version, on InvenioRDM 12, lives in the `rdm-12` branch.
 
 ## Funding
@@ -253,4 +253,4 @@ To get drafts with realistic data use `common/samples/upload_data.py` (see [comm
 
 ---
 
-Last updated: 2026-12-09, Tim Kadlec
+Last updated: 2026-12-11, Tim Kadlec

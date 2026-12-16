@@ -115,11 +115,12 @@
     "npm": ">=8"
   },
   "name": "invenio-assets",
+  "peerDependencies": {},
   "private": true,
   "scripts": {
     "build": "NODE_PRESERVE_SYMLINKS=1 rspack --mode production --config ./build/rspack.config.js",
     "postinstall": "patch-package",
     "start": "NODE_PRESERVE_SYMLINKS=1 rspack --mode development --watch --config ./build/rspack.config.js"
   },
-  "version": "4.2.6"
+  "version": "4.2.10"
 }
