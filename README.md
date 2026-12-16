@@ -97,6 +97,11 @@ the gitignored `.env`; they are production ORCID public-API credentials). The re
 https://orcid.org/developer-tools. ORCID gives no email, so the first ORCID login asks for one and sends a
 confirmation to Mailpit.
 
+e-INFRA login (`oarepo-oidc-einfra`) is on only when `INVENIO_REMOTE_AUTH_ENABLED=true` and
+`INVENIO_EINFRA_CONSUMER_KEY` / `INVENIO_EINFRA_CONSUMER_SECRET` are set, meant for the test deployment.
+Register `<site UI URL>/oauth/authorized/e-infra/` as the client's redirect URI. While it is on, user
+profiles are read-only (name and email come from e-INFRA).
+
 `scripts/setup_roles.py` creates the roles the workflows use, and with `test-users` one user for each
 (it asks for their password, or takes `USERS_PASSWORD`):
 
@@ -253,4 +258,4 @@ To get drafts with realistic data use `common/samples/upload_data.py` (see [comm
 
 ---
 
-Last updated: 2026-12-11, Tim Kadlec
+Last updated: 2026-12-16, Tim Kadlec
