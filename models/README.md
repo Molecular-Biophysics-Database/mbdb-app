@@ -37,7 +37,7 @@ and the names not refreshed. Switch back once oarepo supports it.
 
 Exports the model (`<model-name>_model`); `invenio.cfg` registers it with `<model-name>_model.register()`.
 
-`mst/files.py` - metadata of the uploaded files and its validation (required fields), shared by all methods.
+`files.py` - metadata of the uploaded files and its validation (required fields), shared by all methods.
 `RecordFilesSchemaMixin` puts all of a file's metadata into the serialized record's `files.entries` (RDM's
 schema kept only width, height, page...).
 
@@ -68,7 +68,7 @@ Search facets: which are shown, in what order and how they are labelled. `GENERA
 method's own (`MST_FACETS`, `BLI_FACETS`, `MP_FACETS`, `SPR_FACETS`,
 `ITC_FACETS`).
 The general "Files" facet (with files / metadata only) counts the uploaded files: the models do not index
-their file entries, so `FilesCountDumperExt` indexes `files.count`, and `mst/files.py`'s
+their file entries, so `FilesCountDumperExt` indexes `files.count`, and `files.py`'s
 `ReindexOnFileChangeComponent` reindexes a record when a file is added or removed.
 
 ### `text_search.py`

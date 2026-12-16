@@ -25,10 +25,10 @@ from common.requests.draft_requests import DraftRequestsComponent
 from common.workflows.community import CommunityDraftComponent
 
 from .facets import facet_customizations
-from .mst.files import (
+from .files import (
     FileMetadataComponent,
     FileMetadataServiceMixin,
-    MstFileServiceConfigMixin,
+    FileServiceConfigMixin,
     RecordFilesSchemaMixin,
 )
 from .synthetic import SYNTHETIC_METADATA_CUSTOMIZATIONS
@@ -57,8 +57,8 @@ def method_model(code, description, facets, model_file, *, version):
         metadata_type="Metadata",
         customizations=[
             # file metadata of every method is MST's (identical schema in mbdb-app-rdm-12)
-            PrependMixin("FileServiceConfig", MstFileServiceConfigMixin),
-            PrependMixin("DraftFileServiceConfig", MstFileServiceConfigMixin),
+            PrependMixin("FileServiceConfig", FileServiceConfigMixin),
+            PrependMixin("DraftFileServiceConfig", FileServiceConfigMixin),
             PrependMixin("RecordService", FileMetadataServiceMixin),
             PrependMixin("RecordSchema", RecordFilesSchemaMixin),
             # oarepo-model leaves drafts on RDM's shared "records-drafts" queue, whose consumer resolves ids

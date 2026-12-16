@@ -1,8 +1,8 @@
-"""File metadata schema (models/mst/files.py, used by MST and BLI); no services needed."""
+"""File metadata schema (models/files.py, shared by all methods); no services needed."""
 
 from types import SimpleNamespace
 
-from models.mst.files import MstFileMetadataSchema, file_metadata_error
+from models.files import FileMetadataSchema, file_metadata_error
 
 METADATA = {
     "content_type": "Binary",
@@ -15,12 +15,12 @@ METADATA = {
 
 def test_metadata_written_by_invenio_processors_is_accepted():
     # Invenio's zip processor adds zip_toc_position after the upload, the image one width/height
-    assert MstFileMetadataSchema().validate({**METADATA, "zip_toc_position": 59473365}) == {}
-    assert MstFileMetadataSchema().validate({**METADATA, "width": 10, "height": 20}) == {}
+    assert FileMetadataSchema().validate({**METADATA, "zip_toc_position": 59473365}) == {}
+    assert FileMetadataSchema().validate({**METADATA, "width": 10, "height": 20}) == {}
 
 
 def test_unknown_metadata_is_refused():
-    assert "other" in MstFileMetadataSchema().validate({**METADATA, "other": 1})
+    assert "other" in FileMetadataSchema().validate({**METADATA, "other": 1})
 
 
 class _Files(dict):
@@ -41,10 +41,10 @@ def test_metadata_only_record_is_refused():
 
 def test_processing_steps_are_optional():
     metadata = {key: value for key, value in METADATA.items() if key != "processing_steps"}
-    assert MstFileMetadataSchema().validate(metadata) == {}
-    assert MstFileMetadataSchema().validate({**METADATA, "processing_steps": []}) == {}
+    assert FileMetadataSchema().validate(metadata) == {}
+    assert FileMetadataSchema().validate({**METADATA, "processing_steps": []}) == {}
 
 
 def test_a_processing_step_needs_name_and_description():
-    errors = MstFileMetadataSchema().validate({**METADATA, "processing_steps": [{"name": "export"}]})
+    errors = FileMetadataSchema().validate({**METADATA, "processing_steps": [{"name": "export"}]})
     assert "description" in errors["processing_steps"][0]

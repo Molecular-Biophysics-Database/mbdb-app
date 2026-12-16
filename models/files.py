@@ -2,7 +2,7 @@
 
 As in mbdb-app-rdm-12, the option values are capitalized (unlike
 models/files.yaml). The deposit form learns which fields are required from
-MstFileMetadataSchema through FileMetadataFormComponent.
+FileMetadataSchema through FileMetadataFormComponent.
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ class ProcessingStepSchema(ma.Schema):
     link_to_source_code = ma_fields.String()
 
 
-class MstFileMetadataSchema(ma.Schema):
+class FileMetadataSchema(ma.Schema):
     class Meta:
         unknown = ma.RAISE
 
@@ -65,7 +65,7 @@ class MstFileMetadataSchema(ma.Schema):
 
 def required_file_fields():
     """The required fields of a file's metadata, for the deposit form."""
-    return [name for name, field in MstFileMetadataSchema().fields.items() if field.required]
+    return [name for name, field in FileMetadataSchema().fields.items() if field.required]
 
 
 class FileMetadataFormComponent(UIResourceComponent):
@@ -75,9 +75,9 @@ class FileMetadataFormComponent(UIResourceComponent):
         form_config["file_required_fields"] = required_file_fields()
 
 
-class MstFileSchema(FileSchema):
+class FileWithMetadataSchema(FileSchema):
     # sent by the deposit form together with the file
-    metadata = ma_fields.Nested(MstFileMetadataSchema, required=True)
+    metadata = ma_fields.Nested(FileMetadataSchema, required=True)
 
 
 class _RecordFileSchema(RDMFileSchema):
@@ -110,8 +110,8 @@ class ReindexOnFileChangeComponent(FileServiceComponent):
         self._reindex(record)
 
 
-class MstFileServiceConfigMixin:
-    file_schema = MstFileSchema
+class FileServiceConfigMixin:
+    file_schema = FileWithMetadataSchema
 
     @property
     def components(self):
@@ -123,7 +123,7 @@ def file_metadata_error(record):
     # MBDB records always carry their data files: no metadata-only records
     if not record.files.enabled:
         return _("A record must have files, metadata-only records are not allowed.")
-    schema = MstFileMetadataSchema()
+    schema = FileMetadataSchema()
     keys = sorted(key for key, file in record.files.items() if schema.validate(file.metadata or {}))
     if not keys:
         return None
