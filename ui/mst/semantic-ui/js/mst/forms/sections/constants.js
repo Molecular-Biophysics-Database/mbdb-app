@@ -39,7 +39,7 @@ export const QUALITY_TYPES = [
   "Skewness",
 ];
 
-// Copied from models/mst/files.py
+// Copied from models/files.py
 export const FILE_CONTENT_TYPES = ["Text", "Binary", "Text and binary"];
 export const FILE_CONTEXTS = [
   "Raw measurement data",
