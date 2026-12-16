@@ -140,6 +140,7 @@ class CommunityWorkflowComponent(ServiceComponent):
 class CommunityOrganizationsComponent(ServiceComponent):
     """The community's organizations are affiliations vocabulary items: one from ROR is created when
     missing, a name not in ROR becomes a custom item (common.vocabularies.organization_reference).
+    They are locked: only administrators change them (can_update_organizations), others' updates keep them.
     First of COMMUNITIES_SERVICE_COMPONENTS (invenio.cfg), before invenio's MetadataComponent stores them."""
 
     def _references(self, data):
@@ -151,6 +152,15 @@ class CommunityOrganizationsComponent(ServiceComponent):
         self._references(data)
 
     def update(self, identity, data=None, record=None, **kwargs):
+        if not self.service.check_permission(identity, "update_organizations", record=record):
+            metadata = (data or {}).setdefault("metadata", {})
+            metadata.pop("organizations", None)
+            if record.metadata.get("organizations"):
+                # as stored, without the dereferenced vocabulary fields
+                metadata["organizations"] = [
+                    {"id": o["id"]} if o.get("id") else {"name": o["name"]} for o in record.metadata["organizations"]
+                ]
+            return
         self._references(data)
 
 

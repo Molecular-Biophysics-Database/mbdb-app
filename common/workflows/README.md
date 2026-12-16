@@ -58,7 +58,7 @@ Community roles (`configure_communities` in `invenio.cfg`): `owner` - the PI (pr
 | Who | Can |
 |---|---|
 | any user | ask for a community (`/communities-request`); accepted, it is created with them as its PI |
-| PI (community owner) | invite and remove members, accept membership requests, rename the community and edit its settings (incl. its organizations and review policy); read, edit, submit, publish and delete every draft of the community, ask to delete its published records, ask to add someone's record outside communities to the community, move a record to another community, remove a record from the community (back to its author) |
+| PI (community owner) | invite and remove members, accept membership requests, rename the community and edit its settings (incl. its review policy; the organizations are locked, administrators change them); read, edit, submit, publish and delete every draft of the community, ask to delete its published records, ask to add someone's record outside communities to the community, move a record to another community, remove a record from the community (back to its author) |
 | member | see the community's members (the Members tab, read only), create drafts in the community, read and edit all its drafts; submit, publish and delete their own drafts, ask to delete their own published records and to move them to another community |
 | member who left | keeps their published records (RDM's owner, "My records"), loses their drafts in the community and can not delete its records |
 | `administrator` | administers every community without being its member, so other users never see them in it (site role, not a community role; does not create communities, can not ask to join): the Records tab with the drafts (`ui/choose_method`), the Members and Requests tabs, the settings, deleting (Settings, "Danger zone"), inviting, changing and removing members with any role, incl. the PI, invitations and membership requests |
@@ -100,7 +100,9 @@ Community roles (`configure_communities` in `invenio.cfg`): `owner` - the PI (pr
   override `mbdb/communities/MetadataOrganizations`); `CommunityOrganizationsComponent` (first of
   `COMMUNITIES_SERVICE_COMPONENTS`) creates a picked ROR organization in the vocabulary and turns a typed
   name into a custom item (`common.vocabularies.organization_reference`). The founding request's institution
-  becomes the first organization. The former custom field `institution`: moved once by
+  becomes the first organization. The organizations are locked: only administrators change them
+  (`can_update_organizations`); the field is disabled for the PI and the component keeps the stored ones on
+  the PI's update. The former custom field `institution`: moved once by
   `scripts/institution_to_organizations.py`.
 - Review policy: the PI chooses in the settings ("Review policy", community custom field `pi_review`; search
   mapping `invenio communities custom-fields init -f pi_review`; the widget `mbdb/communities/ReviewPolicy`, two
