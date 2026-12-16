@@ -2,7 +2,7 @@ import {
   parseSearchAppConfigs,
   createSearchAppsInit,
 } from "@js/oarepo_ui/search";
-import ResultsListItem from "./ResultsListItem";
+import ResultsListItem from "@js/mbdb/search/ResultsListItem";
 
 /** NOTE: This reads configs for any search app present on a page
  *   In HTML/Jinja, a single search app instance is typically represented

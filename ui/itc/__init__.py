@@ -39,7 +39,7 @@ class ItcUIResourceConfig(RecordsUIResourceConfig):
     model_name = "itc"
     search_component = UIComponent(
         "ItcResultsListItem",
-        "@js/mst/search/ResultsListItem",
+        "@js/mbdb/search/ResultsListItem",
         UIComponentImportMode.DEFAULT
     )
 

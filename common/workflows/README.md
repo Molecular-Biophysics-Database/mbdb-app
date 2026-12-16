@@ -140,7 +140,7 @@ Community roles (`configure_communities` in `invenio.cfg`): `owner` - the PI (pr
   (`templates/semantic-ui/mbdb_requests/add_to_community.html`, the choices from
   `common.ui.AddToCommunityComponent`, never the record's own community). While the request is open its
   receiver reads the draft (`OpenRequestReceiver` in `can_rdm_preview`), the request page shows it.
-- The Records tab's draft cards have an "Edit" button (`ui/mst/.../search/ResultsListItem.jsx`) while the
+- The Records tab's draft cards have an "Edit" button (`ui/components/semantic-ui/js/mbdb/search/ResultsListItem.jsx`) while the
   draft is not under review and the member may edit it (its `edit_html` link).
 - Users whose profile is hidden (made before `ACCOUNTS_DEFAULT_USER_VISIBILITY = "public"`) see a notice on
   `/communities` that PIs can not find them to invite them.
@@ -193,4 +193,4 @@ Not used: the `community` workflow is `community.py`.
 
 ---
 
-Last updated: 2026-12-06, Tim Kadlec
+Last updated: 2026-12-16, Tim Kadlec

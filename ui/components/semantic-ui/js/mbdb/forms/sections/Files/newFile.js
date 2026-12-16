@@ -7,7 +7,7 @@ import { toPayload } from "./fileMetadata";
 export const pendingUploads = new Map();
 
 // Sends the details together with the file.
-export class MstFileApiClient extends RDMDepositFileApiClient {
+export class FileApiClient extends RDMDepositFileApiClient {
   initializeFileUpload(url, filename, transferOptions = {}) {
     // the add modal checked the details; the server refuses incomplete ones
     const metadata = pendingUploads.get(filename.normalize())?.metadata ?? {};

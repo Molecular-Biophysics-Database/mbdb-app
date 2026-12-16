@@ -40,7 +40,7 @@ class MstUIResourceConfig(RecordsUIResourceConfig):
     model_name = "mst"
     search_component = UIComponent(
         "MstResultsListItem",
-        "@js/mst/search/ResultsListItem",
+        "@js/mbdb/search/ResultsListItem",
         UIComponentImportMode.DEFAULT
     )
 

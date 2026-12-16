@@ -16,7 +16,7 @@ import {
   TextField,
   ValueUnitField,
 } from "@js/mbdb/forms";
-import { nextMeasurement } from "@js/mst/forms/sections/measurement";
+import { nextMeasurement } from "@js/mbdb/forms/shared/measurement";
 import {
   MEASUREMENTS_PATH,
   PLATES_PATH,

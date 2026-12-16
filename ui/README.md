@@ -20,7 +20,8 @@ the template does not touch them later.
   information, title included. `deposit_create` pre-creates the draft empty, so `_edit` fills the
   values a draft lacks (`fill_missing_values`) and the form's first save stores them
 - `templates/semantic-ui/<model>/` - the Jinja templates of the pages
-- `semantic-ui/js/<model>/` - the React entry points of the deposit form (`forms`) and the search (`search`)
+- `semantic-ui/js/<model>/` - the React entry points of the deposit form (`forms`) and the search (`search`),
+  and the method's own sections; what every method shares is in `components` (below), not in a method
 - `webpack.py` - registration of the JS entry points
 
 ## Shared components (`components`)
@@ -32,7 +33,10 @@ the template does not touch them later.
   awards searched in OpenAIRE, "Add custom" with MBDB's ROR funder picker (only there, through
   `OverridableContext`), review mode the same cards read-only. The record keeps RDM's funding shape, also of
   the records imported from rdm12; `fundingValues.js` (in the serializer) converts a custom award's title
-  `{en}` and `url` identifier for the field.
+  `{en}` and `url` identifier for the field. The sections every method has: `sections/Files` (file table, upload,
+  file details; `FileApiClient` sends a file's metadata with it), `sections/DataAnalysis` (`dataAnalysisSection`,
+  configured by each method), `shared/paths.js` (the method section paths) and `shared/measurement.js`.
+- `mbdb/search` - the search result item of every method (`ResultsListItem.jsx`)
 - `mbdb/advanced-search` - the advanced search query builder
 - `mbdb/dashboard` - the user dashboard (My MBDB): foldable facets (also those of the general search,
   `/search`), empty results
@@ -64,4 +68,4 @@ is not implemented). Jest resolves the `@js/...` aliases from the webpack projec
 
 ---
 
-Last updated: 2026-12-10, Tim Kadlec
+Last updated: 2026-12-16, Tim Kadlec

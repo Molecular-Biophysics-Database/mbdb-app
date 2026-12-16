@@ -32,14 +32,13 @@ import {
   withMethodTitle,
 } from "@js/mbdb/forms";
 import { DataAnalysisSection } from "./sections/DataAnalysis";
-import { FilesSection } from "./sections/Files";
-import { MstFileApiClient } from "./sections/newFile";
+import { FileApiClient, FilesSection } from "@js/mbdb/forms/sections/Files";
 import { InstrumentSection } from "./sections/Instrument";
 import { MeasurementsSection } from "./sections/Measurements";
 
 const { rootEl, config, ...rest } = parseFormAppConfig();
 const recordSerializer = new MbdbDepositRecordSerializer();
-const fileApiClient = new MstFileApiClient(
+const fileApiClient = new FileApiClient(
   {
     headers: {
       "vnd+json": {

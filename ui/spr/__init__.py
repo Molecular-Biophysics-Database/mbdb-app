@@ -39,7 +39,7 @@ class SprUIResourceConfig(RecordsUIResourceConfig):
     model_name = "spr"
     search_component = UIComponent(
         "SprResultsListItem",
-        "@js/mst/search/ResultsListItem",
+        "@js/mbdb/search/ResultsListItem",
         UIComponentImportMode.DEFAULT
     )
 

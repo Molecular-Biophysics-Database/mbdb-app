@@ -7,7 +7,7 @@ import {
   renderInForm,
   unmountForm,
 } from "@js/mbdb/forms/building-blocks/testUtils";
-import { dataAnalysisSection } from "@js/mst/forms/sections/DataAnalysis";
+import { dataAnalysisSection } from "@js/mbdb/forms/sections/DataAnalysis";
 import { InstrumentSection, isBliInstrument } from "./Instrument";
 import { MeasurementProtocolSection } from "./MeasurementProtocol";
 import { MeasurementsSection } from "./Measurements";

@@ -32,16 +32,15 @@ import {
   withMethodTitle,
 } from "@js/mbdb/forms";
 // same file metadata as MST
-import { FilesSection } from "@js/mst/forms/sections/Files";
-import { MstFileApiClient } from "@js/mst/forms/sections/newFile";
-import { dataAnalysisSection } from "@js/mst/forms/sections/DataAnalysis";
+import { FileApiClient, FilesSection } from "@js/mbdb/forms/sections/Files";
+import { dataAnalysisSection } from "@js/mbdb/forms/sections/DataAnalysis";
 import { InstrumentSection } from "./sections/Instrument";
 import { ANALYSIS_TYPES } from "./sections/constants";
 import { MeasurementsSection } from "./sections/Measurements";
 
 const { rootEl, config, ...rest } = parseFormAppConfig();
 const recordSerializer = new MbdbDepositRecordSerializer();
-const fileApiClient = new MstFileApiClient(
+const fileApiClient = new FileApiClient(
   {
     headers: {
       "vnd+json": {
