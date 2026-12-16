@@ -39,7 +39,7 @@ class BliUIResourceConfig(RecordsUIResourceConfig):
     model_name = "bli"
     search_component = UIComponent(
         "BliResultsListItem",
-        "@js/mst/search/ResultsListItem",
+        "@js/mbdb/search/ResultsListItem",
         UIComponentImportMode.DEFAULT
     )
 

@@ -19,7 +19,7 @@ import {
   ToggleFieldGroup,
   ValueUnitField,
 } from "@js/mbdb/forms";
-import { nextMeasurement } from "@js/mst/forms/sections/measurement";
+import { nextMeasurement } from "@js/mbdb/forms/shared/measurement";
 import { MEASUREMENTS_PATH } from "./constants";
 
 // relations have no label in the ui model, so they are given here (texts from mp-definitions.yaml)

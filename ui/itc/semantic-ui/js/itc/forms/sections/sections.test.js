@@ -7,7 +7,7 @@ import {
   renderInForm,
   unmountForm,
 } from "@js/mbdb/forms/building-blocks/testUtils";
-import { dataAnalysisSection } from "@js/mst/forms/sections/DataAnalysis";
+import { dataAnalysisSection } from "@js/mbdb/forms/sections/DataAnalysis";
 import { ANALYSIS_TYPES } from "./constants";
 import { InjectionModeFields } from "./InjectionMode";
 import { InstrumentSection, isItcInstrument } from "./Instrument";

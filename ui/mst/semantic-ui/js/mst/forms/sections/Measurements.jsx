@@ -15,7 +15,7 @@ import {
   TextField,
 } from "@js/mbdb/forms";
 import { MEASUREMENTS_PATH, MEASUREMENT_CONTAINERS } from "./constants";
-import { describeMeasurement, nextMeasurement } from "./measurement";
+import { describeMeasurement, nextMeasurement } from "@js/mbdb/forms/shared/measurement";
 
 const MeasurementForm = ({ fieldPath }) => {
   const sample = `${fieldPath}.sample`;

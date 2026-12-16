@@ -15,7 +15,7 @@ import {
   TextField,
   ValueUnitField,
 } from "@js/mbdb/forms";
-import { nextMeasurement } from "@js/mst/forms/sections/measurement";
+import { nextMeasurement } from "@js/mbdb/forms/shared/measurement";
 import { MEASUREMENTS_PATH, POSITIONS_PATH, PROTOCOL_PATH } from "./constants";
 
 const [ENTITY, CONCENTRATION] = ENTITY_CONCENTRATION_ITEM_SPEC.itemColumns;

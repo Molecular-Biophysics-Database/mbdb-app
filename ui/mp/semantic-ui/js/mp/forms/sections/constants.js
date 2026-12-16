@@ -1,10 +1,10 @@
-import { METHOD_PATH } from "@js/mst/forms/sections/constants";
+import { METHOD_PATH } from "@js/mbdb/forms/shared/paths";
 
 export {
   INSTRUMENT_PATH,
   METHOD_PATH,
   MEASUREMENTS_PATH,
-} from "@js/mst/forms/sections/constants";
+} from "@js/mbdb/forms/shared/paths";
 
 export const LASER_WAVELENGTH_PATH = `${METHOD_PATH}.primary_laser_wavelength`;
 export const CALIBRANTS_PATH = `${METHOD_PATH}.calibrants`;

@@ -43,7 +43,7 @@ import {
   PROCESSING_COLUMNS,
   PROCESSING_GROUPS,
   ProcessingStepForm,
-} from "./DataAnalysis";
+} from "../DataAnalysis";
 import {
   fileUiModel,
   isComplete,

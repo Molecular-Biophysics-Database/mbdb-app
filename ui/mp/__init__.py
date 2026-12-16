@@ -39,7 +39,7 @@ class MpUIResourceConfig(RecordsUIResourceConfig):
     model_name = "mp"
     search_component = UIComponent(
         "MpResultsListItem",
-        "@js/mst/search/ResultsListItem",
+        "@js/mbdb/search/ResultsListItem",
         UIComponentImportMode.DEFAULT
     )
 

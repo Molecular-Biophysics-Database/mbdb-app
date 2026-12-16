@@ -1,6 +1,6 @@
 import get from "lodash/get";
 import set from "lodash/set";
-import { DATA_ANALYSIS_PATH } from "./constants";
+import { DATA_ANALYSIS_PATH } from "../../shared/paths";
 
 const filled = (value) =>
   Array.isArray(value) ? value.length > 0 : Boolean(value);

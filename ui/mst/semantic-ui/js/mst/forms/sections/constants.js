@@ -1,7 +1,8 @@
-export const INSTRUMENT_PATH = "metadata.general_parameters.instrument";
-export const METHOD_PATH = "metadata.method_specific_parameters";
-export const MEASUREMENTS_PATH = `${METHOD_PATH}.measurements`;
-export const DATA_ANALYSIS_PATH = `${METHOD_PATH}.data_analysis`;
+export {
+  INSTRUMENT_PATH,
+  METHOD_PATH,
+  MEASUREMENTS_PATH,
+} from "@js/mbdb/forms/shared/paths";
 
 // Copied from the enums in models/mst/mst-definitions.yaml
 export const EXPERIMENT_TYPES = ["Affinity", "Concentration", "Other"];
@@ -28,22 +29,3 @@ export const MEASUREMENT_CONTAINERS = [
   "384-well plate",
   "other",
 ];
-export const QUALITY_TYPES = [
-  "R^2",
-  "SEM",
-  "red. Chi^2",
-  "1sigma",
-  "2sigma",
-  "3sigma",
-  "5sigma",
-  "Skewness",
-];
-
-// Copied from models/files.py
-export const FILE_CONTENT_TYPES = ["Text", "Binary", "Text and binary"];
-export const FILE_CONTEXTS = [
-  "Raw measurement data",
-  "Derived measurement data",
-  "Quality control report",
-];
-export const FILE_ORIGINS = ["Instrument software", "User", "MBDB"];
