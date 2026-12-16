@@ -18,6 +18,9 @@ class MbdbCommunitiesPermissionPolicy(DefaultCommunitiesPermissionPolicy):
     can_update = (CommunityOwners(), UserWithRole("administrator"), SystemProcess())
     # deleting is discouraged (move the records first), so it is left to administrators
     can_delete = (UserWithRole("administrator"), SystemProcess())
+    # the organizations come from the founding request and are locked: the PI's settings keep them
+    # (common/workflows/community.py, CommunityOrganizationsComponent; the settings field: can_delete)
+    can_update_organizations = (UserWithRole("administrator"), SystemProcess())
     can_invite_owners = (UserWithRole("administrator"), SystemProcess())
     # administrators manage the members of any community with any role, e.g. invite a new PI and make the
     # previous one a member (scripts/change_pi.py does the same); the PI manages only members

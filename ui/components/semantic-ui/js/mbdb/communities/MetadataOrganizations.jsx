@@ -8,8 +8,10 @@ import { describeAffiliation } from "@js/mbdb/forms/shared/VocabularyFields/desc
 // (/api/ror/affiliations, as the record form's affiliations), not only in the small local vocabulary.
 // The settings form sends an organization it did not get from invenio's suggestions as { name },
 // here the picked id; common/workflows/community.py (CommunityOrganizationsComponent) turns it, or a
-// typed name, into an affiliations vocabulary item.
+// typed name, into an affiliations vocabulary item. Locked but for administrators: the server keeps the
+// others' changes out (can_update_organizations), whom the settings page tells apart by can_delete.
 export const MetadataOrganizations = ({ community }) => {
+  const permissions = JSON.parse(document.getElementById("app")?.dataset?.permissions || "{}");
   // in the shape of the search hits: RemoteSelectField passes these through serializeSuggestions too
   // (a custom organization's value is its name, as in invenio's form)
   const initial = (community?.metadata?.organizations ?? []).map((org) => ({
@@ -45,6 +47,7 @@ export const MetadataOrganizations = ({ community }) => {
       additionLabel={i18next.t("Add organization: ")}
       allowAdditions
       clearable
+      disabled={!permissions.can_delete}
       multiple
       search={(options) => options}
     />

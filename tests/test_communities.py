@@ -98,6 +98,20 @@ def test_only_administrators_delete_and_make_pis(app, can):
         assert not can(action, MEMBER)
 
 
+def test_only_administrators_change_the_organizations(app, can):
+    assert can("update_organizations", ADMIN)
+    assert can("update_organizations", system_identity)
+    assert not can("update_organizations", PI)
+
+
+def test_pi_update_keeps_the_organizations():
+    stored = SimpleNamespace(metadata={"organizations": [{"id": "00wzqmx94", "name": "IBT"}]})
+    service = SimpleNamespace(check_permission=lambda identity, action, record: False)
+    data = {"metadata": {"title": "Lab", "organizations": [{"name": "Other"}]}}
+    community.CommunityOrganizationsComponent(service).update(PI, data=data, record=stored)
+    assert data["metadata"] == {"title": "Lab", "organizations": [{"id": "00wzqmx94"}]}
+
+
 def test_pi_and_administrators_manage_members_members_only_see_them(app, can):
     a_member = SimpleNamespace(role="member")
     for action, context in (("members_invite", {"role": "member"}), ("members_delete", {"member": a_member})):
