@@ -38,6 +38,7 @@ export const ModalObjectField = ({
   renderForm,
   detailGroups = null,
   detailProps,
+  addActions = null,
 }) => {
   const { values, setFieldValue } = useFormikContext();
   const unset = useUnsetField();
@@ -119,6 +120,8 @@ export const ModalObjectField = ({
                 {`Add ${text}`}
               </Button>
             )}
+            {/* other ways to fill it in, beside Add (e.g. Principal contact: "Same as depositor") */}
+            {!reviewMode && addActions}
           </>
         ) : (
           <Table compact>
@@ -174,6 +177,8 @@ export const ModalObjectField = ({
 
 ModalObjectField.propTypes = {
   fieldPath: PropTypes.string.isRequired,
+  // shown beside the Add button while the object is absent (not in review mode)
+  addActions: PropTypes.node,
   label: PropTypes.string,
   help: PropTypes.string,
   required: PropTypes.bool,

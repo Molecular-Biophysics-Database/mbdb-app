@@ -28,7 +28,7 @@ from oarepo_ui.proxies import current_oarepo_ui
 from common.requests.waiting import waiting_requests_count
 from common.pdf import PdfExportMixin
 from common.fixed_record_values import MethodValuesComponent, fill_missing_values
-from common.ui import pass_requested_community, DuplicateMixin, AddToCommunityComponent, IncompleteDraftPreviewMixin, CitationComponent, DraftIncompleteComponent, PlainUiModelMixin, TombstoneMixin, ReviewFormMixin, ReviewOnlyFormComponent
+from common.ui import pass_requested_community, DuplicateMixin, AddToCommunityComponent, IncompleteDraftPreviewMixin, CitationComponent, DraftIncompleteComponent, PlainUiModelMixin, TombstoneMixin, ReviewFormMixin, ReviewOnlyFormComponent, DepositorFormComponent
 from models.files import FileMetadataFormComponent
 
 
@@ -55,6 +55,7 @@ class MpUIResourceConfig(RecordsUIResourceConfig):
         DraftIncompleteComponent,
         CitationComponent,
         ReviewOnlyFormComponent,
+        DepositorFormComponent,
         AddToCommunityComponent,
         MethodValuesComponent,
         DepositFormDefaultsComponent,

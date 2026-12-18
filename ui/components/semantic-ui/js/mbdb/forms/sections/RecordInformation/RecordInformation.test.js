@@ -9,6 +9,7 @@ import {
   ValueProbe,
   readProbe,
   setFakeUiModel,
+  setFormConfigExtras,
   setFakeVocabulary,
   setFakeVocabularyPicks,
   yamlEnum,
@@ -300,6 +301,49 @@ describe("Depositors", () => {
     expect(modal().querySelectorAll(".mbdb-orcid-box")).toHaveLength(16);
     expect(modal().textContent).toContain("Identifiers");
     expect(modal().textContent).toContain("Add affiliation");
+  });
+
+  it("Add Depositor starts from the signed-in user, Add Principal contact empty", async () => {
+    setFormConfigExtras({
+      current_user_person: {
+        given_name: "Jan",
+        family_name: "Novák",
+        identifiers: ["orcid:0000-0002-1825-0097"],
+      },
+    });
+    try {
+      container = render(undefined, {}, DEPOSITORS_PATH);
+      await clickOn(addTextBtn("Add Depositor"));
+      expect(depositorInput("depositor", "given_name").value).toBe("Jan");
+      await clickOn(modalButton("Done"));
+      await clickOn(addTextBtn("Add Principal contact"));
+      expect(depositorInput("principal_contact", "given_name").value).toBe("");
+      await clickOn(modalButton("Done"));
+      expect(readProbe(container).depositor).toEqual({
+        given_name: "Jan",
+        family_name: "Novák",
+        identifiers: ["orcid:0000-0002-1825-0097"],
+      });
+    } finally {
+      setFormConfigExtras();
+    }
+  });
+
+  it("Same as depositor copies the depositor into the principal contact", async () => {
+    container = render(undefined, {}, DEPOSITORS_PATH);
+    // no depositor yet: nothing to copy
+    expect(addTextBtn("Same as depositor")).toBeUndefined();
+    await clickOn(addTextBtn("Add Depositor"));
+    await typeInto(depositorInput("depositor", "given_name"), "Max");
+    await typeInto(depositorInput("depositor", "family_name"), "Mustermann");
+    await clickOn(modalButton("Done"));
+    await clickOn(addTextBtn("Same as depositor"));
+    expect(readProbe(container).principal_contact).toEqual({
+      given_name: "Max",
+      family_name: "Mustermann",
+    });
+    // filled in: the button is gone, the copy is edited as any person
+    expect(addTextBtn("Same as depositor")).toBeUndefined();
   });
 
   it("a stored depositor shows its names and edits through the modal", async () => {
