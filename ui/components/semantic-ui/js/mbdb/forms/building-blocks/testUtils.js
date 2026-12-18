@@ -110,8 +110,14 @@ StringArrayFieldStandIn.propTypes = {
 export const mockOarepoForms = () => ({
   ...oarepoFake,
   StringArrayField: StringArrayFieldStandIn,
-  useFormConfig: () => ({ config: { ui_model: structuredUiModel } }),
+  useFormConfig: () => ({ config: { ...formConfigExtras, ui_model: structuredUiModel } }),
 });
+
+// Further form config the server sends (e.g. current_user_person); reset with setFormConfigExtras().
+let formConfigExtras = {};
+export const setFormConfigExtras = (extras) => {
+  formConfigExtras = extras ?? {};
+};
 
 // A client-only uuid for the row-key mocks (jsdom has no WebCrypto). Its
 // shape is `uuid-N`; the sequence resets per test file.

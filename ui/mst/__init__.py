@@ -29,7 +29,7 @@ from invenio_administration.permissions import administration_permission
 from common.requests.waiting import waiting_requests_count
 from common.pdf import PdfExportMixin
 from common.fixed_record_values import MethodValuesComponent, fill_missing_values
-from common.ui import pass_requested_community, DuplicateMixin, AddToCommunityComponent, IncompleteDraftPreviewMixin, CitationComponent, DraftIncompleteComponent, PlainUiModelMixin, TombstoneMixin, ReviewFormMixin, ReviewOnlyFormComponent
+from common.ui import pass_requested_community, DuplicateMixin, AddToCommunityComponent, IncompleteDraftPreviewMixin, CitationComponent, DraftIncompleteComponent, PlainUiModelMixin, TombstoneMixin, ReviewFormMixin, ReviewOnlyFormComponent, DepositorFormComponent
 from models.files import FileMetadataFormComponent
 
 
@@ -56,6 +56,7 @@ class MstUIResourceConfig(RecordsUIResourceConfig):
         DraftIncompleteComponent,
         CitationComponent,
         ReviewOnlyFormComponent,
+        DepositorFormComponent,
         AddToCommunityComponent,
         MethodValuesComponent,
         DepositFormDefaultsComponent,

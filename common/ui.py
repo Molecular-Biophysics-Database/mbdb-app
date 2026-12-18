@@ -4,10 +4,12 @@ from datetime import date
 from functools import cached_property, wraps
 
 from flask import g, redirect, render_template, request, url_for
+from flask_login import current_user
 from flask_security import login_required
 from invenio_app_rdm.records_ui.views.records import not_found_error
 from invenio_app_rdm.records_ui.views.decorators import no_cache_response
 from invenio_drafts_resources.resources.records.errors import DraftNotCreatedError
+from invenio_oauthclient.models import UserIdentity
 from invenio_records_resources.services.errors import PermissionDeniedError
 from marshmallow import ValidationError
 
@@ -92,6 +94,26 @@ class ReviewFormMixin:
             return True
         role = reviewer_role(current_runtime.models[self.config.model_name])
         return any(need.method == "role" and need.value == role for need in g.identity.provides)
+
+
+def current_user_person(user):
+    """The signed-in user as a record's person (model type Person): the name from their profile, the ORCID iD
+    from their ORCID login. None when nothing is known."""
+    # shortcut: the profile has one full name, its last word is taken as the family name; a two-word family
+    # name ("van Dijk") needs correcting by hand or the ORCID prefill, which has the two separately
+    given, _, family = ((user.user_profile or {}).get("full_name") or "").strip().rpartition(" ")
+    person = {key: value for key, value in (("given_name", given), ("family_name", family)) if value}
+    orcid = UserIdentity.query.filter_by(id_user=user.id, method="orcid").first()
+    if orcid is not None:
+        person["identifiers"] = [f"orcid:{orcid.id}"]
+    return person or None
+
+
+class DepositorFormComponent(UIResourceComponent):
+    """The deposit form's "Add" of the Depositor starts from the signed-in user (Depositors.jsx)."""
+
+    def form_config(self, *, form_config, **kwargs):
+        form_config["current_user_person"] = current_user_person(current_user) if current_user.is_authenticated else None
 
 
 class ReviewOnlyFormComponent(UIResourceComponent):

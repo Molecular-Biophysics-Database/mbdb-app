@@ -127,6 +127,11 @@ Tests: `tests/test_review_form.py`.
 the record's metadata only (no files, requests or reviews), deposited today, without the DOI and the date
 available; in the record's community if the user is a member of it; opens in the form. Shown to who may
 create records. Tests: `tests/test_duplicate.py`.
+`DepositorFormComponent` (issue #90): "Add Depositor" in the deposit form opens with the signed-in user filled
+in, their name from the profile (the last word is the family name) and their ORCID iD when they log in with
+ORCID ("Prefill from ORCID" then adds the affiliations); the Principal contact and the contributors start
+empty. Tests: `tests/test_depositor_prefill.py`. Once a depositor is filled in, the empty Principal contact also offers
+"Same as depositor" (issue #110, `Depositors.jsx`), a copy edited afterwards as any person.
 
 ### `pdf.py`
 
