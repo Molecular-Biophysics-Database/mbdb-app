@@ -115,12 +115,13 @@ profiles are read-only (name and email come from e-INFRA).
 | `mbdb_administrator@email.cz` | `administrator` (also gets the administration pages) |
 
 It also writes a REST token for each new test user to `~/Desktop/mbdb_localdev_tokens.txt`.
-The app also does this on every start (`common/workflows/roles.py`), so a new instance needs only
-`invenio-cli services setup -n` and a new model gets its reviewer role by itself: the roles everywhere,
-production too, and the test users
-- in local development (`FLASK_DEBUG`) with the password of `mbdb_user@email.cz`, once the script created it,
-- on a server only where `USERS_PASSWORD` is set: set it in the test deployment, never in production.
-  There the test users get no REST tokens.
+A new instance needs no extra step (`common/workflows/roles.py`):
+- `invenio rdm-records fixtures`, the last step of `invenio-cli services setup -n`, creates the roles
+  everywhere, production too, and where `USERS_PASSWORD` is set (the test deployment, never production)
+  the test users, without REST tokens. Rerun it when a new model needs its reviewer role on a server.
+- in local development (`FLASK_DEBUG`) the app also does this on every start, the test users with the
+  password of `mbdb_user@email.cz` once the script created it, so a new model gets its role by itself.
+  Elsewhere app start touches neither the database nor search (`./run.sh install` in a build container).
 
 The test deployment also gets test data from `invenio rdm-records fixtures`, the last step of
 `services setup` (`common/app_data.py`, the `oarepo.fixtures` entry point `test_data`): the community

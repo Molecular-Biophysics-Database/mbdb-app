@@ -1,7 +1,8 @@
 """Roles used by common/workflows and the test users that hold them.
 
-Used by scripts/setup_roles.py and on every app start (``finalize_app``), so each registered method
-always has its reviewer role, and where test users are wanted its ``mbdb_reviewer_<method>`` user.
+Used by scripts/setup_roles.py, by the fixtures of ``services setup`` (``setup_deployment``) and in local
+development on every app start (``finalize_app``), so each registered method has its reviewer role, and
+where test users are wanted its ``mbdb_reviewer_<method>`` user.
 """
 
 import logging
@@ -106,16 +107,24 @@ def setup_server_test_users(password, roles):
     allow_administration(next(r for r in roles if r.name == "administrator"))
 
 
-def finalize_app(app):
-    """On every app start: the roles, and the test users where they are wanted.
+def setup_deployment():
+    """The roles everywhere, production too, and the test users of the test deployment (USERS_PASSWORD).
 
-    The roles everywhere, production too, so `invenio-cli services setup` needs no extra step.
-    Test users in local development (FLASK_DEBUG) with the password of mbdb_user@email.cz, once
-    scripts/setup_roles.py test-users created that user; on a server only where USERS_PASSWORD is set
-    (the test deployment), never in production.
+    Run by ``invenio rdm-records fixtures`` (the last step of ``invenio-cli services setup``, after the
+    indices exist), not on app start: ``./run.sh install`` starts the app in build containers that have
+    no database or search.
     """
-    debug = os.environ.get("FLASK_DEBUG") in ("1", "true", "True")
-    password = os.environ.get("USERS_PASSWORD")
+    roles = list(setup_roles())
+    if password := os.environ.get("USERS_PASSWORD"):
+        setup_server_test_users(password, roles)
+
+
+def finalize_app(app):
+    """Local development (FLASK_DEBUG) only: on every app start the missing roles, and the test users
+    with the password of mbdb_user@email.cz once scripts/setup_roles.py test-users created that user.
+    """
+    if os.environ.get("FLASK_DEBUG") not in ("1", "true", "True"):
+        return
     with app.app_context():
         try:
             # services setup creates the tables before the indices: users and roles created before
@@ -123,12 +132,9 @@ def finalize_app(app):
             if not current_search_client.indices.exists(index=build_alias_name("users")):
                 return
             roles = list(setup_roles())
-            if debug:
-                template = current_datastore.get_user(test_user_email("user"))
-                if template is not None:
-                    setup_test_users(template.password, roles)
-            elif password:
-                setup_server_test_users(password, roles)
+            template = current_datastore.get_user(test_user_email("user"))
+            if template is not None:
+                setup_test_users(template.password, roles)
         except Exception:
             # e.g. no tables yet (fresh install), or the ui, api and celery apps racing on the same user
             db.session.rollback()

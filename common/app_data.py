@@ -22,7 +22,7 @@ from invenio_db import db
 from invenio_pidstore.errors import PIDDoesNotExistError
 
 from common.samples.upload_data import upload
-from common.workflows.roles import test_user_email
+from common.workflows.roles import setup_deployment, test_user_email
 
 log = logging.getLogger(__name__)
 
@@ -117,7 +117,7 @@ def setup_community(slug):
 def load_test_data():
     """Test deployment: the test community and the rdm-12 sample of each method as a draft of mbdb_user.
 
-    Only where USERS_PASSWORD is set, once the test users exist (roles.finalize_app), and once: nothing
+    Only where USERS_PASSWORD is set, once the test users exist (roles.setup_deployment), and once: nothing
     when the test community exists already, so running the fixtures again adds no drafts.
     """
     if not os.environ.get("USERS_PASSWORD") or current_datastore.get_user(test_user_email("pi")) is None:
@@ -147,4 +147,5 @@ class TestDataFixture:
         pass
 
     def load(self):
+        setup_deployment()  # the test data needs the test users
         load_test_data()

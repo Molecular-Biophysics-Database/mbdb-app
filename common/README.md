@@ -106,8 +106,8 @@ so a save that adds an entity and refers to it in the same request validates.
 
 `setup_community` - creates or updates a community from `app_data/communities/<slug>/` (used by
 `scripts/setup_community.py`). `load_test_data` - the test deployment's test community and one sample draft
-per method, run by `invenio rdm-records fixtures` (the `oarepo.fixtures` entry point `test_data`) where
-`USERS_PASSWORD` is set; see the main README, "Users and roles".
+per method, run by `invenio rdm-records fixtures` (the `oarepo.fixtures` entry point `test_data`, which first
+creates the roles and test users, `roles.setup_deployment`) where `USERS_PASSWORD` is set; see the main README, "Users and roles".
 
 ### `percolator.py`
 
