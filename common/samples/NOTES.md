@@ -71,6 +71,8 @@ for every converted sample. For testing, all of them as drafts of `mbdb_user@ema
 - Invenio never creates vocabulary items on its own. The script creates referenced items that are missing,
   from the data embedded in the record: affiliations, funders, awards, chemicals and organisms.
 - Each run creates a new draft; vocabulary items are only created once.
+- The test deployment gets the `rdm12-*-converted.json` samples as drafts of `mbdb_user@email.cz` by itself
+  (`common/app_data.py`, `load_test_data`).
 
 ## Production records need production parsers
 
@@ -120,4 +122,4 @@ Open points:
 
 ---
 
-Last updated: 2026-12-06, Tim Kadlec
+Last updated: 2026-12-18, Tim Kadlec

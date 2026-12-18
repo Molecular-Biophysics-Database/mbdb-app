@@ -115,10 +115,20 @@ profiles are read-only (name and email come from e-INFRA).
 | `mbdb_administrator@email.cz` | `administrator` (also gets the administration pages) |
 
 It also writes a REST token for each new test user to `~/Desktop/mbdb_localdev_tokens.txt`.
-When a new model is added (or a test user is added to `roles.py`), the development server creates its
-reviewer role and test user on start, with the password of `mbdb_user@email.cz`
-(`common/workflows/roles.py`). In production run the script without `test-users` and add people with
-`invenio roles add <email> <role>`. The RO-Crate download of records is for administrators only; allow it
+The app also does this on every start (`common/workflows/roles.py`), so a new instance needs only
+`invenio-cli services setup -n` and a new model gets its reviewer role by itself: the roles everywhere,
+production too, and the test users
+- in local development (`FLASK_DEBUG`) with the password of `mbdb_user@email.cz`, once the script created it,
+- on a server only where `USERS_PASSWORD` is set: set it in the test deployment, never in production.
+  There the test users get no REST tokens.
+
+The test deployment also gets test data from `invenio rdm-records fixtures`, the last step of
+`services setup` (`common/app_data.py`, the `oarepo.fixtures` entry point `test_data`): the community
+`test` (`app_data/communities/test/`, PI `mbdb_pi`, members `mbdb_user` and `mbdb_user2`) and the rdm-12
+sample of each method as a draft of `mbdb_user`. Only where `USERS_PASSWORD` is set, and only once: when
+the community exists, nothing is loaded again.
+
+In production add people with `invenio roles add <email> <role>`. The RO-Crate download of records is for administrators only; allow it
 in production with `invenio access allow aip-access role administrator` (`common/README.md`). Communities are asked for on `/communities-request` and created when an
 administrator accepts the request; an administrator changes a community's PI in its Members tab or with
 `scripts/change_pi.py`. What the roles may do is described in
@@ -258,4 +268,4 @@ To get drafts with realistic data use `common/samples/upload_data.py` (see [comm
 
 ---
 
-Last updated: 2026-12-16, Tim Kadlec
+Last updated: 2026-12-18, Tim Kadlec

@@ -24,8 +24,9 @@ The following roles are used:
 - `administrator`
 
 What the roles may do is defined completely by the workflow below; the commands above only create the
-roles and add people to them. In local development (`FLASK_DEBUG`) the app also creates missing reviewer
-roles and their test users on start (`roles.py`, `finalize_app`).
+roles and add people to them. The app also creates the missing roles on every start, and their test users
+in local development (`FLASK_DEBUG`) or where `USERS_PASSWORD` is set (the test deployment)
+(`roles.py`, `finalize_app`).
 
 ## individual.py
 
@@ -183,8 +184,10 @@ the per-model services.
 
 ## roles.py
 
-Creation of the roles and the local test users (`mbdb_<name>@email.cz`) and their REST tokens
-(`~/Desktop/mbdb_localdev_tokens.txt`). Used by `scripts/setup_roles.py` and `finalize_app`.
+Creation of the roles and the test users (`mbdb_<name>@email.cz`), their REST tokens in local development
+(`~/Desktop/mbdb_localdev_tokens.txt`) and the administration pages of the test administrators. Used by
+`scripts/setup_roles.py` and `finalize_app`: on every app start, once the search indices exist, the roles;
+the test users only with `FLASK_DEBUG` (password of `mbdb_user@email.cz`) or `USERS_PASSWORD` (servers).
 
 ## default.py
 
@@ -193,4 +196,4 @@ Not used: the `community` workflow is `community.py`.
 
 ---
 
-Last updated: 2026-12-16, Tim Kadlec
+Last updated: 2026-12-18, Tim Kadlec

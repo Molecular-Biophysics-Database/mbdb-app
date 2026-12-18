@@ -26,6 +26,9 @@ after `scripts/setup_roles.py test-users`: missing member accounts get the passw
 the members become exactly those listed, the one with `role: owner` is the PI. Safe to run repeatedly.
 `lab59` - the Laboratory of Structure and Function of Biomolecules (IBT CAS), PI Jan Dohnálek, 9 members.
 Their emails are real: local development only (Mailpit), a server would email them.
+`test` - the community of the test deployment: PI `mbdb_pi`, members `mbdb_user` and `mbdb_user2`, no logo.
+`invenio rdm-records fixtures` loads it there by itself, with one sample draft per method, where
+`USERS_PASSWORD` is set (`common/app_data.py`).
 
 ## Configuring the loader (`vocabularies.yaml`)
 
@@ -119,4 +122,4 @@ ROR identifier), grants split into funders (ROR, looked up by name, `KNOWN_FUNDE
 
 ---
 
-Last updated: 2026-12-06, Tim Kadlec
+Last updated: 2026-12-18, Tim Kadlec
