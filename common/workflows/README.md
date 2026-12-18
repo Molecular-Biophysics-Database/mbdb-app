@@ -24,9 +24,10 @@ The following roles are used:
 - `administrator`
 
 What the roles may do is defined completely by the workflow below; the commands above only create the
-roles and add people to them. The app also creates the missing roles on every start, and their test users
-in local development (`FLASK_DEBUG`) or where `USERS_PASSWORD` is set (the test deployment)
-(`roles.py`, `finalize_app`).
+roles and add people to them. `invenio rdm-records fixtures` (the last step of `services setup`) also creates
+the missing roles, and their test users where `USERS_PASSWORD` is set (the test deployment)
+(`roles.py`, `setup_deployment`); in local development (`FLASK_DEBUG`) the app does so on every start
+(`finalize_app`).
 
 ## individual.py
 
@@ -188,8 +189,11 @@ the per-model services.
 
 Creation of the roles and the test users (`mbdb_<name>@email.cz`), their REST tokens in local development
 (`~/Desktop/mbdb_localdev_tokens.txt`) and the administration pages of the test administrators. Used by
-`scripts/setup_roles.py` and `finalize_app`: on every app start, once the search indices exist, the roles;
-the test users only with `FLASK_DEBUG` (password of `mbdb_user@email.cz`) or `USERS_PASSWORD` (servers).
+`scripts/setup_roles.py`, `setup_deployment` (the `oarepo.fixtures` entry point `test_data` of
+`common/app_data.py`: the roles, and the test users where `USERS_PASSWORD` is set) and `finalize_app`
+(only with `FLASK_DEBUG`, on every app start once the search indices exist: the roles and the test users
+with the password of `mbdb_user@email.cz`). Not on app start elsewhere: `./run.sh install` starts the app
+in build containers without database or search.
 
 ## default.py
 
