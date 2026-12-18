@@ -105,6 +105,9 @@ files, kept as the source of the port. They are not used by any registered model
 
 `./run.sh model update <model-name>` updates the model's scaffolding from the template.
 
+`__init__.py` drops oarepo-model's two expected start-up log messages (the pid-relations within a record it
+cannot facet, the keyword type `text_search.py` replaces on purpose); its other messages stay.
+
 ---
 
-Last updated: 2026-12-16, Tim Kadlec
+Last updated: 2026-12-18, Tim Kadlec

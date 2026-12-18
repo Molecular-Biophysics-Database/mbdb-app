@@ -135,6 +135,14 @@ administrator accepts the request; an administrator changes a community's PI in 
 `scripts/change_pi.py`. What the roles may do is described in
 [common/workflows/README.md](common/workflows/README.md).
 
+### Console output
+
+Every process (web server, celery worker, each of its workers) builds the models and prints its start-up log,
+so the console repeats it. Quietened: oarepo-model's two expected messages ("Cannot generate facets for the
+pid-relation's 'keys'", "Type keyword is already registered", `models/__init__.py`) and the libraries'
+deprecation warnings (`invenio.cfg`). The `delete_logs` task fails with `index_not_found_exception` for
+`mbdb-app-job-logs` until a job has run once and created the index; it is harmless.
+
 ### DOI (DataCite)
 
 DataCite is enabled in test mode (`DATACITE_ENABLED`, `DATACITE_TEST_MODE` in `invenio.cfg`). The prefix and
