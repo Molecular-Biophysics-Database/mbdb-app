@@ -12,7 +12,7 @@ from common import app_data
 def calls(monkeypatch):
     calls = []
     monkeypatch.setenv("USERS_PASSWORD", "secret")
-    monkeypatch.setattr(app_data, "current_datastore", SimpleNamespace(get_user=lambda email: email))
+    monkeypatch.setattr(app_data, "current_datastore", SimpleNamespace(get_user_by_email=lambda email: email))
     monkeypatch.setattr(app_data, "setup_community", lambda slug: calls.append(f"community:{slug}"))
     monkeypatch.setattr(app_data, "upload", lambda path, owner_email: calls.append(f"{path.parent.name}:{owner_email}"))
     return calls

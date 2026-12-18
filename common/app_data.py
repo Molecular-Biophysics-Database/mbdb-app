@@ -33,7 +33,7 @@ TEST_COMMUNITY = "test"
 
 
 def account(email, name, password_hash):
-    user = current_datastore.get_user(email)
+    user = current_datastore.get_user_by_email(email)
     if user is None:
         user = current_datastore.create_user(
             email=email,
@@ -71,7 +71,7 @@ def setup_community(slug):
     """
     folder = DATA / slug
     config = yaml.safe_load((folder / "community.yaml").read_text())
-    template = current_datastore.get_user(test_user_email("user"))
+    template = current_datastore.get_user_by_email(test_user_email("user"))
     if template is None:
         raise RuntimeError("No mbdb_user@email.cz (scripts/setup_roles.py test-users): the members get its password.")
     service = current_communities.service
@@ -120,7 +120,7 @@ def load_test_data():
     Only where USERS_PASSWORD is set, once the test users exist (roles.setup_deployment), and once: nothing
     when the test community exists already, so running the fixtures again adds no drafts.
     """
-    if not os.environ.get("USERS_PASSWORD") or current_datastore.get_user(test_user_email("pi")) is None:
+    if not os.environ.get("USERS_PASSWORD") or current_datastore.get_user_by_email(test_user_email("pi")) is None:
         return
     try:
         Community.pid.resolve(TEST_COMMUNITY)

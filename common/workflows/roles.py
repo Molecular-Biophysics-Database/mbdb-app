@@ -43,7 +43,7 @@ def setup_roles():
 
 def setup_test_user(name, password_hash, role=None):
     email = test_user_email(name)
-    user = current_datastore.get_user(email)
+    user = current_datastore.get_user_by_email(email)
     if user is None:
         user = current_datastore.create_user(
             email=email,
@@ -132,7 +132,7 @@ def finalize_app(app):
             if not current_search_client.indices.exists(index=build_alias_name("users")):
                 return
             roles = list(setup_roles())
-            template = current_datastore.get_user(test_user_email("user"))
+            template = current_datastore.get_user_by_email(test_user_email("user"))
             if template is not None:
                 setup_test_users(template.password, roles)
         except Exception:
