@@ -102,6 +102,13 @@ lines in `invenio.cfg`, once fixed in oarepo-vocabularies.
 `FreshInternalRelationsComponent` - drops the cached internal-relation lookup after the metadata is set,
 so a save that adds an entity and refers to it in the same request validates.
 
+### `app_data.py`
+
+`setup_community` - creates or updates a community from `app_data/communities/<slug>/` (used by
+`scripts/setup_community.py`). `load_test_data` - the test deployment's test community and one sample draft
+per method, run by `invenio rdm-records fixtures` (the `oarepo.fixtures` entry point `test_data`) where
+`USERS_PASSWORD` is set; see the main README, "Users and roles".
+
 ### `percolator.py`
 
 Mapping of the OAI-PMH percolator index, which merges all the models into one index
@@ -155,4 +162,4 @@ Tests: `tests/test_rocrate_export.py`.
 
 ---
 
-Last updated: 2026-12-16, Tim Kadlec
+Last updated: 2026-12-18, Tim Kadlec

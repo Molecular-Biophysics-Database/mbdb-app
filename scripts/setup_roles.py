@@ -3,8 +3,9 @@
     invenio shell scripts/setup_roles.py                 # production: roles only
     invenio shell scripts/setup_roles.py test-users    # dev/stage: also a user for each role
 
-Reviewer roles follow the registered models. In local development (FLASK_DEBUG) the app adds
-the missing ones and their test users on start, see common/workflows/roles.py.
+Reviewer roles follow the registered models. The app also adds the missing ones on every start, and
+their test users in local development (FLASK_DEBUG) or where USERS_PASSWORD is set (the test
+deployment), see common/workflows/roles.py.
 In production assign people with `invenio roles add <email> <role>`.
 The test users' password is asked for, or taken from USERS_PASSWORD.
 test-users also writes a REST token for each new test user to ~/Desktop/mbdb_localdev_tokens.txt.
@@ -15,19 +16,9 @@ import os
 import sys
 
 from flask_security.utils import hash_password
-from invenio_access.models import ActionRoles
 from invenio_accounts.proxies import current_datastore
-from invenio_db import db
 
-from common.workflows.roles import setup_roles, setup_test_users
-
-
-def allow_administration(role):
-    # aip-access: the RO-Crate archive of records (oarepo_formats rocrate-aip export)
-    for action in ("administration-access", "administration-moderation", "aip-access"):
-        if not ActionRoles.query.filter_by(action=action, role_id=role.id).first():
-            db.session.add(ActionRoles(action=action, role=role))
-            print(f"allowed {action} to {role.name}")
+from common.workflows.roles import allow_administration, setup_roles, setup_test_users
 
 
 def ask_password():

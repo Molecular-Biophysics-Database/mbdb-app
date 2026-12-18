@@ -1,16 +1,20 @@
-"""Roles used by common/workflows and the local test users that hold them.
+"""Roles used by common/workflows and the test users that hold them.
 
-Used by scripts/setup_roles.py and, in local development, on every app start (``finalize_app``)
-so each registered method always has its reviewer role and ``mbdb_reviewer_<method>`` user.
+Used by scripts/setup_roles.py and on every app start (``finalize_app``), so each registered method
+always has its reviewer role, and where test users are wanted its ``mbdb_reviewer_<method>`` user.
 """
 
 import logging
 import os
 from datetime import datetime, timezone
 
+from flask_security.utils import hash_password
+from invenio_access.models import ActionRoles
 from invenio_accounts.proxies import current_datastore
 from invenio_db import db
 from invenio_oauth2server.models import Token
+from invenio_search import current_search_client
+from invenio_search.utils import build_alias_name
 from oarepo_runtime import current_runtime
 
 from .generators import reviewer_role
@@ -79,28 +83,53 @@ def write_tokens(users):
         log.warning("wrote %d tokens to %s", len(tokens), TOKENS_FILE)
 
 
-def setup_test_users(password_hash, roles):
+def setup_test_users(password_hash, roles, tokens=True):
     # depositors without roles: pi e.g. as the PI of a test community, user and user2 as its members
     users = [setup_test_user(name, password_hash) for name in ("user", "user2", "pi")]
     users += [setup_test_user(role.name, password_hash, role) for role in roles]
-    write_tokens(users)
+    if tokens:
+        write_tokens(users)
+
+
+def allow_administration(role):
+    # aip-access: the RO-Crate archive of records (oarepo_formats rocrate-aip export)
+    for action in ("administration-access", "administration-moderation", "aip-access"):
+        if not ActionRoles.query.filter_by(action=action, role_id=role.id).first():
+            db.session.add(ActionRoles(action=action, role=role))
+            log.warning("allowed %s to %s", action, role.name)
+    db.session.commit()
+
+
+def setup_server_test_users(password, roles):
+    """Test deployment: the test users, and as in rdm-12 the administration pages for its administrators."""
+    setup_test_users(hash_password(password), roles, tokens=False)
+    allow_administration(next(r for r in roles if r.name == "administrator"))
 
 
 def finalize_app(app):
-    """Local development: every method gets its reviewer role and test user on app start.
+    """On every app start: the roles, and the test users where they are wanted.
 
-    The new users get the password of mbdb_user@email.cz; nothing happens until
-    scripts/setup_roles.py test-users created that user.
+    The roles everywhere, production too, so `invenio-cli services setup` needs no extra step.
+    Test users in local development (FLASK_DEBUG) with the password of mbdb_user@email.cz, once
+    scripts/setup_roles.py test-users created that user; on a server only where USERS_PASSWORD is set
+    (the test deployment), never in production.
     """
-    if os.environ.get("FLASK_DEBUG") not in ("1", "true", "True"):
-        return
+    debug = os.environ.get("FLASK_DEBUG") in ("1", "true", "True")
+    password = os.environ.get("USERS_PASSWORD")
     with app.app_context():
         try:
-            template = current_datastore.get_user(test_user_email("user"))
-            if template is None:
+            # services setup creates the tables before the indices: users and roles created before
+            # their index exists would never be indexed (and get no notifications)
+            if not current_search_client.indices.exists(index=build_alias_name("users")):
                 return
-            setup_test_users(template.password, list(setup_roles()))
+            roles = list(setup_roles())
+            if debug:
+                template = current_datastore.get_user(test_user_email("user"))
+                if template is not None:
+                    setup_test_users(template.password, roles)
+            elif password:
+                setup_server_test_users(password, roles)
         except Exception:
             # e.g. no tables yet (fresh install), or the ui, api and celery apps racing on the same user
             db.session.rollback()
-            log.warning("could not set up the test users", exc_info=True)
+            log.warning("could not set up the roles and test users", exc_info=True)

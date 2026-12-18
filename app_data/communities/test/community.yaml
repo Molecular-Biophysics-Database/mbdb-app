@@ -1,0 +1,30 @@
+# The community of the test deployment, loaded by common/app_data.py load_test_data (where USERS_PASSWORD
+# is set) or by hand with scripts/setup_community.py test; page.html (About) and curation_policy.html next
+# to this file.
+slug: test
+access:
+  visibility: public
+  member_policy: closed
+  members_visibility: public
+metadata:
+  title: Test Laboratory
+  type:
+    id: laboratory
+  description: >-
+    Community for trying out MBDB on the test deployment: submitting records to a community, its review
+    and its members. Its records are test data.
+  organizations:
+    # ROR: Czech Academy of Sciences, Institute of Biotechnology
+    - id: 00wzqmx94
+custom_fields:
+  workflow: community
+
+# The test users of common/workflows/roles.py; mbdb_pi is the PI.
+members:
+  - email: mbdb_pi@email.cz
+    name: Pi
+    role: owner
+  - email: mbdb_user@email.cz
+    name: User
+  - email: mbdb_user2@email.cz
+    name: User2
