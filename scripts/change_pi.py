@@ -18,7 +18,7 @@ if __name__ == "__main__":
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     slug, email = sys.argv[1:]
-    user = current_datastore.get_user(email)
+    user = current_datastore.get_user_by_email(email)
     if user is None:
         sys.exit(f"No user {email}, they have to sign up first.")
     community_id = current_communities.service.read(system_identity, slug).id
