@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import PropTypes from "prop-types";
 import RequestMetadata from "@js/invenio_requests/request/RequestMetadata";
+import { ReviewAssignment } from "./ReviewAssignment";
 
 // The upstream component, not the overridden one, which would be this file again
 const OriginalMetadata = RequestMetadata.originalComponent;
@@ -9,8 +10,12 @@ const OriginalMetadata = RequestMetadata.originalComponent;
  * Upstream links to /records/<id>, which does not exist for drafts, under the
  * request's title. The page header has the right link (macros/record_title.html);
  * without it the request is not a review one or its record cannot be read.
+ * Upstream's reviewers panel (REQUESTS_REVIEWERS_ENABLED) adds any user: replaced by
+ * ReviewAssignment, the method reviewer assigning themselves; also registered on the
+ * community request pages (invenio.cfg), only to hide that panel.
  */
-export const ReviewRequestMetadata = ({ request, ...props }) => {
+export const ReviewRequestMetadata = ({ request, config, permissions, ...rest }) => {
+  const props = { ...rest, permissions, config: { ...config, enableReviewers: false } };
   const link = document.querySelector(".mbdb-request-record");
   const ref = useRef(null);
 
@@ -30,6 +35,7 @@ export const ReviewRequestMetadata = ({ request, ...props }) => {
   const { receiver, ...expanded } = request.expanded;
   return (
     <div ref={ref}>
+      <ReviewAssignment request={request} permissions={permissions} />
       <OriginalMetadata
         {...props}
         request={{
@@ -45,4 +51,8 @@ export const ReviewRequestMetadata = ({ request, ...props }) => {
 
 ReviewRequestMetadata.propTypes = {
   request: PropTypes.object.isRequired,
+  config: PropTypes.object,
+  permissions: PropTypes.object,
 };
+
+ReviewRequestMetadata.defaultProps = { config: {}, permissions: {} };

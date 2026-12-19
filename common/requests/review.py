@@ -61,15 +61,6 @@ class ReviewAcceptNotificationBuilder(PublishDraftRequestAcceptNotificationBuild
     type = "mbdb-review-request-event.accept"
 
 
-def assign_reviewers(request):
-    """Preselects everyone with the receiving role as the request's reviewers."""
-    receiver = request.receiver
-    if receiver is not None and "group" in receiver.reference_dict:
-        # shortcut: not limited to REQUESTS_REVIEWERS_MAX_NUMBER (15), raise it if a role
-        # gets more members, otherwise the list cannot be edited in the UI
-        request.reviewers = [user for user in receiver.resolve().users if user.active]
-
-
 def forward_to_reviewers(request, topic, identity, uow):
     """The community's PI approved a member's draft (common/workflows/community.py, IfPIReview): the
     request goes on to the method reviewers, still submitted, the draft still locked."""
@@ -82,7 +73,6 @@ def forward_to_reviewers(request, topic, identity, uow):
         uow=uow,
     )
     request.receiver = DynamicReviewer().reference_receivers(record=topic)[0]
-    assign_reviewers(request)
     uow.register(NotificationOp(ReviewSubmitNotificationBuilder.build(request=request)))
 
 
@@ -110,14 +100,13 @@ class ReviewDeclineAction(PublishDraftDeclineAction):
 
 
 class ReviewSubmitMixin:
-    """Names the request after its draft and preselects everyone with the receiving role."""
+    """Names the request after its draft."""
 
     notification_builder = ReviewSubmitNotificationBuilder
 
     @override
     def apply(self, identity, uow, *args, **kwargs):
         self.request["title"] = request_title(self.topic)
-        assign_reviewers(self.request)
         super().apply(identity, uow, *args, **kwargs)
         uow.register(
             NotificationOp(

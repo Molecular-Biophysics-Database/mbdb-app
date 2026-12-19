@@ -20,8 +20,8 @@
           <p>A new record, [{{ topic_id}}] <b>"{{ topic_title }}"</b>, has been submitted and is awaiting your review.</p>
 
           <p>
-            Please check the request page to make sure that the record is not being reviewed by someone else.
-            If you decide to review this record, leave a comment <b>"The record is under review."</b> on the request page.
+            If you decide to review this record, click <b>Assign to me</b> on the request page, so the other
+            reviewers see that you are reviewing it. If you cannot finish the review, click <b>Release</b> there.
           </p>
         {% endtrans %}
 
@@ -49,9 +49,9 @@
         {% trans topic_id=topic_id, topic_title=topic_title, request_html_page=request_html_page %}
         A new record [{{ topic_id }}] "{{ topic_title }}" has been submitted and is awaiting your review.
 
-        Please check the request page (link below) to make sure that the record is not being
-        reviewed by someone else. If you decide to review this record, leave a comment
-        "The record is under review." on the request page:
+        If you decide to review this record, click "Assign to me" on the request page (link below),
+        so the other reviewers see that you are reviewing it. If you cannot finish the review,
+        click "Release" there:
 
         {{ request_html_page }}
 
