@@ -1,6 +1,12 @@
-name: Dispatch
+name: Tests
 
-on: workflow_dispatch
+# on every pull request (rdm-14 takes changes only through them), and by hand on any branch
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
