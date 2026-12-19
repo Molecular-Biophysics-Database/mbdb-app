@@ -161,7 +161,7 @@ metadata by `common/datacite.py`.
   `Dockerfile.production` (the server image, see below)
 - `i18n`, `translations`, `oarepo.yaml` - translations (`./run.sh translations`)
 - `tests` - unit tests
-- `.github/workflows` - CI: installs the dependencies and runs the unit tests (`build.yaml`), started by hand with the Dispatch workflow (`manual.yaml`) on a branch; its result shows on the branch's pull request
+- `.github/workflows` - CI: installs the dependencies and runs the unit tests (`build.yaml`), on every pull request and by hand on any branch (the Tests workflow, `manual.yaml`)
 - `.venv` (the repository) and `.tools` (oarepo-cli) - virtual environments, do not modify them by hand
 
 Further information is in the README inside the respective folders.
