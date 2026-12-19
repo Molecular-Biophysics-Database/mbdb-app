@@ -169,7 +169,7 @@ metadata by `common/datacite.py`.
   `Dockerfile.production` (the server image, see below)
 - `i18n`, `translations`, `oarepo.yaml` - translations (`./run.sh translations`)
 - `tests` - unit tests
-- `.github/workflows` - CI: installs the dependencies and runs the unit tests; on every push, now paused while the CESNET package registry times out (run it by hand with the Dispatch workflow)
+- `.github/workflows` - CI: installs the dependencies and runs the unit tests (`build.yaml`), started by hand with the Dispatch workflow (`manual.yaml`) on a branch; its result shows on the branch's pull request
 - `.venv` (the repository) and `.tools` (oarepo-cli) - virtual environments, do not modify them by hand
 
 Further information is in the README inside the respective folders.
@@ -277,4 +277,4 @@ To get drafts with realistic data use `common/samples/upload_data.py` (see [comm
 
 ---
 
-Last updated: 2026-12-18, Tim Kadlec
+Last updated: 2026-12-19, Tim Kadlec
