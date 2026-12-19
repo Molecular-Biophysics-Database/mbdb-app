@@ -22,4 +22,17 @@
       back_button_text=_("Back to requests")
     ) }}
   {{ record_title(invenio_request, record, is_draft, request_name) }}
+  {#- accepted, not yet published (state approved): its creator publishes on the draft's preview
+      (mbdb_record_detail/publish_approved.html); the method's blueprint is <method>_ui (models/method.py) -#}
+  {%- set method = ((record.data.get("$schema") if record else "") or "").split("//")[-1].split("-")[0] %}
+  {%- if invenio_request.type in ["publish_draft", "publish_new_version", "publish_changed_metadata"]
+        and request_is_accepted and is_draft and method and record.data.get("state") == "approved"
+        and (invenio_request.created_by or {}).get("user")|string == current_user.get_id()|string %}
+  <div class="ui positive message">
+    <p>
+      {{ _("Your publish request has been accepted.") }}
+      <a href="{{ url_for(method ~ '_ui.record_detail', pid_value=record.id, preview=1) }}">{{ _("Publish the draft here") }}</a>
+    </p>
+  </div>
+  {%- endif %}
 {%- endblock request_header %}

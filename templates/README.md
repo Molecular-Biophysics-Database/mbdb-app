@@ -68,6 +68,9 @@ See the official docs: [Customize templates](https://inveniordm.docs.cern.ch/ope
   remove_from_community, return_approved_draft)  
   The page of a request on a record, `/me/requests/<id>`: `review_base.html` with the type's name as heading.
   invenio-app-rdm renders `invenio_requests/<type>/index.html`, so every record request type needs one.
+  On an accepted publish request whose draft is not yet published (state `approved`), its creator sees
+  "Your publish request has been accepted" with a link to the draft's preview (`/<method>/<id>?preview=1`),
+  where they publish it.
 
 - **semantic-ui/mbdb_record_detail/**  
   The record page of every method, written once: `page.html` (the frame; each method's
@@ -111,4 +114,4 @@ See the official docs: [Customize templates](https://inveniordm.docs.cern.ch/ope
 
 ---
 
-Last updated: 2026-12-16, Tim Kadlec
+Last updated: 2026-12-19, Tim Kadlec
