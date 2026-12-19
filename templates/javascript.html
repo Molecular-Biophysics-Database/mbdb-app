@@ -1,2 +1,4 @@
+{#- the signed-in user, for the review assignment buttons (mbdb/requests/ReviewAssignment.jsx) -#}
+<span id="mbdb-current-user" data-user-id="{{ current_user.get_id() or '' }}" hidden></span>
 {% include "oarepo_ui/javascript.html" %}
 {{webpack['components.js']}}

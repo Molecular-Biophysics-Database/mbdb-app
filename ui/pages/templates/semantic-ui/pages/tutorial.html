@@ -18,6 +18,29 @@
   </ol>
   <p>(You can save your unfinished deposition at any time by pressing the save button, and come back to it later)</p>
 
+  {#- for the method reviewers (roles reviewer_<method>, common/workflows/roles.py); the assignment:
+      common/requests/review_assignment.py -#}
+  {%- set reviewer = namespace(methods=[]) %}
+  {%- if current_user.is_authenticated %}
+    {%- for role in current_user.roles if role.name.startswith("reviewer_") %}
+      {%- set reviewer.methods = reviewer.methods + [role.name.removeprefix("reviewer_")|upper] %}
+    {%- endfor %}
+  {%- endif %}
+  {%- if reviewer.methods %}
+  <h2>{{ _("How to review a deposition?") }}</h2>
+  <p>{{ _("You review the depositions of: %(methods)s.", methods=reviewer.methods|join(", ")) }}</p>
+  <ol class="mbdb-tutorial-steps">
+    <li>{{ _("When a deposition of your method is submitted, you and the other reviewers of the method receive an email") }}</li>
+    <li>{% trans %}Open <span class="mbdb-button-chip">Requests</span> in your dashboard: it lists the depositions waiting for a review, and who is reviewing each of them{% endtrans %}</li>
+    <li>{% trans %}Click <span class="mbdb-button-chip">Assign to me</span>, so the other reviewers see that you are reviewing it{% endtrans %}</li>
+    <li>{% trans %}Open the request and click <span class="mbdb-button-chip">Review in form</span>: the deposition opens in the form, read-only, with all its sections expanded{% endtrans %}</li>
+    <li>{{ _("Ask the depositor questions in the comments on the request page; the depositor is notified by email") }}</li>
+    <li>{% trans %}If revisions are needed, click <span class="mbdb-button-chip">Decline</span> and describe in the comment what has to be changed; the depositor edits the deposition and submits it again{% endtrans %}</li>
+    <li>{% trans %}If the deposition is ready, click <span class="mbdb-button-chip">Accept</span>; the depositor then publishes it{% endtrans %}</li>
+  </ol>
+  <p>{% trans %}(Can't finish the review? Click <span class="mbdb-button-chip">Release</span> on the request page and the other reviewers are notified by email. A reviewer can also <span class="mbdb-button-chip">Take over</span> a review; the previous reviewer is notified. Assigning only informs the others: any reviewer of the method can still accept or decline.){% endtrans %}</p>
+  {%- endif %}
+
   <div class="mbdb-page-boxes">
     <section>
       <h2>Things that we're working on, but which aren't implemented yet</h2>

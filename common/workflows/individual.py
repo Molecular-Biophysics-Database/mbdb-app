@@ -16,6 +16,7 @@ from invenio_i18n import lazy_gettext as _
 from invenio_rdm_records.services.generators import IfRecordDeleted, RecordOwners
 from invenio_records_permissions.generators import SameAs
 from invenio_requests.customizations import CommentEventType
+from invenio_requests.customizations.event_types import ReviewersUpdatedType
 from oarepo_communities.services.permissions.generators import TargetCommunityRole
 from oarepo_config import IndividualWorkflow
 from oarepo_requests.services.permissions.generators import IfRequestedBy
@@ -92,7 +93,10 @@ def publish_request(owners, recipients=None):
         events={
             CommentEventType.type_id: WorkflowEvent(
                 submitters=[*owners, DynamicReviewer()]
-            )
+            ),
+            # a method reviewer assigns the request to themselves, releases or takes it over: invenio logs
+            # it as this event (common/requests/review_assignment.py)
+            ReviewersUpdatedType.type_id: WorkflowEvent(submitters=[DynamicReviewer()]),
         },
     )
 

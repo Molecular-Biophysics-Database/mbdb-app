@@ -22,6 +22,7 @@ from .community_founding import (
 )
 from .publish_approved import PublishApprovedDraftRequestType
 from .return_to_draft import ReturnToDraftRequestType
+from .review_assignment import ReviewReleaseNotificationBuilder, ReviewTakeOverNotificationBuilder
 from .review import (
     ReviewAcceptNotificationBuilder,
     ReviewChangedMetadataRequestType,
@@ -52,6 +53,8 @@ NOTIFICATION_BUILDERS = {
         ReviewSubmitCreatorNotificationBuilder,
         ReviewAcceptNotificationBuilder,
         ReviewDeclineNotificationBuilder,
+        ReviewReleaseNotificationBuilder,
+        ReviewTakeOverNotificationBuilder,
         CommunityFoundingSubmitNotificationBuilder,
         CommunityFoundingAcceptNotificationBuilder,
         CommunityFoundingDeclineNotificationBuilder,

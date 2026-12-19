@@ -24,6 +24,21 @@ accepting does **not** publish the draft: the record goes to the `approved` stat
 ids, because the deposit form's submit button knows only those. Includes the notifications sent to the
 reviewers and the owner on submit, accept and decline.
 
+### review_assignment.py
+
+A method reviewer assigns a review request to themselves ("Assign to me" on the request page,
+`ui/.../mbdb/requests/ReviewAssignment.jsx`), so the other reviewers know someone is working on it. They can
+"Release" it (out of time, need help) or another reviewer can "Take over" it. This is only for information:
+any reviewer can still accept or decline. The assignee is the request's `reviewers` field of invenio-requests
+(`REQUESTS_REVIEWERS_ENABLED`, at most one user), which logs each change in the request's timeline; the
+dashboard's request list shows the assignee beside the method pill, or "Assign to me" while nobody reviews it;
+the list has no Accept and Decline for review requests, the reviewer opens the request to review the draft. Upstream's own reviewers panel, which adds
+any user, is hidden. `ReviewAssignmentComponent` (in `REQUESTS_SERVICE_COMPONENTS`, invenio.cfg) emails the
+other method reviewers on release (`mbdb-review-request-event.release`) and the previous reviewer on take-over
+(`mbdb-review-request-event.take-over`). Assigning sends no email; the submit email asks the reviewers to
+assign themselves. The workflow lets the method reviewers create the change's timeline event
+(`reviewers_updated`, `publish_request` in `common/workflows/individual.py`); without it the change is refused.
+
 ### publish_approved.py
 
 `publish_approved_draft` - the owner publishes an approved draft. It is accepted right away
@@ -109,4 +124,4 @@ time (the page redirects to it).
 
 ---
 
-Last updated: 2026-12-10, Tim Kadlec
+Last updated: 2026-12-19, Tim Kadlec

@@ -1,0 +1,49 @@
+{% import "invenio_notifications/email/_layout.jinja" as layout %}
+{% import "invenio_notifications/email/_macros.jinja" as m %}
+
+{#- common/requests/review_assignment.py -#}
+{% set request = notification.context.request %}
+{% set topic = request.topic %}
+{% set rec_info = topic.metadata.general_parameters.record_information %}
+{% set executing_user = notification.context.executing_user %}
+
+{% set topic_id = topic.id %}
+{% set topic_title = rec_info.title %}
+{% set method = rec_info.resource_type %}
+{% set request_html_page = request.links.self_html %}
+{% set user_name = executing_user.profile.full_name or executing_user.username or _("A reviewer") %}
+
+{%- block subject -%}
+{{ _("[{method}]: Review of MBDB record released - '{topic_id}'").format(topic_id=topic_id, method=method) }}
+{%- endblock subject -%}
+
+{%- block html_body -%}
+    {% set body %}
+        {% trans user_name=user_name|e, topic_id=topic_id, topic_title=topic_title|e %}
+          <p>{{ user_name }} has released the review of the record [{{ topic_id }}] <b>"{{ topic_title }}"</b>. Nobody is reviewing it now.</p>
+          <p>If you can review it, click <b>Assign to me</b> on the request page.</p>
+        {% endtrans %}
+
+        {{ m.button(request_html_page, _("Review submission")) }}
+
+        <p>
+          {% trans request_html_page=request_html_page %}
+            If the button does not work, copy and paste this link into your browser:<br>
+            <a href="{{ request_html_page }}">{{ request_html_page }}</a>
+          {% endtrans %}
+        </p>
+    {% endset %}
+    {{ layout.render_html(body, text_align="center") }}
+{%- endblock html_body -%}
+
+{%- block plain_body -%}
+    {% set body %}
+        {% trans user_name=user_name, topic_id=topic_id, topic_title=topic_title, request_html_page=request_html_page %}
+        {{ user_name }} has released the review of the record [{{ topic_id }}] "{{ topic_title }}".
+        Nobody is reviewing it now. If you can review it, click "Assign to me" on the request page:
+
+        {{ request_html_page }}
+        {% endtrans %}
+    {% endset %}
+    {{ layout.render_plain(body) }}
+{%- endblock plain_body -%}

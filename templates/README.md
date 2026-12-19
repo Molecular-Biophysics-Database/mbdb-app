@@ -25,7 +25,8 @@ See the official docs: [Customize templates](https://inveniordm.docs.cern.ch/ope
 
 - **javascript.html**  
   Injects custom JavaScript into the rendered pages.  
-  Use this file for additional scripts, analytics, or behavior overrides.
+  Use this file for additional scripts, analytics, or behavior overrides. It also holds the signed-in user's
+  id (`#mbdb-current-user`), for the review assignment buttons (`mbdb/requests/ReviewAssignment.jsx`).
 
 - **page.html**  
   Base layout for rendering pages.  
@@ -89,7 +90,9 @@ See the official docs: [Customize templates](https://inveniordm.docs.cern.ch/ope
   The emails in MBDB's style (`_layout.jinja`: the body, the navy button and the MBDB signature). Besides
   the request emails, `community-invitation.*.jinja` (invitation, accept, decline, cancel, expire; their
   common part in `_community_invitation.jinja`) replace invenio-communities' unstyled ones. Notification
-  templates are not autoescaped: escape user text (`| e`).
+  templates are not autoescaped: escape user text (`| e`). `mbdb-review-request-event.release` and
+  `.take-over` are sent when a reviewer releases or takes over a review request
+  (see [requests](../common/requests/README.md#review_assignmentpy)).
 
 - **semantic-ui/oarepo_vocabularies_ui/VocabularyExtraInfo/**  
   Extra rows of a vocabulary item's detail page (`/vocabularies/<type>/<id>`), one file per type, picked by
@@ -111,4 +114,4 @@ See the official docs: [Customize templates](https://inveniordm.docs.cern.ch/ope
 
 ---
 
-Last updated: 2026-12-16, Tim Kadlec
+Last updated: 2026-12-19, Tim Kadlec
